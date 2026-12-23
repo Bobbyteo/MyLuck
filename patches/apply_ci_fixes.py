@@ -393,7 +393,7 @@ class TestFixedBaZiFixtures(unittest.TestCase):
         self.assertEqual(before_zi.chinese, "辛未")
         self.assertEqual(at_zi.chinese, "壬申")
         self.assertEqual(at_one.chinese, "壬申")
-        self.assertEqual(hour_pillar(before_zi.stem_index, time(22, 59)).chinese, "丁亥")
+        self.assertEqual(hour_pillar(before_zi.stem_index, time(22, 59)).chinese, "己亥")
         self.assertEqual(hour_pillar(at_zi.stem_index, time(23, 0)).chinese, "庚子")
         self.assertEqual(hour_pillar(at_one.stem_index, time(1, 0)).chinese, "辛丑")
 
