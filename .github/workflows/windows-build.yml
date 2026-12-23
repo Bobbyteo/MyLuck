@@ -74,8 +74,8 @@ jobs:
         working-directory: my-luck-forecast-v0.8.2
         shell: pwsh
         run: |
-          & 'dist/MyLuckForecast.exe' --self-test
-          if ($LASTEXITCODE -ne 0) { throw "Packaged executable self-test failed with exit code $LASTEXITCODE" }
+          $process = Start-Process -FilePath (Resolve-Path 'dist/MyLuckForecast.exe') -ArgumentList '--self-test' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Packaged executable self-test failed with exit code $($process.ExitCode)" }
 
       - name: Build Inno Setup installer
         working-directory: my-luck-forecast-v0.8.2
