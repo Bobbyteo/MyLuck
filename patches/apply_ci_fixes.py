@@ -311,3 +311,33 @@ patch_source_file("tests/test_local_api.py", [
 ])
 
 print("Added API regression coverage for rejecting a midnight-boundary override.")
+
+
+# The 23:00 hourly BaZi pillar must use the Day Pillar of the next BaZi day.
+patch_source_file("engine/forecast.py", [
+    (
+        '        descriptor = assess_hour(day_branch, t)\n        hp = hour_pillar(dp.stem_index, t)\n        hours.append({"hour": f"{h:02d}:00", "hour_pillar": hp.to_dict(),\n                      "traditional_period": branch, **descriptor})\n',
+        '        descriptor = assess_hour(day_branch, t)\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\n        # must be derived from that effective day\\'s Day Pillar, not noon\\'s.\n        hour_day_pillar = day_pillar(selected_date, t)\n        hp = hour_pillar(hour_day_pillar.stem_index, t)\n        hours.append({"hour": f"{h:02d}:00", "day_pillar": hour_day_pillar.to_dict(),\n                      "hour_pillar": hp.to_dict(), "traditional_period": branch, **descriptor})\n',
+        "derive each hourly pillar from its effective BaZi day",
+    ),
+])
+
+patch_source_file("tests/test_forecast_pillars.py", [
+    (
+        'from datetime import date\n',
+        'from datetime import date, time\n',
+        "import time for Zi-hour tests",
+    ),
+    (
+        'from engine.forecast import build_daily_diagnostic\n',
+        'from engine.forecast import build_daily_diagnostic\nfrom engine.bazi_core import day_pillar, hour_pillar\n',
+        "import BaZi day/hour helpers",
+    ),
+    (
+        '    def test_zi_start_day_boundary_is_exposed(self):\n',
+        '    def test_23_hour_pillar_uses_next_bazi_day_stem(self):\n        selected = date(2026, 12, 23)\n        result = build_daily_diagnostic(selected)\n        effective_day = day_pillar(selected, time(23, 0))\n        expected = hour_pillar(effective_day.stem_index, time(23, 0))\n        self.assertEqual(result[\\'hourly_descriptors\\'][23][\\'day_pillar\\'][\\'chinese\\'], effective_day.chinese)\n        self.assertEqual(result[\\'hourly_descriptors\\'][23][\\'hour_pillar\\'][\\'chinese\\'], expected.chinese)\n\n    def test_midnight_hour_pillar_uses_selected_civil_date_bazi_day(self):\n        selected = date(2026, 12, 23)\n        result = build_daily_diagnostic(selected)\n        effective_day = day_pillar(selected, time(0, 0))\n        expected = hour_pillar(effective_day.stem_index, time(0, 0))\n        self.assertEqual(result[\\'hourly_descriptors\\'][0][\\'day_pillar\\'][\\'chinese\\'], effective_day.chinese)\n        self.assertEqual(result[\\'hourly_descriptors\\'][0][\\'hour_pillar\\'][\\'chinese\\'], expected.chinese)\n\n    def test_zi_start_day_boundary_is_exposed(self):\n',
+        "test hourly BaZi day rollover",
+    ),
+])
+
+print("Applied correct Day Pillar stem to each hourly BaZi pillar, including the 23:00 Zi rollover.")
