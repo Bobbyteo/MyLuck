@@ -45,7 +45,7 @@ excluded_workbench_labels = (
     "Zi Wei Dou Shu 紫微斗数",
 )
 for label in excluded_workbench_labels:
-    pattern = r'<div class="notice workbench-card"><strong>' + re.escape(label) + r'</strong>.*?</div>'
+    pattern = r'<div class="notice workbench-card"><strong>' + re.escape(label) + r'</strong>.*?(?=<div class=)'
     html, count = re.subn(pattern, "", html, count=1, flags=re.DOTALL)
     if count != 1:
         raise SystemExit(f"Could not find exactly one excluded workbench: {label}")
