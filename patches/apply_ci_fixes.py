@@ -2598,3 +2598,47 @@ patch_source_file("tests/test_hko_2024_jie_times.py", [
         "test all twelve HKO month-branch transitions",
     ),
 ])
+
+
+# Add a 15-day consecutive independent Day Pillar comparison from the HKO
+# Almanac 2022 December calendar (17–31 December). Values are transcribed
+# directly from the published daily 干支 labels; midday is used so this
+# fixture validates the civil-date Day Pillar independently of Zi-hour logic.
+hko_2022_day_fixture = root / "tests" / "test_hko_2022_day_pillar_fixtures.py"
+hko_2022_day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2022."""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar
+
+# HKO Almanac 2022 December daily calendar, 17–31 December.
+HKO_2022_DAY_PILLARS = (
+    (date(2022, 12, 17), "甲辰"),
+    (date(2022, 12, 18), "乙巳"),
+    (date(2022, 12, 19), "丙午"),
+    (date(2022, 12, 20), "丁未"),
+    (date(2022, 12, 21), "戊申"),
+    (date(2022, 12, 22), "己酉"),
+    (date(2022, 12, 23), "庚戌"),
+    (date(2022, 12, 24), "辛亥"),
+    (date(2022, 12, 25), "壬子"),
+    (date(2022, 12, 26), "癸丑"),
+    (date(2022, 12, 27), "甲寅"),
+    (date(2022, 12, 28), "乙卯"),
+    (date(2022, 12, 29), "丙辰"),
+    (date(2022, 12, 30), "丁巳"),
+    (date(2022, 12, 31), "戊午"),
+)
+
+
+class HKO2022DayPillarReferenceTests(unittest.TestCase):
+    def test_day_pillars_match_hko_daily_calendar_labels(self):
+        for civil_date, expected in HKO_2022_DAY_PILLARS:
+            with self.subTest(civil_date=civil_date):
+                self.assertEqual(day_pillar(civil_date, time(12, 0)).chinese, expected)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created 15 consecutive independent HKO 2022 daily Ganzhi fixtures.")
