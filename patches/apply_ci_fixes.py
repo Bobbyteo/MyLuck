@@ -2541,3 +2541,60 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created all-12-Jie HKO 2024 exact-time reference tests.")
+
+
+# Check actual month-branch transitions on either side of the published HKO
+# timestamps, not only the numerical solar-longitude residuals.
+patch_source_file("tests/test_hko_2024_jie_times.py", [
+    (
+        "from datetime import datetime",
+        "from datetime import datetime, timedelta",
+        "import timedelta for boundary transition tests",
+    ),
+    (
+        "from engine.solar_terms import solar_term_instant",
+        "from engine.solar_terms import solar_term_instant, resolve_bazi_context",
+        "import the BaZi month context resolver",
+    ),
+    (
+        '''    def test_all_12_jie_instants_within_10_minutes_of_hko(self):
+        differences = []
+        for longitude, expected, name in HKO_2024_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2024, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                differences.append((difference, name))
+                self.assertLessEqual(difference, 10 * 60)
+        self.assertLessEqual(max(differences)[0], 10 * 60)
+''',
+        '''    def test_all_12_jie_instants_within_10_minutes_of_hko(self):
+        differences = []
+        for longitude, expected, name in HKO_2024_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2024, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                differences.append((difference, name))
+                self.assertLessEqual(difference, 10 * 60)
+        self.assertLessEqual(max(differences)[0], 10 * 60)
+
+    def test_published_jie_times_bracket_each_month_branch_transition(self):
+        expected_branch = {
+            285.0: 1, 315.0: 2, 345.0: 3, 15.0: 4,
+            45.0: 5, 75.0: 6, 105.0: 7, 135.0: 8,
+            165.0: 9, 195.0: 10, 225.0: 11, 255.0: 0,
+        }
+        for longitude, expected, name in HKO_2024_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                before = resolve_bazi_context(
+                    expected - timedelta(minutes=15), zone_name="Asia/Hong_Kong"
+                )
+                after = resolve_bazi_context(
+                    expected + timedelta(minutes=15), zone_name="Asia/Hong_Kong"
+                )
+                branch_after = expected_branch[longitude]
+                self.assertEqual(before["solar_month_branch_index"], (branch_after - 1) % 12)
+                self.assertEqual(after["solar_month_branch_index"], branch_after)
+''',
+        "test all twelve HKO month-branch transitions",
+    ),
+])
