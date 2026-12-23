@@ -286,3 +286,19 @@ Development artifact:
 - Expires: 6 January 2027.
 
 This remains a development artifact. The new 2023 solar-term tests are validated; broader BaZi historical/timezone validation, licensed Tong Shu rule data, forecast aggregation, and end-user acceptance remain open.
+
+
+### Tong Shu activity precedence policy — 24 December 2026
+
+Added `TONGSHU-ACTIVITY-PRECEDENCE-POLICY.md`, based on the published text of 《钦定协纪辨方书》卷十《宜忌》 and 卷十一《用事》. The policy records that the source does not support a simplistic additive score or a blanket "any bad indicator cancels every good indicator" rule. It requires activity-specific evaluation, relative-strength/combination handling, 吉凶相抵 outcomes, 德犹忌 exceptions, 专忌 exceptions, and explicit cross-activity suppression or output substitution. Each clause is to be transcribed from the selected 1741 Wuyingdian scan and independently reviewed before it becomes executable. No Tong Shu forecast signals have been enabled.
+
+Source discovery references:
+- Volume 10 and its 《铺注条例》: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷10
+- Volume 11 activity vocabulary and 宜/忌 selectors: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷11
+- Transcription discovery copy of 《铺注条例》: https://www.shidianguji.com/book/SK1619/chapter/1l9llrodhvktk
+
+Repository commits:
+- `bb3ab5a` — add source-derived activity precedence policy.
+- `c570545` — link policy from implementation plan.
+
+These online transcriptions are research aids, not substitutes for original-scan verification.
