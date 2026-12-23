@@ -78,3 +78,16 @@ The checkpoint is a development prototype, not a Phase 1 release. Its 212 automa
 The evidence aggregator now rejects malformed signal objects, blank source/category/correlation/explanation identifiers, booleans masquerading as numeric evidence, non-finite values (NaN or infinity), and values outside the documented bounds. This prevents invalid or incomplete rule data from silently entering a category score. Correlated restatements remain grouped so repeated descriptions of one underlying fact cannot multiply its influence.
 
 Regression tests cover valid signals, null output when evidence is absent, numeric bounds, finite-number enforcement, required metadata, correlation grouping and zero-weight evidence. These are software-integrity tests only; they do not validate the traditional rules or justify enabling production scores. The Tong Shu licensing, methodology and independent-review gates remain unchanged.
+
+
+### Scoring policy safety refinement — 23 December 2026
+
+The first scoring scaffold exposed a provisional 0–100 mapping and equal-weight overall average. These are useful only as test mechanics; they are not yet justified by an approved BaZi/Tong Shu school or validated interpretive policy. The implementation has therefore been tightened:
+
+- Score emission defaults to **disabled** unless an explicit policy-approval flag is supplied.
+- In normal/default operation, the engine may return a favourability indicator but keeps the numeric score null.
+- Opposing signals inside the same correlation group are preserved as a conflict and excluded from silently determining the group result.
+- The combined overall score also defaults to disabled and validates every supplied category score before combining.
+- Regression tests cover this fail-closed behaviour.
+
+This does not approve any weights, score scale, category mapping or interpretation. Production score release still requires documented school-specific rules, independent fixtures and an approved aggregation policy. The explicit flag exists for controlled tests; the application must not enable it in production until the release gate is formally met.
