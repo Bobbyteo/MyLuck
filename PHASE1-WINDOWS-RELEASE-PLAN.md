@@ -381,3 +381,12 @@ Source: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrr4rdde7
 Source Library catalogue confirms the CADAL copy is 卷十一~卷十二, 112 scans, Zhejiang University digitisation, and labels its transcription CC BY-NC-SA 4.0 with AI training requiring authorisation: https://sourcelibrary.org/zh/book/vol-10-32
 
 Corrected the scan observation ledger by removing a duplicate row that had prematurely labelled PDF page 23 as Volume 11. The primary 1741 scan now retains page 23 as unresolved; pages 20–22 remain recorded as Volume 10 continuations. No Volume 11 primary-scan leaf has yet been confirmed.
+
+
+### External Tong Shu reference and volume-sequence audit — 24 December 2026
+
+Added `TONGSHU-EXTERNAL-REFERENCE-AUDIT.md` and `data/tongshu/volume_structure_evidence.csv`.
+
+MyTongShu's public pages were reviewed as a product/methodology reference only. The useful design distinction is that overall day verdict, Day Officer and activity-specific 宜/忌/Neutral are separate signals; general almanac facts are also distinguished from personal BaZi comparison. Its public timezone is MYT, so My Luck Forecast must not silently copy that timezone convention for Singapore users. The reviewed public method page does not disclose the full underlying rule table. No permission to reuse its calendar data, code or paid calculations is inferred.
+
+The NII bibliographic record BA81953529 independently identifies Volume 10 as 《宜忌》 and Volume 11 as 《用事》. This supports the chapter sequence, but it does not identify an exact page in the 1741 scan. The page-23 boundary remains unresolved pending direct visual inspection.
