@@ -26,6 +26,10 @@ jobs:
           Expand-Archive -LiteralPath $archive -DestinationPath . -Force
           if (!(Test-Path 'my-luck-forecast-v0.8.2/pyproject.toml')) { throw 'Expected project root was not found inside the source archive.' }
 
+      - name: Apply reviewed Windows compatibility patch
+        shell: pwsh
+        run: python patches/apply_ci_fixes.py
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
