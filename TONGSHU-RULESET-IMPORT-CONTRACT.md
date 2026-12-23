@@ -226,3 +226,23 @@ The Commons collection lists the following adjacent fascicles from the same 1741
 Commons collection index: https://commons.wikimedia.org/wiki/Category:欽定協紀辨方書
 
 Do not mark any companion volume as verified solely from the fascicle number. Check each scan's internal title/contents pages and record the actual printed volume/page before transcribing.
+
+
+### 1741 scan collection inventory check — 24 December 2026
+
+The Wikimedia Commons category for 《欽定協紀辨方書》 lists a complete 24-part Tianjin Library scan series for the 1741 Wuyingdian edition, alongside other editions/scans. This confirms that a collection-level route exists for locating the complete original-edition set; it does **not** by itself prove which scan part contains each numbered textual volume or that the required tables have been transcribed.
+
+Relevant inventory and file records:
+- Collection inventory: https://commons.wikimedia.org/wiki/Category:欽定協紀辨方書
+- File list / collection record: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NLC/天津圖書館古籍/02
+- Part 6 (previously inspected as containing volumes 8–9): https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284829_欽定協紀辨方書_三十六卷_第6冊.pdf
+- Part 7: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_欽定協紀辨方書_三十六卷_第7冊.pdf
+- Part 11: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284899_欽定協紀辨方書_三十六卷_第11冊.pdf
+- Part 15: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284903_欽定協紀辨方書_三十六卷_第15冊.pdf
+- Part 16: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284964_欽定協紀辨方書_三十六卷_第16冊.pdf
+- Part 22: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-285036_欽定協紀辨方書_三十六卷_第22冊.pdf
+- Part 23: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-285037_欽定協紀辨方書_三十六卷_第23冊.pdf
+
+The Commons inventory identifies the scans as the 1741 Wuyingdian edition and attributes the source collection to Tianjin Library. Individual file pages carry public-domain scan markings, including the Part 7 record. Retain each file's exact page-level provenance and visible digitisation credit in the transcription register. The public-domain markings are source evidence, not a jurisdiction-specific legal opinion.
+
+**Next transcription step:** build a scan-part-to-text-volume concordance from each part's title/contents leaves, then identify exact folio/page ranges for volume 9 《立成》, volume 10 《宜忌》, volume 11 《用事》 and volumes 20–31 《月表》. No activity or hour rule should be imported until that concordance and a second-person transcription review are complete.
