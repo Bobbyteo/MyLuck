@@ -1221,3 +1221,22 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "test out-of-coverage rules fail closed",
     ),
 ])
+
+
+# Tong Shu cannot be forecast-eligible unless both activity and hour data,
+# coverage/timezone conventions, a named school, and independent fixtures pass.
+patch_source_file("engine/readiness.py", [
+    (
+        '"tongshu": ("method_selected", "licensed_activity_data", "reference_fixtures", "independent_review"),',
+        '"tongshu": ("method_selected", "school_selected", "licensed_activity_data", "licensed_hour_data", "source_coverage", "timezone_validation", "reference_fixtures", "independent_review"),',
+        "require complete rights-cleared Tong Shu activity and hour evidence",
+    ),
+])
+
+patch_source_file("tests/test_release_readiness.py", [
+    (
+        '    def test_unknown_engine_rejected(self):\n',
+        '    def test_tongshu_requires_licensed_activity_and_hour_data(self):\n        result = evaluate_engine("tongshu", {"method_selected": True, "school_selected": True, "licensed_activity_data": True, "reference_fixtures": True, "independent_review": True})\n        self.assertFalse(result["release_ready"])\n        self.assertIn("licensed_hour_data", result["missing_evidence"])\n        self.assertIn("source_coverage", result["missing_evidence"])\n\n    def test_unknown_engine_rejected(self):\n',
+        "test Tong Shu hour-data release gate",
+    ),
+])
