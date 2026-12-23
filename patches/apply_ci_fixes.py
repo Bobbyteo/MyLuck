@@ -548,3 +548,69 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created 13 independent HKO daily Ganzhi fixtures.")
+
+
+# HKO's 2026 official solar-term table shows the low-order provider's largest
+# sampled Jie timestamp deviation is about 13m54s. Increase the manual-review
+# guard from 10 to 20 minutes so the current estimated provider is not treated
+# as certain outside the observed error envelope.
+patch_source_file("engine/solar_terms.py", [
+    (
+        "boundary_guard_minutes: int = 10",
+        "boundary_guard_minutes: int = 20",
+        "increase provisional solar-term boundary guard to 20 minutes",
+    ),
+])
+
+# Full 2026 HKO reference-time fixture for all 12 month-changing Jie terms.
+hko_2026_fixture = root / "tests" / "test_hko_2026_jie_times.py"
+hko_2026_fixture.write_text(r'''"""All-12-Jie 2026 timestamp comparison against HKO's official table."""
+import unittest
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from engine.solar_terms import solar_term_instant, resolve_bazi_context
+
+HKT = ZoneInfo("Asia/Hong_Kong")
+
+# HKO Date and Time of the 24 Solar Terms, 2026 table (Hong Kong time).
+HKO_2026_JIE_TIMES = (
+    (285.0, datetime(2026, 1, 5, 16, 23, tzinfo=HKT), "小寒"),
+    (315.0, datetime(2026, 2, 4, 4, 2, tzinfo=HKT), "立春"),
+    (345.0, datetime(2026, 3, 5, 21, 59, tzinfo=HKT), "驚蟄"),
+    (15.0, datetime(2026, 4, 5, 2, 40, tzinfo=HKT), "清明"),
+    (45.0, datetime(2026, 5, 5, 19, 49, tzinfo=HKT), "立夏"),
+    (75.0, datetime(2026, 6, 5, 23, 48, tzinfo=HKT), "芒種"),
+    (105.0, datetime(2026, 7, 7, 9, 57, tzinfo=HKT), "小暑"),
+    (135.0, datetime(2026, 8, 7, 19, 43, tzinfo=HKT), "立秋"),
+    (165.0, datetime(2026, 9, 7, 22, 41, tzinfo=HKT), "白露"),
+    (195.0, datetime(2026, 10, 8, 14, 29, tzinfo=HKT), "寒露"),
+    (225.0, datetime(2026, 11, 7, 17, 52, tzinfo=HKT), "立冬"),
+    (255.0, datetime(2026, 12, 7, 10, 53, tzinfo=HKT), "大雪"),
+)
+
+
+class HKO2026JieReferenceTests(unittest.TestCase):
+    def test_all_12_jie_instants_within_15_minutes_of_hko(self):
+        differences = []
+        for longitude, expected, name in HKO_2026_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2026, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                differences.append((difference, name))
+                self.assertLessEqual(difference, 15 * 60)
+        self.assertLessEqual(max(differences)[0], 15 * 60)
+
+    def test_default_manual_review_guard_covers_15_minutes_from_jie(self):
+        # The current model's largest 2026 HKO residual is about 13m54s.
+        # A birth instant 15 minutes from a Jie boundary must be flagged.
+        boundary = solar_term_instant(2026, 315)
+        result = resolve_bazi_context(boundary + timedelta(minutes=15))
+        self.assertEqual(result["boundary_guard_minutes"], 20)
+        self.assertTrue(result["requires_manual_verification"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Set a 20-minute provisional Jie guard and generated all-12-term 2026 HKO timestamp tests.")
