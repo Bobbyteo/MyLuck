@@ -517,7 +517,6 @@ print("Created all-12-Jie HKO 2025 date fixtures and selected exact-time compari
 # Independent day-pillar fixtures transcribed from the HKO 2025 Almanac's
 # daily calendar cells. These compare the implementation against published
 # sexagenary day labels rather than deriving expectations from the 甲子 anchor.
-const_placeholder = None
 day_fixture = root / "tests" / "test_hko_2025_day_pillar_fixtures.py"
 day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2025."""
 import unittest
