@@ -55,3 +55,13 @@ A concrete source scan is now identified: Wikimedia Commons, **NLC892-GBZX030101
 https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284829_欽定協紀辨方書_三十六卷_第6冊.pdf
 
 This sixth scan volume includes volumes 8–9 and the volume 9 time-god tables. Corresponding scan volumes for volumes 10, 11 and 20–31 must be identified from the same collection before transcription is complete. Use the original scan, not the modern Wikisource CC BY-SA transcription, as the primary transcription reference. Preserve file ID, edition, source institution, page references and retrieval date in every imported ruleset record.
+
+
+## Volume 11 structure cross-reference (not product data)
+
+A searchable chapter record for 卷十一 identifies the section as 《用事》. Its introduction distinguishes two organisational approaches: the almanac annotation is arranged by activity, while choosing auspicious dates is arranged by the relevant spirits/signals. It then describes combining the activity lists recorded in the 大清會典 with the 通書 selection list and placing 宜忌 beneath each activity.
+
+This confirms the rationale for keeping historical activity IDs separate from the product's five modern categories. It does **not** prove that any individual activity is 宜 or 忌 on a particular date.
+
+Reference: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrr4rdde7
+Witness caveat: this is a Siku Quanshu digital transcription. The selected product transcription must still be checked against the 1741 Wuyingdian scan. The Source Library transcription is CC BY-NC-SA 4.0 and requires authorisation for AI training; do not copy it into product data.
