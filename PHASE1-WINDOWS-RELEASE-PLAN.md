@@ -164,3 +164,12 @@ The same 1741 scan collection's corresponding volumes for volumes 10, 11 and 20â
 - Artifact expires 6 January 2027.
 
 This remains a development artifact. Automated backup tests do not replace manual user acceptance or resolve the outstanding daily/hourly forecast-methodology gates.
+
+
+### Current profile/journal persistence boundary â€” 24 December 2026
+
+A code-path review confirmed that the active browser/Windows UI reads and writes the birth profile and reflection journal directly through the browser `localStorage` keys `myLuckForecast.profile.v1` and `myLuckForecast.journal.v1`. The SQLite `LocalStore` implementation and its loopback API routes exist, but the current UI does not call those profile, journal, backup or restore routes. The SQLite store is therefore not the active source of truth for user-visible profile/journal data.
+
+**Phase 1 decision:** retain browser-local storage as the active UI persistence path for the current shared PWA/Windows UI, with explicit JSON export/import. Do not represent the separate SQLite prototype as an active backup or migration path. Keep its API coverage clearly identified as backend tests only. Before public release, either remove the unused SQLite profile/journal routes and module, or undertake a separately tested migration that makes SQLite the Windows UI's sole source of truth; do not operate both as competing stores.
+
+This decision preserves the existing shared UI path and avoids an untested migration that could strand locally saved birth profiles. It does not provide encryption or automatic synchronisation. Browser data clearing can erase the local profile/journal, so users must keep their own exported backup.
