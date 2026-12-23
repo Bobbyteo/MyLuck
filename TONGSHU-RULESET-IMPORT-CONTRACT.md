@@ -412,3 +412,66 @@ The file description confirms that fascicle 7 is a 95-page PDF scan of the 1741 
 The last confirmed volume 10 leaf remains PDF page 22 (printed folio 21). No volume 11 start or volume 10 end is claimed. Resume by obtaining a locally accessible copy or a working page-image endpoint, then visually check pages 23 onward and record only what can be read from the scan.
 
 Commons file description (95 pages; Tianjin Library holding; 1741 Wuyingdian edition; scan marked Public Domain Mark): https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+
+## External Tong Shu reference-site review — 24 December 2026
+
+The user identified MyTongShu and TongShuToday as useful references. Both have now been reviewed at the level of their public methodology, validation and legal-policy pages. They are useful for methodology comparison and test-case discovery, but their published readings or proprietary compilations must not be copied into My Luck Forecast without written permission.
+
+### 1. MyTongShu
+
+Public references:
+- About and method overview: https://mytongshu.com/our-method
+- Technical methodology: https://mytongshu.com/methodology
+- Validation notes: https://mytongshu.com/methodology/validation
+- Day/activity reference: https://mytongshu.com/auspicious-dates
+- Terms: https://mytongshu.com/terms
+
+Published method information:
+- General day verdict uses the Dong Gong (董公) date-selection system and the Twelve Day Officers, with other traditional markers.
+- The public day record separates the overall 吉/平/凶 verdict from eight activity-level 宜/忌/Neutral entries.
+- Public dates and times are displayed in Malaysia Time (MYT); personal readings use supplied birth date, time and place.
+- Its validation page says checks include daylight-saving, midnight, missing birthplace, leap years, year/month boundaries, solar-term transitions, civil-date convention and unusual historical time zones.
+- The public methodology page says internal rules and source code are not published.
+
+Important terms restriction:
+- The site terms prohibit bots/scripts, bulk copying (including systematic manual copying), building another calendar/database/service from its readings, and systematic testing intended to imitate its calculation method.
+- Public traditional knowledge is distinguished from MyTongShu's own compilation, text, software and generated readings.
+
+Project treatment: cite the public methodology as a comparison/reference only. Do not scrape, bulk-copy, systematically sample dates to reverse-engineer the method, or import its displayed calendar data. If a specific data or method licence is desired, obtain written permission from the operator first.
+
+### 2. TongShuToday
+
+Public references:
+- About: https://tongshutoday.com/about
+- Methodology and rule order: https://tongshutoday.com/methodology
+- Editorial and sources policy: https://tongshutoday.com/editorial-policy
+- Terms: https://tongshutoday.com/terms
+- How to use: https://tongshutoday.com/how-to-use
+
+Published method information:
+- Uses a deterministic, fixed-order rules engine; AI is described as explanatory only, not the authority that chooses dates or changes verdicts.
+- Its published order considers activity-specific Day Officer rules, broad warnings (including 四廢 / 受死), activity-specific stars (神煞), Black/Yellow Path, zodiac clash and seventh lunar month.
+- It keeps five activity verdicts distinct: Good, Good with a note, Neutral, Not advised and Not suited.
+- It explicitly avoids averaging conflicting influences into a score. The first applicable disqualifying rule determines the verdict; ranking within a verdict uses stated tie-breakers.
+- It distinguishes a personal BaZi layer from the public day verdict and documents limitations of that personal layer.
+- Its published source hierarchy gives the 1741 Qing imperial almanac 《欽定協紀辨方書》 priority, with other classical works and regional customs separately identified. It says a source is marked verified only after a person has read the passage in a transcription or scan.
+- Hour tables are exposed in the user guide, but the reviewed methodology page does not provide enough detail to adopt its hour-selection algorithm.
+
+Important terms restriction:
+- Terms expressly prohibit scraping, crawling or automated extraction without written permission, and prohibit reproducing, redistributing, modifying or making derivative works from its site content without prior written permission.
+- The editorial policy identifies its own source hierarchy and rules; these are not a licence to copy the site's compiled rule tables or prose.
+
+Project treatment: use the disclosed methodology to identify questions and possible rule categories for independent review against primary classical sources. Do not scrape or import its compiled data. Request written permission if we need access to a data export or licensed implementation.
+
+### 3. My Luck Forecast implementation implications
+
+These references provide useful design comparisons, not a ready-made licensed ruleset. The project should:
+1. Keep each classical source, edition, chapter/page, activity selector, rule polarity, exceptions and local custom separately traceable.
+2. Decide and document the Phase 1 school and conflict policy before coding activity/hour verdicts. Do not silently combine Dong Gong, Day Officer, stars, mansion verses and regional customs.
+3. Preserve separate fields for overall day verdict, each activity verdict, Day Officer, daily stars, clash notes and hour quality. A favourable overall day must not override a negative activity-specific rule.
+4. Avoid numerical scores unless the selected tradition itself supports a defensible scoring system; categorical outcomes and reason trails are preferable where sources prescribe ordered rules.
+5. Build reference fixtures only from primary/public-domain or explicitly licensed sources, with independent human review. Website observations may be used only within their terms and must not be collected systematically to reconstruct proprietary outputs.
+6. Obtain written permission before using either site's proprietary data, rule tables, compiled readings, text or software. This is a project compliance precaution, not a legal opinion.
+
+Status: both sites are now registered as methodology comparison references. Neither is approved as a source of importable Tong Shu production data. The existing release gate for rights-cleared, method-specific daily activity and auspicious-hour data remains in force.
