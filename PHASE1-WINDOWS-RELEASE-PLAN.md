@@ -207,3 +207,8 @@ The measured maximum residual in this 2024 sample is approximately 8 minutes 02 
 - Artifact expires 6 January 2027.
 
 This remains a development artifact. Successful CI packaging does not close the outstanding forecast-methodology, Tong Shu transcription/independent review, BaZi historical coverage, or end-user acceptance gates.
+
+
+### HKO 2022 Day Pillar fixture extension
+
+Added 15 consecutive official HKO daily Ganzhi observations for 17–31 December 2022. The fixture is generated into the Windows CI test suite by `patches/apply_ci_fixes.py`; the next workflow run will determine whether the engine matches all 15 labels. This is an independent reference comparison, not a claim of full-year or production accuracy.
