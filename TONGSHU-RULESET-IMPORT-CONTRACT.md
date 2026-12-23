@@ -207,3 +207,22 @@ This is materially stronger than relying on a modern software repository or a mo
 **Updated next action:** use the 1741 scan as the primary transcription reference for volume 9 hourly tables, volume 10 activity/precedence rules, volume 11 activity taxonomy, and volumes 20–31 monthly/day tables. Obtain the corresponding scan volumes from the same Commons collection. Transcribe into the import schema with page-level provenance and a second-pass proofread. The source is a leading candidate, not yet production-approved: formulas, exceptions, day/month boundaries and all table entries still require independent review and test fixtures.
 
 The Commons file page's public-domain tag is evidence for this scan and edition, not a blanket legal opinion for every jurisdiction or every modern derivative. The My Luck Forecast release record should retain the exact file ID, edition, source institution, access date and attribution.
+
+
+### Companion scan-volume lookup queue
+
+The Commons collection lists the following adjacent fascicles from the same 1741 edition. The volume 8–9 contents of fascicle 6 are confirmed from the extracted scan text. The following are **sequence-based candidates only** until their title pages/table-of-contents are checked:
+
+| Commons fascicle | File identifier | Expected volume range from sequence | Required check |
+|---|---|---|---|
+| 7 | NLC892-GBZX0301011955-284830 | likely 10–11 | Confirm volume 10 宜忌 and volume 11 用事 title pages. |
+| 12 | NLC892-GBZX0301011955-284900 | likely 20–21 | Confirm month tables begin at volume 20. |
+| 13 | NLC892-GBZX0301011955-284901 | likely 22–23 | Confirm monthly table sequence. |
+| 14 | NLC892-GBZX0301011955-284902 | likely 24–25 | Confirm monthly table sequence. |
+| 15 | NLC892-GBZX0301011955-284903 | likely 26–27 | Confirm monthly table sequence. |
+| 16 | NLC892-GBZX0301011955-284964 | likely 28–29 | Confirm monthly table sequence. |
+| 17 | NLC892-GBZX0301011955-284965 | likely 30–31 | Confirm final monthly table sequence. |
+
+Commons collection index: https://commons.wikimedia.org/wiki/Category:欽定協紀辨方書
+
+Do not mark any companion volume as verified solely from the fascicle number. Check each scan's internal title/contents pages and record the actual printed volume/page before transcribing.
