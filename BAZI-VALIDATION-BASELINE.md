@@ -166,3 +166,14 @@ The 2024 fixture complements the 2025 date/exact-time fixtures and 2026 all-12-J
 
 
 The 2024 fixture also exercises the actual month-branch resolver 15 minutes before and after each HKO-published Jie timestamp. Local execution passed all 12 before/after branch-transition pairs, including the year-turning 小寒 and the December 大雪 transition. This tests both the solar-term instant comparison and the downstream month-branch selection. The CI-generated version is now included in the Windows workflow.
+
+
+## Expanded independent Day Pillar observations — HKO 2022
+
+Added `tests/test_hko_2022_day_pillar_fixtures.py` through the CI patch script. It contains 15 consecutive daily Ganzhi labels for 17–31 December 2022, transcribed from the Hong Kong Observatory Almanac 2022 December calendar. The 2022 sample extends the independent daily-label baseline into a fourth earlier year; it is a consecutive partial-month sample, not full-year coverage.
+
+Reference:
+- HKO Almanac 2022, December calendar, PDF page 20: https://www.weather.gov.hk/en/gts/astron2022/files/HKO_almanac_2022.pdf#page=20
+- Relevant daily entries: 17 December 甲辰 through 31 December 戊午.
+
+The fixture compares at local midday to isolate the civil-date Day Pillar and avoid conflating this test with the separately specified 23:00 Zi-hour rollover. The fixed Zi-hour behaviour remains covered by its dedicated tests.
