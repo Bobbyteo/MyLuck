@@ -1,0 +1,71 @@
+# Phase 1 Windows Release — Scope Lock and Acceptance Plan
+
+## Release order
+
+1. Phase 1 Windows desktop release is the immediate delivery target.
+2. Phase 1 iOS release remains in the Phase 1 roadmap but is deferred until the Windows product is functionally complete and accepted.
+3. Phase 2 and Phase 3 are separate future roadmaps. No Phase 2 or Phase 3 functionality is part of this release.
+
+## Included product capabilities
+
+- BaZi (八字) personal birth-chart calculations and clearly explained traditional interpretation.
+- Tong Shu (通胜 / 黄历) date and hour assessment, using a documented, rights-cleared ruleset.
+- Personalised daily and hourly guidance combining BaZi and Tong Shu only.
+- Five assessment categories: career/work; wealth/financial opportunities; relationships/social interactions; health/energy (non-medical); travel/important activities.
+- Individual BaZi and Tong Shu results, combined overall assessment, explanations, and a separate calculation-confidence indicator.
+- Birth-profile management, local forecast history, and local backup/restore.
+- Windows desktop installer, first-run experience, offline/local operation, and uninstaller.
+
+## Explicit exclusions
+
+Do not expose or include Tarot, Numerology, Western astrology, Zi Wei Dou Shu, I Ching, Feng Shui, or other Phase 2/3 methodologies in the Phase 1 user-facing application or consolidated forecast. Existing prototype modules may be retained in the repository for later roadmap work, but must not be invoked by the Phase 1 product.
+
+## Methodology and data release gates
+
+### BaZi
+
+- Freeze and document the Phase 1 school/convention profile.
+- Validate year pillar at Li Chun, month pillar at Jie boundaries, day-pillar reference, Zi-hour day-boundary convention, and traditional double-hour boundaries.
+- Validate timezone, historical DST, birthplace/location handling, and any solar-time correction used. Retain civil birth time and disclose the selected convention.
+- Independently compare a representative fixture set covering boundary dates, leap years, timezones, and Zi-hour cases.
+- Do not present provisional strength/useful-element judgements as authoritative. Any interpretation not supported by the selected and validated ruleset must remain explicitly limited.
+
+### Tong Shu
+
+- Select and document one reproducible Phase 1 ruleset.
+- Verify rights/permission and attribution for every bundled calendar/activity dataset.
+- Validate lunar-calendar facts, Day Officer mapping, activity 宜忌 and auspicious-hour rules against independent references.
+- Record edition, source, coverage, timezone/calendar convention, licence, retrieval date, and known limitations.
+- Do not infer auspiciousness from a zodiac clash or branch opposition alone.
+
+### Forecast aggregation
+
+- Generate category signals only from verified BaZi/Tong Shu rules.
+- Explain every material signal and its source/method.
+- Keep favourability separate from calculation confidence; neither is a probability of success.
+- Do not silently convert missing evidence into a neutral or zero score.
+- Use a documented aggregation method and regression fixtures before enabling overall scores.
+
+## Windows product acceptance
+
+- Install on a clean supported Windows environment using the produced installer.
+- Launch successfully after installation and on subsequent launches.
+- Complete profile creation/editing and persist data locally across restarts.
+- Generate daily and hourly BaZi + Tong Shu assessments for dates within validated coverage.
+- Display all five categories, individual system outputs, combined assessment, explanations, and confidence/limitations.
+- Handle missing/incomplete profile inputs and dates outside validated coverage safely.
+- Backup and restore profile/history successfully.
+- Verify uninstall behaviour and confirm user data handling is clearly disclosed.
+- Run automated tests, packaged executable smoke tests, installer install/launch/uninstall tests, and manual UI acceptance checks.
+
+## iOS follow-on acceptance
+
+After Windows Phase 1 functional acceptance, package the same Phase 1 calculation/data contract for iOS. Keep device-local storage independent initially; no cloud synchronisation is required. iOS signing, installation, and device testing are separate release gates.
+
+## Current baseline assessment (checkpoint 42)
+
+The checkpoint is a development prototype, not a Phase 1 release. Its 212 automated tests pass, but the current daily diagnostic deliberately returns no luck scores; Tong Shu activity suitability and auspicious-hour data are absent; BaZi astronomical and interpretive validation gates remain open. The Windows packaging pipeline has since passed an install/launch-smoke-test/uninstall run, but this validates packaging mechanics only, not the completeness or correctness of Phase 1 forecasts.
+
+## Release status
+
+**NOT RELEASE READY.** Release status changes only when the functional and methodology gates above have objective test evidence.
