@@ -73,3 +73,230 @@ if 'id="findActivityDates"' not in html:
 
 html_path.write_text(html, encoding="utf-8")
 print("Applied Windows compatibility fix and Phase 1-only user-interface scope.")
+
+
+# Phase 1 fixed BaZi convention: Zi hour is always 23:00–01:00 and begins
+# the BaZi day at 23:00 on the previous civil date. No midnight alternative.
+def patch_source_file(relative_path, replacements):
+    path = root / relative_path
+    source = path.read_text(encoding="utf-8")
+    for old, new, label in replacements:
+        if old in source:
+            source = source.replace(old, new, 1)
+        elif new not in source:
+            raise SystemExit(f"Could not safely apply fixed Zi-hour patch ({label}) in {relative_path}")
+    path.write_text(source, encoding="utf-8")
+
+
+patch_source_file("engine/bazi_core.py", [
+    (
+        'class DayBoundary(str, Enum):\n    MIDNIGHT = "midnight"\n    ZI_START_23 = "zi_start_23"\n',
+        'class DayBoundary(str, Enum):\n    """Fixed Phase 1 BaZi day-boundary convention."""\n    ZI_START_23 = "zi_start_23"\n',
+        "remove midnight enum",
+    ),
+    (
+        'def effective_day(date_value: date, local_time: time,\n                  boundary: DayBoundary = DayBoundary.ZI_START_23) -> date:\n    """Resolve the civil date used for day pillar under the selected convention."""\n    if boundary == DayBoundary.ZI_START_23 and local_time.hour == 23:\n',
+        'def effective_day(date_value: date, local_time: time) -> date:\n    """Resolve the BaZi date using the fixed 23:00 Zi-hour rollover.\n\n    Zi hour is 23:00–01:00. The portion from 23:00 belongs to the\n    following BaZi day, whose day pillar continues through 00:59.\n    """\n    if local_time.hour == 23:\n',
+        "fix effective day",
+    ),
+    (
+        'def day_pillar(date_value: date,\n               boundary: DayBoundary = DayBoundary.ZI_START_23,\n               local_time: time = time(12, 0)) -> Pillar:\n    """Day pillar; 2000-01-07 is the 甲子 anchor (cycle index 0)."""\n    d = effective_day(date_value, local_time, boundary)\n',
+        'def day_pillar(date_value: date, local_time: time = time(12, 0)) -> Pillar:\n    """Day pillar; 2000-01-07 is the 甲子 anchor (cycle index 0).\n\n    The 23:00 Zi-hour rollover is fixed and cannot be overridden.\n    """\n    d = effective_day(date_value, local_time)\n',
+        "fix day pillar signature",
+    ),
+    (
+        '    local_time: time, day_boundary: DayBoundary = DayBoundary.ZI_START_23,\n',
+        '    local_time: time,\n',
+        "remove four-pillar boundary argument",
+    ),
+    (
+        '    d = day_pillar(civil_date, day_boundary, local_time)\n',
+        '    d = day_pillar(civil_date, local_time)\n',
+        "fix four-pillar day calculation",
+    ),
+    (
+        '                        "day_boundary": day_boundary.value,\n',
+        '                        "day_boundary": "zi_start_23",\n',
+        "fix convention metadata",
+    ),
+    (
+        '    parser.add_argument("--day-boundary", choices=[x.value for x in DayBoundary], default="zi_start_23")\n',
+        '',
+        "remove CLI override",
+    ),
+    (
+        '    dp = day_pillar(dt.date(), DayBoundary(args.day_boundary), dt.time())\n',
+        '    dp = day_pillar(dt.date(), dt.time())\n',
+        "fix CLI day calculation",
+    ),
+    (
+        '                      "day_boundary": args.day_boundary,\n',
+        '                      "day_boundary": "zi_start_23 (fixed)",\n',
+        "fix CLI convention metadata",
+    ),
+])
+
+patch_source_file("engine/bazi_chart.py", [
+    (
+        'from engine.bazi_core import DayBoundary, effective_day, four_pillars_from_resolved_context',
+        'from engine.bazi_core import effective_day, four_pillars_from_resolved_context',
+        "remove chart enum import",
+    ),
+    (
+        '    day_boundary: DayBoundary = DayBoundary.ZI_START_23,\n',
+        '',
+        "remove chart boundary argument",
+    ),
+    (
+        '        day_boundary=day_boundary,\n',
+        '',
+        "remove chart boundary forwarding",
+    ),
+    (
+        '    bazi_day_date = effective_day(calculation_local_date, calculation_local_time, day_boundary)\n',
+        '    bazi_day_date = effective_day(calculation_local_date, calculation_local_time)\n',
+        "fix effective chart date",
+    ),
+])
+
+patch_source_file("engine/workbench.py", [
+    ('from engine.bazi_core import DayBoundary\n', '', "remove workbench enum import"),
+    (
+        'def bazi_birth_chart(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",\n                     day_boundary: str = "zi_start_23", solar_time_mode: str = "civil",\n',
+        'def bazi_birth_chart(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",\n                     solar_time_mode: str = "civil",\n',
+        "remove birth chart boundary option",
+    ),
+    (
+        '    try:\n        boundary = DayBoundary(day_boundary)\n    except ValueError as exc:\n        raise ValueError("day_boundary must be \'midnight\' or \'zi_start_23\'") from exc\n    result = calculate_four_pillars(instant, timezone_name=timezone_name,\n        day_boundary=boundary, solar_time_mode=solar_time_mode,\n',
+        '    result = calculate_four_pillars(instant, timezone_name=timezone_name,\n        solar_time_mode=solar_time_mode,\n',
+        "remove boundary selection",
+    ),
+    (
+        'def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",\n                         day_boundary: str = "zi_start_23", solar_time_mode: str = "civil",\n',
+        'def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",\n                         solar_time_mode: str = "civil",\n',
+        "remove report boundary option",
+    ),
+    (
+        '        day_boundary=day_boundary, solar_time_mode=solar_time_mode,\n',
+        '        solar_time_mode=solar_time_mode,\n',
+        "remove report boundary forwarding",
+    ),
+])
+
+patch_source_file("engine/forecast.py", [
+    (
+        '                              four_pillars_from_resolved_context, DayBoundary)',
+        '                              four_pillars_from_resolved_context)',
+        "remove forecast enum import",
+    ),
+    (
+        '                           personal_zodiac_branch: str | None = None,\n                           day_boundary: DayBoundary = DayBoundary.ZI_START_23) -> dict:',
+        '                           personal_zodiac_branch: str | None = None) -> dict:',
+        "remove forecast boundary option",
+    ),
+    ('    dp = day_pillar(selected_date, day_boundary)\n', '    dp = day_pillar(selected_date)\n', "fix forecast day pillar"),
+    (
+        '        civil_date=selected_date, local_time=time(12, 0), day_boundary=day_boundary)',
+        '        civil_date=selected_date, local_time=time(12, 0))',
+        "remove forecast boundary forwarding",
+    ),
+    (
+        '                           "day_boundary": day_boundary.value,',
+        '                           "day_boundary": "zi_start_23",',
+        "fix forecast convention metadata",
+    ),
+])
+
+patch_source_file("engine/local_api.py", [
+    (
+        "            if path == '/api/bazi/report':\n                return self._send(200, bazi_analysis_report(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), day_boundary=data.get('day_boundary','zi_start_23'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees'), gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))\n            if path == '/api/bazi/chart':\n                return self._send(200, bazi_birth_chart(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), day_boundary=data.get('day_boundary','zi_start_23'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees')))\n",
+        "            if path in {'/api/bazi/report', '/api/bazi/chart'}:\n                requested_boundary = data.get('day_boundary', 'zi_start_23')\n                if requested_boundary != 'zi_start_23':\n                    raise ValueError('The BaZi Zi-hour day boundary is fixed at 23:00; alternative boundaries are not supported.')\n                if path == '/api/bazi/report':\n                    return self._send(200, bazi_analysis_report(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees'), gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))\n                return self._send(200, bazi_birth_chart(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees')))\n",
+        "enforce fixed boundary at API",
+    ),
+])
+
+patch_source_file("index.html", [
+    (
+        '        <label for="baziDayBoundary">Zi-hour day boundary</label>\n        <select id="baziDayBoundary"><option value="zi_start_23" selected>Zi hour starts day (23:00, previous civil date)</option><option value="midnight">Midnight (00:00) — alternative</option></select>\n',
+        '        <p class="muted"><strong>Fixed day-boundary convention:</strong> Zi hour (子时) is 23:00–01:00 and always begins at 23:00 on the previous civil date.</p>\n',
+        "replace boundary selector with fixed explanation",
+    ),
+])
+
+patch_source_file("app.js", [
+    (
+        "body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,day_boundary:$('baziDayBoundary').value,gender_convention:choice==='none'?null:choice,include_luck_pillars:true})",
+        "body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true})",
+        "remove boundary selector from request",
+    ),
+])
+
+patch_source_file("tests/test_bazi_core.py", [
+    (
+        '    BRANCHES, DayBoundary, cycle_index, day_pillar, effective_day,\n',
+        '    BRANCHES, DayBoundary, cycle_index, day_pillar,\n',
+        "update core test imports",
+    ),
+    (
+        'class TestDayAndHour(unittest.TestCase):\n',
+        'class TestDayAndHour(unittest.TestCase):\n    def test_only_fixed_zi_start_boundary_is_defined(self):\n        self.assertEqual([boundary.value for boundary in DayBoundary], ["zi_start_23"])\n\n',
+        "assert one fixed convention",
+    ),
+    (
+        '    def test_midnight_boundary(self):\n        self.assertEqual(day_pillar(date(2000, 1, 7), DayBoundary.MIDNIGHT, time(23, 0)).chinese, "甲子")\n        self.assertEqual(day_pillar(date(2000, 1, 8), DayBoundary.MIDNIGHT, time(0, 0)).chinese, "乙丑")\n\n',
+        '',
+        "remove midnight calculation test",
+    ),
+    ('day_pillar(date(2000, 1, 6), local_time=time(23, 0))', 'day_pillar(date(2000, 1, 6), time(23, 0))', "update late Zi test"),
+    ('day_pillar(date(2000, 1, 7), local_time=time(0, 0))', 'day_pillar(date(2000, 1, 7), time(0, 0))', "update midnight continuation test"),
+    ('day_pillar(date(2000, 1, 7), DayBoundary.ZI_START_23, time(22, 59))', 'day_pillar(date(2000, 1, 7), time(22, 59))', "update pre-Zi test"),
+    ('day_pillar(date(2000, 1, 7), DayBoundary.ZI_START_23, time(23, 0))', 'day_pillar(date(2000, 1, 7), time(23, 0))', "update Zi-start test"),
+])
+
+patch_source_file("tests/test_zi_boundary_integration.py", [
+    (
+        "    def test_midnight_alternative_remains_consistent(self):\n        result = bazi_birth_chart('1990-01-01T23:30:00+08:00', day_boundary='midnight')\n        self.assertEqual(result['bazi_day_date'], '1990-01-01')\n        self.assertEqual(result['conventions']['day_boundary'], 'midnight')\n",
+        "    def test_midnight_alternative_is_not_an_available_option(self):\n        with self.assertRaises(TypeError):\n            bazi_birth_chart('1990-01-01T23:30:00+08:00', day_boundary='midnight')\n",
+        "replace midnight integration test",
+    ),
+    (
+        "        self.assertEqual(after_midnight['bazi_day_date'], '1990-01-02')\n",
+        "        self.assertEqual(after_midnight['bazi_day_date'], '1990-01-02')\n        self.assertEqual(after_midnight['pillars']['day']['chinese'], at['pillars']['day']['chinese'])\n",
+        "assert day pillar continues after midnight",
+    ),
+])
+
+patch_source_file("tests/test_birth_chart_api.py", [
+    (
+        "    def test_rejects_unknown_day_boundary(self):\n        with self.assertRaisesRegex(ValueError, 'day_boundary'):\n            bazi_birth_chart('1990-01-01T12:00:00+08:00', day_boundary='lunar-midnight')\n",
+        "    def test_day_boundary_is_not_a_configurable_api_argument(self):\n        with self.assertRaises(TypeError):\n            bazi_birth_chart('1990-01-01T12:00:00+08:00', day_boundary='midnight')\n",
+        "replace API boundary option test",
+    ),
+])
+
+patch_source_file("tests/test_forecast_pillars.py", [
+    ('from engine.bazi_core import DayBoundary\n', '', "remove forecast test enum import"),
+    (
+        'r = build_daily_diagnostic(date(2026, 12, 23), day_boundary=DayBoundary.ZI_START_23)',
+        'r = build_daily_diagnostic(date(2026, 12, 23))',
+        "remove forecast test option",
+    ),
+])
+
+patch_source_file("METHODOLOGY-DECISIONS.md", [
+    (
+        '- Day pillar: 2000-01-07 = 甲子 reference; 23:00 Zi-hour rollover as the default: the BaZi day changes at 23:00 on the previous civil date; midnight remains an optional alternative.\n',
+        '- Day pillar: 2000-01-07 = 甲子 reference; fixed, non-configurable 23:00 Zi-hour rollover. Zi hour (子时) is 23:00–01:00 and always begins at 23:00 on the previous civil date. The BaZi day changes at 23:00; no midnight-boundary alternative is supported.\n',
+        "document fixed convention",
+    ),
+])
+
+patch_source_file("README.md", [
+    (
+        "The BaZi chart response now exposes the local datetime actually used for pillar calculation and the effective BaZi day date after applying the selected 23:00 Zi-hour boundary. The report and Analysis screen explain that the Hour Pillar stem is derived from the Day Pillar stem, while Da Yun sequence/direction/start-age use the Month Pillar, Year Stem convention, and Jie distance respectively; the Zi-hour day-boundary setting does not change those Da Yun inputs. The midnight alternative remains available.",
+        "The BaZi chart response exposes the local datetime used for pillar calculation and the effective BaZi day date under the fixed 23:00 Zi-hour boundary. Zi hour (子时) is 23:00–01:00 and always begins at 23:00 on the previous civil date; this convention is non-configurable. The report explains that the Hour Pillar stem is derived from the Day Pillar stem, while Da Yun sequence/direction/start-age use the Month Pillar, Year Stem convention, and Jie distance respectively.",
+        "update historical README convention description",
+    ),
+])
+
+print("Applied fixed, non-configurable 23:00 Zi-hour convention across engine, API, UI, tests and methodology.")
