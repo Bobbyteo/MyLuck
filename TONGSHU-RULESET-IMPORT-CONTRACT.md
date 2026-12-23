@@ -146,3 +146,30 @@ Two more public projects were inspected. Neither is approved as a Phase 1 Tong S
 **Decision: not a Tong Shu ruleset and not to be repurposed as divination content.** It is a possible bibliographic reference for factual calendrical research, but this project will not import its data into My Luck Forecast or use it to create interpretive signals. The explicit scope statement is respected.
 
 These checks reinforce an important distinction: a repository-level code licence, a licence for a limited data directory, and permission to reuse an almanac's interpretive content are three different things. None of the reviewed sources removes the need for a separately rights-cleared Tong Shu activity/hour ruleset.
+
+
+### Primary-source methodology candidate — 《钦定协纪辨方书》 (23 December 2026)
+
+A substantially more promising primary-source route has been identified: the Qing imperial work **《钦定协纪辨方书》**, in the *Siku Quanshu* edition.
+
+**What the inspected source actually contains**
+- Volume 10, **宜忌**, explains the selection method, lists the relevant Shen Sha / day indicators, and includes the **宜忌等第表** and **铺注条例**. The latter records how favourable and unfavourable factors are compared, when a day should omit an 宜 or 忌 label, and when a stronger prohibition remains.
+- Volume 11, **用事**, defines activity vocabularies and lists 67 imperial activities, 37 civilian activities and 60 activities used in Tong Shu selection. This gives a source-grounded activity taxonomy, rather than inventing modern categories at the rules layer.
+- Volumes 20–31, **月表**, organise twelve solar-term months and enumerate the 60 sexagenary days in each month, with the day's traditional classification and a cross-reference to the corresponding activity 宜忌 table.
+- The book's own preface describes its purpose as examining and correcting earlier inconsistent almanac rules. Therefore, this is a specific historical school/method, not a universal consensus.
+
+**Rights and transcription handling**
+- The Wikisource edition page identifies the historical work as public domain and states its reason (author deceased for over 100 years and publication before 1931).
+- The Wikisource page's modern transcription is separately offered under CC BY-SA 4.0. My Luck Forecast must not simply copy that transcription into a differently licensed proprietary application. The safer implementation path is to consult a rights-cleared scan of the original public-domain edition, create and independently proofread our own structured transcription, retain bibliographic page/volume references, and have the source/rights treatment reviewed before bundling.
+- A public-domain status statement on one repository/page is useful evidence, not a substitute for jurisdiction-specific rights review.
+
+**Decision: adopt as the leading daily-rule methodology candidate, but not yet import or enable it.** The source's complete month-table activity columns and all relevant rule precedence must be transcribed and independently checked against the original edition before forecast eligibility. Modern five-category groupings (career, wealth, relationships, health/energy and travel/activities) must be a documented product taxonomy over the historical activities, not falsely attributed to the Qing source.
+
+**Hourly-rule gap remains open.** The inspected volumes establish daily activity rules and contain selected time-use references, but they do not yet establish a complete, reproducible twelve-double-hour auspicious/inauspicious activity ruleset for the product. Do not infer a generic hourly judgement from a day's branch clash, a day officer, or a partial time-use statement. A separate rights-cleared source or a separately documented rule derivation is still required for hourly assessments.
+
+Primary-source reading references:
+- Wikisource, *Siku Quanshu* text, full work: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/全覽1
+- Volume 10, 宜忌 and rule-precedence section: see the volume 10 section within the full work.
+- Volume 11, 用事 activity taxonomy: see the volume 11 section within the full work.
+- Volume 20, first monthly table: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷二十
+- The source's title and contents are also catalogued by Siku-related classical text collections; access conditions and transcription rights must be checked separately before extracting material.
