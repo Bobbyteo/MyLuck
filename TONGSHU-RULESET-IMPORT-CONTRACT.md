@@ -376,3 +376,10 @@ Both continue volume 10. These observations are now recorded in `data/tongshu/sc
 PDF page 16 preview was successfully retrieved. Its center running title visibly remains `欽定協紀辨方書卷十`; the printed folio marker is 15. This confirms volume 10 continues at least through PDF page 16. The observation is recorded in `data/tongshu/scan_page_observations.csv`.
 
 PDF page 15 remains unverified because its preview failed to load. Do not infer its content from pages 14 and 16. Volume 11's opening leaf is still not located.
+
+
+### Fascicle 7 extended inspection — PDF page 18 — 24 December 2026
+
+PDF page 18 was retrieved and visually inspected. Its center running title reads `欽定協紀辨方書卷十`; the printed folio marker is 17. It continues volume 10. The observation is recorded in `data/tongshu/scan_page_observations.csv`.
+
+PDF pages 15 and 17 remain unverified because their image previews failed to load. The confirmed volume 10 continuation now reaches PDF page 18, but no volume 11 title leaf has yet been observed.
