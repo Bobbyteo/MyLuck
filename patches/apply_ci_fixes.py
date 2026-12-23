@@ -2654,3 +2654,70 @@ patch_source_file("tests/test_forecast_pillars.py", [
     ),
 ])
 print("Added all-hours effective-day and Hour Pillar regression coverage.")
+
+
+# Independent all-12-Jie 2023 timestamps from HKO Almanac 2023.
+# HKO states almanac times are UTC+8 (Hong Kong Time). Keep the same 20-minute
+# manual-review threshold used by the Phase 1 solar-term resolver.
+hko_2023_jie_fixture = root / "tests" / "test_hko_2023_jie_times.py"
+hko_2023_jie_fixture.write_text(r'''"""All-12-Jie 2023 timestamp comparison against HKO's official almanac."""
+import unittest
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from engine.solar_terms import solar_term_instant, resolve_bazi_context
+
+HKT = ZoneInfo("Asia/Hong_Kong")
+
+# Transcribed from the Hong Kong Observatory Almanac 2023 monthly Solar Terms
+# panels. All timestamps are Hong Kong Time (UTC+8).
+HKO_2023_JIE_TIMES = (
+    (285.0, datetime(2023, 1, 5, 23, 5, tzinfo=HKT), "小寒"),
+    (315.0, datetime(2023, 2, 4, 10, 43, tzinfo=HKT), "立春"),
+    (345.0, datetime(2023, 3, 6, 4, 36, tzinfo=HKT), "驚蟄"),
+    (15.0, datetime(2023, 4, 5, 9, 13, tzinfo=HKT), "清明"),
+    (45.0, datetime(2023, 5, 6, 2, 19, tzinfo=HKT), "立夏"),
+    (75.0, datetime(2023, 6, 6, 6, 18, tzinfo=HKT), "芒種"),
+    (105.0, datetime(2023, 7, 7, 16, 31, tzinfo=HKT), "小暑"),
+    (135.0, datetime(2023, 8, 8, 2, 23, tzinfo=HKT), "立秋"),
+    (165.0, datetime(2023, 9, 8, 5, 27, tzinfo=HKT), "白露"),
+    (195.0, datetime(2023, 10, 8, 21, 16, tzinfo=HKT), "寒露"),
+    (225.0, datetime(2023, 11, 8, 0, 36, tzinfo=HKT), "立冬"),
+    (255.0, datetime(2023, 12, 7, 17, 33, tzinfo=HKT), "大雪"),
+)
+
+
+class HKO2023JieReferenceTests(unittest.TestCase):
+    def test_all_12_jie_instants_within_20_minutes_of_hko(self):
+        differences = []
+        for longitude, expected, name in HKO_2023_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2023, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                differences.append((difference, name))
+                self.assertLessEqual(difference, 20 * 60)
+        self.assertLessEqual(max(differences)[0], 20 * 60)
+
+    def test_published_jie_times_bracket_each_month_branch_transition(self):
+        expected_branch = {
+            285.0: 1, 315.0: 2, 345.0: 3, 15.0: 4,
+            45.0: 5, 75.0: 6, 105.0: 7, 135.0: 8,
+            165.0: 9, 195.0: 10, 225.0: 11, 255.0: 0,
+        }
+        for longitude, expected, name in HKO_2023_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                before = resolve_bazi_context(
+                    expected - timedelta(minutes=15), zone_name="Asia/Hong_Kong"
+                )
+                after = resolve_bazi_context(
+                    expected + timedelta(minutes=15), zone_name="Asia/Hong_Kong"
+                )
+                branch_after = expected_branch[longitude]
+                self.assertEqual(before["solar_month_branch_index"], (branch_after - 1) % 12)
+                self.assertEqual(after["solar_month_branch_index"], branch_after)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created all-12-Jie HKO 2023 timestamp and month-branch transition tests.")
