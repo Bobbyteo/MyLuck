@@ -173,3 +173,20 @@ Primary-source reading references:
 - Volume 11, 用事 activity taxonomy: see the volume 11 section within the full work.
 - Volume 20, first monthly table: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷二十
 - The source's title and contents are also catalogued by Siku-related classical text collections; access conditions and transcription rights must be checked separately before extracting material.
+
+
+### Hourly-method source found — correction to the earlier gap assessment (23 December 2026)
+
+Further inspection of **volume 9, 《立成》**, identified an explicit time-selection framework that had not been captured in the first review:
+
+- **时神从日干起者**: 日禄、天乙贵人、喜神、天官贵人、福星贵人、五不遇时、路空.
+- **时神从日支起者**: 日建、日合、日马、日破、日害、日刑, followed by the six Yellow-Path time gods 青龙、明堂、金匮、宝光、玉堂、司命 and the six Black-Path time gods 天刑、朱雀、白虎、天牢、元武、勾陈.
+- **时神随月将者**: 四大吉时.
+- **时神随月将及日干支者**: 贵登天门时, with day-specific entries.
+- Volume 10, 《宜忌》, states that the six Yellow-Path time gods follow the activity's applicable auspicious rules when combined with auspicious time gods, and follow applicable prohibitions when combined with inauspicious time gods; it does not assign them one universal activity-specific recommendation.
+
+This means the same historical work offers a **candidate daily and hourly methodology**, rather than requiring an unrelated modern hourly system. However, the volume 9 calculation tables/formulae are not fully represented in the text transcription: the headings are visible, but the complete table values must be recovered from a rights-cleared original-edition scan and independently checked. The six Yellow/Black Path labels alone are not sufficient to implement the full method.
+
+**Updated decision:** keep the hourly release gate open, but investigate volume 9 and volume 10 as the preferred source for a coherent daily/hourly ruleset. Do not infer the missing formulas or treat 時陽 / 時陰 (which volume 10 associates with 開日 / 定日) as the hourly method. Transcribe and test the complete day-stem, day-branch, month-general, 四大吉时 and 贵登天门时 calculations before enabling hourly assessments.
+
+Reference: Wikisource full work, volume 9 section 《立成》 (time-god tables) and volume 10 section 《宜忌》 (interpretation and precedence): https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/全覽1
