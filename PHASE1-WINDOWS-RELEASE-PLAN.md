@@ -239,3 +239,25 @@ This is a development build and packaging verification only. It does not mean Ph
 ### Full 24-hour BaZi pillar consistency regression — 24 December 2026
 
 Added a generated test in `tests/test_forecast_pillars.py` (via `patches/apply_ci_fixes.py`) that checks every hourly slot from 00:00 through 23:00. For each slot, it independently obtains the effective BaZi Day Pillar from the fixed 23:00 convention and verifies that the forecast's reported Day Pillar and Hour Pillar match the expected derivation. This complements the dedicated 00:00 and 23:00 edge tests. The next CI run must pass before this new regression is counted as verified.
+
+
+### Windows CI Build #50 — 24 December 2026
+
+Commit `23f9bf4b2412bfba03142838cf1a2f7d405243a2` passed the complete Windows workflow.
+
+- Automated tests: **268 passed; 224 subtests passed**.
+- Frontend JavaScript syntax and Python compilation passed.
+- Standalone executable build and frozen executable smoke test passed.
+- Inno Setup installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Artifact upload passed.
+
+Development artifact:
+- Name: `my-luck-forecast-windows-dev`
+- Artifact ID: `17684868405`
+- Size: 37,894,618 bytes.
+- SHA-256: `d38046e7aeddb421df29a893afaee9baaa4ccee13708b7bb262d9af0e604b556`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51385427579
+- Expires: 6 January 2027.
+
+The 24-hour hourly-pillar consistency regression is included in this passing run. This remains a development build and does not close BaZi methodology validation, Tong Shu data licensing/methodology, or end-user acceptance gates.
