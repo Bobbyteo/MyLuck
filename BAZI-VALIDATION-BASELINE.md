@@ -34,6 +34,21 @@ The test also checks selected year/month pillar formula fixtures (1984 = 甲子 
 
 These expected values are hard-coded rather than calculated by calling the production helper functions. The day-pillar fixtures still rely on the project's declared 2000-01-07 = 甲子 anchor; an independent published almanac comparison for a wider sample remains required.
 
+## Independent Day Pillar reference observations
+
+The new `tests/test_hko_2025_day_pillar_fixtures.py` compares the engine's Day Pillar labels against **13 daily 干支 entries** printed in the HKO 2025 Almanac:
+- 1–8 February 2025 (eight consecutive dates, including the Li Chun date).
+- 1 and 7 August 2025.
+- 1 October 2025.
+- 29 and 30 November 2025.
+
+All 13 expected labels match the engine in local test execution. The published HKO calendar cells are independent of the engine's 2000-01-07 = 甲子 arithmetic anchor. This is an initial cross-check, not a comprehensive validation across centuries, leap-year edge cases, or all historical calendar conventions.
+
+Reference: HKO Almanac 2025, daily calendar entries:
+- February 2025 entries: https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=7
+- August 2025 entries: https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=15
+- October–December 2025 entries: https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=17
+
 ## Independent solar-term reference observations
 
 The Hong Kong Observatory (HKO) publishes annual almanacs with solar-term dates and times. Its 2025 almanac records:
@@ -63,7 +78,7 @@ HKO reference material:
 1. Expand HKO/independent almanac comparisons from the 2025 all-12-Jie date fixture to multiple years, including exact times for all 12 Jie terms where published.
 2. Compare solar-term instants against a second independent ephemeris/reference, documenting timescale and time-zone conversions.
 3. Verify Li Chun year rollover and each Jie month rollover immediately before/at/after the event, including local civil dates that differ from UTC.
-4. Independently validate the 2000-01-07 day-pillar anchor and a broad set of dates including leap years.
+4. Expand the HKO Day Pillar comparison from the 13 sampled 2025 dates to a broad multi-year sample, including leap years and dates before/after Zi-hour boundaries.
 5. Validate historical IANA timezone transitions and birthplace coordinate handling.
 6. Verify local mean/apparent solar-time calculations against authoritative examples and keep the selected school convention explicit.
 7. Resolve Swiss Ephemeris redistribution/licensing before bundling it in the Windows/iOS product.
