@@ -341,3 +341,70 @@ patch_source_file("tests/test_forecast_pillars.py", [
 ])
 
 print("Applied correct Day Pillar stem to each hourly BaZi pillar, including the 23:00 Zi rollover.")
+
+
+# Independent fixed-date arithmetic regression fixtures. These fixtures use
+# hard-coded expected sexagenary labels rather than calling the production
+# cycle helpers to calculate their expected values. They validate the day
+# cycle and Zi-hour boundary arithmetic; they do NOT replace independent
+# almanac/ephemeris validation of Li Chun or Jie instants.
+fixture_test = root / "tests" / "test_bazi_boundary_fixtures.py"
+fixture_test.write_text(r'''"""Hard-coded BaZi arithmetic fixtures for day and hour boundaries.
+
+The day-cycle labels are fixed regression expectations. Solar-year/month
+boundary instants require separate external ephemeris/almanac validation.
+"""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar, hour_pillar, year_pillar, month_pillar
+
+
+class TestFixedBaZiFixtures(unittest.TestCase):
+    def test_day_pillar_reference_fixtures(self):
+        fixtures = (
+            (date(2000, 1, 7), time(12, 0), "甲子"),
+            (date(2000, 1, 8), time(12, 0), "乙丑"),
+            (date(1990, 1, 1), time(12, 0), "丙寅"),
+            (date(2024, 2, 9), time(12, 0), "癸卯"),
+            (date(2024, 2, 10), time(12, 0), "甲辰"),
+        )
+        for civil_date, local_time, expected in fixtures:
+            with self.subTest(civil_date=civil_date, local_time=local_time):
+                self.assertEqual(day_pillar(civil_date, local_time).chinese, expected)
+
+    def test_zi_hour_is_one_bazi_day_across_midnight(self):
+        # Civil 23:00 on Dec 23 is already the Dec 24 BaZi day.
+        expected_day = "壬申"
+        for civil_date, local_time in (
+            (date(2026, 12, 23), time(23, 0)),
+            (date(2026, 12, 23), time(23, 59)),
+            (date(2026, 12, 24), time(0, 0)),
+            (date(2026, 12, 24), time(0, 59)),
+        ):
+            with self.subTest(civil_date=civil_date, local_time=local_time):
+                self.assertEqual(day_pillar(civil_date, local_time).chinese, expected_day)
+                self.assertEqual(hour_pillar(8, local_time).chinese, "庚子")
+
+    def test_day_and_hour_pillar_change_at_fixed_boundaries(self):
+        before_zi = day_pillar(date(2026, 12, 23), time(22, 59))
+        at_zi = day_pillar(date(2026, 12, 23), time(23, 0))
+        at_one = day_pillar(date(2026, 12, 24), time(1, 0))
+        self.assertEqual(before_zi.chinese, "辛未")
+        self.assertEqual(at_zi.chinese, "壬申")
+        self.assertEqual(at_one.chinese, "壬申")
+        self.assertEqual(hour_pillar(before_zi.stem_index, time(22, 59)).chinese, "丁亥")
+        self.assertEqual(hour_pillar(at_zi.stem_index, time(23, 0)).chinese, "庚子")
+        self.assertEqual(hour_pillar(at_one.stem_index, time(1, 0)).chinese, "辛丑")
+
+    def test_year_and_month_pillar_fixed_fixtures(self):
+        self.assertEqual(year_pillar(1984).chinese, "甲子")
+        self.assertEqual(year_pillar(2024).chinese, "甲辰")
+        self.assertEqual(month_pillar(0, 2).chinese, "丙寅")
+        self.assertEqual(month_pillar(0, 1).chinese, "丁丑")
+
+
+if __name__ == "__main__":
+    unittest.main()
+''', encoding="utf-8")
+print("Created independent fixed-date BaZi arithmetic regression fixtures.")
