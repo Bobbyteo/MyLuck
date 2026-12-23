@@ -98,3 +98,19 @@ MyTongShu and TongShuToday remain methodology comparison references only. Their 
 ## 9. Current status
 
 This document resolves an important design ambiguity: Phase 1 will not use a simple "any auspicious indicator means good / any inauspicious indicator means bad" aggregator. It will implement the selected source's activity-specific and exception-aware precedence, but **no rules are enabled yet**. The source scan transcription and independent verification gates remain open.
+
+
+## Software evaluator contract (synthetic tests only)
+
+A first deterministic evaluator has now been added in `engine/tongshu_precedence.py` (generated through `patches/apply_ci_fixes.py`). It supports:
+- exact activity scoping;
+- explicit equality selectors and nested ALL/ANY conditions;
+- YI/JI outputs;
+- exact-rule suppression, including a source activity suppressing a specifically named rule for a separately named target activity;
+- separately preserved activity substitutions;
+- CONFLICT_REVIEW when both YI and JI remain active;
+- UNCLASSIFIED when no reviewed rule matches.
+
+Suppression records must identify the target activity and exact target rule IDs. The evaluator validates that each target exists, has the expected polarity and belongs to the declared target activity. It does not infer semantic relationships between activities.
+
+These tests use synthetic examples only. They do not encode the historical examples in this policy, and they do not prove the correctness of the selected classical source. The evaluator remains disconnected from forecast generation until the original scan transcription and independent review are complete.
