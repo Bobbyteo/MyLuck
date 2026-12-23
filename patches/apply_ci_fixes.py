@@ -614,3 +614,275 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Set a 20-minute provisional Jie guard and generated all-12-term 2026 HKO timestamp tests.")
+
+
+# Rights-aware Tong Shu ruleset import contract. This adds no calendar rules
+# or activity recommendations: it validates provenance, reuse permissions,
+# coverage and review evidence before any future source data can be imported.
+tongshu_module = root / "engine" / "tongshu_ruleset.py"
+tongshu_module.write_text(r'''"""Rights-aware Tong Shu rule import contract; no default almanac data included.
+
+This module deliberately validates source and rule metadata without inventing
+宜忌 or auspicious-hour content. Missing matches return None, never neutral.
+"""
+from __future__ import annotations
+
+from datetime import date
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+
+POLARITIES = {-2, -1, 0, 1, 2}
+DAY_OFFICERS = {"建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"}
+BRANCHES = set("子丑寅卯辰巳午未申酉戌亥")
+
+
+class TongShuRulesetError(ValueError):
+    """Raised when ruleset provenance or rule structure is incomplete."""
+
+
+def _required_text(mapping: dict, key: str, where: str) -> str:
+    value = mapping.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise TongShuRulesetError(f"{where}.{key} is required")
+    return value.strip()
+
+
+def _https_url(value: str, field: str) -> None:
+    parsed = urlparse(value)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise TongShuRulesetError(f"{field} must be an HTTPS URL")
+
+
+def _iso_date(value: str, field: str) -> date:
+    try:
+        return date.fromisoformat(value)
+    except (TypeError, ValueError) as exc:
+        raise TongShuRulesetError(f"{field} must be an ISO date (YYYY-MM-DD)") from exc
+
+
+def validate_ruleset(document: dict) -> dict:
+    """Validate a candidate ruleset; never upgrades it to production by itself."""
+    if not isinstance(document, dict):
+        raise TongShuRulesetError("ruleset document must be an object")
+    provenance = document.get("provenance")
+    review = document.get("review")
+    if not isinstance(provenance, dict) or not isinstance(review, dict):
+        raise TongShuRulesetError("provenance and review objects are required")
+
+    for field in ("ruleset_id", "name", "version", "publisher", "edition",
+                  "license_name", "attribution", "calendar_convention",
+                  "method_notes", "retrieved_on", "coverage_start", "coverage_end",
+                  "timezone"):
+        _required_text(provenance, field, "provenance")
+    source_url = _required_text(provenance, "source_url", "provenance")
+    license_url = _required_text(provenance, "license_url", "provenance")
+    _https_url(source_url, "provenance.source_url")
+    _https_url(license_url, "provenance.license_url")
+
+    if provenance.get("commercial_reuse_allowed") is not True:
+        raise TongShuRulesetError(
+            "commercial_reuse_allowed must be explicitly true before bundling"
+        )
+    try:
+        ZoneInfo(provenance["timezone"])
+    except Exception as exc:
+        raise TongShuRulesetError("provenance.timezone must be a valid IANA timezone") from exc
+
+    start = _iso_date(provenance["coverage_start"], "provenance.coverage_start")
+    end = _iso_date(provenance["coverage_end"], "provenance.coverage_end")
+    _iso_date(provenance["retrieved_on"], "provenance.retrieved_on")
+    if start > end:
+        raise TongShuRulesetError("coverage_start must not be after coverage_end")
+
+    activity_rules = document.get("activity_rules")
+    hour_rules = document.get("hour_rules")
+    if not isinstance(activity_rules, list) or not isinstance(hour_rules, list):
+        raise TongShuRulesetError("activity_rules and hour_rules must be lists")
+    if not activity_rules or not hour_rules:
+        raise TongShuRulesetError("both activity_rules and hour_rules are required for a complete ruleset")
+
+    seen_ids = set()
+    for index, rule in enumerate(activity_rules):
+        where = f"activity_rules[{index}]"
+        if not isinstance(rule, dict):
+            raise TongShuRulesetError(f"{where} must be an object")
+        rule_id = _required_text(rule, "rule_id", where)
+        if rule_id in seen_ids:
+            raise TongShuRulesetError(f"duplicate rule_id: {rule_id}")
+        seen_ids.add(rule_id)
+        _required_text(rule, "activity_id", where)
+        _required_text(rule, "explanation", where)
+        _required_text(rule, "source_reference", where)
+        if not any(rule.get(key) for key in ("day_officer", "day_branch", "month_branch")):
+            raise TongShuRulesetError(f"{where} needs at least one calendar selector")
+        if rule.get("day_officer") is not None and rule["day_officer"] not in DAY_OFFICERS:
+            raise TongShuRulesetError(f"{where}.day_officer is invalid")
+        for key in ("day_branch", "month_branch"):
+            if rule.get(key) is not None and rule[key] not in BRANCHES:
+                raise TongShuRulesetError(f"{where}.{key} is invalid")
+        if rule.get("polarity") not in POLARITIES:
+            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")
+
+    for index, rule in enumerate(hour_rules):
+        where = f"hour_rules[{index}]"
+        if not isinstance(rule, dict):
+            raise TongShuRulesetError(f"{where} must be an object")
+        rule_id = _required_text(rule, "rule_id", where)
+        if rule_id in seen_ids:
+            raise TongShuRulesetError(f"duplicate rule_id: {rule_id}")
+        seen_ids.add(rule_id)
+        _required_text(rule, "activity_id", where)
+        _required_text(rule, "explanation", where)
+        _required_text(rule, "source_reference", where)
+        if rule.get("hour_branch") not in BRANCHES:
+            raise TongShuRulesetError(f"{where}.hour_branch is invalid")
+        if rule.get("polarity") not in POLARITIES:
+            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")
+
+    independently_reviewed = review.get("independent_review") is True
+    fixtures_passed = review.get("reference_fixtures_passed") is True
+    return {
+        "ruleset_id": provenance["ruleset_id"],
+        "status": "FORECAST_ELIGIBLE" if independently_reviewed and fixtures_passed
+                  else "IMPORTABLE_PENDING_INDEPENDENT_REVIEW",
+        "forecast_eligible": independently_reviewed and fixtures_passed,
+        "commercial_reuse_allowed": True,
+        "coverage_start": start.isoformat(),
+        "coverage_end": end.isoformat(),
+        "timezone": provenance["timezone"],
+        "activity_rule_count": len(activity_rules),
+        "hour_rule_count": len(hour_rules),
+        "review_evidence": {
+            "independent_review": independently_reviewed,
+            "reference_fixtures_passed": fixtures_passed,
+        },
+        "notice": "Schema validation does not establish the correctness of traditional rules or authorize use beyond the documented licence.",
+    }
+
+
+def matching_activity_rules(document: dict, *, activity_id: str, day_officer: str,
+                            day_branch: str, month_branch: str) -> list[dict] | None:
+    """Return explicit matching rules, or None when evidence is absent."""
+    validate_ruleset(document)
+    matches = []
+    for rule in document["activity_rules"]:
+        if rule["activity_id"] != activity_id:
+            continue
+        if rule.get("day_officer") is not None and rule["day_officer"] != day_officer:
+            continue
+        if rule.get("day_branch") is not None and rule["day_branch"] != day_branch:
+            continue
+        if rule.get("month_branch") is not None and rule["month_branch"] != month_branch:
+            continue
+        matches.append(rule)
+    return matches or None
+
+
+def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:
+    """Return explicit matching hour rules, or None when evidence is absent."""
+    validate_ruleset(document)
+    matches = [rule for rule in document["hour_rules"]
+               if rule["activity_id"] == activity_id and rule["hour_branch"] == hour_branch]
+    return matches or None
+''', encoding="utf-8")
+
+tongshu_test = root / "tests" / "test_tongshu_ruleset.py"
+tongshu_test.write_text(r'''import unittest
+
+from engine.tongshu_ruleset import (
+    TongShuRulesetError, matching_activity_rules, matching_hour_rules,
+    validate_ruleset,
+)
+
+
+def sample_ruleset():
+    return {
+        "provenance": {
+            "ruleset_id": "fixture-demo-v1",
+            "name": "Fixture-only demonstration rules",
+            "version": "1.0",
+            "publisher": "Example Publisher",
+            "edition": "2026",
+            "source_url": "https://example.org/source",
+            "license_name": "Example commercial reuse licence",
+            "license_url": "https://example.org/license",
+            "commercial_reuse_allowed": True,
+            "attribution": "Example Publisher, used under fixture terms",
+            "calendar_convention": "Gregorian date with named Tong Shu school",
+            "method_notes": "Test fixture only; not traditional advice.",
+            "retrieved_on": "2026-12-23",
+            "coverage_start": "2026-01-01",
+            "coverage_end": "2026-12-31",
+            "timezone": "Asia/Singapore",
+        },
+        "activity_rules": [{
+            "rule_id": "activity-1", "activity_id": "travel",
+            "day_officer": "成", "day_branch": None, "month_branch": None,
+            "polarity": 1, "explanation": "Fixture-only example.",
+            "source_reference": "example-page-1",
+        }],
+        "hour_rules": [{
+            "rule_id": "hour-1", "activity_id": "travel", "hour_branch": "午",
+            "polarity": 1, "explanation": "Fixture-only example.",
+            "source_reference": "example-page-2",
+        }],
+        "review": {"independent_review": False, "reference_fixtures_passed": False},
+    }
+
+
+class TongShuRulesetContractTests(unittest.TestCase):
+    def test_valid_document_is_importable_but_not_forecast_eligible(self):
+        result = validate_ruleset(sample_ruleset())
+        self.assertEqual(result["status"], "IMPORTABLE_PENDING_INDEPENDENT_REVIEW")
+        self.assertFalse(result["forecast_eligible"])
+
+    def test_review_and_reference_evidence_are_both_required(self):
+        document = sample_ruleset()
+        document["review"] = {"independent_review": True, "reference_fixtures_passed": True}
+        self.assertTrue(validate_ruleset(document)["forecast_eligible"])
+
+    def test_missing_commercial_permission_is_rejected(self):
+        document = sample_ruleset()
+        document["provenance"]["commercial_reuse_allowed"] = False
+        with self.assertRaises(TongShuRulesetError):
+            validate_ruleset(document)
+
+    def test_missing_attribution_is_rejected(self):
+        document = sample_ruleset()
+        document["provenance"]["attribution"] = ""
+        with self.assertRaises(TongShuRulesetError):
+            validate_ruleset(document)
+
+    def test_invalid_coverage_is_rejected(self):
+        document = sample_ruleset()
+        document["provenance"]["coverage_start"] = "2027-01-01"
+        with self.assertRaises(TongShuRulesetError):
+            validate_ruleset(document)
+
+    def test_duplicate_rule_ids_are_rejected(self):
+        document = sample_ruleset()
+        document["hour_rules"][0]["rule_id"] = "activity-1"
+        with self.assertRaises(TongShuRulesetError):
+            validate_ruleset(document)
+
+    def test_no_matching_activity_rule_returns_none_not_neutral(self):
+        self.assertIsNone(matching_activity_rules(
+            sample_ruleset(), activity_id="travel", day_officer="破",
+            day_branch="子", month_branch="寅"))
+
+    def test_matching_activity_rule_returns_source_backed_rule(self):
+        result = matching_activity_rules(
+            sample_ruleset(), activity_id="travel", day_officer="成",
+            day_branch="子", month_branch="寅")
+        self.assertEqual(result[0]["rule_id"], "activity-1")
+
+    def test_no_matching_hour_rule_returns_none(self):
+        self.assertIsNone(matching_hour_rules(
+            sample_ruleset(), activity_id="travel", hour_branch="子"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Added fail-closed, provenance/licence-aware Tong Shu ruleset contract and tests. No real almanac content or auspicious recommendations were added.")
