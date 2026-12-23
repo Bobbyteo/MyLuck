@@ -408,3 +408,35 @@ if __name__ == "__main__":
     unittest.main()
 ''', encoding="utf-8")
 print("Created independent fixed-date BaZi arithmetic regression fixtures.")
+
+
+# Solar-time longitude correction must use the zone's standard-time meridian.
+# The civil UTC offset may include daylight saving time; that DST shift is
+# already part of the recorded civil clock and must not move the standard
+# meridian by 15 degrees.
+patch_source_file("engine/solar_time.py", [
+    (
+        '    offset = local.utcoffset().total_seconds() / 3600\n    meridian = offset * 15.0\n',
+        '    offset = local.utcoffset().total_seconds() / 3600\n    dst_delta = local.dst() or timedelta(0)\n    standard_offset = offset - dst_delta.total_seconds() / 3600\n    meridian = standard_offset * 15.0\n',
+        "use standard offset for solar-time meridian",
+    ),
+    (
+        "        'Approximate equation-of-time correction; verify against an authoritative ephemeris for boundary-sensitive charts.')",
+        "        'Longitude correction uses the standard-time meridian (excluding DST); equation-of-time is approximate and boundary-sensitive charts require authoritative verification.')",
+        "document standard meridian and DST handling",
+    ),
+])
+
+patch_source_file("tests/test_solar_time.py", [
+    (
+        'from datetime import datetime, timezone\n',
+        'from datetime import datetime, timezone\nfrom zoneinfo import ZoneInfo\n',
+        "import ZoneInfo for DST regression",
+    ),
+    (
+        "    def test_chart_exposes_optional_solar_time_correction(self):\n",
+        "    def test_dst_does_not_shift_standard_meridian(self):\n        local = datetime(2026, 7, 1, 12, 0, tzinfo=ZoneInfo('America/New_York'))\n        result = correct_birth_time(local, timezone_name='America/New_York', longitude_degrees=-74.0, mode='local_mean')\n        self.assertEqual(result.utc_offset_hours, -4.0)\n        self.assertEqual(result.standard_meridian_degrees, -75.0)\n        self.assertAlmostEqual(result.longitude_correction_minutes, 4.0)\n        self.assertAlmostEqual(result.total_correction_minutes, 4.0)\n\n    def test_standard_meridian_in_winter(self):\n        local = datetime(2026, 1, 15, 12, 0, tzinfo=ZoneInfo('America/New_York'))\n        result = correct_birth_time(local, timezone_name='America/New_York', longitude_degrees=-74.0, mode='local_mean')\n        self.assertEqual(result.utc_offset_hours, -5.0)\n        self.assertEqual(result.standard_meridian_degrees, -75.0)\n        self.assertAlmostEqual(result.longitude_correction_minutes, 4.0)\n\n    def test_chart_exposes_optional_solar_time_correction(self):\n",
+        "add DST-safe solar-time regression tests",
+    ),
+])
+print("Corrected solar-time standard-meridian calculation to exclude daylight-saving offset and added summer/winter regressions.")
