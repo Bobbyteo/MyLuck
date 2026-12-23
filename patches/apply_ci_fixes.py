@@ -1792,3 +1792,307 @@ patch_source_file("tests/test_remaining_modules.py", [
         "legacy scoring test now verifies disabled-by-default numeric score",
     ),
 ])
+
+
+# Harden local backup/restore: full journal export, schema validation, and
+# transactional replacement so repeated restores do not duplicate entries.
+storage_path = root / "engine" / "storage.py"
+storage_path.write_text(r'''"""Local SQLite persistence for profiles and forecast journal entries."""
+from __future__ import annotations
+
+import json
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+BACKUP_FORMAT = "my-luck-forecast-backup-v1"
+MAX_BACKUP_ENTRIES = 100_000
+
+
+def _json_text(value, label: str) -> str:
+    try:
+        return json.dumps(value, ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{label} must contain JSON-compatible finite values") from exc
+
+
+class LocalStore:
+    def __init__(self, path: str | Path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._db() as db:
+            db.executescript("""
+            CREATE TABLE IF NOT EXISTS profile (
+                id INTEGER PRIMARY KEY CHECK(id=1),
+                payload TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS journal (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                entry_type TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            """)
+
+    def _connect(self):
+        db = sqlite3.connect(self.path)
+        db.row_factory = sqlite3.Row
+        return db
+
+    @contextmanager
+    def _db(self):
+        db = self._connect()
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+
+    def save_profile(self, profile: dict):
+        if not isinstance(profile, dict):
+            raise ValueError("profile must be an object")
+        payload = _json_text(profile, "profile")
+        stamp = datetime.now(timezone.utc).isoformat()
+        with self._db() as db:
+            db.execute(
+                """INSERT INTO profile(id,payload,updated_at) VALUES(1,?,?)
+                   ON CONFLICT(id) DO UPDATE SET
+                   payload=excluded.payload, updated_at=excluded.updated_at""",
+                (payload, stamp),
+            )
+
+    def load_profile(self):
+        with self._db() as db:
+            row = db.execute("SELECT payload FROM profile WHERE id=1").fetchone()
+        return json.loads(row["payload"]) if row else None
+
+    def add_journal(self, entry_type: str, payload: dict) -> int:
+        if not isinstance(entry_type, str) or not entry_type.strip():
+            raise ValueError("entry_type is required")
+        if len(entry_type) > 80:
+            raise ValueError("entry_type must be at most 80 characters")
+        if not isinstance(payload, dict):
+            raise ValueError("journal payload must be an object")
+        encoded = _json_text(payload, "journal payload")
+        stamp = datetime.now(timezone.utc).isoformat()
+        with self._db() as db:
+            cur = db.execute(
+                "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
+                (stamp, entry_type.strip(), encoded),
+            )
+            return int(cur.lastrowid)
+
+    def list_journal(self, limit: int = 100) -> list[dict]:
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= MAX_BACKUP_ENTRIES:
+            raise ValueError(f"limit must be between 1 and {MAX_BACKUP_ENTRIES}")
+        with self._db() as db:
+            rows = db.execute(
+                "SELECT id,created_at,entry_type,payload FROM journal ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+        return [{**dict(row), "payload": json.loads(row["payload"])} for row in rows]
+
+    def export_json(self) -> dict:
+        # Backups must include the entire journal, not only the UI's recent page.
+        return {
+            "format": BACKUP_FORMAT,
+            "profile": self.load_profile(),
+            "journal": self.list_journal(MAX_BACKUP_ENTRIES),
+        }
+
+    def import_json(self, data: dict):
+        if not isinstance(data, dict) or data.get("format") != BACKUP_FORMAT:
+            raise ValueError("Unsupported backup format")
+        profile = data.get("profile")
+        if profile is not None and not isinstance(profile, dict):
+            raise ValueError("backup profile must be an object or null")
+        journal = data.get("journal", [])
+        if not isinstance(journal, list):
+            raise ValueError("backup journal must be a list")
+        if len(journal) > MAX_BACKUP_ENTRIES:
+            raise ValueError(f"backup exceeds {MAX_BACKUP_ENTRIES} journal entries")
+
+        # Validate and serialize everything before opening the write transaction.
+        profile_json = _json_text(profile, "backup profile") if profile is not None else None
+        prepared = []
+        for index, item in enumerate(journal):
+            if not isinstance(item, dict):
+                raise ValueError(f"journal item {index} must be an object")
+            entry_type = item.get("entry_type")
+            payload = item.get("payload")
+            created_at = item.get("created_at")
+            if not isinstance(entry_type, str) or not entry_type.strip() or len(entry_type) > 80:
+                raise ValueError(f"journal item {index} has an invalid entry_type")
+            if not isinstance(payload, dict):
+                raise ValueError(f"journal item {index} payload must be an object")
+            if created_at is None:
+                created_at = datetime.now(timezone.utc).isoformat()
+            if not isinstance(created_at, str):
+                raise ValueError(f"journal item {index} created_at must be an ISO timestamp")
+            try:
+                parsed = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(f"journal item {index} has an invalid created_at") from exc
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
+                raise ValueError(f"journal item {index} created_at must include a timezone")
+            prepared.append((created_at, entry_type.strip(), _json_text(payload, f"journal item {index} payload")))
+
+        stamp = datetime.now(timezone.utc).isoformat()
+        with self._db() as db:
+            # Restore is replacement, not merge: importing the same backup twice
+            # must not duplicate history or leave a profile from another backup.
+            db.execute("DELETE FROM journal")
+            db.execute("DELETE FROM profile")
+            if profile_json is not None:
+                db.execute(
+                    "INSERT INTO profile(id,payload,updated_at) VALUES(1,?,?)",
+                    (profile_json, stamp),
+                )
+            # Backup list is newest-first; insert oldest-first to preserve order.
+            for created_at, entry_type, payload_json in reversed(prepared):
+                db.execute(
+                    "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
+                    (created_at, entry_type, payload_json),
+                )
+''', encoding="utf-8")
+
+# Allow larger local restore payloads while keeping ordinary API requests small.
+patch_source_file("engine/local_api.py", [
+    (
+        "MAX_BODY = 64 * 1024\n",
+        "MAX_BODY = 64 * 1024\nMAX_BACKUP_BODY = 16 * 1024 * 1024\n",
+        "set a separate restore payload limit",
+    ),
+    (
+        "        if n < 0 or n > MAX_BODY: raise ValueError('Request body too large')\n",
+        "        limit = MAX_BACKUP_BODY if urlparse(self.path).path == '/api/restore' else MAX_BODY\n"
+        "        if n < 0 or n > limit: raise ValueError('Request body too large')\n",
+        "permit bounded larger backup restores",
+    ),
+])
+
+storage_tests = root / "tests" / "test_supporting_storage.py"
+storage_tests.write_text(r'''import tempfile
+import unittest
+from pathlib import Path
+from datetime import date, datetime, timezone
+
+from engine.supporting import numerology_profile, moon_phase, reduce_number
+from engine.storage import LocalStore
+
+
+class SupportingTests(unittest.TestCase):
+    def test_master_numbers_preserved(self):
+        self.assertEqual(reduce_number(29), 11)
+
+    def test_life_path_deterministic(self):
+        self.assertEqual(numerology_profile(date(1990, 1, 1))["life_path"], 3)
+
+    def test_name_number_available(self):
+        self.assertIsInstance(numerology_profile(date(1990, 1, 1), "Ada Lovelace")["name_number"], int)
+
+    def test_moon_requires_timezone(self):
+        with self.assertRaises(ValueError):
+            moon_phase(datetime(2026, 1, 1))
+
+    def test_moon_phase_in_range(self):
+        result = moon_phase(datetime(2026, 1, 1, tzinfo=timezone.utc))
+        self.assertTrue(0 <= result["illumination_fraction"] <= 1)
+        self.assertIn("APPROXIMATE", result["accuracy"])
+
+
+class StorageTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = LocalStore(Path(self.tmp.name) / "test.db")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_profile_roundtrip(self):
+        self.store.save_profile({"birth_date": "1990-01-01", "city": "Singapore"})
+        self.assertEqual(self.store.load_profile()["city"], "Singapore")
+
+    def test_journal_roundtrip(self):
+        self.store.add_journal("note", {"text": "hello"})
+        self.assertEqual(self.store.list_journal()[0]["payload"]["text"], "hello")
+
+    def test_backup_restore(self):
+        self.store.save_profile({"name": "Test"})
+        self.store.add_journal("note", {"text": "hello"})
+        backup = self.store.export_json()
+        other = LocalStore(Path(self.tmp.name) / "other.db")
+        other.import_json(backup)
+        self.assertEqual(other.load_profile()["name"], "Test")
+        self.assertEqual(other.list_journal()[0]["payload"]["text"], "hello")
+
+    def test_repeated_restore_does_not_duplicate_journal(self):
+        self.store.add_journal("note", {"n": 1})
+        self.store.add_journal("note", {"n": 2})
+        backup = self.store.export_json()
+        other = LocalStore(Path(self.tmp.name) / "other.db")
+        other.import_json(backup)
+        other.import_json(backup)
+        self.assertEqual(len(other.list_journal(10)), 2)
+
+    def test_restore_replaces_existing_profile_and_history(self):
+        self.store.save_profile({"name": "Old"})
+        self.store.add_journal("note", {"text": "old"})
+        backup = {"format": "my-luck-forecast-backup-v1",
+                  "profile": {"name": "New"},
+                  "journal": [{"created_at": "2026-01-01T00:00:00+00:00",
+                               "entry_type": "note", "payload": {"text": "new"}}]}
+        self.store.import_json(backup)
+        self.assertEqual(self.store.load_profile()["name"], "New")
+        self.assertEqual(len(self.store.list_journal(10)), 1)
+        self.assertEqual(self.store.list_journal()[0]["payload"]["text"], "new")
+
+    def test_export_includes_more_than_recent_1000_entries(self):
+        with self.store._db() as db:
+            stamp = "2026-01-01T00:00:00+00:00"
+            db.executemany(
+                "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
+                [(stamp, "note", '{"index":%d}' % i) for i in range(1005)],
+            )
+        backup = self.store.export_json()
+        self.assertEqual(len(backup["journal"]), 1005)
+
+    def test_invalid_backup_rejected(self):
+        with self.assertRaises(ValueError):
+            self.store.import_json({"format": "wrong"})
+
+    def test_invalid_backup_does_not_partially_replace_existing_data(self):
+        self.store.save_profile({"name": "Keep"})
+        self.store.add_journal("note", {"text": "Keep"})
+        invalid = {"format": "my-luck-forecast-backup-v1", "profile": {"name": "Bad"},
+                   "journal": [{"entry_type": "note", "payload": [], "created_at": "bad"}]}
+        with self.assertRaises(ValueError):
+            self.store.import_json(invalid)
+        self.assertEqual(self.store.load_profile()["name"], "Keep")
+        self.assertEqual(self.store.list_journal()[0]["payload"]["text"], "Keep")
+
+    def test_non_finite_profile_data_rejected(self):
+        with self.assertRaises(ValueError):
+            self.store.save_profile({"bad": float("nan")})
+
+    def test_journal_requires_object_payload(self):
+        with self.assertRaises(ValueError):
+            self.store.add_journal("note", ["not", "an", "object"])
+
+    def test_restore_requires_timezone_aware_timestamps(self):
+        backup = {"format": "my-luck-forecast-backup-v1", "profile": None,
+                  "journal": [{"created_at": "2026-01-01T00:00:00",
+                               "entry_type": "note", "payload": {}}]}
+        with self.assertRaises(ValueError):
+            self.store.import_json(backup)
+
+
+if __name__ == "__main__":
+    unittest.main()
+''', encoding="utf-8")
+print("Hardened backup/restore: complete journal export, validated payloads, atomic replacement, timestamp preservation and bounded larger restore requests.")
