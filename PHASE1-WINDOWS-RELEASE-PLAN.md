@@ -29,7 +29,7 @@ Do not expose or include Tarot, Numerology, Western astrology, Zi Wei Dou Shu, I
 - Fixed, non-configurable Zi-hour convention: 子时 is 23:00–01:00 and always starts at 23:00 on the previous civil date; no midnight-boundary option may be exposed or accepted by the Phase 1 engine, API, or UI.
 - At 23:00, derive the Hour Pillar stem from the newly effective BaZi Day Pillar; verify that 23:00–00:59 remains one continuous Zi hour across midnight.
 - Validate timezone, historical DST, birthplace/location handling, and any solar-time correction used. Retain civil birth time and disclose the selected convention.
-- Independently compare a representative fixture set covering boundary dates, leap years, timezones, and Zi-hour cases.
+- Independently compare a representative fixture set covering boundary dates, leap years, timezones, and Zi-hour cases. The current low-order solar-term provider is provisional; its default 20-minute Jie-boundary manual-verification guard must remain active until broader multi-year independent validation justifies a change.
 - Do not present provisional strength/useful-element judgements as authoritative. Any interpretation not supported by the selected and validated ruleset must remain explicitly limited.
 
 ### Tong Shu
