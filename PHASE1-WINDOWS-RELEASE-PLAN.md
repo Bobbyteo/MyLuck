@@ -186,3 +186,10 @@ This decision preserves the existing shared UI path and avoids an untested migra
 - Artifact expires 6 January 2027.
 
 This remains a development artifact. The successful automated install/launch/uninstall workflow is not a substitute for end-user acceptance testing and does not close the outstanding BaZi validation, Tong Shu data/methodology, forecast implementation or product release gates.
+
+
+### Additional BaZi solar-month validation — HKO 2024 — 24 December 2026
+
+A third independent year has been added to the solar-term boundary validation. The HKO 2024 Almanac publishes exact HKT timestamps for all twelve month-changing Jie terms. The new test compares all twelve instants within a 10-minute tolerance and checks the resolver's month-branch assignment 15 minutes before and after each published boundary. Local execution passed both test cases (all twelve instant comparisons and all twelve transition pairs).
+
+The measured maximum residual in this 2024 sample is approximately 8 minutes 02 seconds. The existing 20-minute manual-review guard remains unchanged. This sample does not prove accuracy outside the sampled years or justify production approval of the current estimated ephemeris provider. Source and fixture details are recorded in `BAZI-VALIDATION-BASELINE.md`.
