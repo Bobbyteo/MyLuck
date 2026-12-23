@@ -1240,3 +1240,27 @@ patch_source_file("tests/test_release_readiness.py", [
         "test Tong Shu hour-data release gate",
     ),
 ])
+
+
+# The chart builder exposes its own guard parameter; keep its default aligned
+# with the 20-minute guard enforced by the solar-term resolver.
+patch_source_file("engine/bazi_chart.py", [
+    (
+        "boundary_guard_minutes: int = 10",
+        "boundary_guard_minutes: int = 20",
+        "align birth chart boundary guard with resolver",
+    ),
+])
+
+patch_source_file("tests/test_hko_2026_jie_times.py", [
+    (
+        'from engine.solar_terms import solar_term_instant, resolve_bazi_context\n',
+        'from engine.solar_terms import solar_term_instant, resolve_bazi_context\nfrom engine.bazi_chart import calculate_four_pillars\n',
+        "import chart builder for guard integration test",
+    ),
+    (
+        '    def test_default_manual_review_guard_covers_15_minutes_from_jie(self):\n',
+        '    def test_chart_builder_uses_20_minute_manual_review_guard(self):\n        boundary = solar_term_instant(2026, 315)\n        chart = calculate_four_pillars(boundary + timedelta(minutes=15))\n        self.assertEqual(chart["solar_term_context"]["boundary_guard_minutes"], 20)\n        self.assertTrue(chart["solar_term_context"]["requires_manual_verification"])\n\n    def test_default_manual_review_guard_covers_15_minutes_from_jie(self):\n',
+        "verify birth chart builder passes widened guard",
+    ),
+])
