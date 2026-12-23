@@ -2096,3 +2096,33 @@ if __name__ == "__main__":
     unittest.main()
 ''', encoding="utf-8")
 print("Hardened backup/restore: complete journal export, validated payloads, atomic replacement, timestamp preservation and bounded larger restore requests.")
+
+
+# Exercise the backup/restore API path, including a payload larger than the
+# ordinary 64 KiB request cap.
+patch_source_file("tests/test_local_api.py", [
+    (
+        "if __name__=='__main__': unittest.main()",
+        "    def test_backup_restore_api_is_idempotent(self):\n"
+        "        self.req('/api/profile', {'profile': {'name': 'Backup'}})\n"
+        "        self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'saved'}})\n"
+        "        backup = self.req('/api/backup', {})\n"
+        "        self.req('/api/profile', {'profile': {'name': 'Different'}})\n"
+        "        self.req('/api/restore', backup)\n"
+        "        self.req('/api/restore', backup)\n"
+        "        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Backup')\n"
+        "        self.assertEqual(len(self.req('/api/journal')['entries']), 1)\n"
+        "\n"
+        "    def test_restore_accepts_bounded_payload_larger_than_normal_api_limit(self):\n"
+        "        backup = {'format': 'my-luck-forecast-backup-v1', 'profile': None,\n"
+        "                  'journal': [{'created_at': '2026-01-01T00:00:00+00:00',\n"
+        "                               'entry_type': 'note',\n"
+        "                               'payload': {'blob': 'x' * 1200}} for _ in range(100)]}\n"
+        "        self.assertGreater(len(json.dumps(backup).encode()), 64 * 1024)\n"
+        "        self.assertEqual(self.req('/api/restore', backup)['restored'], True)\n"
+        "        self.assertEqual(len(self.req('/api/journal')['entries']), 100)\n"
+        "\n"
+        "if __name__=='__main__': unittest.main()",
+        "add API backup/restore integration and large-payload tests",
+    ),
+])
