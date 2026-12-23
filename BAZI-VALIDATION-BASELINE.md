@@ -163,3 +163,6 @@ Primary source: Hong Kong Observatory Almanac 2024, published by HKO. Its introd
 - HKO's official 24 Solar Terms 2024 sheet: https://www.hko.gov.hk/tc/gts/astron2024/files/2024SolarTerms24.pdf
 
 The 2024 fixture complements the 2025 date/exact-time fixtures and 2026 all-12-Jie exact-time fixtures. Keep the provisional 20-minute manual-review guard; do not narrow it based only on the 2024 residuals.
+
+
+The 2024 fixture also exercises the actual month-branch resolver 15 minutes before and after each HKO-published Jie timestamp. Local execution passed all 12 before/after branch-transition pairs, including the year-turning 小寒 and the December 大雪 transition. This tests both the solar-term instant comparison and the downstream month-branch selection. The CI-generated version is now included in the Windows workflow.
