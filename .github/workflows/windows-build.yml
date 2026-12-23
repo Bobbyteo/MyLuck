@@ -5,6 +5,7 @@ name: Windows desktop build
   push:
     paths:
       - 'my-luck-forecast-checkpoint-42.zip'
+      - 'patches/**'
       - '.github/workflows/windows-build.yml'
 
 permissions:
