@@ -371,3 +371,13 @@ Repository commits:
 - `0808366` — register CADAL Volume 11–12 as alternate witness.
 - `12e721f` — correct 1741 page 23 candidate to unresolved Volume 10/11.
 - `d26805b` — document edition and OCR licensing boundaries.
+
+
+### Volume 11 opening cross-reference — 24 December 2026
+
+A searchable chapter record for 欽定協紀辨方書卷十一 identifies the section heading `用事` and its introductory method statement: almanac annotation is organised by activities, while selecting auspicious dates is organised by the spirits/signals. The text then states that Volume 11 combines the activity lists recorded in the 大清會典 with the 通書 selection list and places 宜忌 under each activity. This is useful evidence for the chapter's intended structure, but the page is a digital transcription of a Siku Quanshu witness, not a visually verified leaf from the selected 1741 Wuyingdian scan.
+
+Source: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrr4rdde7
+Source Library catalogue confirms the CADAL copy is 卷十一~卷十二, 112 scans, Zhejiang University digitisation, and labels its transcription CC BY-NC-SA 4.0 with AI training requiring authorisation: https://sourcelibrary.org/zh/book/vol-10-32
+
+Corrected the scan observation ledger by removing a duplicate row that had prematurely labelled PDF page 23 as Volume 11. The primary 1741 scan now retains page 23 as unresolved; pages 20–22 remain recorded as Volume 10 continuations. No Volume 11 primary-scan leaf has yet been confirmed.
