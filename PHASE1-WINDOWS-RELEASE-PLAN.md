@@ -309,3 +309,10 @@ These online transcriptions are research aids, not substitutes for original-scan
 Added `engine/tongshu_precedence.py` through the CI patch script, with 11 synthetic contract tests in `tests/test_tongshu_precedence.py`. The evaluator supports exact activity scoping, explicit equality selectors, compound ALL/ANY conditions, YI/JI outcomes, exact-rule suppression, substitutions as a separately preserved trace, and unresolved conflict reporting. Missing evidence returns UNCLASSIFIED. It does not calculate a score and includes no historical almanac data.
 
 Important limitation: these are synthetic software-contract tests only. They do not validate any traditional rule or transcribed clause. The evaluator is not connected to forecast generation. The original 1741 scan transcription and independent review remain required before production data can be loaded.
+
+
+### Original scan inventory refinement — 24 December 2026
+
+The Wikimedia Commons record confirms fascicle 7 is the 1741 Wuyingdian scan from Tianjin Library, 95 PDF pages, file identifier `NLC892-GBZX0301011955-284830`, SHA-1 `ef8b27f1d96399e21909b259fe659d0b7c25887c`. The Commons collection index also confirms the surrounding fascicles in the same 24-fascicle edition. PDF page 23 remains only a candidate for the Volume 11 《用事》 opening; pages 23–25 are still **not visually verified**. The concordance and page-observation CSVs now preserve that candidate explicitly without upgrading it to a confirmed page.
+
+The public-domain scan file page: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_欽定協紀辨方書_三十六卷_第7冊.pdf
