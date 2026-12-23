@@ -403,3 +403,12 @@ Two further page images were inspected:
 - PDF page 22: central running title `欽定協紀辨方書卷十`, printed folio marker 21.
 
 Both remain within volume 10. Their page observations have been added to `data/tongshu/scan_page_observations.csv`. The confirmed continuation now reaches PDF page 22 (folio 21). PDF pages 11, 15 and 17 have not been reliably inspected in this pass; the volume 11 title leaf and the end of volume 10 remain unresolved.
+
+
+### Fascicle 7 page 23–25 inspection status — 24 December 2026
+
+The file description confirms that fascicle 7 is a 95-page PDF scan of the 1741 Wuyingdian edition. During this pass, the page-specific Commons viewer and direct PDF endpoints for pages 23–25 could not be retrieved by the available inspection tools. Accordingly, the corresponding rows in `data/tongshu/scan_page_observations.csv` are explicitly marked `unverified_candidate`; they are navigation targets only, not observations and not evidence that volume 10 continues on those pages.
+
+The last confirmed volume 10 leaf remains PDF page 22 (printed folio 21). No volume 11 start or volume 10 end is claimed. Resume by obtaining a locally accessible copy or a working page-image endpoint, then visually check pages 23 onward and record only what can be read from the scan.
+
+Commons file description (95 pages; Tianjin Library holding; 1741 Wuyingdian edition; scan marked Public Domain Mark): https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
