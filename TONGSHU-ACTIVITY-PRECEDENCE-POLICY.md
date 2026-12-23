@@ -1,0 +1,100 @@
+# Tong Shu Activity Precedence Policy — Phase 1
+
+Status: **source-derived design policy; not yet executable or forecast-enabled**
+
+## 1. Selected source boundary
+
+This policy interprets the daily activity-selection framework in the 1741 Wuyingdian edition of 《钦定协纪辨方书》:
+- Volume 10, 《宜忌》: meaning, relative strength and interactions of auspicious/inauspicious indicators; specific exceptions and the 《铺注条例》.
+- Volume 11, 《用事》: activity vocabulary and the activity-specific 宜 / 忌 indicator lists.
+- Volume 9, 《立成》: calculation tables for relevant day/time indicators (still awaiting verified transcription for hourly production use).
+
+The Four Treasury / Siku transcription is used as a research and cross-check aid, not as a substitute for visual verification against the chosen 1741 scan. The online text is a discovery aid; each rule must be reconciled with the original-edition scan before import.
+
+Primary text references:
+- Volume 10: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷10
+- Volume 11: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷11
+- Volume 10 《铺注条例》 searchable transcription: https://www.shidianguji.com/book/SK1619/chapter/1l9llrodhvktk
+
+## 2. Core design principle
+
+The source explicitly rejects a crude rule that every inauspicious influence automatically cancels every auspicious influence. It says the nature and relative strength of the influences must be examined, and Volume 11 says the activity is the organising key when selecting a date. Therefore:
+- Evaluate each requested historical activity independently.
+- Apply only rules whose day/month/time selectors actually match.
+- Preserve the source's relative strength, combinations, exceptions and cross-activity clauses.
+- Do not use majority voting, arbitrary additive scores, or a universal "one bad sign cancels all good signs" rule.
+- Do not convert absence of an instruction into neutral: return UNCLASSIFIED.
+- Do not let a general daily verdict overwrite an activity-specific result.
+
+This is a deterministic, traceable rule system. AI may explain the returned evidence but may not invent or change the verdict.
+
+## 3. Source's explicit decision patterns
+
+The 《铺注条例》 provides several distinct outcomes. These must be represented as separate rule types rather than collapsed into one numeric score.
+
+| Source pattern | Required engine treatment |
+|---|---|
+| 吉足胜凶，从宜不从忌 | Where the source's own evaluated strength comparison says auspicious factors prevail, record 宜 and suppress the ordinary 忌 result, unless an explicit 德犹忌 exception applies. |
+| 吉凶相抵，不注宜亦不注忌 | Return UNCLASSIFIED for that activity; do not call it neutral or favourable. Apply any explicit exception that says 忌 remains. |
+| 德犹忌之事 | Preserve as an explicit exception class. A day with a 德 / 德合 / 赦愿 / 月恩 / 四相 / 时德 type indicator may still be 忌 for specified activities. The source enumerates activity-specific cases; do not generalise this exception to all activities. |
+| 专忌之日 | A specific prohibition may remain in force even where general favourable/inauspicious influences would otherwise leave the activity unclassified. |
+| Cross-activity implication | Apply only the exact source-stated relation (e.g. one activity's 忌 suppressing a related activity's 宜); do not infer broad semantic equivalence. |
+| Conditional wording (并、遇、止、改) | Store as a structured conjunction, exception, scope limitation or output substitution. Do not flatten to a simple membership test. |
+
+## 4. Confirmed examples to turn into regression fixtures
+
+The following are examples from the published 《铺注条例》 text. They are **source examples for future fixtures**, not yet production rules until checked against the 1741 Wuyingdian scan and independently reviewed.
+
+1. 德犹忌 exceptions: certain activities (including 进人口、安床、经络、酝酿、开市、立券、交易、纳财、开仓库、出货财) may remain 忌 in specified 德犹忌 / 从忌不从宜 circumstances.
+2. Day-specific relation: 卯日忌穿井 suppresses 宜开渠; 壬日忌开渠 suppresses 宜穿井.
+3. Day-specific relation: 巳日忌出行 suppresses 宜出师、遣使.
+4. Day-specific relation: 酉日忌宴会 suppresses 宜庆赐、赏贺.
+5. Day-specific relation: 丁日忌剃头 suppresses 宜整容.
+6. Output substitution: 宜宣政事遇往亡，改宣为布政事.
+7. Activity-specific balance exceptions: the text separately discusses 祈福、求嗣、结婚姻、嫁娶、冠带、纳采问名、进人口、般移、安床、解除、整容、剃头、修造、开市、立券、交易、纳财、开仓库、出货财、牧养、纳畜 and related pairs. Each clause must be captured individually; do not infer that one listed relationship automatically applies to all activities.
+
+## 5. Proposed internal rule representation
+
+Every rule record must include:
+- rule_id, method_id, edition_id, source_volume, section, printed_folio, scan_pdf_page
+- source_activity_id (or explicit GLOBAL scope), indicator_id, polarity (YI / JI / SUPPRESS_YI / SUPPRESS_JI / SUBSTITUTE_ACTIVITY / REQUIRE_COMBINATION)
+- selector type and selector values (day stem/branch, month, day officer, indicator, hour branch, etc.)
+- condition group and boolean operator (ALL / ANY / NOT), with explicit conjunctions
+- strength class only where the source explicitly defines or compares strength; never invent a numeric strength
+- exception rule IDs and precedence link IDs
+- exact original-language short transcription, independent English explanation, transcription reviewer, review status
+- provenance URL, scan identifier, rights status, and independent fixture IDs
+
+The existing generic importer is not yet sufficient for these conditional and cross-activity relationships. Do not weaken its fail-closed behaviour or treat a basic 宜/忌 match as a complete verdict.
+
+## 6. Decision pipeline to implement after transcription
+
+1. Resolve calendar context and applicable indicators.
+2. Gather activity-specific 宜 / 忌 candidates for the requested historical activity.
+3. Evaluate compound selectors and source-defined combinations.
+4. Apply activity-specific precedence and 《铺注条例》 exception clauses.
+5. Resolve output as YI, JI, UNCLASSIFIED or CONFLICT_REVIEW; preserve any substitution separately.
+6. Return a reason trace with all applied, suppressed and non-matching rules.
+7. Compare the output against a manually reviewed fixture from the monthly tables (volumes 20–31) and a second independent reviewer.
+
+A daily overview may be derived from activity results only under a separately approved policy. It must not replace or obscure each activity's own result.
+
+## 7. Acceptance criteria before production use
+
+- All rules transcribed from the 1741 scan, with volume/page/folio references.
+- Two-person transcription review, including all selector glyphs and exception clauses.
+- Independent fixtures for each precedence pattern above.
+- Tests prove exact activity scoping: a rule for 出行 cannot silently apply to unrelated activities.
+- Tests prove absence of a rule returns UNCLASSIFIED.
+- Tests prove missing selector/data does not default to neutral.
+- Tests prove rule order and trace are deterministic.
+- Tests prove no numerical score is emitted from this source framework.
+- Hourly verdicts remain disabled until volume 9 tables and volume 10 time precedence are fully transcribed and reviewed.
+
+## 8. Relationship to external websites
+
+MyTongShu and TongShuToday remain methodology comparison references only. Their proprietary readings, tables and rule implementations are not inputs to this policy. All executable rules must be independently derived from the selected historical source and verified against the original scan, or separately licensed in writing.
+
+## 9. Current status
+
+This document resolves an important design ambiguity: Phase 1 will not use a simple "any auspicious indicator means good / any inauspicious indicator means bad" aggregator. It will implement the selected source's activity-specific and exception-aware precedence, but **no rules are enabled yet**. The source scan transcription and independent verification gates remain open.
