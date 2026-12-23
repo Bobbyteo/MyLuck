@@ -170,7 +170,7 @@ The 2024 fixture also exercises the actual month-branch resolver 15 minutes befo
 
 ## Expanded independent Day Pillar observations — HKO 2022
 
-Added `tests/test_hko_2022_day_pillar_fixtures.py` through the CI patch script. It contains 15 consecutive daily Ganzhi labels for 17–31 December 2022, transcribed from the Hong Kong Observatory Almanac 2022 December calendar. The 2022 sample extends the independent daily-label baseline into a fourth earlier year; it is a consecutive partial-month sample, not full-year coverage.
+Added `tests/test_hko_2022_day_pillar_fixtures.py` through the CI patch script. It contains 15 consecutive daily Ganzhi labels for 17–31 December 2022, transcribed from the Hong Kong Observatory Almanac 2022 December calendar. The 2022 sample extends the independent daily-label baseline to a fifth sampled calendar year; it is a consecutive partial-month sample, not full-year coverage.
 
 Reference:
 - HKO Almanac 2022, December calendar, PDF page 20: https://www.weather.gov.hk/en/gts/astron2022/files/HKO_almanac_2022.pdf#page=20
