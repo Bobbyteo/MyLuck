@@ -218,3 +218,28 @@ The fixture is a new independent annual sample. Its results are pending the next
 
 Primary source: HKO Almanac 2023, monthly solar-term panels and introduction (which specifies UTC+8 and astronomical data from HM Nautical Almanac Office and US Naval Observatory):
 https://www.weather.gov.hk/en/gts/astron2023/files/HKO_almanac_2023.pdf
+
+
+## HKO 2023 all-12-Jie timestamp validation — 24 December 2026
+
+Added `tests/test_hko_2023_jie_times.py` through the Windows CI patch script. It contains all twelve month-changing Jie timestamps transcribed from the HKO Almanac 2023 monthly solar-term panels, in Hong Kong Time (UTC+8):
+
+| Jie | HKO timestamp |
+|---|---|
+| 小寒 | 5 Jan 23:05 |
+| 立春 | 4 Feb 10:43 |
+| 驚蟄 | 6 Mar 04:36 |
+| 清明 | 5 Apr 09:13 |
+| 立夏 | 6 May 02:19 |
+| 芒種 | 6 Jun 06:18 |
+| 小暑 | 7 Jul 16:31 |
+| 立秋 | 8 Aug 02:23 |
+| 白露 | 8 Sep 05:27 |
+| 寒露 | 8 Oct 21:16 |
+| 立冬 | 8 Nov 00:36 |
+| 大雪 | 7 Dec 17:33 |
+
+Generated tests compare the engine's twelve solar-term instants against HKO with a 20-minute threshold and check the actual BaZi solar-month branch 15 minutes before and after every published Jie instant. The results are pending the next Windows CI run; no accuracy claim is made until CI completes.
+
+Primary source: HKO Almanac 2023, monthly solar-term panels and introduction (which specifies UTC+8 and astronomical data from HM Nautical Almanac Office and US Naval Observatory):
+https://www.weather.gov.hk/en/gts/astron2023/files/HKO_almanac_2023.pdf
