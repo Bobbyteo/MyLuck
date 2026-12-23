@@ -144,3 +144,10 @@ The backup restore storage-write operation has also been separated into a small 
 - Artifact expires 6 January 2027.
 
 This remains a **development artifact**, not a Phase 1 release. The automated installer tests do not replace manual acceptance of birth-profile entry, forecast screens, local persistence and restore behaviour on a user's clean Windows machine. The product still lacks production-approved daily/hourly Tong Shu rules and validated personalised forecast signals.
+
+
+### Tong Shu source route strengthened — 23 December 2026
+
+A specific public-domain scan has been identified: the 1741 Wuyingdian edition of 《钦定协纪辨方书》, Wikimedia Commons file NLC892-GBZX0301011955-284829 (volume 6, containing volumes 8–9). The source's volume 9 includes explicit time-god tables for day-stem and day-branch rules, four great auspicious times, and 贵登天门时; volume 10 contains activity 宜忌 and precedence rules. This narrows the hourly blocker from “no identified method” to “complete source-table transcription, formula review and fixture validation still required.” See TONGSHU-RULESET-IMPORT-CONTRACT.md for the scan metadata and exact source file.
+
+The same 1741 scan collection's corresponding volumes for volumes 10, 11 and 20–31 still need to be identified and checked. No Tong Shu signals are enabled until all required tables and exceptions are transcribed and independently reviewed.
