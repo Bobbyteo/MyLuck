@@ -302,3 +302,10 @@ Repository commits:
 - `c570545` — link policy from implementation plan.
 
 These online transcriptions are research aids, not substitutes for original-scan verification.
+
+
+### Tong Shu activity precedence evaluator added — 24 December 2026
+
+Added `engine/tongshu_precedence.py` through the CI patch script, with 11 synthetic contract tests in `tests/test_tongshu_precedence.py`. The evaluator supports exact activity scoping, explicit equality selectors, compound ALL/ANY conditions, YI/JI outcomes, exact-rule suppression, substitutions as a separately preserved trace, and unresolved conflict reporting. Missing evidence returns UNCLASSIFIED. It does not calculate a score and includes no historical almanac data.
+
+Important limitation: these are synthetic software-contract tests only. They do not validate any traditional rule or transcribed clause. The evaluator is not connected to forecast generation. The original 1741 scan transcription and independent review remain required before production data can be loaded.
