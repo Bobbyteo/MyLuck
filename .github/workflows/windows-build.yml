@@ -34,7 +34,7 @@ jobs:
       - name: Install build and test tools
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip pytest pyinstaller "pywebview>=5.0,<7.0"
+          python -m pip install --upgrade pip pytest pyinstaller "pywebview>=5.0,<7.0" tzdata pyswisseph
           choco install innosetup --yes --no-progress
 
       - name: Run automated test suite
@@ -43,6 +43,11 @@ jobs:
         run: |
           $env:PYTHONPATH = '.'
           python -m pytest -q
+
+      - name: Remove optional Swiss Ephemeris test dependency before packaging
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: python -m pip uninstall -y pyswisseph
 
       - name: Compile Python sources
         working-directory: my-luck-forecast-v0.8.2
