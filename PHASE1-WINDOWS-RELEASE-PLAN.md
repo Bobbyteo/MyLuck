@@ -266,3 +266,23 @@ The 24-hour hourly-pillar consistency regression is included in this passing run
 ### HKO 2023 all-12-Jie validation extension
 
 Added generated test file `tests/test_hko_2023_jie_times.py` via `patches/apply_ci_fixes.py`. It checks all twelve HKO-published 2023 Jie timestamps against the solar-term provider (20-minute threshold) and verifies each of the twelve month-branch transitions at 15 minutes before/after the published timestamp. Results are pending CI. Source and timestamp list are recorded in `BAZI-VALIDATION-BASELINE.md`.
+
+
+### External Tong Shu reference-site audit and Build #51 — 24 December 2026
+
+Reviewed the public methodology, validation and legal-policy pages of MyTongShu and TongShuToday. Both are recorded in `TONGSHU-RULESET-IMPORT-CONTRACT.md` as methodology comparison references only, not as approved import sources. Both sites restrict bulk copying/scraping and systematic extraction or imitation of their proprietary readings/methods. TongShuToday publishes a fixed ordered activity-verdict process and a source hierarchy led by the 1741 imperial almanac; MyTongShu publishes its broad Dong Gong/Day Officer approach and validation scope but does not publish its internal rules/source code. Written permission would be required before using proprietary compiled data or content.
+
+Windows CI Build #51, commit `46c8d62c4fd27f9b569f01f9f9919e22faf04fa6`, completed successfully:
+- **270 tests passed; 248 additional subtests passed**.
+- All 12 HKO 2023 Jie timestamp comparisons and month-branch transition checks passed.
+- Executable, frozen smoke test, installer, install/launch/uninstall and artifact upload passed.
+
+Development artifact:
+- Artifact ID: `17687242544`
+- Name: `my-luck-forecast-windows-dev`
+- Size: 37,891,464 bytes.
+- SHA-256: `095ff4931d7e97f1b855c4da78a62bc72ac0dff69044a714df945d299c9b4887`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51390172398
+- Expires: 6 January 2027.
+
+This remains a development artifact. The new 2023 solar-term tests are validated; broader BaZi historical/timezone validation, licensed Tong Shu rule data, forecast aggregation, and end-user acceptance remain open.
