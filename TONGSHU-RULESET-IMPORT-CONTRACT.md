@@ -258,3 +258,22 @@ The Commons inventory identifies the scans as the 1741 Wuyingdian edition and at
 **Correction to the earlier sequence-based queue:** fascicle 7 is no longer merely a likely location for volume 10; the start of volume 10 is now visually verified on PDF page 2. The end of volume 10 and the presence/start of volume 11 in this same fascicle have **not** yet been verified. Do not label fascicle 7 as containing both volumes 10 and 11 until the volume 11 title leaf is located.
 
 This is a page-level identification only. It is not yet a transcription of the activity rules, precedence clauses or complete tables.
+
+
+### Fascicle 8 page-level inspection and volume boundary bracket — 24 December 2026
+
+A second original-edition page preview was inspected:
+
+- Commons fascicle 8: `NLC892-GBZX0301011955-284831`, 77 PDF pages.
+- PDF page 2 preview shows the printed heading `欽定協紀辨方書卷十二` and the section title `公規一`.
+- File page: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284831_欽定協紀辨方書_三十六卷_第8冊.pdf
+- Page-2 preview: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/NLC892-GBZX0301011955-284831_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC8%E5%86%8A.pdf/page2-500px-NLC892-GBZX0301011955-284831_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC8%E5%86%8A.pdf.jpg
+
+Together with fascicle 7's PDF page 2 showing the beginning of volume 10, this brackets the fascicle 7 contents between the start of volume 10 and the start of volume 12 in fascicle 8. The table of contents in the same 1741 edition identifies volume 11 as 《用事》 and volume 12 as 《公規一》. This is strong evidence that fascicle 7 carries volume 10 and volume 11, but the volume 11 title leaf has not yet been directly located in the fascicle 7 scan.
+
+**Concordance status:**
+- Fascicle 7 / PDF page 2: start of volume 10 《宜忌》 — directly verified.
+- Fascicle 7: volume 11 《用事》 — bracketed by the adjacent volume starts and the edition's contents, but its own title leaf/page range remains to be located.
+- Fascicle 8 / PDF page 2: start of volume 12 《公規一》 — directly verified.
+
+Do not record the exact end page of volume 10 or start/end pages of volume 11 until the intervening scan pages have been inspected. The page previews are navigational evidence, not a substitute for transcribing and proofreading the actual rule tables.
