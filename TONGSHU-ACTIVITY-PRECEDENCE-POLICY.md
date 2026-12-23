@@ -114,3 +114,12 @@ A first deterministic evaluator has now been added in `engine/tongshu_precedence
 Suppression records must identify the target activity and exact target rule IDs. The evaluator validates that each target exists, has the expected polarity and belongs to the declared target activity. It does not infer semantic relationships between activities.
 
 These tests use synthetic examples only. They do not encode the historical examples in this policy, and they do not prove the correctness of the selected classical source. The evaluator remains disconnected from forecast generation until the original scan transcription and independent review are complete.
+
+
+## Alternate scan witness located — 24 December 2026
+
+A second scan witness covering Volumes 11–12 has been identified: CADAL06067687, digitised by Zhejiang University and catalogued in Wikimedia Commons as a 112-page DJVU. It is a Siku Quanshu witness, not the selected 1741 Wuyingdian edition. It may be used to locate passages and compare readings, but any candidate rule must still be checked against the 1741 Wuyingdian scan before being accepted into the selected source transcription.
+
+The Source Library record reports the underlying work as public domain but separately licenses its OCR/transcription CC BY-NC-SA 4.0 and states AI training requires authorisation. My Luck Forecast will therefore not import that site's OCR/transcription into product data. Use the public-domain scan image as a comparison witness, with attribution and edition distinction preserved.
+
+The 1741 Wuyingdian fascicle 7 page-23 candidate has been corrected in the concordance: it is now explicitly marked Volume 10/11 unresolved, consistent with the page-observation ledger. No page boundary has been upgraded to verified on the basis of the alternate witness.
