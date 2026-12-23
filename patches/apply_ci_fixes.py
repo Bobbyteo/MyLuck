@@ -512,3 +512,47 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created all-12-Jie HKO 2025 date fixtures and selected exact-time comparisons.")
+
+
+# Independent day-pillar fixtures transcribed from the HKO 2025 Almanac's
+# daily calendar cells. These compare the implementation against published
+# sexagenary day labels rather than deriving expectations from the 甲子 anchor.
+const_placeholder = None
+day_fixture = root / "tests" / "test_hko_2025_day_pillar_fixtures.py"
+day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2025."""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar
+
+# HKO Almanac 2025 daily calendar entries: date -> published 干支.
+# Sources include February (1–8), August (1 and 7), October (1),
+# and November (29–30), covering multiple parts of the calendar year.
+HKO_2025_DAY_PILLARS = (
+    (date(2025, 2, 1), "辛丑"),
+    (date(2025, 2, 2), "壬寅"),
+    (date(2025, 2, 3), "癸卯"),
+    (date(2025, 2, 4), "甲辰"),
+    (date(2025, 2, 5), "乙巳"),
+    (date(2025, 2, 6), "丙午"),
+    (date(2025, 2, 7), "丁未"),
+    (date(2025, 2, 8), "戊申"),
+    (date(2025, 8, 1), "壬寅"),
+    (date(2025, 8, 7), "戊申"),
+    (date(2025, 10, 1), "癸卯"),
+    (date(2025, 11, 29), "壬寅"),
+    (date(2025, 11, 30), "癸卯"),
+)
+
+
+class HKO2025DayPillarReferenceTests(unittest.TestCase):
+    def test_day_pillars_match_hko_daily_calendar_labels(self):
+        for civil_date, expected in HKO_2025_DAY_PILLARS:
+            with self.subTest(civil_date=civil_date):
+                self.assertEqual(day_pillar(civil_date, time(12, 0)).chinese, expected)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created 13 independent HKO daily Ganzhi fixtures.")
