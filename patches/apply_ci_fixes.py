@@ -300,3 +300,14 @@ patch_source_file("README.md", [
 ])
 
 print("Applied fixed, non-configurable 23:00 Zi-hour convention across engine, API, UI, tests and methodology.")
+
+
+patch_source_file("tests/test_local_api.py", [
+    (
+        "    def test_birth_chart_endpoint_is_provisional(self):\n        result=self.req('/api/bazi/chart',{'birth_datetime':'1990-01-01T12:00:00+08:00'})\n        self.assertFalse(result['personalised_forecast_enabled'])\n        self.assertEqual(len(result['pillars']),4)\n",
+        "    def test_birth_chart_endpoint_is_provisional(self):\n        result=self.req('/api/bazi/chart',{'birth_datetime':'1990-01-01T12:00:00+08:00'})\n        self.assertFalse(result['personalised_forecast_enabled'])\n        self.assertEqual(len(result['pillars']),4)\n        self.assertEqual(result['conventions']['day_boundary'],'zi_start_23')\n    def test_bazi_api_rejects_midnight_boundary_override(self):\n        with self.assertRaises(urllib.error.HTTPError) as ctx:\n            self.req('/api/bazi/chart',{'birth_datetime':'1990-01-01T23:30:00+08:00','day_boundary':'midnight'})\n        self.assertEqual(ctx.exception.code,400)\n",
+        "test API enforces fixed Zi-hour boundary",
+    ),
+])
+
+print("Added API regression coverage for rejecting a midnight-boundary override.")
