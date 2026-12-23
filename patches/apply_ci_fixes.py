@@ -2316,3 +2316,113 @@ patch_source_file("app.js", [
         "validate browser-local data before exporting a backup",
     ),
 ])
+
+
+# Isolate the localStorage replacement operation so its rollback behaviour can
+# be tested independently of the browser DOM/event wiring.
+patch_source_file("app.js", [
+    (
+        "    const nextProfile = validated.profile === null ? null : JSON.stringify(validated.profile);\n"
+        "    const nextJournal = JSON.stringify(validated.journal);\n"
+        "    const previousProfile = localStorage.getItem(PROFILE_KEY);\n"
+        "    const previousJournal = localStorage.getItem(JOURNAL_KEY);\n"
+        "    try {\n"
+        "      if (nextProfile === null) localStorage.removeItem(PROFILE_KEY);\n"
+        "      else localStorage.setItem(PROFILE_KEY, nextProfile);\n"
+        "      localStorage.setItem(JOURNAL_KEY, nextJournal);\n"
+        "    } catch (storageError) {\n"
+        "      try {\n"
+        "        if (previousProfile === null) localStorage.removeItem(PROFILE_KEY);\n"
+        "        else localStorage.setItem(PROFILE_KEY, previousProfile);\n"
+        "        if (previousJournal === null) localStorage.removeItem(JOURNAL_KEY);\n"
+        "        else localStorage.setItem(JOURNAL_KEY, previousJournal);\n"
+        "      } catch (rollbackError) {\n"
+        "        console.error(\"Local backup rollback could not fully restore prior browser storage.\", rollbackError);\n"
+        "      }\n"
+        "      throw storageError;\n"
+        "    }",
+        "    replaceLocalBackup(validated);",
+        "make backup restore storage replacement independently testable",
+    ),
+    (
+        "$('importBackup').addEventListener('change', async e => {",
+        "function replaceLocalBackup(validated, storage = localStorage) {\n"
+        "  const nextProfile = validated.profile === null ? null : JSON.stringify(validated.profile);\n"
+        "  const nextJournal = JSON.stringify(validated.journal);\n"
+        "  const previousProfile = storage.getItem(PROFILE_KEY);\n"
+        "  const previousJournal = storage.getItem(JOURNAL_KEY);\n"
+        "  try {\n"
+        "    if (nextProfile === null) storage.removeItem(PROFILE_KEY);\n"
+        "    else storage.setItem(PROFILE_KEY, nextProfile);\n"
+        "    storage.setItem(JOURNAL_KEY, nextJournal);\n"
+        "  } catch (storageError) {\n"
+        "    try {\n"
+        "      if (previousProfile === null) storage.removeItem(PROFILE_KEY);\n"
+        "      else storage.setItem(PROFILE_KEY, previousProfile);\n"
+        "      if (previousJournal === null) storage.removeItem(JOURNAL_KEY);\n"
+        "      else storage.setItem(JOURNAL_KEY, previousJournal);\n"
+        "    } catch (rollbackError) {\n"
+        "      console.error(\"Local backup rollback could not fully restore prior browser storage.\", rollbackError);\n"
+        "    }\n"
+        "    throw storageError;\n"
+        "  }\n"
+        "}\n"
+        "$('importBackup').addEventListener('change', async e => {",
+        "extract and expose a testable localStorage restore helper",
+    ),
+])
+
+# Extend the Node.js tests to exercise successful replacement, profile clearing,
+# and rollback after a simulated quota/write failure.
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        "  app.slice(start, end) + \"\\nthis.validateLocalBackup = validateLocalBackup;\",\n"
+        "  sandbox,\n",
+        "  app.slice(start, end) + \"\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup;\",\n"
+        "  sandbox,\n",
+        "expose storage helper to frontend unit tests",
+    ),
+    (
+        "const validate = sandbox.validateLocalBackup;\n",
+        "const validate = sandbox.validateLocalBackup;\n"
+        "const replace = sandbox.replaceLocalBackup;\n"
+        "const PROFILE_KEY = \"myLuckForecast.profile.v1\";\n"
+        "const JOURNAL_KEY = \"myLuckForecast.journal.v1\";\n"
+        "function fakeStorage(initial = {}) {\n"
+        "  const values = new Map(Object.entries(initial));\n"
+        "  let failKey = null;\n"
+        "  return {\n"
+        "    values,\n"
+        "    failOnce(key) { failKey = key; },\n"
+        "    getItem(key) { return values.has(key) ? values.get(key) : null; },\n"
+        "    setItem(key, value) { if (failKey === key) { failKey = null; throw new Error(\"simulated storage quota failure\"); } values.set(key, String(value)); },\n"
+        "    removeItem(key) { values.delete(key); },\n"
+        "  };\n"
+        "}\n",
+        "add a controlled localStorage test double",
+    ),
+    (
+        "console.log(\"Browser backup validation tests passed.\");\n",
+        "const good = validate(validBackup());\n"
+        "const storage = fakeStorage({ [PROFILE_KEY]: '{\"displayName\":\"Old\"}', [JOURNAL_KEY]: '[{\"id\":\"old\"}]' });\n"
+        "replace(good, storage);\n"
+        "assert.equal(JSON.parse(storage.getItem(PROFILE_KEY)).birthDate, \"1990-01-01\");\n"
+        "assert.equal(JSON.parse(storage.getItem(JOURNAL_KEY)).length, 1);\n"
+        "\n"
+        "const emptyProfile = fakeStorage({ [PROFILE_KEY]: '{\"displayName\":\"Old\"}', [JOURNAL_KEY]: '[]' });\n"
+        "replace({ profile: null, journal: [] }, emptyProfile);\n"
+        "assert.equal(emptyProfile.getItem(PROFILE_KEY), null);\n"
+        "assert.deepEqual(JSON.parse(emptyProfile.getItem(JOURNAL_KEY)), []);\n"
+        "\n"
+        "const rollback = fakeStorage({ [PROFILE_KEY]: '{\"displayName\":\"Keep\"}', [JOURNAL_KEY]: '[{\"id\":\"keep\"}]' });\n"
+        "const oldProfile = rollback.getItem(PROFILE_KEY);\n"
+        "const oldJournal = rollback.getItem(JOURNAL_KEY);\n"
+        "rollback.failOnce(JOURNAL_KEY);\n"
+        "assert.throws(() => replace(good, rollback), /simulated storage quota failure/);\n"
+        "assert.equal(rollback.getItem(PROFILE_KEY), oldProfile);\n"
+        "assert.equal(rollback.getItem(JOURNAL_KEY), oldJournal);\n"
+        "\n"
+        "console.log(\"Browser backup validation and restore tests passed.\");\n",
+        "test browser backup storage replacement and rollback",
+    ),
+])
