@@ -1354,3 +1354,172 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created 15 consecutive independent HKO 2023 daily Ganzhi fixtures.")
+
+
+# Harden evidence aggregation against malformed or non-finite rule signals.
+scoring_path = root / "engine" / "scoring.py"
+scoring_path.write_text(r'''"""Evidence-based interpretive aggregation with strict input validation.
+
+Signals must be supplied by verified rule modules. Missing evidence produces
+no score. The output is an interpretive index, never a probability.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from math import isfinite
+from typing import Iterable
+
+
+@dataclass(frozen=True)
+class Signal:
+    source: str
+    category: str
+    value: float       # -2 very unfavourable .. +2 very favourable
+    weight: float      # non-negative rule strength
+    confidence: float  # 0..1 evidence/input confidence
+    correlation_group: str
+    explanation: str
+
+
+def _valid_number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value)
+
+
+def _validate_signal(signal: Signal) -> None:
+    if not isinstance(signal, Signal):
+        raise TypeError("every evidence item must be a Signal")
+    for field in ("source", "category", "correlation_group", "explanation"):
+        value = getattr(signal, field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Signal.{field} must be a non-empty string")
+    if not _valid_number(signal.value) or not -2 <= signal.value <= 2:
+        raise ValueError("Signal.value must be a finite number from -2 to 2")
+    if not _valid_number(signal.weight) or signal.weight < 0:
+        raise ValueError("Signal.weight must be a finite non-negative number")
+    if not _valid_number(signal.confidence) or not 0 <= signal.confidence <= 1:
+        raise ValueError("Signal.confidence must be a finite number from 0 to 1")
+
+
+def aggregate(signals: Iterable[Signal], *, category: str) -> dict:
+    if not isinstance(category, str) or not category.strip():
+        raise ValueError("category must be a non-empty string")
+    all_signals = list(signals)
+    for signal in all_signals:
+        _validate_signal(signal)
+    relevant = [s for s in all_signals if s.category == category]
+    if not relevant:
+        return {"category": category, "score": None, "confidence": 0.0,
+                "status": "INSUFFICIENT_VERIFIED_EVIDENCE", "signals_used": 0,
+                "explanations": []}
+    # Within each correlation group, retain the strongest absolute signal;
+    # do not let multiple restatements of the same fact multiply its vote.
+    grouped = {}
+    for s in relevant:
+        old = grouped.get(s.correlation_group)
+        if old is None or abs(s.value) * s.weight > abs(old.value) * old.weight:
+            grouped[s.correlation_group] = s
+    used = list(grouped.values())
+    denom = sum(s.weight for s in used)
+    if denom <= 0:
+        return {"category": category, "score": None, "confidence": 0.0,
+                "status": "INSUFFICIENT_WEIGHTED_EVIDENCE", "signals_used": 0,
+                "explanations": []}
+    raw = sum(s.value * s.weight for s in used) / denom
+    score = round(50 + raw * 25)
+    confidence = sum(s.confidence * s.weight for s in used) / denom
+    return {"category": category, "score": max(0, min(100, score)),
+            "confidence": round(confidence, 3), "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY",
+            "signals_used": len(used), "correlation_groups": len(grouped),
+            "explanations": [s.explanation for s in used]}
+
+
+def combine_categories(results: list[dict]) -> dict:
+    valid = [r for r in results if r.get("score") is not None]
+    if not valid:
+        return {"overall_score": None, "status": "INSUFFICIENT_VERIFIED_EVIDENCE"}
+    # Equal category weight until empirically reviewed; no fabricated zeros.
+    return {"overall_score": round(sum(r["score"] for r in valid) / len(valid)),
+            "coverage": f"{len(valid)}/{len(results)} categories",
+            "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"}
+''', encoding="utf-8")
+scoring_tests = root / "tests" / "test_scoring_validation.py"
+scoring_tests.write_text(r'''"""Strict validation tests for evidence-based scoring inputs."""
+import math
+import unittest
+
+from engine.scoring import Signal, aggregate
+
+
+def valid_signal(**overrides):
+    values = {
+        "source": "fixture-source",
+        "category": "career",
+        "value": 1.0,
+        "weight": 1.0,
+        "confidence": 0.8,
+        "correlation_group": "bazi-day-master",
+        "explanation": "A documented test signal.",
+    }
+    values.update(overrides)
+    return Signal(**values)
+
+
+class ScoringValidationTests(unittest.TestCase):
+    def test_valid_signal_produces_interpretive_index(self):
+        result = aggregate([valid_signal()], category="career")
+        self.assertEqual(result["score"], 75)
+        self.assertEqual(result["signals_used"], 1)
+        self.assertEqual(result["status"], "INTERPRETIVE_INDEX_NOT_PROBABILITY")
+
+    def test_missing_evidence_stays_null(self):
+        result = aggregate([], category="career")
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "INSUFFICIENT_VERIFIED_EVIDENCE")
+
+    def test_boolean_numeric_values_are_rejected(self):
+        for field in ("value", "weight", "confidence"):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    aggregate([valid_signal(**{field: True})], category="career")
+
+    def test_non_finite_numeric_values_are_rejected(self):
+        for field in ("value", "weight", "confidence"):
+            for number in (math.nan, math.inf, -math.inf):
+                with self.subTest(field=field, number=number):
+                    with self.assertRaises(ValueError):
+                        aggregate([valid_signal(**{field: number})], category="career")
+
+    def test_out_of_range_values_are_rejected(self):
+        cases = (("value", 2.1), ("value", -2.1), ("weight", -0.1),
+                 ("confidence", 1.1), ("confidence", -0.1))
+        for field, number in cases:
+            with self.subTest(field=field, number=number):
+                with self.assertRaises(ValueError):
+                    aggregate([valid_signal(**{field: number})], category="career")
+
+    def test_required_provenance_and_correlation_fields_are_rejected_when_blank(self):
+        for field in ("source", "category", "correlation_group", "explanation"):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    aggregate([valid_signal(**{field: "  "})], category="career")
+
+    def test_non_signal_objects_are_rejected(self):
+        with self.assertRaises(TypeError):
+            aggregate([{"category": "career", "value": 1}], category="career")
+
+    def test_zero_weight_evidence_does_not_create_a_score(self):
+        result = aggregate([valid_signal(weight=0)], category="career")
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "INSUFFICIENT_WEIGHTED_EVIDENCE")
+
+    def test_correlated_restatements_do_not_multiply_the_vote(self):
+        first = valid_signal(value=1.0, weight=1.0, explanation="First statement.")
+        second = valid_signal(value=2.0, weight=1.0, explanation="Restatement.")
+        result = aggregate([first, second], category="career")
+        self.assertEqual(result["signals_used"], 1)
+        self.assertEqual(result["score"], 100)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Replaced scoring.py with strict finite-value and evidence-metadata validation; added nine regression tests.")
