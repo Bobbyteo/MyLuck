@@ -105,3 +105,16 @@ The local SQLite storage layer has been hardened for the Phase 1 device-local da
 - Regression tests cover repeated restore, replacement semantics, more than 1,000 exported entries, malformed input rollback, and timestamp validation.
 
 This improves local data integrity but does not yet constitute manual user acceptance of the backup/restore screens or a verified end-to-end Windows user workflow.
+
+
+### Browser-local backup import hardening — 23 December 2026
+
+The current PWA and embedded Windows UI store the birth profile and reflection journal in browser `localStorage`. The UI's JSON import path has been updated to:
+
+- enforce a 16 MiB file limit and a 10,000-entry journal limit;
+- validate the backup version, profile fields, birth date/time, journal IDs, dates, note lengths, categories and timezone-aware timestamps before writing;
+- reject duplicate journal IDs and unsupported profile fields;
+- prepare both replacement values before changing storage; and
+- attempt to roll back the previous profile and journal if either localStorage write fails.
+
+The separate SQLite `LocalStore` module is currently exposed by local API endpoints but is not the profile/journal persistence path used by the current browser UI. Its backup/restore safeguards are covered by API/storage tests, but the product still needs a deliberate decision on whether to retain that secondary store or consolidate it. No claim is made that manual user acceptance of backup/restore has been completed.
