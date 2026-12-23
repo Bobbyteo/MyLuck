@@ -1523,3 +1523,219 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Replaced scoring.py with strict finite-value and evidence-metadata validation; added nine regression tests.")
+
+
+# Finalize scoring as fail-closed: no production index until its policy is approved.
+scoring_path.write_text(r'''"""Evidence aggregation; score emission is disabled pending policy approval."""
+from __future__ import annotations
+from dataclasses import dataclass
+from math import isfinite
+from typing import Iterable
+
+
+@dataclass(frozen=True)
+class Signal:
+    source: str
+    category: str
+    value: float
+    weight: float
+    confidence: float
+    correlation_group: str
+    explanation: str
+
+
+def _finite_number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value)
+
+
+def _validate_signal(signal: Signal) -> None:
+    if not isinstance(signal, Signal):
+        raise TypeError("every evidence item must be a Signal")
+    for field in ("source", "category", "correlation_group", "explanation"):
+        value = getattr(signal, field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Signal.{field} must be a non-empty string")
+    if not _finite_number(signal.value) or not -2 <= signal.value <= 2:
+        raise ValueError("Signal.value must be a finite number from -2 to 2")
+    if not _finite_number(signal.weight) or signal.weight < 0:
+        raise ValueError("Signal.weight must be finite and non-negative")
+    if not _finite_number(signal.confidence) or not 0 <= signal.confidence <= 1:
+        raise ValueError("Signal.confidence must be finite and from 0 to 1")
+
+
+def aggregate(signals: Iterable[Signal], *, category: str,
+              policy_approved: bool = False) -> dict:
+    if not isinstance(category, str) or not category.strip():
+        raise ValueError("category must be a non-empty string")
+    items = list(signals)
+    for item in items:
+        _validate_signal(item)
+    relevant = [s for s in items if s.category == category]
+    if not relevant:
+        return {"category": category, "score": None, "confidence": None,
+                "status": "INSUFFICIENT_VERIFIED_EVIDENCE", "signals_used": 0,
+                "conflicts": [], "explanations": []}
+
+    # A correlation group is one underlying evidence family. If it contains
+    # both favourable and unfavourable signals, preserve the conflict instead
+    # of silently choosing whichever has the largest magnitude.
+    by_group = {}
+    for signal in relevant:
+        by_group.setdefault(signal.correlation_group, []).append(signal)
+    selected, conflicts = [], []
+    for group, group_signals in by_group.items():
+        signs = {1 if s.value > 0 else -1 for s in group_signals if s.value != 0}
+        if len(signs) > 1:
+            conflicts.append({"correlation_group": group,
+                              "explanations": [s.explanation for s in group_signals]})
+            continue
+        selected.append(max(group_signals,
+                            key=lambda s: abs(s.value) * s.weight))
+
+    if not selected:
+        return {"category": category, "score": None, "confidence": None,
+                "status": "CONFLICTING_EVIDENCE", "signals_used": 0,
+                "conflicts": conflicts, "explanations": []}
+
+    denom = sum(s.weight for s in selected)
+    if denom <= 0:
+        return {"category": category, "score": None, "confidence": None,
+                "status": "INSUFFICIENT_WEIGHTED_EVIDENCE", "signals_used": 0,
+                "conflicts": conflicts, "explanations": []}
+
+    weighted_value = sum(s.value * s.weight for s in selected) / denom
+    confidence = sum(s.confidence * s.weight for s in selected) / denom
+    base = {"category": category, "score": None, "confidence": round(confidence, 3),
+            "signals_used": len(selected), "conflicts": conflicts,
+            "explanations": [s.explanation for s in selected]}
+    if not policy_approved:
+        return {**base, "status": "SCORING_POLICY_NOT_APPROVED",
+                "favourability_indicator": ("FAVOURABLE" if weighted_value > 0 else
+                                            "UNFAVOURABLE" if weighted_value < 0 else "MIXED_OR_NEUTRAL")}
+    score = round(50 + weighted_value * 25)
+    return {**base, "score": max(0, min(100, score)),
+            "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"}
+
+
+def combine_categories(results: list[dict], *, policy_approved: bool = False) -> dict:
+    if not isinstance(results, list):
+        raise TypeError("results must be a list")
+    if not policy_approved:
+        return {"overall_score": None, "status": "SCORING_POLICY_NOT_APPROVED"}
+    valid = []
+    for result in results:
+        if not isinstance(result, dict):
+            raise TypeError("each category result must be a dictionary")
+        score = result.get("score")
+        if result.get("status") == "INTERPRETIVE_INDEX_NOT_PROBABILITY":
+            if not _finite_number(score) or not 0 <= score <= 100:
+                raise ValueError("approved category scores must be finite values from 0 to 100")
+            valid.append(score)
+    if not valid:
+        return {"overall_score": None, "status": "INSUFFICIENT_VERIFIED_EVIDENCE",
+                "coverage": f"0/{len(results)} categories"}
+    return {"overall_score": round(sum(valid) / len(valid)),
+            "coverage": f"{len(valid)}/{len(results)} categories",
+            "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"}
+''', encoding="utf-8")
+
+scoring_tests.write_text(r'''"""Regression tests for fail-closed evidence aggregation."""
+import math
+import unittest
+
+from engine.scoring import Signal, aggregate, combine_categories
+
+
+def signal(**overrides):
+    values = {"source": "fixture-source", "category": "career", "value": 1.0,
+              "weight": 1.0, "confidence": 0.8,
+              "correlation_group": "bazi-day-master",
+              "explanation": "A documented test signal."}
+    values.update(overrides)
+    return Signal(**values)
+
+
+class ScoringValidationTests(unittest.TestCase):
+    def test_scoring_is_disabled_until_policy_approval(self):
+        result = aggregate([signal()], category="career")
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "SCORING_POLICY_NOT_APPROVED")
+        self.assertEqual(result["favourability_indicator"], "FAVOURABLE")
+
+    def test_approved_test_policy_can_emit_an_interpretive_index(self):
+        result = aggregate([signal()], category="career", policy_approved=True)
+        self.assertEqual(result["score"], 75)
+        self.assertEqual(result["status"], "INTERPRETIVE_INDEX_NOT_PROBABILITY")
+
+    def test_missing_evidence_stays_null(self):
+        result = aggregate([], category="career", policy_approved=True)
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "INSUFFICIENT_VERIFIED_EVIDENCE")
+
+    def test_boolean_numeric_values_are_rejected(self):
+        for field in ("value", "weight", "confidence"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                aggregate([signal(**{field: True})], category="career")
+
+    def test_non_finite_numeric_values_are_rejected(self):
+        for field in ("value", "weight", "confidence"):
+            for number in (math.nan, math.inf, -math.inf):
+                with self.subTest(field=field, number=number), self.assertRaises(ValueError):
+                    aggregate([signal(**{field: number})], category="career")
+
+    def test_out_of_range_values_are_rejected(self):
+        for field, number in (("value", 2.1), ("value", -2.1), ("weight", -0.1),
+                              ("confidence", 1.1), ("confidence", -0.1)):
+            with self.subTest(field=field, number=number), self.assertRaises(ValueError):
+                aggregate([signal(**{field: number})], category="career")
+
+    def test_blank_provenance_fields_are_rejected(self):
+        for field in ("source", "category", "correlation_group", "explanation"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                aggregate([signal(**{field: " "})], category="career")
+
+    def test_non_signal_objects_are_rejected(self):
+        with self.assertRaises(TypeError):
+            aggregate([{"category": "career", "value": 1}], category="career")
+
+    def test_zero_weight_evidence_does_not_create_a_score(self):
+        result = aggregate([signal(weight=0)], category="career", policy_approved=True)
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "INSUFFICIENT_WEIGHTED_EVIDENCE")
+
+    def test_correlated_restatements_do_not_multiply_the_vote(self):
+        result = aggregate([signal(value=1), signal(value=2)],
+                           category="career", policy_approved=True)
+        self.assertEqual(result["signals_used"], 1)
+        self.assertEqual(result["score"], 100)
+
+    def test_conflicting_correlated_signals_are_preserved_not_hidden(self):
+        result = aggregate([signal(value=1), signal(value=-1, explanation="Opposing evidence")],
+                           category="career", policy_approved=True)
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "CONFLICTING_EVIDENCE")
+        self.assertEqual(len(result["conflicts"]), 1)
+
+    def test_overall_score_is_disabled_until_policy_approval(self):
+        result = combine_categories([{"score": 80, "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"}])
+        self.assertIsNone(result["overall_score"])
+        self.assertEqual(result["status"], "SCORING_POLICY_NOT_APPROVED")
+
+    def test_overall_score_ignores_missing_categories_not_as_zero(self):
+        results = [{"score": 80, "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"},
+                   {"score": None, "status": "INSUFFICIENT_VERIFIED_EVIDENCE"}]
+        combined = combine_categories(results, policy_approved=True)
+        self.assertEqual(combined["overall_score"], 80)
+        self.assertEqual(combined["coverage"], "1/2 categories")
+
+    def test_invalid_approved_category_score_is_rejected(self):
+        with self.assertRaises(ValueError):
+            combine_categories([{"score": math.nan,
+                                 "status": "INTERPRETIVE_INDEX_NOT_PROBABILITY"}],
+                               policy_approved=True)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Scoring now fails closed until an explicit policy approval, preserves correlated conflicts, and validates combined scores.")
