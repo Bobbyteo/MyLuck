@@ -106,3 +106,11 @@ Reference: HKO Almanac 2024:
 - January calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=6
 - March calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=8
 - July calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=12
+
+
+## Expanded independent Day Pillar observations — HKO 2023
+
+A third annual sample has been added in `tests/test_hko_2023_day_pillar_fixtures.py`, containing **15 consecutive daily 干支 observations** from 1–15 December 2023 in the HKO Almanac. Combined with the 20 observations from 2024 and 13 from 2025, the baseline now contains **48 independent published daily labels across three calendar years**. The 2023 observations provide a continuous 15-day sequence; the 2024 and 2025 samples remain distributed across their respective years.
+
+Reference: HKO Almanac 2023 December calendar:
+- https://www.weather.gov.hk/en/gts/astron2023/files/HKO_almanac_2023.pdf#page=20
