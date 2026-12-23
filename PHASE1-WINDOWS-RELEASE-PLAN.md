@@ -26,6 +26,7 @@ Do not expose or include Tarot, Numerology, Western astrology, Zi Wei Dou Shu, I
 
 - Freeze and document the Phase 1 school/convention profile.
 - Validate year pillar at Li Chun, month pillar at Jie boundaries, day-pillar reference, Zi-hour day-boundary convention, and traditional double-hour boundaries.
+- Fixed, non-configurable Zi-hour convention: 子时 is 23:00–01:00 and always starts at 23:00 on the previous civil date; no midnight-boundary option may be exposed or accepted by the Phase 1 engine, API, or UI.
 - Validate timezone, historical DST, birthplace/location handling, and any solar-time correction used. Retain civil birth time and disclose the selected convention.
 - Independently compare a representative fixture set covering boundary dates, leap years, timezones, and Zi-hour cases.
 - Do not present provisional strength/useful-element judgements as authoritative. Any interpretation not supported by the selected and validated ruleset must remain explicitly limited.
