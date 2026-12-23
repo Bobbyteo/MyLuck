@@ -1,0 +1,88 @@
+# Tong Shu Phase 1 Implementation Plan
+
+Status: **method identified; transcription and validation in progress; no production signals enabled**
+
+## Selected source and edition
+
+Leading Phase 1 method: 《钦定协纪辨方书》, 1741 Wuyingdian edition (清乾隆六年武英殿刻本), from the 24-fascicle scan collection. The original scan is marked public domain as a mechanical scan of a public-domain historical work. Use the original scan as the transcription source; do not copy the modern Wikisource CC BY-SA transcription wholesale.
+
+Confirmed source roles:
+
+| Source volume | Section | Implementation role |
+|---|---|---|
+| 9 | 立成 | Lookup tables / calculation starts for year, month, day and time gods; includes day-stem and day-branch time gods, 四大吉时 and 贵登天门时. |
+| 10 | 宜忌 | Meaning of day/time gods, activity suitability, prohibitions and precedence / conflict resolution. |
+| 11 | 用事 | Activity vocabulary and activity-specific 宜 / 忌 selectors. |
+| 20–31 | 月表 | Twelve solar-term-month almanac tables and daily classifications; use as independent reference outputs to validate the rule engine, not as an opaque source to copy without understanding. |
+
+Primary source references:
+- Original scan metadata and public-domain status: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284829_欽定協紀辨方書_三十六卷_第6冊.pdf
+- Full text reading reference: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/全覽1
+- Volume 9 time-god tables are visible in the PDF text extraction around scan page 97.
+- Volume 10 explains that favourable and unfavourable factors have differing strengths and must not be combined by a simplistic “any bad factor cancels all good factors” rule.
+- Volume 11 lists activity-specific 宜 / 忌 selectors for activities such as opening markets, contracts/trading, receiving wealth, travel, relocation, personal care, construction and other undertakings.
+
+## Daily assessment pipeline
+
+1. Resolve the effective Chinese calendar date, solar-term month and sexagenary day using the already documented calendar conventions.
+2. Calculate each applicable day god / day indicator from the volume 9 tables and relevant source rules.
+3. Load the source's activity-specific 宜 and 忌 selectors from volume 11.
+4. Apply volume 10's interpretation and precedence rules, including its exceptions and conditional combinations.
+5. Return one of:
+   - YI: source rules support the activity as 宜;
+   - JI: source rules support the activity as 忌;
+   - UNCLASSIFIED: the source gives neither a positive nor negative instruction;
+   - CONFLICT_REVIEW: source precedence is incomplete or conflicting.
+6. Validate daily outputs against the corresponding volume 20–31 monthly tables and manually checked source examples.
+
+Do not treat UNCLASSIFIED as neutral, favourable, or unfavourable. Do not infer suitability from zodiac clash alone. Preserve the source's exact selector and explanation separately from the modern product category.
+
+## Hourly assessment pipeline
+
+1. Apply My Luck Forecast's fixed Zi-hour convention: 子时 is 23:00–01:00, begins at 23:00 on the previous civil date, and the BaZi day/hour derivation follows the locked project rule.
+2. Calculate volume 9 time gods indexed by day stem and day branch.
+3. Transcribe and validate the month-general time gods, six Yellow/Black Path gods, 四大吉时 and 贵登天门时.
+4. Apply volume 10's time-god interpretation. The six Yellow/Black Path gods are not to be treated as universal activity-specific recommendations by themselves; the source says they follow the relevant accompanying auspicious or inauspicious time gods.
+5. Preserve the activity-specific time signal and any general time-quality signal as separate evidence.
+6. Return YI, JI, UNCLASSIFIED or CONFLICT_REVIEW for each activity/hour combination.
+
+Do not combine the source's specialised 奇门用时法 with the general hour-god tables unless a distinct method profile is explicitly approved. A reproducible Phase 1 subset must be documented; do not mix methods merely because both appear in the same historical work.
+
+## Modern five-category presentation mapping
+
+The product categories remain:
+- Career and work
+- Wealth and financial opportunities
+- Relationships and social interactions
+- Health and energy (non-medical)
+- Travel and important activities
+
+The mapping in TONGSHU-ACTIVITY-TAXONOMY.md is a product taxonomy, not a claim made by the historical text. Keep historical activity IDs/terms separate from the category. Leave unmapped activities uncategorised. Exclude medical-treatment rules from the Health and Energy category.
+
+## Data schema and provenance
+
+Every imported rule must contain:
+- unique rule ID;
+- source title, edition, volume, printed page and scan page;
+- original activity term / indicator name;
+- selector (month, day stem/branch, hour branch, seasonal condition, or explicit date condition);
+- polarity (YI, JI, or source-defined conditional);
+- precedence / exception reference;
+- original-source explanation reference;
+- transcription status and reviewer;
+- independent fixture IDs;
+- rights/provenance record.
+
+Importability is not forecast eligibility. A rule is forecast-eligible only after rights review, transcription review, independent reference fixtures and a second-person sign-off.
+
+## Immediate transcription sequence
+
+1. Verify scan fascicle 6 / volume 9 title and time-god tables; proofread the time-stem and time-branch tables from the original scan.
+2. Verify fascicle 7 / volumes 10–11 and transcribe 宜忌 precedence plus 用事 activity selectors.
+3. Verify fascicles 12–17 / expected volumes 20–31 and transcribe selected reference examples for daily output comparison.
+4. Add independent tests for all ten day stems, twelve day branches, month/season exceptions, each precedence path and the fixed Zi-hour boundary.
+5. Only then implement the daily/hourly rule matcher and enable forecast signals.
+
+## Release gate
+
+No daily or hourly Tong Shu recommendation may be shown until the complete chosen method subset is transcribed, reviewed and validated. Until then, the Phase 1 UI must continue to disclose that Tong Shu activity suitability and auspicious-hour recommendations are not available.
