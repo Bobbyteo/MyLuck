@@ -2993,3 +2993,19 @@ patch_source_file("tests/test_tongshu_precedence.py", [
         "test cross-activity suppression and exact target validation",
     ),
 ])
+
+
+# Update the earlier same-activity synthetic suppression fixtures to supply
+# the explicit target_activity_id required by the hardened evaluator.
+patch_source_file("tests/test_tongshu_precedence.py", [
+    (
+        'rule("suppress-one", "travel", "SUPPRESS_YI",\n                 target_rule_ids=["yi-target"]),',
+        'rule("suppress-one", "travel", "SUPPRESS_YI",\n                 target_activity_id="travel", target_rule_ids=["yi-target"]),',
+        "scope same-activity suppression target explicitly",
+    ),
+    (
+        'rule("career-suppression", "career", "SUPPRESS_YI",\n                 target_rule_ids=["travel-yi"]),',
+        'rule("career-suppression", "career", "SUPPRESS_YI",\n                 {"field": "day_branch", "operator": "eq", "value": "午"},\n                 target_activity_id="travel", target_rule_ids=["travel-yi"]),',
+        "ensure unrelated source rule does not suppress when selector fails",
+    ),
+])
