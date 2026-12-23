@@ -31,6 +31,18 @@ jobs:
         shell: pwsh
         run: python patches/apply_ci_fixes.py
 
+      - name: Set up Node.js for frontend validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check frontend JavaScript syntax
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          node --check app.js
+          node --check service-worker.js
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
