@@ -2126,3 +2126,111 @@ patch_source_file("tests/test_local_api.py", [
         "add API backup/restore integration and large-payload tests",
     ),
 ])
+
+
+# Validate browser-local backup files and make localStorage replacement
+# rollback-safe. This is the actual UI backup path used by the PWA/desktop UI.
+app_path = root / "app.js"
+app = app_path.read_text(encoding="utf-8")
+backup_handler = r'''function isPlainRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isValidCalendarDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+function validateLocalBackup(data) {
+  if (!isPlainRecord(data) || data.app !== "My Luck Forecast" ||
+      data.backupVersion !== BACKUP_VERSION || !Array.isArray(data.journal)) {
+    throw new Error("This is not a supported My Luck Forecast backup.");
+  }
+  if (data.journal.length > 10000) throw new Error("Backup contains more than 10,000 journal entries.");
+  if (data.profile !== null) {
+    if (!isPlainRecord(data.profile)) throw new Error("Invalid profile data.");
+    const allowed = new Set(["displayName", "birthDate", "birthTime", "timeAccuracy", "birthPlace", "residence", "gender"]);
+    for (const [key, value] of Object.entries(data.profile)) {
+      if (!allowed.has(key) || typeof value !== "string") throw new Error("Profile contains an unsupported field.");
+      if (value.length > 300) throw new Error("A profile field is too long.");
+    }
+    if (!isValidCalendarDate(data.profile.birthDate)) throw new Error("Profile birth date is missing or invalid.");
+    if (data.profile.birthTime && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(data.profile.birthTime)) {
+      throw new Error("Profile birth time is invalid.");
+    }
+    if (data.profile.timeAccuracy && !["exact", "approx15", "approx2", "unknown"].includes(data.profile.timeAccuracy)) {
+      throw new Error("Profile birth-time accuracy is invalid.");
+    }
+    if (data.profile.gender && !["unspecified", "male", "female"].includes(data.profile.gender)) {
+      throw new Error("Profile gender value is invalid.");
+    }
+  }
+  const ids = new Set();
+  const journal = data.journal.map((item, index) => {
+    if (!isPlainRecord(item)) throw new Error("Journal entry " + (index + 1) + " is invalid.");
+    if (typeof item.id !== "string" || !item.id || item.id.length > 128 || ids.has(item.id)) {
+      throw new Error("Journal entry " + (index + 1) + " has a missing or duplicate ID.");
+    }
+    ids.add(item.id);
+    if (!isValidCalendarDate(item.date)) throw new Error("Journal entry " + (index + 1) + " has an invalid date.");
+    if (typeof item.note !== "string" || !item.note.trim() || item.note.length > 2000) {
+      throw new Error("Journal entry " + (index + 1) + " has an invalid note.");
+    }
+    const category = item.category ?? "General";
+    if (typeof category !== "string" || category.length > 80) {
+      throw new Error("Journal entry " + (index + 1) + " has an invalid category.");
+    }
+    if (typeof item.createdAt !== "string" || !/(?:Z|[+-]\d{2}:\d{2})$/.test(item.createdAt) ||
+        !Number.isFinite(Date.parse(item.createdAt))) {
+      throw new Error("Journal entry " + (index + 1) + " has an invalid timestamp.");
+    }
+    return { id: item.id, date: item.date, category, note: item.note, createdAt: item.createdAt };
+  });
+  return { profile: data.profile, journal };
+}
+$('importBackup').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > 16 * 1024 * 1024) throw new Error("Backup file exceeds the 16 MiB safety limit.");
+    const data = JSON.parse(await file.text());
+    const validated = validateLocalBackup(data);
+    if (!confirm("Import this backup? It will replace the profile and journal currently stored on this device.")) return;
+
+    const nextProfile = validated.profile === null ? null : JSON.stringify(validated.profile);
+    const nextJournal = JSON.stringify(validated.journal);
+    const previousProfile = localStorage.getItem(PROFILE_KEY);
+    const previousJournal = localStorage.getItem(JOURNAL_KEY);
+    try {
+      if (nextProfile === null) localStorage.removeItem(PROFILE_KEY);
+      else localStorage.setItem(PROFILE_KEY, nextProfile);
+      localStorage.setItem(JOURNAL_KEY, nextJournal);
+    } catch (storageError) {
+      try {
+        if (previousProfile === null) localStorage.removeItem(PROFILE_KEY);
+        else localStorage.setItem(PROFILE_KEY, previousProfile);
+        if (previousJournal === null) localStorage.removeItem(JOURNAL_KEY);
+        else localStorage.setItem(JOURNAL_KEY, previousJournal);
+      } catch (rollbackError) {
+        console.error("Local backup rollback could not fully restore prior browser storage.", rollbackError);
+      }
+      throw storageError;
+    }
+
+    $('profileForm').reset();
+    $('residence').value = 'Singapore (Asia/Singapore)';
+    loadProfile();
+    renderProfileStatus();
+    renderJournal();
+    $('backupFeedback').textContent = 'Backup restored on this device.';
+  } catch (err) {
+    $('backupFeedback').textContent = "Could not import backup: " + err.message;
+  } finally {
+    e.target.value = '';
+  }
+});
+'''
+const handlerPattern = /\$\('importBackup'\)\.addEventListener\('change',async e=>\{.*?\}\);\n/;
+const replaced = app.replace(handlerPattern, backup_handler + "\n");
+if (replaced === app) throw new Error("Could not locate exactly the current browser backup import handler.");
+app_path.write_text(replaced, encoding="utf-8");
+print("Added validated and rollback-safe browser-local backup import.");
