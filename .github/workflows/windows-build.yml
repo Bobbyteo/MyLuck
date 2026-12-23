@@ -1,0 +1,119 @@
+name: Windows desktop build
+
+"on":
+  workflow_dispatch:
+  push:
+    paths:
+      - 'my-luck-forecast-checkpoint-42.zip'
+      - '.github/workflows/windows-build.yml'
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract application source archive
+        shell: pwsh
+        run: |
+          $archive = 'my-luck-forecast-checkpoint-42.zip'
+          if (!(Test-Path $archive)) { throw "Source archive not found: $archive" }
+          Expand-Archive -LiteralPath $archive -DestinationPath . -Force
+          if (!(Test-Path 'my-luck-forecast-v0.8.2/pyproject.toml')) { throw 'Expected project root was not found inside the source archive.' }
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build and test tools
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip pytest pyinstaller "pywebview>=5.0,<7.0"
+          choco install innosetup --yes --no-progress
+
+      - name: Run automated test suite
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = '.'
+          python -m pytest -q
+
+      - name: Compile Python sources
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: python -m compileall -q engine desktop_entry.py run_diagnostic.py
+
+      - name: Build standalone executable
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: python -m PyInstaller --clean --noconfirm my-luck-forecast.spec
+
+      - name: Verify executable exists
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'dist/MyLuckForecast.exe')) { throw 'PyInstaller executable was not created.' }
+          Get-Item 'dist/MyLuckForecast.exe' | Format-List Name,Length,LastWriteTime
+
+      - name: Run frozen executable smoke test
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          & 'dist/MyLuckForecast.exe' --self-test
+          if ($LASTEXITCODE -ne 0) { throw "Packaged executable self-test failed with exit code $LASTEXITCODE" }
+
+      - name: Build Inno Setup installer
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (!$iscc) {
+            $candidate = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+            if (Test-Path $candidate) { $iscc = @{ Source = $candidate } }
+          }
+          if (!$iscc) { throw 'Inno Setup compiler not found.' }
+          New-Item -ItemType Directory -Force -Path 'installer/output' | Out-Null
+          & $iscc.Source 'installer/MyLuckForecast.iss'
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          $installer = Get-ChildItem 'installer/output/*Setup*.exe' | Select-Object -First 1
+          if (!$installer) { throw 'Setup installer was not created.' }
+          Get-FileHash $installer.FullName -Algorithm SHA256 | Format-List
+
+      - name: Install, launch-smoke-test and uninstall
+        working-directory: my-luck-forecast-v0.8.2
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem 'installer/output/*Setup*.exe' | Select-Object -First 1).FullName
+          $installDir = Join-Path $env:RUNNER_TEMP 'MyLuckForecast-CI-Install'
+          $dataDir = Join-Path $env:RUNNER_TEMP 'MyLuckForecast-CI-Data'
+          & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/DIR=$installDir"
+          if ($LASTEXITCODE -ne 0) { throw "Installer failed with exit code $LASTEXITCODE" }
+          $installedExe = Join-Path $installDir 'MyLuckForecast.exe'
+          if (!(Test-Path $installedExe)) { throw 'Installed executable is missing.' }
+          $env:MLF_DATA_DIR = $dataDir
+          & $installedExe --self-test
+          if ($LASTEXITCODE -ne 0) { throw "Installed executable self-test failed with exit code $LASTEXITCODE" }
+          $uninstaller = Join-Path $installDir 'unins000.exe'
+          if (!(Test-Path $uninstaller)) { throw 'Inno Setup uninstaller is missing.' }
+          & $uninstaller /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+          if ($LASTEXITCODE -ne 0) { throw "Uninstaller failed with exit code $LASTEXITCODE" }
+          if (Test-Path $installDir) { throw 'Installation directory remains after uninstall.' }
+          if (Test-Path $dataDir) { throw 'CI smoke test unexpectedly created persistent app data.' }
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-luck-forecast-windows-dev
+          path: |
+            my-luck-forecast-v0.8.2/dist/MyLuckForecast.exe
+            my-luck-forecast-v0.8.2/installer/output/*.exe
+          if-no-files-found: error
+          retention-days: 14
