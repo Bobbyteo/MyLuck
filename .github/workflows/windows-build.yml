@@ -101,17 +101,19 @@ jobs:
           $installer = (Get-ChildItem 'installer/output/*Setup*.exe' | Select-Object -First 1).FullName
           $installDir = Join-Path $env:RUNNER_TEMP 'MyLuckForecast-CI-Install'
           $dataDir = Join-Path $env:RUNNER_TEMP 'MyLuckForecast-CI-Data'
-          & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/DIR=$installDir"
-          if ($LASTEXITCODE -ne 0) { throw "Installer failed with exit code $LASTEXITCODE" }
+          $installerArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$installDir")
+          $installProcess = Start-Process -FilePath $installer -ArgumentList $installerArgs -Wait -PassThru
+          if ($installProcess.ExitCode -ne 0) { throw "Installer failed with exit code $($installProcess.ExitCode)" }
           $installedExe = Join-Path $installDir 'MyLuckForecast.exe'
           if (!(Test-Path $installedExe)) { throw 'Installed executable is missing.' }
           $env:MLF_DATA_DIR = $dataDir
-          & $installedExe --self-test
-          if ($LASTEXITCODE -ne 0) { throw "Installed executable self-test failed with exit code $LASTEXITCODE" }
+          $appProcess = Start-Process -FilePath $installedExe -ArgumentList '--self-test' -Wait -PassThru
+          if ($appProcess.ExitCode -ne 0) { throw "Installed executable self-test failed with exit code $($appProcess.ExitCode)" }
           $uninstaller = Join-Path $installDir 'unins000.exe'
           if (!(Test-Path $uninstaller)) { throw 'Inno Setup uninstaller is missing.' }
-          & $uninstaller /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-          if ($LASTEXITCODE -ne 0) { throw "Uninstaller failed with exit code $LASTEXITCODE" }
+          $uninstallArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
+          $uninstallProcess = Start-Process -FilePath $uninstaller -ArgumentList $uninstallArgs -Wait -PassThru
+          if ($uninstallProcess.ExitCode -ne 0) { throw "Uninstaller failed with exit code $($uninstallProcess.ExitCode)" }
           if (Test-Path $installDir) { throw 'Installation directory remains after uninstall.' }
           if (Test-Path $dataDir) { throw 'CI smoke test unexpectedly created persistent app data.' }
 
