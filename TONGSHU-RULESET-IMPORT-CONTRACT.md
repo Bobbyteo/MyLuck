@@ -86,3 +86,20 @@ Identify a source whose publisher explicitly permits redistribution and commerci
 ### Audit conclusion
 
 There is now at least one technically promising open-source candidate, so the next step is not to copy its rules into the app. It is to audit the provenance of the embedded data and compare its outputs against a named, independently checked Tong Shu edition. The import validator remains fail-closed until that review is complete.
+
+
+### Additional 6tail changelog review — 23 December 2026
+
+The upstream changelog adds an important qualification to the candidate assessment:
+- Version 1.7.0 (12 February 2025) records corrections to daily 宜忌 text and duplicate entries.
+- Version 1.7.1 (5 March 2025) records a change to the default 宜忌 school/流派 and an update to the post-2018 ΔT parameter.
+- Versions 1.7.5 and 1.7.6 (October 2025) record further changes/corrections to auspicious/inauspicious deity data and related calendar calculations.
+
+This confirms that the library's almanac outputs are method/version-sensitive and have been revised over time. It does **not** identify the original source edition or establish the redistribution rights of the embedded rule tables. The MIT software licence alone is therefore insufficient evidence to approve the 宜忌/hour-rule content for My Luck Forecast.
+
+**Decision remains unchanged: do not bundle the library's Yi/Ji or hour rules until the upstream author provides a clear provenance/rights statement and the selected school is compared with an independently named almanac edition.** The library may still be evaluated separately for calendar arithmetic after technical and licence review.
+
+Upstream evidence:
+- CHANGELOG: https://github.com/6tail/lunar-javascript/blob/master/CHANGELOG.md
+- Package metadata and declared MIT licence: https://github.com/6tail/lunar-javascript/blob/master/package.json
+- Project README and feature description: https://github.com/6tail/lunar-javascript/blob/master/README.md
