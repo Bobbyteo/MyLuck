@@ -2229,8 +2229,8 @@ $('importBackup').addEventListener('change', async e => {
   }
 });
 '''
-handler_pattern = re.compile(r"\\$\\('importBackup'\\)\\.addEventListener\\('change',async e=>\\{.*?\\}\\);\\n", re.DOTALL)
-replaced, replacement_count = handler_pattern.subn(backup_handler + "\\n", app, count=1)
+handler_pattern = re.compile(r"\$\('importBackup'\)\.addEventListener\('change',async e=>\{.*?\}\);\n", re.DOTALL)
+replaced, replacement_count = handler_pattern.subn(backup_handler + "\n", app, count=1)
 if replacement_count != 1:
     raise SystemExit("Could not locate exactly the current browser backup import handler.")
 app_path.write_text(replaced, encoding="utf-8")
