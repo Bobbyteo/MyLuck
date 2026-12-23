@@ -122,3 +122,27 @@ Technical locations reviewed:
 - https://github.com/6tail/lunar-javascript/blob/master/CHANGELOG.md (recorded changes to the default 宜忌 school and subsequent corrections).
 
 This is a source-code behaviour audit, not a legal conclusion about the upstream author's rights.
+
+
+### Additional source-screening findings — 23 December 2026
+
+Two more public projects were inspected. Neither is approved as a Phase 1 Tong Shu source.
+
+**OPN48/cnlunar**
+- Repository: https://github.com/OPN48/cnlunar
+- Its README says the traditional 宜忌 and related material is mainly based on 《钦定协纪辨方书》 and describes its rule scripting approach, including date/month selectors and additions/removals to daily 宜忌.
+- The current repository LICENSE is not standard MIT. It labels itself “MIT + NO CLAUDE License (MITNC-1.0)” and adds an express exclusion and reservation of rights for Anthropic and its affiliates/systems. This is a non-standard, party-specific restriction and is unsuitable for a clean, broadly distributable dependency.
+- The README also describes the project as non-profit/free, which is not by itself a commercial redistribution grant.
+- Even though a historical source text is named, the reviewed README does not provide a complete per-table source/edition and rights chain for every embedded rule and translation.
+
+**Decision: do not copy, bundle, or depend on cnlunar's embedded 宜忌/hour rules.** A future independent implementation based directly on a rights-cleared edition of the historical source would need its own source transcription, selector review, translation policy and fixture validation; it must not reuse the repository's code or data.
+
+**Kuangchujia/chinese-calendar-dataset**
+- Repository: https://github.com/Kuangchujia/chinese-calendar-dataset
+- Its NOTICE states CC BY 4.0 for the three named data assets: solar-term instants, historical calendar reforms and a sexagenary-day table, plus their READMEs and generator scripts. It requires attribution and indication of changes.
+- Its README describes the data as calendrical facts, not interpretive judgements. The machine-readable README explicitly says the dataset's scope excludes astrology/fortune-telling use.
+- It contains no daily 宜忌, auspicious-hour rule tables or Tong Shu activity verdicts.
+
+**Decision: not a Tong Shu ruleset and not to be repurposed as divination content.** It is a possible bibliographic reference for factual calendrical research, but this project will not import its data into My Luck Forecast or use it to create interpretive signals. The explicit scope statement is respected.
+
+These checks reinforce an important distinction: a repository-level code licence, a licence for a limited data directory, and permission to reuse an almanac's interpretive content are three different things. None of the reviewed sources removes the need for a separately rights-cleared Tong Shu activity/hour ruleset.
