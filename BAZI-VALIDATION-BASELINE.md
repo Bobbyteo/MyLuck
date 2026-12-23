@@ -1,0 +1,70 @@
+# BaZi Validation Baseline — 23 December 2026
+
+## Purpose and status
+
+This document records the first hard-coded regression fixtures added after the fixed Zi-hour convention was enforced. It is a calculation regression baseline, **not** an independent certification of the BaZi engine. Phase 1 remains NOT RELEASE READY.
+
+## Fixed Zi-hour convention
+
+- Zi hour (子时) is 23:00–01:00.
+- The BaZi day changes at 23:00 on the previous civil date.
+- The 00:00–00:59 portion continues the same effective BaZi day.
+- The Hour Pillar stem at 23:00 is derived from the newly effective Day Pillar.
+- This is fixed and non-configurable in Phase 1.
+
+## Hard-coded cycle arithmetic fixtures
+
+The new test module `tests/test_bazi_boundary_fixtures.py` is generated from `patches/apply_ci_fixes.py` during the Windows build. It checks these expected labels directly:
+
+| Civil date/time | Expected Day Pillar | Expected Hour Pillar |
+|---|---|---|
+| 2000-01-07 12:00 | 甲子 | — |
+| 2000-01-08 12:00 | 乙丑 | — |
+| 1990-01-01 12:00 | 丙寅 | — |
+| 2024-02-09 12:00 | 癸卯 | — |
+| 2024-02-10 12:00 | 甲辰 | — |
+| 2026-12-23 22:59 | 辛未 | 丁亥 |
+| 2026-12-23 23:00 | 壬申 | 庚子 |
+| 2026-12-23 23:59 | 壬申 | 庚子 |
+| 2026-12-24 00:00 | 壬申 | 庚子 |
+| 2026-12-24 00:59 | 壬申 | 庚子 |
+| 2026-12-24 01:00 | 壬申 | 辛丑 |
+
+The test also checks selected year/month pillar formula fixtures (1984 = 甲子 year; 2024 = 甲辰 year; 甲 year 寅 month = 丙寅; 甲 year 丑 month = 丁丑).
+
+These expected values are hard-coded rather than calculated by calling the production helper functions. The day-pillar fixtures still rely on the project's declared 2000-01-07 = 甲子 anchor; an independent published almanac comparison for a wider sample remains required.
+
+## Independent solar-term reference observations
+
+The Hong Kong Observatory (HKO) publishes annual almanacs with solar-term dates and times. Its 2025 almanac records:
+- 立春: 3 February 2025, 22:10 Hong Kong time.
+- 清明: 4 April 2025, 20:49 Hong Kong time.
+- 立秋: 7 August 2025, 13:52 Hong Kong time.
+
+The project's current low-order Meeus-style estimated provider was run against these three published observations:
+- 立春: 2 minutes 34 seconds early.
+- 清明: 8 minutes 14 seconds early.
+- 立秋: 1 minute 08 seconds late.
+
+The differing errors show why numerical root-finding precision must not be confused with astronomical model accuracy. The current estimated provider must remain explicitly provisional; near-boundary charts must not be presented as certain. A broader multi-year, all-12-Jie comparison is still needed before selecting a production provider.
+
+HKO reference material:
+- 2025 Almanac index and contents: https://www.hko.gov.hk/en/gts/astron2025/almanac2025_index.htm
+- 2025 Almanac PDF (February 立春): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=7
+- 2025 Almanac PDF (April 清明): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=10
+- 2025 Almanac PDF (August 立秋): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=15
+- HKO states its solar-term astronomical data are calculated based on data from the UK Hydrographic Office's Nautical Almanac Office and the US Naval Observatory: https://www.weather.gov.hk/tc/gts/astronomy/Solar_Term.htm
+
+## Remaining validation gates
+
+1. Expand HKO/independent almanac comparisons to all 12 Jie boundaries across multiple years.
+2. Compare solar-term instants against a second independent ephemeris/reference, documenting timescale and time-zone conversions.
+3. Verify Li Chun year rollover and each Jie month rollover immediately before/at/after the event, including local civil dates that differ from UTC.
+4. Independently validate the 2000-01-07 day-pillar anchor and a broad set of dates including leap years.
+5. Validate historical IANA timezone transitions and birthplace coordinate handling.
+6. Verify local mean/apparent solar-time calculations against authoritative examples and keep the selected school convention explicit.
+7. Resolve Swiss Ephemeris redistribution/licensing before bundling it in the Windows/iOS product.
+
+## Important limitation
+
+Passing regression tests proves that the implementation reproduces these expected fixtures. It does not prove that a BaZi school convention is universally accepted, that all astronomical boundary instants are accurate, or that traditional interpretations predict real-world outcomes.
