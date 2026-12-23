@@ -383,3 +383,13 @@ PDF page 15 remains unverified because its preview failed to load. Do not infer 
 PDF page 18 was retrieved and visually inspected. Its center running title reads `欽定協紀辨方書卷十`; the printed folio marker is 17. It continues volume 10. The observation is recorded in `data/tongshu/scan_page_observations.csv`.
 
 PDF pages 15 and 17 remain unverified because their image previews failed to load. The confirmed volume 10 continuation now reaches PDF page 18, but no volume 11 title leaf has yet been observed.
+
+
+### Fascicle 7 extended inspection — PDF pages 19–20 — 24 December 2026
+
+Two further page previews were retrieved and checked:
+
+- PDF page 19: running title `欽定協紀辨方書卷十`, printed folio marker 18.
+- PDF page 20: running title `欽定協紀辨方書卷十`, printed folio marker 19.
+
+Both continue volume 10. The page records are in `data/tongshu/scan_page_observations.csv`. The volume 10/11 boundary remains unresolved; previews for PDF pages 15 and 17 failed in this inspection session, and neither page is assigned a volume from inference.
