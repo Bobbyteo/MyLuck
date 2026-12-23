@@ -1157,3 +1157,67 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Generated Tong Shu ruleset provenance validator and fail-closed tests; no real almanac data is included.")
+
+
+# Tighten Tong Shu import contract: reject bool-as-integer polarity and never
+# match rules outside the source's explicitly documented coverage window.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        '        if rule.get("polarity") not in POLARITIES:',
+        '        if type(rule.get("polarity")) is not int or rule.get("polarity") not in POLARITIES:',
+        "require integer activity polarity",
+    ),
+    (
+        '        if rule.get("polarity") not in POLARITIES:',
+        '        if type(rule.get("polarity")) is not int or rule.get("polarity") not in POLARITIES:',
+        "require integer hour polarity",
+    ),
+    (
+        'def matching_activity_rules(document: dict, *, activity_id: str, day_officer: str,\n                            day_branch: str, month_branch: str) -> list[dict] | None:\n',
+        'def matching_activity_rules(document: dict, *, on_date: date, activity_id: str, day_officer: str,\n                            day_branch: str, month_branch: str) -> list[dict] | None:\n',
+        "require date for activity coverage matching",
+    ),
+    (
+        '    validate_ruleset(document)\n    matches = []\n    for rule in document["activity_rules"]:\n',
+        '    validate_ruleset(document)\n    if not _date_is_covered(document, on_date):\n        return None\n    matches = []\n    for rule in document["activity_rules"]:\n',
+        "fail closed outside activity coverage",
+    ),
+    (
+        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:\n',
+        'def matching_hour_rules(document: dict, *, on_date: date, activity_id: str, hour_branch: str) -> list[dict] | None:\n',
+        "require date for hour coverage matching",
+    ),
+    (
+        '    validate_ruleset(document)\n    matches = [rule for rule in document["hour_rules"]\n',
+        '    validate_ruleset(document)\n    if not _date_is_covered(document, on_date):\n        return None\n    matches = [rule for rule in document["hour_rules"]\n',
+        "fail closed outside hour coverage",
+    ),
+    (
+        'def matching_activity_rules(document: dict, *, on_date: date, activity_id: str, day_officer: str,',
+        'def _date_is_covered(document: dict, on_date: date) -> bool:\n    if not isinstance(on_date, date):\n        raise TongShuRulesetError("on_date must be a date object")\n    start = date.fromisoformat(document["provenance"]["coverage_start"])\n    end = date.fromisoformat(document["provenance"]["coverage_end"])\n    return start <= on_date <= end\n\n\ndef matching_activity_rules(document: dict, *, on_date: date, activity_id: str, day_officer: str,',
+        "add explicit coverage predicate",
+    ),
+])
+
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        'sample_ruleset(), activity_id="travel", day_officer="破",',
+        'sample_ruleset(), on_date=__import__("datetime").date(2026, 6, 1), activity_id="travel", day_officer="破",',
+        "pass date for unmatched activity",
+    ),
+    (
+        'sample_ruleset(), activity_id="travel", day_officer="成",',
+        'sample_ruleset(), on_date=__import__("datetime").date(2026, 6, 1), activity_id="travel", day_officer="成",',
+        "pass date for matched activity",
+    ),
+    (
+        'sample_ruleset(), activity_id="travel", hour_branch="子"))',
+        'sample_ruleset(), on_date=__import__("datetime").date(2026, 6, 1), activity_id="travel", hour_branch="子"))',
+        "pass date for unmatched hour",
+    ),
+    (
+        '    def test_no_hour_match_returns_none(self):',
+        '    def test_rules_outside_coverage_return_none(self):\n        document = sample_ruleset()\n        on_date = __import__("datetime").date(2027, 1, 1)\n        self.assertIsNone(matching_activity_rules(document, on_date=on_date, activity_id="travel", day_officer="成", day_branch="子", month_branch="寅"))\n        self.assertIsNone(matching_hour_rules(document, on_date=on_date, activity_id="travel", hour_branch="午"))\n\n    def test_no_hour_match_returns_none(self):',
+        "test out-of-coverage rules fail closed",
+    ),
+])
