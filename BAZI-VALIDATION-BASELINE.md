@@ -114,3 +114,16 @@ A third annual sample has been added in `tests/test_hko_2023_day_pillar_fixtures
 
 Reference: HKO Almanac 2023 December calendar:
 - https://www.weather.gov.hk/en/gts/astron2023/files/HKO_almanac_2023.pdf#page=20
+
+
+### Correction after independent source cross-check — 23 December 2026
+
+The first CI run for the 2024 sample exposed eight transcription errors in the July expected labels. The engine output was independently checked against the HKO's own 2024 Almanac July table and monthly calendar. The fixture has been corrected to the published sequence:
+- 7–11 July: 壬申, 癸酉, 甲戌, 乙亥, 丙子.
+- 28–30 July: 癸巳, 甲午, 乙未.
+
+This was a fixture transcription error, not evidence of a calculation defect. The correction is based on HKO's published daily 干支 entries, not on copying the engine output. The affected test remains a genuine independent comparison.
+
+Sources:
+- HKO Almanac July 2024, daily entries: https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=14
+- HKO July 2024 calendar: https://www.weather.gov.hk/en/gts/astron2024/files/2024cal07.pdf
