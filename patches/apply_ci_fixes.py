@@ -446,13 +446,6 @@ print("Corrected solar-time standard-meridian calculation to exclude daylight-sa
 # terms. HKO date-only annual conversion data cover all twelve; its Almanac
 # publishes exact local times for the selected Li Chun, Qing Ming and Li Qiu
 # observations. These are external reference fixtures, not self-generated.
-patch_source_file("tests/test_hko_2025_jie_fixtures.py", [
-    (
-        '"""HKO 2025 Jie reference fixtures."""',
-        '"""HKO 2025 Jie reference fixtures."""',
-        "idempotent HKO fixture module header",
-    ),
-])
 hko_fixture = root / "tests" / "test_hko_2025_jie_fixtures.py"
 hko_fixture.write_text(r'''"""Independent 2025 Jie-date fixtures transcribed from HKO publications.
 
