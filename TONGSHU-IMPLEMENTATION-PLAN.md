@@ -22,6 +22,10 @@ Primary source references:
 - Volume 10 explains that favourable and unfavourable factors have differing strengths and must not be combined by a simplistic “any bad factor cancels all good factors” rule.
 - Volume 11 lists activity-specific 宜 / 忌 selectors for activities such as opening markets, contracts/trading, receiving wealth, travel, relocation, personal care, construction and other undertakings.
 
+## Activity precedence policy
+
+The source-derived, activity-specific precedence design is documented in [TONGSHU-ACTIVITY-PRECEDENCE-POLICY.md](TONGSHU-ACTIVITY-PRECEDENCE-POLICY.md). This policy captures the 《铺注条例》 patterns for relative strength, 吉凶相抵, 德犹忌 exceptions, 专忌 and cross-activity suppression/substitution. It is design-only until the 1741 scan is transcribed and independently reviewed. No forecast signals are enabled by this policy.
+
 ## Daily assessment pipeline
 
 1. Resolve the effective Chinese calendar date, solar-term month and sexagenary day using the already documented calendar conventions.
