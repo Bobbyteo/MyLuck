@@ -127,3 +127,11 @@ This was a fixture transcription error, not evidence of a calculation defect. Th
 Sources:
 - HKO Almanac July 2024, daily entries: https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=14
 - HKO July 2024 calendar: https://www.weather.gov.hk/en/gts/astron2024/files/2024cal07.pdf
+
+
+## Expanded independent Day Pillar observations — HKO 2027
+
+A fourth annual sample has been added in `tests/test_hko_2027_day_pillar_fixtures.py`, containing **15 consecutive daily 干支 observations** from 1–15 March 2027, transcribed from the HKO Almanac 2027 March calendar. The baseline now contains **63 independent published daily labels across four calendar years (2023–2027)**: 15 from 2023, 20 from 2024, 13 from 2025, and 15 from 2027. The samples are deliberately described as sparse/partial annual coverage, not full-year validation.
+
+Reference: HKO Almanac 2027, March daily calendar:
+- https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=8
