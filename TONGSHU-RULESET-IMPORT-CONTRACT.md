@@ -246,3 +246,15 @@ Relevant inventory and file records:
 The Commons inventory identifies the scans as the 1741 Wuyingdian edition and attributes the source collection to Tianjin Library. Individual file pages carry public-domain scan markings, including the Part 7 record. Retain each file's exact page-level provenance and visible digitisation credit in the transcription register. The public-domain markings are source evidence, not a jurisdiction-specific legal opinion.
 
 **Next transcription step:** build a scan-part-to-text-volume concordance from each part's title/contents leaves, then identify exact folio/page ranges for volume 9 《立成》, volume 10 《宜忌》, volume 11 《用事》 and volumes 20–31 《月表》. No activity or hour rule should be imported until that concordance and a second-person transcription review are complete.
+
+
+### Fascicle 7 page-level inspection — 24 December 2026
+
+**Verified directly from the scan preview:** Commons fascicle 7, file identifier `NLC892-GBZX0301011955-284830`, 95 PDF pages, is the 1741 Wuyingdian edition. The preview for PDF page 2 shows the printed heading `欽定協紀辨方書卷十`; therefore this fascicle contains the beginning of textual volume 10. The visible page image also carries the library's scan watermark/credit.
+
+- File description and edition metadata: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_欽定協紀辨方書_三十六卷_第7冊.pdf
+- Direct page-2 preview: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf/page2-500px-NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf.jpg
+
+**Correction to the earlier sequence-based queue:** fascicle 7 is no longer merely a likely location for volume 10; the start of volume 10 is now visually verified on PDF page 2. The end of volume 10 and the presence/start of volume 11 in this same fascicle have **not** yet been verified. Do not label fascicle 7 as containing both volumes 10 and 11 until the volume 11 title leaf is located.
+
+This is a page-level identification only. It is not yet a transcription of the activity rules, precedence clauses or complete tables.
