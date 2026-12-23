@@ -46,3 +46,12 @@ This is a non-exhaustive first mapping. Activities not explicitly mapped remain 
 - Build independent reference fixtures for daily results and every exception/precedence path before enabling forecasts.
 
 Until these gates are met, this document is a design and research aid only. The Phase 1 application must continue to show no Tong Shu activity recommendation or auspicious-hour claim.
+
+
+## Original-edition scan identified
+
+A concrete source scan is now identified: Wikimedia Commons, **NLC892-GBZX0301011955-284829**, 《欽定協紀辨方書》三十六卷第六冊, described as the 1741 Wuyingdian edition from Tianjin Library / National Library of China source collections. The Commons file page marks the scan and underlying pre-1931 historical work as public domain:
+
+https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284829_欽定協紀辨方書_三十六卷_第6冊.pdf
+
+This sixth scan volume includes volumes 8–9 and the volume 9 time-god tables. Corresponding scan volumes for volumes 10, 11 and 20–31 must be identified from the same collection before transcription is complete. Use the original scan, not the modern Wikisource CC BY-SA transcription, as the primary transcription reference. Preserve file ID, edition, source institution, page references and retrieval date in every imported ruleset record.
