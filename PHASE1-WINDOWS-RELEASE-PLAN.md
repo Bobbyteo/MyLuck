@@ -121,3 +121,10 @@ The separate SQLite `LocalStore` module is currently exposed by local API endpoi
 
 
 The browser backup export path now applies the same schema validation as import before creating a file. If locally stored profile or journal data is malformed, export reports a clear error instead of generating a backup that the app itself cannot restore.
+
+
+### Tong Shu primary-source research update — 23 December 2026
+
+The leading daily-methodology candidate is now 《钦定协纪辨方书》 (Siku Quanshu edition). Its volume 10 contains the 宜忌 framework and precedence rules; volume 11 defines historical activity vocabularies; volumes 20–31 contain the twelve monthly tables and 60-day classifications. This is a more traceable route than adopting opaque embedded tables from a software library.
+
+It is not yet production data. The daily activity tables and precedence rules must be independently transcribed from a rights-cleared original-edition scan, proofread, and tested against named reference examples. The modern five product categories must be explicitly mapped from historical activities and not attributed to the source itself. A complete twelve-double-hour activity ruleset has not yet been identified; hourly auspiciousness remains a separate open gate. See TONGSHU-RULESET-IMPORT-CONTRACT.md for the source and rights assessment.
