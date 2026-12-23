@@ -2442,3 +2442,59 @@ patch_source_file("tests/test_frontend_backup.js", [
         "avoid cross-realm array prototype assertion",
     ),
 ])
+
+
+# Make journal rendering resilient to malformed or partially upgraded local
+# storage. Keep valid object entries visible; never assume every timestamp exists.
+patch_source_file("app.js", [
+    (
+        "function getJournal(){return readJson(JOURNAL_KEY,[]).filter(x=>x&&typeof x==='object');}",
+        "function safeJournalEntries(value){return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];}\n"
+        "function sortJournalEntries(entries){return [...entries].sort((a,b)=>{const ta=Date.parse(a?.createdAt??'');const tb=Date.parse(b?.createdAt??'');return (Number.isFinite(tb)?tb:0)-(Number.isFinite(ta)?ta:0);});}\n"
+        "function getJournal(){return safeJournalEntries(readJson(JOURNAL_KEY,[]));}",
+        "guard journal reads and ordering against malformed local data",
+    ),
+    (
+        "const entries=getJournal().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));",
+        "const entries=sortJournalEntries(getJournal());",
+        "use safe journal timestamp ordering",
+    ),
+])
+
+# Unit-test the local journal guards in the same Node.js frontend test harness.
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        "const end = app.indexOf("$('importBackup').addEventListener", start);",
+        "const end = app.indexOf("$('importBackup').addEventListener", start);",
+    ),
+    (
+        "const start = app.indexOf("function isPlainRecord");",
+        "const start = app.indexOf("function isPlainRecord");",
+    ),
+    (
+        "const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: \"myLuckForecast.profile.v1\", JOURNAL_KEY: \"myLuckForecast.journal.v1\", Date, Number, Set, Error };",
+        "const journalStart = app.indexOf(\"function safeJournalEntries\");\n"
+        "const journalEnd = app.indexOf(\"function getJournal\", journalStart);\n"
+        "assert.ok(journalStart >= 0 && journalEnd > journalStart, \"journal guards must exist in app.js\");\n"
+        "const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: \"myLuckForecast.profile.v1\", JOURNAL_KEY: \"myLuckForecast.journal.v1\", Date, Number, Set, Error };",
+        "locate journal safety helpers for unit tests",
+    ),
+    (
+        "app.slice(start, end) + \"\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup;\",",
+        "app.slice(start, end) + \"\\n\" + app.slice(journalStart, journalEnd) + \"\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup; this.safeJournalEntries = safeJournalEntries; this.sortJournalEntries = sortJournalEntries;\",",
+        "expose journal safety helpers in test VM",
+    ),
+    (
+        "const replace = sandbox.replaceLocalBackup;\n",
+        "const replace = sandbox.replaceLocalBackup;\n"
+        "const safeEntries = sandbox.safeJournalEntries;\n"
+        "const sortEntries = sandbox.sortJournalEntries;\n"
+        "assert.equal(safeEntries(null).length, 0);\n"
+        "assert.equal(safeEntries({}).length, 0);\n"
+        "assert.equal(safeEntries([null, [], { id: \"ok\" }]).length, 1);\n"
+        "const mixedTimes = [{ id: \"no-time\" }, { id: \"old\", createdAt: \"2020-01-01T00:00:00Z\" }, { id: \"new\", createdAt: \"2026-01-01T00:00:00Z\" }];\n"
+        "assert.equal(sortEntries(mixedTimes)[0].id, \"new\");\n"
+        "assert.equal(sortEntries(mixedTimes).length, 3);\n",
+        "test malformed journal storage and incomplete timestamps",
+    ),
+])
