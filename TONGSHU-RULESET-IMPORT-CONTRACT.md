@@ -352,3 +352,10 @@ The Commons page preview for PDF page 10 was opened and visually checked. The ce
 The page 10 observation is recorded in `data/tongshu/scan_page_observations.csv`. The page preview is direct visual evidence; no OCR or rule transcription has been made. The next inspection target is PDF page 11 onward. If a preview cannot be retrieved or the title is not legible, keep the boundary unresolved rather than extrapolating.
 
 Source page: https://commons.wikimedia.org/w/index.php?page=10&title=File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+
+### Fascicle 7 extended inspection — PDF page 12 — 24 December 2026
+
+PDF page 12 was retrieved as a page image and inspected. Its central running title remains `欽定協紀辨方書卷十`, with printed folio marker 11. It continues volume 10. The page-level observation is added to `data/tongshu/scan_page_observations.csv`.
+
+The PDF page 11 thumbnail could not be retrieved reliably during this pass. It remains unclassified; the page 12 observation does not establish what page 11 contains, nor does it locate the volume 11 title leaf. The verified evidence now extends through page 12, while the volume 10/11 boundary remains open.
