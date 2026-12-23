@@ -359,3 +359,13 @@ Source page: https://commons.wikimedia.org/w/index.php?page=10&title=File:NLC892
 PDF page 12 was retrieved as a page image and inspected. Its central running title remains `欽定協紀辨方書卷十`, with printed folio marker 11. It continues volume 10. The page-level observation is added to `data/tongshu/scan_page_observations.csv`.
 
 The PDF page 11 thumbnail could not be retrieved reliably during this pass. It remains unclassified; the page 12 observation does not establish what page 11 contains, nor does it locate the volume 11 title leaf. The verified evidence now extends through page 12, while the volume 10/11 boundary remains open.
+
+
+### Fascicle 7 extended inspection — PDF pages 13–14 — 24 December 2026
+
+Two more page previews were retrieved and visually inspected:
+
+- PDF page 13: central running title `欽定協紀辨方書卷十`; printed folio marker 12.
+- PDF page 14: central running title `欽定協紀辨方書卷十`; printed folio marker 13.
+
+Both continue volume 10. These observations are now recorded in `data/tongshu/scan_page_observations.csv`. The page 15 thumbnail failed to load in this pass; no conclusion is recorded for that page. The latest confirmed continuation is therefore PDF page 14, folio 13. Volume 11's title leaf remains unlocated, and the exact volume 10 end page remains open.
