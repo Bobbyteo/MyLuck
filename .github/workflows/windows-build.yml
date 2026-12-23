@@ -6,8 +6,6 @@ name: Windows desktop build
     paths:
       - 'my-luck-forecast-checkpoint-42.zip'
       - '.github/workflows/windows-build.yml'
-    tags:
-      - 'v*'
 
 permissions:
   contents: read
