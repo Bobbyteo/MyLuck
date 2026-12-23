@@ -1313,3 +1313,44 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created 20 independent HKO 2024 daily Ganzhi fixtures.")
+
+
+# Add a consecutive 15-day HKO 2023 daily Ganzhi comparison sample.
+hko_2023_day_fixture = root / "tests" / "test_hko_2023_day_pillar_fixtures.py"
+hko_2023_day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2023."""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar
+
+# HKO Almanac 2023 December daily calendar, 1–15 December.
+HKO_2023_DAY_PILLARS = (
+    (date(2023, 12, 1), "癸巳"),
+    (date(2023, 12, 2), "甲午"),
+    (date(2023, 12, 3), "乙未"),
+    (date(2023, 12, 4), "丙申"),
+    (date(2023, 12, 5), "丁酉"),
+    (date(2023, 12, 6), "戊戌"),
+    (date(2023, 12, 7), "己亥"),
+    (date(2023, 12, 8), "庚子"),
+    (date(2023, 12, 9), "辛丑"),
+    (date(2023, 12, 10), "壬寅"),
+    (date(2023, 12, 11), "癸卯"),
+    (date(2023, 12, 12), "甲辰"),
+    (date(2023, 12, 13), "乙巳"),
+    (date(2023, 12, 14), "丙午"),
+    (date(2023, 12, 15), "丁未"),
+)
+
+
+class HKO2023DayPillarReferenceTests(unittest.TestCase):
+    def test_day_pillars_match_hko_daily_calendar_labels(self):
+        for civil_date, expected in HKO_2023_DAY_PILLARS:
+            with self.subTest(civil_date=civil_date):
+                self.assertEqual(day_pillar(civil_date, time(12, 0)).chinese, expected)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created 15 consecutive independent HKO 2023 daily Ganzhi fixtures.")
