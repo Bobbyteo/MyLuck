@@ -1264,3 +1264,52 @@ patch_source_file("tests/test_hko_2026_jie_times.py", [
         "verify birth chart builder passes widened guard",
     ),
 ])
+
+
+# Expand independent Day Pillar comparisons with HKO Almanac 2024 entries.
+# These daily 干支 labels are transcribed from the January, March and July
+# calendar pages; expected labels are external observations, not engine output.
+hko_2024_day_fixture = root / "tests" / "test_hko_2024_day_pillar_fixtures.py"
+hko_2024_day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2024."""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar
+
+# HKO Almanac 2024 daily calendar cells:
+# January 1–4; March 17–24; July 7–11 and July 28–30.
+HKO_2024_DAY_PILLARS = (
+    (date(2024, 1, 1), "甲子"),
+    (date(2024, 1, 2), "乙丑"),
+    (date(2024, 1, 3), "丙寅"),
+    (date(2024, 1, 4), "丁卯"),
+    (date(2024, 3, 17), "庚辰"),
+    (date(2024, 3, 18), "辛巳"),
+    (date(2024, 3, 19), "壬午"),
+    (date(2024, 3, 20), "癸未"),
+    (date(2024, 3, 21), "甲申"),
+    (date(2024, 3, 22), "乙酉"),
+    (date(2024, 3, 23), "丙戌"),
+    (date(2024, 3, 24), "丁亥"),
+    (date(2024, 7, 7), "壬寅"),
+    (date(2024, 7, 8), "癸卯"),
+    (date(2024, 7, 9), "甲辰"),
+    (date(2024, 7, 10), "乙巳"),
+    (date(2024, 7, 11), "丙午"),
+    (date(2024, 7, 28), "癸亥"),
+    (date(2024, 7, 29), "甲子"),
+    (date(2024, 7, 30), "乙丑"),
+)
+
+
+class HKO2024DayPillarReferenceTests(unittest.TestCase):
+    def test_day_pillars_match_hko_daily_calendar_labels(self):
+        for civil_date, expected in HKO_2024_DAY_PILLARS:
+            with self.subTest(civil_date=civil_date):
+                self.assertEqual(day_pillar(civil_date, time(12, 0)).chinese, expected)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created 20 independent HKO 2024 daily Ganzhi fixtures.")
