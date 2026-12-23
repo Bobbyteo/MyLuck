@@ -2229,8 +2229,9 @@ $('importBackup').addEventListener('change', async e => {
   }
 });
 '''
-const handlerPattern = /\$\('importBackup'\)\.addEventListener\('change',async e=>\{.*?\}\);\n/;
-const replaced = app.replace(handlerPattern, backup_handler + "\n");
-if (replaced === app) throw new Error("Could not locate exactly the current browser backup import handler.");
-app_path.write_text(replaced, encoding="utf-8");
+handler_pattern = re.compile(r"\\$\\('importBackup'\\)\\.addEventListener\\('change',async e=>\\{.*?\\}\\);\\n", re.DOTALL)
+replaced, replacement_count = handler_pattern.subn(backup_handler + "\\n", app, count=1)
+if replacement_count != 1:
+    raise SystemExit("Could not locate exactly the current browser backup import handler.")
+app_path.write_text(replaced, encoding="utf-8")
 print("Added validated and rollback-safe browser-local backup import.");
