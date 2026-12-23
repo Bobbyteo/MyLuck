@@ -42,6 +42,7 @@ jobs:
         run: |
           node --check app.js
           node --check service-worker.js
+          node tests/test_frontend_backup.js
 
       - name: Set up Python
         uses: actions/setup-python@v5
