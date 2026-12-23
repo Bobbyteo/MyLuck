@@ -343,3 +343,12 @@ The observation register intentionally distinguishes an opening leaf from contin
 
 
 The fascicle 7 page register has now been extended through PDF page 9. Pages 7–9 continue volume 10, with printed folio markers 6–8. Page 7 includes seasonal/use-matter headings; pages 8–9 continue the 宜忌 material. The exact start of volume 11 remains unlocated. See `data/tongshu/scan_page_observations.csv` for the page-by-page records.
+
+
+### Fascicle 7 extended inspection — PDF page 10 — 24 December 2026
+
+The Commons page preview for PDF page 10 was opened and visually checked. The central running title still reads `欽定協紀辨方書卷十`; the printed folio marker is 9. The page continues the volume 10 宜忌 discussion, so the volume 11 title leaf has not yet appeared by PDF page 10.
+
+The page 10 observation is recorded in `data/tongshu/scan_page_observations.csv`. The page preview is direct visual evidence; no OCR or rule transcription has been made. The next inspection target is PDF page 11 onward. If a preview cannot be retrieved or the title is not legible, keep the boundary unresolved rather than extrapolating.
+
+Source page: https://commons.wikimedia.org/w/index.php?page=10&title=File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
