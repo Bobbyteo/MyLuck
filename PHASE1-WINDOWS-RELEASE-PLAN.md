@@ -173,3 +173,16 @@ A code-path review confirmed that the active browser/Windows UI reads and writes
 **Phase 1 decision:** retain browser-local storage as the active UI persistence path for the current shared PWA/Windows UI, with explicit JSON export/import. Do not represent the separate SQLite prototype as an active backup or migration path. Keep its API coverage clearly identified as backend tests only. Before public release, either remove the unused SQLite profile/journal routes and module, or undertake a separately tested migration that makes SQLite the Windows UI's sole source of truth; do not operate both as competing stores.
 
 This decision preserves the existing shared UI path and avoids an untested migration that could strand locally saved birth profiles. It does not provide encryption or automatic synchronisation. Browser data clearing can erase the local profile/journal, so users must keep their own exported backup.
+
+
+### Windows development build #46 — 24 December 2026
+
+- GitHub Actions run: https://github.com/Bobbyteo/MyLuck/actions/runs/51377849802
+- Result: all workflow stages passed, including frontend syntax checks, browser backup/journal tests, Python test suite, executable build, frozen executable smoke test, Inno Setup installer, installation, launch and uninstallation.
+- Python suite: **264 passed, 161 subtests passed**.
+- Browser test output: **“Browser backup validation and restore tests passed.”**
+- Artifact: `my-luck-forecast-windows-dev`, artifact ID `17681282480`, 37,893,926 bytes.
+- SHA-256: `a353c6fa26319c6f3fd145e10dfeba13360cfb46ae5120a5067cab5037e80426`.
+- Artifact expires 6 January 2027.
+
+This remains a development artifact. The successful automated install/launch/uninstall workflow is not a substitute for end-user acceptance testing and does not close the outstanding BaZi validation, Tong Shu data/methodology, forecast implementation or product release gates.
