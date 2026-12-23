@@ -329,3 +329,10 @@ The first evaluator implementation in commit `e22193e` passed Windows CI Build #
 A subsequent hardening change introduced explicit cross-activity suppression targets. Build #53 exposed two older synthetic fixtures that had not been updated with the newly required `target_activity_id`; **2 tests failed and 281 passed (248 subtests passed)**. This was a test-fixture compatibility issue found by CI. The fixtures have been corrected in commit `4ef50d7`; Build #54 is queued to re-run the full suite and packaging. No Build #53 artifact is treated as valid.
 
 The evaluator is a software contract only; no traditional Tong Shu rule data is included or forecast-enabled.
+
+
+### Build #54 interim checkpoint — 24 December 2026
+
+Windows CI Build #54 (commit `4ef50d787e114d841d013f9a3dc244270dc5b625`) has completed source extraction, compatibility patching, frontend syntax validation, build-tool setup, the full automated test step, optional dependency removal and Python compilation successfully. The standalone executable build is still running at the time of this note. Do not count the build as fully successful or publish an artifact until the executable smoke test, installer, install/launch/uninstall and artifact upload steps pass.
+
+The run includes the corrected synthetic fixtures for explicitly scoped cross-activity suppression. Final test counts and artifact details remain pending.
