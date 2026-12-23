@@ -193,3 +193,17 @@ This remains a development artifact. The successful automated install/launch/uni
 A third independent year has been added to the solar-term boundary validation. The HKO 2024 Almanac publishes exact HKT timestamps for all twelve month-changing Jie terms. The new test compares all twelve instants within a 10-minute tolerance and checks the resolver's month-branch assignment 15 minutes before and after each published boundary. Local execution passed both test cases (all twelve instant comparisons and all twelve transition pairs).
 
 The measured maximum residual in this 2024 sample is approximately 8 minutes 02 seconds. The existing 20-minute manual-review guard remains unchanged. This sample does not prove accuracy outside the sampled years or justify production approval of the current estimated ephemeris provider. Source and fixture details are recorded in `BAZI-VALIDATION-BASELINE.md`.
+
+
+### Windows development build #48 — HKO 2024 Jie tests — 24 December 2026
+
+- GitHub Actions run: https://github.com/Bobbyteo/MyLuck/actions/runs/51380407306
+- Result: all workflow stages passed, including automated tests, Python compilation, executable build, frozen executable smoke test, installer build, installation, launch and uninstallation.
+- Automated tests: **266 passed, 185 subtests passed**.
+- The run includes the HKO 2024 all-12-Jie timestamp comparison and the twelve before/after month-branch transition checks.
+- Browser backup validation and restore tests passed.
+- Artifact: `my-luck-forecast-windows-dev`, artifact ID `17683191491`, 37,894,114 bytes.
+- SHA-256: `e71f08dcca01d43e7963cd5904713edbdf0efe3735d7470827f4cdf1c6e19aa7`.
+- Artifact expires 6 January 2027.
+
+This remains a development artifact. Successful CI packaging does not close the outstanding forecast-methodology, Tong Shu transcription/independent review, BaZi historical coverage, or end-user acceptance gates.
