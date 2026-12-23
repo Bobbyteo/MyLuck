@@ -71,3 +71,10 @@ The checkpoint is a development prototype, not a Phase 1 release. Its 212 automa
 ## Release status
 
 **NOT RELEASE READY.** Release status changes only when the functional and methodology gates above have objective test evidence.
+
+
+### Forecast aggregation input integrity — added 23 December 2026
+
+The evidence aggregator now rejects malformed signal objects, blank source/category/correlation/explanation identifiers, booleans masquerading as numeric evidence, non-finite values (NaN or infinity), and values outside the documented bounds. This prevents invalid or incomplete rule data from silently entering a category score. Correlated restatements remain grouped so repeated descriptions of one underlying fact cannot multiply its influence.
+
+Regression tests cover valid signals, null output when evidence is absent, numeric bounds, finite-number enforcement, required metadata, correlation grouping and zero-weight evidence. These are software-integrity tests only; they do not validate the traditional rules or justify enabling production scores. The Tong Shu licensing, methodology and independent-review gates remain unchanged.
