@@ -51,3 +51,23 @@ References:
 3. Collate the opening and selected activity entries against the Siku Quanshu witness without mixing editions.
 4. Transcribe only from the selected public-domain scan; retain a reviewer, source leaf, transcription status and confidence for each entry.
 5. Do not enable any rule for forecasts until independent review and test fixtures are complete.
+
+
+## Cross-site disagreement observed
+
+Public almanac pages for 23 December 2026 were compared as a demonstration of why third-party output cannot be treated as a canonical data source:
+- MyTongShu's public page labels the day Poor and shows no activities as Suited, with eight activities Not suited.
+- MingPan and Satellite Feng Shui publish different activity lists for the same civil date, including several activities marked suitable and others to avoid.
+- These differences may reflect different schools, source tables, scope and time conventions. The comparison is not a benchmark proving which site is correct.
+
+Implementation rule:
+- Do not scrape any site's daily results to fill gaps in our own ruleset.
+- Do not majority-vote across commercial almanacs.
+- Store the selected classical source, edition, rule selector, polarity and review trail for each rule.
+- If two approved sources or schools disagree, preserve the conflict and show the method/source context; do not silently resolve it through a score.
+- A daily overall verdict must not override an activity-specific marker, and a Day Officer must not be used as a substitute for missing activity evidence.
+
+Comparison pages:
+- MyTongShu: https://mytongshu.com/tong-shu/today
+- MingPan: https://mingpan.co/almanac
+- Satellite Feng Shui: https://www.satellitefengshui.com/tools/almanac
