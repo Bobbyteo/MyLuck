@@ -190,3 +190,20 @@ This means the same historical work offers a **candidate daily and hourly method
 **Updated decision:** keep the hourly release gate open, but investigate volume 9 and volume 10 as the preferred source for a coherent daily/hourly ruleset. Do not infer the missing formulas or treat 時陽 / 時陰 (which volume 10 associates with 開日 / 定日) as the hourly method. Transcribe and test the complete day-stem, day-branch, month-general, 四大吉时 and 贵登天门时 calculations before enabling hourly assessments.
 
 Reference: Wikisource full work, volume 9 section 《立成》 (time-god tables) and volume 10 section 《宜忌》 (interpretation and precedence): https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/全覽1
+
+
+### Original-edition scan located and rights assessment improved — 23 December 2026
+
+The original-edition scan route has now been verified, so the earlier requirement to find an unspecified rights-cleared scan can be narrowed to a concrete source:
+
+- Wikimedia Commons file: **NLC892-GBZX0301011955-284829, 《欽定協紀辨方書》三十六卷 第6冊**.
+- File page: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284829_欽定協紀辨方書_三十六卷_第6冊.pdf
+- The file description identifies the edition as **清乾隆六年（1741）武英殿刻本**, 24 volumes/sets in the full work, and credits Tianjin Library / National Library of China source collections.
+- The file page marks the scan public domain as a mechanical scan of a public-domain original, and marks the original public domain (published before 1931 / author-life term). The source itself is a 1741 edition.
+- This sixth scan volume contains volumes 8–9, including volume 9 《立成》 and the time-god tables. The PDF has 99 pages.
+
+This is materially stronger than relying on a modern software repository or a modern almanac data dump. It permits an independent transcription from the historical edition without copying the modern Wikisource CC BY-SA transcription. The scan has visible digitisation markings/watermarks, which must be preserved in provenance notes; the underlying historical content remains the source of the rule transcription.
+
+**Updated next action:** use the 1741 scan as the primary transcription reference for volume 9 hourly tables, volume 10 activity/precedence rules, volume 11 activity taxonomy, and volumes 20–31 monthly/day tables. Obtain the corresponding scan volumes from the same Commons collection. Transcribe into the import schema with page-level provenance and a second-pass proofread. The source is a leading candidate, not yet production-approved: formulas, exceptions, day/month boundaries and all table entries still require independent review and test fixtures.
+
+The Commons file page's public-domain tag is evidence for this scan and edition, not a blanket legal opinion for every jurisdiction or every modern derivative. The My Luck Forecast release record should retain the exact file ID, edition, source institution, access date and attribution.
