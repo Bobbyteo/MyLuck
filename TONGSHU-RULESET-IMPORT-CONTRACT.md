@@ -64,3 +64,25 @@ This is a technical gate, not an automatic endorsement of the tradition, school,
 ## Next dependency
 
 Identify a source whose publisher explicitly permits redistribution and commercial reuse of the required activity and hour rules, or obtain written permission for a specified edition. Then create a source register, import the licensed content, and independently reproduce a reference sample before enabling any forecast signal.
+
+
+## Candidate source audit (23 December 2026)
+
+### 6tail/lunar-javascript — candidate for technical and rights review
+
+- Repository: https://github.com/6tail/lunar-javascript
+- Published package version observed during review: 1.7.9.
+- Repository declares MIT licence and includes the standard MIT grant for use, modification, distribution and sale of the software, with copyright and licence notice retention.
+- Its package description advertises daily 宜忌, 时辰宜忌, 建除十二值星, 28 lunar mansions and related calendar features.
+- The README identifies it as a solar/lunar calendar library but does not, in the reviewed material, explain the original provenance of each embedded activity/hour rule or identify a specific Tong Shu edition/school.
+
+**Decision: candidate only; not approved for bundling or as the Phase 1 authoritative ruleset.** The MIT licence is promising for the repository's software, but before adopting the embedded rule content we must establish whether the rule tables are original, traditional/public-domain facts, or derived from a third-party almanac with separate rights. We must also select and document the exact school, compare outputs against independently published references, and confirm the source's day/hour conventions match the fixed My Luck Forecast conventions.
+
+### Other candidates not selected
+
+- `RedSC1/chinese_lunar_almanac` declares MIT, but its repository description says its festival, deity and 宜忌 rules were ported from `cnlunar`. The upstream origin and applicable rights/attribution chain need review before use.
+- `RoxyAPI/chinese-almanac-api` advertises day officers, 28 mansions, 宜忌 and auspicious-date search through a hosted API. No data redistribution rights or pricing/availability terms have been approved for this project; do not depend on it without a written provider agreement.
+
+### Audit conclusion
+
+There is now at least one technically promising open-source candidate, so the next step is not to copy its rules into the app. It is to audit the provenance of the embedded data and compare its outputs against a named, independently checked Tong Shu edition. The import validator remains fail-closed until that review is complete.
