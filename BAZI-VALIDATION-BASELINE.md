@@ -91,3 +91,18 @@ HKO reference material:
 ## Important limitation
 
 Passing regression tests proves that the implementation reproduces these expected fixtures. It does not prove that a BaZi school convention is universally accepted, that all astronomical boundary instants are accurate, or that traditional interpretations predict real-world outcomes.
+
+
+## Expanded independent Day Pillar observations — HKO 2024
+
+A second annual sample has been added in `tests/test_hko_2024_day_pillar_fixtures.py`, with **20 daily 干支 observations** transcribed from HKO Almanac 2024:
+- 1–4 January 2024.
+- 17–24 March 2024.
+- 7–11 July 2024 and 28–30 July 2024.
+
+These fixtures broaden the external comparison from 13 observations in 2025 to 33 observations across 2024–2025. They remain a sparse sample rather than a continuous year-long validation. The 2024 HKO Almanac January, March and July monthly calendar pages are the source of the expected daily labels.
+
+Reference: HKO Almanac 2024:
+- January calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=6
+- March calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=8
+- July calendar: https://my.weather.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf#page=12
