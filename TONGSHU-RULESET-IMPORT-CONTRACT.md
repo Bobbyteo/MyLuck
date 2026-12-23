@@ -306,3 +306,6 @@ Source file pages (1741 Wuyingdian edition, Tianjin Library scan series):
 - Fascicle 18: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284966_欽定協紀辨方書_三十六卷_第18冊.pdf
 - Fascicle 19: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284967_欽定協紀辨方書_三十六卷_第19冊.pdf
 - Fascicle 20: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284968_欽定協紀辨方書_三十六卷_第20冊.pdf
+
+
+The page-level scan-start observations are also maintained in `data/tongshu/source_scan_concordance.csv`. It is a navigation register, not a rules dataset: blank/unlocated volume boundaries remain explicitly unresolved, and no rule text has been imported from it.
