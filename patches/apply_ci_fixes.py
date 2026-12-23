@@ -2426,3 +2426,19 @@ patch_source_file("tests/test_frontend_backup.js", [
         "test browser backup storage replacement and rollback",
     ),
 ])
+
+
+# Ensure the VM context supplies the same storage-key constants used by the
+# extracted helper; keep cross-realm assertions primitive where possible.
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        "const sandbox = { BACKUP_VERSION: 1, Date, Number, Set, Error };",
+        "const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: \"myLuckForecast.profile.v1\", JOURNAL_KEY: \"myLuckForecast.journal.v1\", Date, Number, Set, Error };",
+        "provide local storage keys to isolated frontend test context",
+    ),
+    (
+        "assert.deepEqual(JSON.parse(emptyProfile.getItem(JOURNAL_KEY)), []);",
+        "assert.equal(JSON.parse(emptyProfile.getItem(JOURNAL_KEY)).length, 0);",
+        "avoid cross-realm array prototype assertion",
+    ),
+])
