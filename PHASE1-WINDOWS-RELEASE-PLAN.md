@@ -131,3 +131,16 @@ It is not yet production data. The daily activity tables and precedence rules mu
 
 
 The backup restore storage-write operation has also been separated into a small testable helper. Frontend tests now exercise successful profile/journal replacement, clearing a profile when the backup has none, and rollback to the prior profile and journal when a simulated storage write/quota failure occurs. Rollback remains best-effort because browser localStorage does not provide a multi-key transaction; this is not equivalent to database-level atomicity.
+
+
+### Windows development build #40 — 23 December 2026
+
+- GitHub Actions run: https://github.com/Bobbyteo/MyLuck/actions/runs/51376253339
+- Result: all workflow stages passed, including frontend JavaScript syntax checks, browser backup validator tests, Python tests, executable freeze/smoke test, installer build, install/launch/uninstall and artifact upload.
+- Python suite: **264 passed, 161 subtests passed**.
+- Browser backup validator: Node.js unit tests passed.
+- Artifact: `my-luck-forecast-windows-dev`, artifact ID `17679269141`, 37,894,749 bytes.
+- SHA-256: `4ce017921d5b3b4532a33ed4cf18c0b7deda9f3e92f4c3de1861c74ad5b4df91`.
+- Artifact expires 6 January 2027.
+
+This remains a **development artifact**, not a Phase 1 release. The automated installer tests do not replace manual acceptance of birth-profile entry, forecast screens, local persistence and restore behaviour on a user's clean Windows machine. The product still lacks production-approved daily/hourly Tong Shu rules and validated personalised forecast signals.
