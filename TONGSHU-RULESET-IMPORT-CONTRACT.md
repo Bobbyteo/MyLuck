@@ -213,15 +213,18 @@ The Commons file page's public-domain tag is evidence for this scan and edition,
 
 The Commons collection lists the following adjacent fascicles from the same 1741 edition. The volume 8–9 contents of fascicle 6 are confirmed from the extracted scan text. The following are **sequence-based candidates only** until their title pages/table-of-contents are checked:
 
-| Commons fascicle | File identifier | Expected volume range from sequence | Required check |
+| Commons fascicle | File identifier | Directly observed start on PDF page 2 | Status |
 |---|---|---|---|
-| 7 | NLC892-GBZX0301011955-284830 | likely 10–11 | Confirm volume 10 宜忌 and volume 11 用事 title pages. |
-| 12 | NLC892-GBZX0301011955-284900 | likely 20–21 | Confirm month tables begin at volume 20. |
-| 13 | NLC892-GBZX0301011955-284901 | likely 22–23 | Confirm monthly table sequence. |
-| 14 | NLC892-GBZX0301011955-284902 | likely 24–25 | Confirm monthly table sequence. |
-| 15 | NLC892-GBZX0301011955-284903 | likely 26–27 | Confirm monthly table sequence. |
-| 16 | NLC892-GBZX0301011955-284964 | likely 28–29 | Confirm monthly table sequence. |
-| 17 | NLC892-GBZX0301011955-284965 | likely 30–31 | Confirm final monthly table sequence. |
+| 7 | NLC892-GBZX0301011955-284830 | Volume 10, 宜忌 | Verified start; volume 11 end/start page still to locate. |
+| 8 | NLC892-GBZX0301011955-284831 | Volume 12, 公規一 | Verified start; volume 13 boundary still to locate. |
+| 9 | NLC892-GBZX0301011955-284832 | Volume 14, 年表一 | Verified start. |
+| 10 | NLC892-GBZX0301011955-284898 | Volume 15, 年表二 | Verified start. |
+| 15 | NLC892-GBZX0301011955-284903 | Volume 20, 月表一 | Verified start of monthly-table section. |
+| 16 | NLC892-GBZX0301011955-284964 | Volume 21, 月表三 | Verified start; the volume 22 boundary remains to be located. |
+| 17 | NLC892-GBZX0301011955-284965 | Volume 24, 月表五 | Verified start. |
+| 18 | NLC892-GBZX0301011955-284966 | Volume 26, 月表七 | Verified start. |
+| 19 | NLC892-GBZX0301011955-284967 | Volume 28, 月表九 | Verified start. |
+| 20 | NLC892-GBZX0301011955-284968 | Volume 30, 月表十一 | Verified start. |
 
 Commons collection index: https://commons.wikimedia.org/wiki/Category:欽定協紀辨方書
 
@@ -277,3 +280,29 @@ Together with fascicle 7's PDF page 2 showing the beginning of volume 10, this b
 - Fascicle 8 / PDF page 2: start of volume 12 《公規一》 — directly verified.
 
 Do not record the exact end page of volume 10 or start/end pages of volume 11 until the intervening scan pages have been inspected. The page previews are navigational evidence, not a substitute for transcribing and proofreading the actual rule tables.
+
+
+### Correction: verified scan-part starts supersede earlier sequence estimates — 24 December 2026
+
+The earlier companion-volume table was sequence-based and included incorrect guesses for the location of volumes 20–31. It is superseded by the directly inspected PDF page-2 title leaves listed above.
+
+The key finding is that **volume 20 《月表一》 begins in fascicle 15**, not fascicle 12. The page-2 previews show these additional starts:
+
+- Fascicle 15 / PDF page 2: volume 20 《月表一》.
+- Fascicle 16 / PDF page 2: volume 21 《月表三》.
+- Fascicle 17 / PDF page 2: volume 24 《月表五》.
+- Fascicle 18 / PDF page 2: volume 26 《月表七》.
+- Fascicle 19 / PDF page 2: volume 28 《月表九》.
+- Fascicle 20 / PDF page 2: volume 30 《月表十一》.
+
+The numbering of the monthly-table headings is not the same as the textual volume number: for example, volume 21 is headed 月表三. Preserve both identifiers in the transcription register.
+
+This establishes the start locations of the target monthly-table sequence and narrows the scan set for volumes 20–31 to fascicles 15–20. It does **not** establish the exact end pages or all intervening volume boundaries. Inspect the internal title leaves and final leaves of each fascicle before assigning complete page ranges or transcribing rules. In particular, locate the exact starts/ends of volumes 21–23 within fascicle 16 and volumes 25, 27, 29 and 31 within their respective fascicles.
+
+Source file pages (1741 Wuyingdian edition, Tianjin Library scan series):
+- Fascicle 15: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284903_欽定協紀辨方書_三十六卷_第15冊.pdf
+- Fascicle 16: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284964_欽定協紀辨方書_三十六卷_第16冊.pdf
+- Fascicle 17: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284965_欽定協紀辨方書_三十六卷_第17冊.pdf
+- Fascicle 18: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284966_欽定協紀辨方書_三十六卷_第18冊.pdf
+- Fascicle 19: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284967_欽定協紀辨方書_三十六卷_第19冊.pdf
+- Fascicle 20: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284968_欽定協紀辨方書_三十六卷_第20冊.pdf
