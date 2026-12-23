@@ -118,3 +118,6 @@ The current PWA and embedded Windows UI store the birth profile and reflection j
 - attempt to roll back the previous profile and journal if either localStorage write fails.
 
 The separate SQLite `LocalStore` module is currently exposed by local API endpoints but is not the profile/journal persistence path used by the current browser UI. Its backup/restore safeguards are covered by API/storage tests, but the product still needs a deliberate decision on whether to retain that secondary store or consolidate it. No claim is made that manual user acceptance of backup/restore has been completed.
+
+
+The browser backup export path now applies the same schema validation as import before creating a file. If locally stored profile or journal data is malformed, export reports a clear error instead of generating a backup that the app itself cannot restore.
