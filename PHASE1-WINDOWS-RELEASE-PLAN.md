@@ -261,3 +261,8 @@ Development artifact:
 - Expires: 6 January 2027.
 
 The 24-hour hourly-pillar consistency regression is included in this passing run. This remains a development build and does not close BaZi methodology validation, Tong Shu data licensing/methodology, or end-user acceptance gates.
+
+
+### HKO 2023 all-12-Jie validation extension
+
+Added generated test file `tests/test_hko_2023_jie_times.py` via `patches/apply_ci_fixes.py`. It checks all twelve HKO-published 2023 Jie timestamps against the solar-term provider (20-minute threshold) and verifies each of the twelve month-branch transitions at 15 minutes before/after the published timestamp. Results are pending CI. Source and timestamp list are recorded in `BAZI-VALIDATION-BASELINE.md`.
