@@ -357,3 +357,17 @@ Development artifact:
 - Expires: 6 January 2027.
 
 This verifies the development build and software-contract tests only. It does not validate historical Tong Shu rule data or make Phase 1 release-ready.
+
+
+### Alternate Tong Shu scan witness and corrected page ledger — 24 December 2026
+
+Located CADAL06067687, a 112-page Siku Quanshu scan witness covering 卷十一 and 卷十二, digitised by Zhejiang University and available as a public-domain scan via Wikimedia Commons. It is recorded in `data/tongshu/alternate_witnesses.csv` as a comparison witness only. It is not the selected 1741 Wuyingdian edition.
+
+The Source Library record distinguishes the public-domain underlying work from its OCR/transcription, which it licenses CC BY-NC-SA 4.0 and says requires authorisation for AI training. The project will not import that OCR/transcription into product data. The scan images may be used to compare historical readings, with edition identity preserved.
+
+Corrected `data/tongshu/source_scan_concordance.csv`: the earlier PDF page 23 / printed folio 22 candidate in the 1741 fascicle 7 is now explicitly marked Volume 10/11 unresolved, not a confirmed Volume 11 opening. This matches the observation ledger. No primary-source page boundary has been marked verified.
+
+Repository commits:
+- `0808366` — register CADAL Volume 11–12 as alternate witness.
+- `12e721f` — correct 1741 page 23 candidate to unresolved Volume 10/11.
+- `d26805b` — document edition and OCR licensing boundaries.
