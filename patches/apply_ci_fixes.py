@@ -1216,7 +1216,7 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "pass date for unmatched hour",
     ),
     (
-        '    def test_no_hour_match_returns_none(self):',
+        '    def test_no_matching_hour_rule_returns_none(self):',
         '    def test_rules_outside_coverage_return_none(self):\n        document = sample_ruleset()\n        on_date = __import__("datetime").date(2027, 1, 1)\n        self.assertIsNone(matching_activity_rules(document, on_date=on_date, activity_id="travel", day_officer="成", day_branch="子", month_branch="寅"))\n        self.assertIsNone(matching_hour_rules(document, on_date=on_date, activity_id="travel", hour_branch="午"))\n\n    def test_no_hour_match_returns_none(self):',
         "test out-of-coverage rules fail closed",
     ),
