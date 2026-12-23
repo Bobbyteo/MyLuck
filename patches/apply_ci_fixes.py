@@ -2642,3 +2642,15 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created 15 consecutive independent HKO 2022 daily Ganzhi fixtures.")
+
+
+# Cross-check every hourly forecast pillar against the effective BaZi day.
+# This guards all 24 hourly slots, not only the 00:00 and 23:00 edge cases.
+patch_source_file("tests/test_forecast_pillars.py", [
+    (
+        '    def test_zi_start_day_boundary_is_exposed(self):\n',
+        '    def test_all_24_hourly_pillars_use_the_effective_bazi_day(self):\n        selected = date(2026, 12, 23)\n        result = build_daily_diagnostic(selected)\n        descriptors = result["hourly_descriptors"]\n        self.assertEqual(len(descriptors), 24)\n        for hour in range(24):\n            with self.subTest(hour=hour):\n                local_time = time(hour, 0)\n                effective_day = day_pillar(selected, local_time)\n                expected_hour = hour_pillar(effective_day.stem_index, local_time)\n                self.assertEqual(descriptors[hour]["day_pillar"]["chinese"], effective_day.chinese)\n                self.assertEqual(descriptors[hour]["hour_pillar"]["chinese"], expected_hour.chinese)\n\n    def test_zi_start_day_boundary_is_exposed(self):\n',
+        "validate all 24 hourly pillars against effective BaZi day",
+    ),
+])
+print("Added all-hours effective-day and Hour Pillar regression coverage.")
