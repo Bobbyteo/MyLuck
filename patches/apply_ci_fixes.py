@@ -2721,3 +2721,243 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created all-12-Jie HKO 2023 timestamp and month-branch transition tests.")
+
+
+# Activity-specific Tong Shu precedence evaluator.
+# It consumes only reviewed, explicit rules; it does not generate traditional data.
+precedence_module = root / "engine" / "tongshu_precedence.py"
+precedence_module.write_text(r'''"""Deterministic evaluator for independently transcribed Tong Shu activity rules.
+
+This module contains no almanac data. It applies only explicit, source-reviewed
+rules and returns a review state whenever evidence cannot be resolved.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+ALLOWED_EFFECTS = {
+    "YI", "JI", "SUPPRESS_YI", "SUPPRESS_JI",
+    "UNCLASSIFIED", "SUBSTITUTE_ACTIVITY",
+}
+ALLOWED_OPERATORS = {"ALL", "ANY"}
+
+
+class TongShuPrecedenceError(ValueError):
+    """Malformed or incomplete source-derived precedence rule."""
+
+
+def _matches(condition: Any, context: dict) -> bool:
+    if not isinstance(condition, dict):
+        raise TongShuPrecedenceError("condition must be an object")
+    if "all" in condition:
+        values = condition["all"]
+        if not isinstance(values, list) or not values:
+            raise TongShuPrecedenceError("all condition must be a non-empty list")
+        return all(_matches(item, context) for item in values)
+    if "any" in condition:
+        values = condition["any"]
+        if not isinstance(values, list) or not values:
+            raise TongShuPrecedenceError("any condition must be a non-empty list")
+        return any(_matches(item, context) for item in values)
+    if "not" in condition:
+        return not _matches(condition["not"], context)
+    field = condition.get("field")
+    if not isinstance(field, str) or not field:
+        raise TongShuPrecedenceError("condition.field is required")
+    if condition.get("operator") != "eq" or "value" not in condition:
+        raise TongShuPrecedenceError("only explicit equality selectors are supported")
+    return field in context and context[field] == condition["value"]
+
+
+def evaluate_activity(rules: list[dict], *, activity_id: str,
+                      context: dict) -> dict:
+    """Resolve one activity; absence or unresolved conflict is never neutral."""
+    if not isinstance(rules, list) or not isinstance(context, dict):
+        raise TongShuPrecedenceError("rules and context must be list/object")
+    if not isinstance(activity_id, str) or not activity_id.strip():
+        raise TongShuPrecedenceError("activity_id is required")
+
+    matched = []
+    ids = set()
+    for index, rule in enumerate(rules):
+        if not isinstance(rule, dict):
+            raise TongShuPrecedenceError(f"rules[{index}] must be an object")
+        rule_id = rule.get("rule_id")
+        source = rule.get("source_reference")
+        explanation = rule.get("explanation")
+        effect = rule.get("effect")
+        if not all(isinstance(v, str) and v.strip()
+                   for v in (rule_id, source, explanation)):
+            raise TongShuPrecedenceError(f"rules[{index}] needs id, source and explanation")
+        if rule_id in ids:
+            raise TongShuPrecedenceError(f"duplicate rule_id: {rule_id}")
+        ids.add(rule_id)
+        if effect not in ALLOWED_EFFECTS:
+            raise TongShuPrecedenceError(f"rules[{index}].effect is invalid")
+        selector = rule.get("when")
+        if not isinstance(selector, dict):
+            raise TongShuPrecedenceError(f"rules[{index}].when is required")
+        if rule.get("activity_id") == activity_id and _matches(selector, context):
+            matched.append(rule)
+
+    direct = [r for r in matched if r["effect"] in {"YI", "JI"}]
+    suppressions = [r for r in matched if r["effect"] in {"SUPPRESS_YI", "SUPPRESS_JI"}]
+    suppressed = set()
+    for suppression in suppressions:
+        targets = suppression.get("target_rule_ids")
+        if not isinstance(targets, list) or not targets:
+            raise TongShuPrecedenceError(
+                f"{suppression['rule_id']} must identify exact target_rule_ids"
+            )
+        for target in targets:
+            if not isinstance(target, str) or not target:
+                raise TongShuPrecedenceError("suppression target IDs must be non-empty strings")
+            suppressed.add(target)
+
+    active = [r for r in direct if r["rule_id"] not in suppressed]
+    yi = [r for r in active if r["effect"] == "YI"]
+    ji = [r for r in active if r["effect"] == "JI"]
+    substitutions = [r for r in matched if r["effect"] == "SUBSTITUTE_ACTIVITY"]
+    explicit_unclassified = [r for r in matched if r["effect"] == "UNCLASSIFIED"]
+
+    if yi and ji:
+        verdict = "CONFLICT_REVIEW"
+    elif yi:
+        verdict = "YI"
+    elif ji:
+        verdict = "JI"
+    else:
+        verdict = "UNCLASSIFIED"
+
+    if explicit_unclassified and not yi and not ji:
+        verdict = "UNCLASSIFIED"
+
+    return {
+        "activity_id": activity_id,
+        "verdict": verdict,
+        "applied_rule_ids": [r["rule_id"] for r in active],
+        "suppressed_rule_ids": sorted(suppressed.intersection(r["rule_id"] for r in direct)),
+        "suppression_rule_ids": [r["rule_id"] for r in suppressions],
+        "substitutions": [
+            {"rule_id": r["rule_id"],
+             "substitute_activity_id": r.get("substitute_activity_id")}
+            for r in substitutions
+        ],
+        "matched_rule_ids": [r["rule_id"] for r in matched],
+        "notice": "No score is calculated; missing evidence remains UNCLASSIFIED.",
+    }
+''', encoding="utf-8")
+
+precedence_test = root / "tests" / "test_tongshu_precedence.py"
+precedence_test.write_text(r'''import unittest
+
+from engine.tongshu_precedence import (
+    TongShuPrecedenceError, evaluate_activity,
+)
+
+
+def rule(rule_id, activity, effect, when=None, **extra):
+    return {
+        "rule_id": rule_id,
+        "activity_id": activity,
+        "effect": effect,
+        "when": when or {"field": "day_branch", "operator": "eq", "value": "巳"},
+        "source_reference": "fixture-only; not a historical rule",
+        "explanation": "Synthetic test rule only.",
+        **extra,
+    }
+
+
+class TongShuPrecedenceTests(unittest.TestCase):
+    def test_missing_rule_is_unclassified_not_neutral(self):
+        result = evaluate_activity([], activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "UNCLASSIFIED")
+        self.assertEqual(result["applied_rule_ids"], [])
+
+    def test_activity_scope_is_exact(self):
+        result = evaluate_activity(
+            [rule("career-1", "career", "YI")],
+            activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "UNCLASSIFIED")
+
+    def test_single_explicit_yi(self):
+        result = evaluate_activity(
+            [rule("travel-yi", "travel", "YI")],
+            activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "YI")
+
+    def test_conflicting_rules_require_review_without_source_precedence(self):
+        result = evaluate_activity(
+            [rule("travel-yi", "travel", "YI"),
+             rule("travel-ji", "travel", "JI")],
+            activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "CONFLICT_REVIEW")
+
+    def test_explicit_suppression_targets_only_named_rule(self):
+        rules = [
+            rule("yi-target", "travel", "YI"),
+            rule("yi-other", "travel", "YI", {"field": "day_branch", "operator": "eq", "value": "巳"}),
+            rule("suppress-one", "travel", "SUPPRESS_YI",
+                 target_rule_ids=["yi-target"]),
+        ]
+        result = evaluate_activity(
+            rules, activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "YI")
+        self.assertEqual(result["applied_rule_ids"], ["yi-other"])
+        self.assertEqual(result["suppressed_rule_ids"], ["yi-target"])
+
+    def test_compound_all_condition(self):
+        condition = {"all": [
+            {"field": "day_branch", "operator": "eq", "value": "巳"},
+            {"field": "month_branch", "operator": "eq", "value": "午"},
+        ]}
+        result = evaluate_activity(
+            [rule("compound", "travel", "JI", condition)],
+            activity_id="travel",
+            context={"day_branch": "巳", "month_branch": "午"})
+        self.assertEqual(result["verdict"], "JI")
+
+    def test_any_condition(self):
+        condition = {"any": [
+            {"field": "day_branch", "operator": "eq", "value": "巳"},
+            {"field": "day_branch", "operator": "eq", "value": "午"},
+        ]}
+        result = evaluate_activity(
+            [rule("either", "travel", "YI", condition)],
+            activity_id="travel", context={"day_branch": "午"})
+        self.assertEqual(result["verdict"], "YI")
+
+    def test_missing_selector_does_not_match(self):
+        result = evaluate_activity(
+            [rule("needs-month", "travel", "YI",
+                  {"field": "month_branch", "operator": "eq", "value": "午"})],
+            activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "UNCLASSIFIED")
+
+    def test_duplicate_rule_ids_are_rejected(self):
+        with self.assertRaises(TongShuPrecedenceError):
+            evaluate_activity(
+                [rule("same", "travel", "YI"), rule("same", "travel", "JI")],
+                activity_id="travel", context={"day_branch": "巳"})
+
+    def test_suppression_requires_explicit_targets(self):
+        with self.assertRaises(TongShuPrecedenceError):
+            evaluate_activity(
+                [rule("suppress", "travel", "SUPPRESS_YI")],
+                activity_id="travel", context={"day_branch": "巳"})
+
+    def test_nonmatching_activity_does_not_apply_suppression(self):
+        rules = [
+            rule("travel-yi", "travel", "YI"),
+            rule("career-suppression", "career", "SUPPRESS_YI",
+                 target_rule_ids=["travel-yi"]),
+        ]
+        result = evaluate_activity(
+            rules, activity_id="travel", context={"day_branch": "巳"})
+        self.assertEqual(result["verdict"], "YI")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created deterministic activity-specific Tong Shu evaluator and 11 synthetic contract tests; no historical rules were added.")
