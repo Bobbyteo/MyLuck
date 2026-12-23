@@ -2235,3 +2235,73 @@ if replacement_count != 1:
     raise SystemExit("Could not locate exactly the current browser backup import handler.")
 app_path.write_text(replaced, encoding="utf-8")
 print("Added validated and rollback-safe browser-local backup import.");
+
+
+# Add executable Node.js tests for the browser backup validator itself.
+frontend_test_path = root / "tests" / "test_frontend_backup.js"
+frontend_test_path.write_text(r'''const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const app = fs.readFileSync("app.js", "utf8");
+const start = app.indexOf("function isPlainRecord");
+const end = app.indexOf("$('importBackup').addEventListener", start);
+assert.ok(start >= 0 && end > start, "backup validator block must exist in app.js");
+
+const sandbox = { BACKUP_VERSION: 1, Date, Number, Set, Error };
+vm.runInNewContext(
+  app.slice(start, end) + "\nthis.validateLocalBackup = validateLocalBackup;",
+  sandbox,
+);
+const validate = sandbox.validateLocalBackup;
+
+function validBackup() {
+  return {
+    app: "My Luck Forecast",
+    backupVersion: 1,
+    profile: {
+      displayName: "Test",
+      birthDate: "1990-01-01",
+      birthTime: "12:30",
+      timeAccuracy: "exact",
+      birthPlace: "Singapore",
+      residence: "Singapore (Asia/Singapore)",
+      gender: "unspecified",
+    },
+    journal: [{
+      id: "entry-1",
+      date: "2026-12-23",
+      category: "Career & Work",
+      note: "A valid journal entry.",
+      createdAt: "2026-12-23T10:00:00.000Z",
+    }],
+  };
+}
+
+const accepted = validate(validBackup());
+assert.equal(accepted.profile.birthDate, "1990-01-01");
+assert.equal(accepted.journal.length, 1);
+assert.equal(accepted.journal[0].id, "entry-1");
+
+for (const [label, mutate] of [
+  ["unsupported backup version", x => { x.backupVersion = 2; }],
+  ["array profile", x => { x.profile = []; }],
+  ["invalid birth date", x => { x.profile.birthDate = "1990-02-30"; }],
+  ["unsupported profile key", x => { x.profile.extra = "unexpected"; }],
+  ["invalid birth time", x => { x.profile.birthTime = "25:90"; }],
+  ["invalid gender", x => { x.profile.gender = "other"; }],
+  ["duplicate journal IDs", x => { x.journal.push({ ...x.journal[0] }); }],
+  ["invalid journal date", x => { x.journal[0].date = "2026-13-40"; }],
+  ["oversized journal note", x => { x.journal[0].note = "x".repeat(2001); }],
+  ["invalid journal timestamp", x => { x.journal[0].createdAt = "not-a-date"; }],
+  ["journal list is not an array", x => { x.journal = {}; }],
+  ["too many journal entries", x => { x.journal = Array.from({ length: 10001 }, (_, i) => ({ ...x.journal[0], id: "id-" + i })); }],
+]) {
+  const candidate = validBackup();
+  mutate(candidate);
+  assert.throws(() => validate(candidate), undefined, label);
+}
+
+console.log("Browser backup validation tests passed.");
+''', encoding="utf-8")
+print("Created Node.js unit tests for browser backup validation.");
