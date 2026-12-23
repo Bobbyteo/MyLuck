@@ -33,7 +33,7 @@ This is a non-exhaustive first mapping. Activities not explicitly mapped remain 
 7. Do not infer an activity's suitability from zodiac clash, day officer, or a single Shen Sha alone.
 8. Keep historical activities and modern category labels visible as separate layers in the forecast explanation.
 9. Do not map medical-treatment rules to the Health and Energy category; that category is strictly non-medical.
-10. The taxonomy does not solve hourly auspiciousness. Hourly rules remain a separate release gate.
+10. The activity taxonomy does not itself implement hourly auspiciousness. The same historical work's volume 9 contains time-god tables (day-stem, day-branch, month-general, 四大吉时 and 贵登天门时); volume 10 explains the Yellow/Black Path time-god precedence. These tables still require transcription from the original edition and independent validation before hourly use.
 
 ## Open questions before activation
 
