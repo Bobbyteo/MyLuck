@@ -91,3 +91,17 @@ The first scoring scaffold exposed a provisional 0–100 mapping and equal-weigh
 - Regression tests cover this fail-closed behaviour.
 
 This does not approve any weights, score scale, category mapping or interpretation. Production score release still requires documented school-specific rules, independent fixtures and an approved aggregation policy. The explicit flag exists for controlled tests; the application must not enable it in production until the release gate is formally met.
+
+
+### Local backup/restore integrity — 23 December 2026
+
+The local SQLite storage layer has been hardened for the Phase 1 device-local data model:
+
+- Backup export now includes the full journal (up to the explicit 100,000-entry safety limit), not only the most recent 1,000 entries.
+- Restore validates the profile, journal list, entry types, object payloads, JSON-compatible finite values, timestamps and entry-count bound before writing.
+- Restore is transactional and replaces the existing profile/history rather than appending duplicate entries; importing the same backup twice does not duplicate the journal.
+- Original timezone-aware journal timestamps are preserved.
+- The loopback API permits a bounded 16 MiB restore request while ordinary API requests retain the smaller 64 KiB limit.
+- Regression tests cover repeated restore, replacement semantics, more than 1,000 exported entries, malformed input rollback, and timestamp validation.
+
+This improves local data integrity but does not yet constitute manual user acceptance of the backup/restore screens or a verified end-to-end Windows user workflow.
