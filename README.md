@@ -1,0 +1,2 @@
+# MyLuck
+Luck forecast
