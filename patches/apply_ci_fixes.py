@@ -2305,3 +2305,14 @@ for (const [label, mutate] of [
 console.log("Browser backup validation tests passed.");
 ''', encoding="utf-8")
 print("Created Node.js unit tests for browser backup validation.");
+
+
+# Validate local data before producing an export, so corrupted/stale browser
+# storage cannot create a backup that the same app will reject on import.
+patch_source_file("app.js", [
+    (
+        "function downloadBackup(){const payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:readJson(PROFILE_KEY,null),journal:getJournal()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=\`my-luck-forecast-backup-\${localDate}.json\`;a.click();URL.revokeObjectURL(url);$('backupFeedback').textContent='Backup file created. Keep it somewhere private and secure.';}",
+        "function downloadBackup(){try{const payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:readJson(PROFILE_KEY,null),journal:getJournal()};validateLocalBackup(payload);const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=\`my-luck-forecast-backup-\${localDate}.json\`;a.click();URL.revokeObjectURL(url);$('backupFeedback').textContent='Backup file created. Keep it somewhere private and secure.';}catch(err){$('backupFeedback').textContent='Could not create backup: '+err.message;}}",
+        "validate browser-local data before exporting a backup",
+    ),
+])
