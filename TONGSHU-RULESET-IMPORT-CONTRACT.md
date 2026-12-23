@@ -215,6 +215,7 @@ The Commons collection lists the following adjacent fascicles from the same 1741
 
 | Commons fascicle | File identifier | Directly observed start on PDF page 2 | Status |
 |---|---|---|---|
+| 6 | NLC892-GBZX0301011955-284829 | Volume 8, 義例六 | Verified start; volume 9 boundary still to locate. |
 | 7 | NLC892-GBZX0301011955-284830 | Volume 10, 宜忌 | Verified start; volume 11 end/start page still to locate. |
 | 8 | NLC892-GBZX0301011955-284831 | Volume 12, 公規一 | Verified start; volume 13 boundary still to locate. |
 | 9 | NLC892-GBZX0301011955-284832 | Volume 14, 年表一 | Verified start. |
