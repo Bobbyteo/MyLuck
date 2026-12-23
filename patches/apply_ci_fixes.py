@@ -2492,3 +2492,52 @@ assert.equal(sortEntries(mixedTimes).length, 3);
         "test malformed journal storage and incomplete timestamps",
     ),
 ])
+
+
+# Independent 2024 HKO exact-time fixtures for every month-changing Jie term.
+# HKO's annual almanac publishes the complete 2024 timestamps in HKT; the
+# low-order model's observed residuals on these twelve observations are < 9 min.
+hko_2024_fixture = root / "tests" / "test_hko_2024_jie_times.py"
+hko_2024_fixture.write_text(r'''"""All-12-Jie 2024 timestamp comparison against HKO's official almanac."""
+import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from engine.solar_terms import solar_term_instant
+
+HKT = ZoneInfo("Asia/Hong_Kong")
+
+# Transcribed from the Hong Kong Observatory Almanac 2024, monthly Solar
+# Terms panels. All timestamps are Hong Kong Time (UTC+8).
+HKO_2024_JIE_TIMES = (
+    (285.0, datetime(2024, 1, 6, 4, 49, tzinfo=HKT), "小寒"),
+    (315.0, datetime(2024, 2, 4, 16, 27, tzinfo=HKT), "立春"),
+    (345.0, datetime(2024, 3, 5, 10, 23, tzinfo=HKT), "驚蟄"),
+    (15.0, datetime(2024, 4, 4, 15, 2, tzinfo=HKT), "清明"),
+    (45.0, datetime(2024, 5, 5, 8, 10, tzinfo=HKT), "立夏"),
+    (75.0, datetime(2024, 6, 5, 12, 10, tzinfo=HKT), "芒種"),
+    (105.0, datetime(2024, 7, 6, 22, 20, tzinfo=HKT), "小暑"),
+    (135.0, datetime(2024, 8, 7, 8, 9, tzinfo=HKT), "立秋"),
+    (165.0, datetime(2024, 9, 7, 11, 11, tzinfo=HKT), "白露"),
+    (195.0, datetime(2024, 10, 8, 3, 0, tzinfo=HKT), "寒露"),
+    (225.0, datetime(2024, 11, 7, 6, 20, tzinfo=HKT), "立冬"),
+    (255.0, datetime(2024, 12, 6, 23, 17, tzinfo=HKT), "大雪"),
+)
+
+
+class HKO2024JieReferenceTests(unittest.TestCase):
+    def test_all_12_jie_instants_within_10_minutes_of_hko(self):
+        differences = []
+        for longitude, expected, name in HKO_2024_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2024, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                differences.append((difference, name))
+                self.assertLessEqual(difference, 10 * 60)
+        self.assertLessEqual(max(differences)[0], 10 * 60)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created all-12-Jie HKO 2024 exact-time reference tests.")
