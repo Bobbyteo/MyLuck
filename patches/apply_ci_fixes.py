@@ -2464,37 +2464,31 @@ patch_source_file("app.js", [
 # Unit-test the local journal guards in the same Node.js frontend test harness.
 patch_source_file("tests/test_frontend_backup.js", [
     (
-        "const end = app.indexOf("$('importBackup').addEventListener", start);",
-        "const end = app.indexOf("$('importBackup').addEventListener", start);",
-    ),
-    (
-        "const start = app.indexOf("function isPlainRecord");",
-        "const start = app.indexOf("function isPlainRecord");",
-    ),
-    (
-        "const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: \"myLuckForecast.profile.v1\", JOURNAL_KEY: \"myLuckForecast.journal.v1\", Date, Number, Set, Error };",
-        "const journalStart = app.indexOf(\"function safeJournalEntries\");\n"
-        "const journalEnd = app.indexOf(\"function getJournal\", journalStart);\n"
-        "assert.ok(journalStart >= 0 && journalEnd > journalStart, \"journal guards must exist in app.js\");\n"
-        "const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: \"myLuckForecast.profile.v1\", JOURNAL_KEY: \"myLuckForecast.journal.v1\", Date, Number, Set, Error };",
+        '''const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: "myLuckForecast.profile.v1", JOURNAL_KEY: "myLuckForecast.journal.v1", Date, Number, Set, Error };''',
+        '''const journalStart = app.indexOf("function safeJournalEntries");
+const journalEnd = app.indexOf("function getJournal", journalStart);
+assert.ok(journalStart >= 0 && journalEnd > journalStart, "journal guards must exist in app.js");
+const sandbox = { BACKUP_VERSION: 1, PROFILE_KEY: "myLuckForecast.profile.v1", JOURNAL_KEY: "myLuckForecast.journal.v1", Date, Number, Set, Error };''',
         "locate journal safety helpers for unit tests",
     ),
     (
-        "app.slice(start, end) + \"\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup;\",",
-        "app.slice(start, end) + \"\\n\" + app.slice(journalStart, journalEnd) + \"\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup; this.safeJournalEntries = safeJournalEntries; this.sortJournalEntries = sortJournalEntries;\",",
+        '''app.slice(start, end) + "\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup;",''',
+        '''app.slice(start, end) + "\\n" + app.slice(journalStart, journalEnd) + "\\nthis.validateLocalBackup = validateLocalBackup; this.replaceLocalBackup = replaceLocalBackup; this.safeJournalEntries = safeJournalEntries; this.sortJournalEntries = sortJournalEntries;",''',
         "expose journal safety helpers in test VM",
     ),
     (
-        "const replace = sandbox.replaceLocalBackup;\n",
-        "const replace = sandbox.replaceLocalBackup;\n"
-        "const safeEntries = sandbox.safeJournalEntries;\n"
-        "const sortEntries = sandbox.sortJournalEntries;\n"
-        "assert.equal(safeEntries(null).length, 0);\n"
-        "assert.equal(safeEntries({}).length, 0);\n"
-        "assert.equal(safeEntries([null, [], { id: \"ok\" }]).length, 1);\n"
-        "const mixedTimes = [{ id: \"no-time\" }, { id: \"old\", createdAt: \"2020-01-01T00:00:00Z\" }, { id: \"new\", createdAt: \"2026-01-01T00:00:00Z\" }];\n"
-        "assert.equal(sortEntries(mixedTimes)[0].id, \"new\");\n"
-        "assert.equal(sortEntries(mixedTimes).length, 3);\n",
+        '''const replace = sandbox.replaceLocalBackup;
+''',
+        '''const replace = sandbox.replaceLocalBackup;
+const safeEntries = sandbox.safeJournalEntries;
+const sortEntries = sandbox.sortJournalEntries;
+assert.equal(safeEntries(null).length, 0);
+assert.equal(safeEntries({}).length, 0);
+assert.equal(safeEntries([null, [], { id: "ok" }]).length, 1);
+const mixedTimes = [{ id: "no-time" }, { id: "old", createdAt: "2020-01-01T00:00:00Z" }, { id: "new", createdAt: "2026-01-01T00:00:00Z" }];
+assert.equal(sortEntries(mixedTimes)[0].id, "new");
+assert.equal(sortEntries(mixedTimes).length, 3);
+''',
         "test malformed journal storage and incomplete timestamps",
     ),
 ])
