@@ -393,3 +393,13 @@ Two further page previews were retrieved and checked:
 - PDF page 20: running title `欽定協紀辨方書卷十`, printed folio marker 19.
 
 Both continue volume 10. The page records are in `data/tongshu/scan_page_observations.csv`. The volume 10/11 boundary remains unresolved; previews for PDF pages 15 and 17 failed in this inspection session, and neither page is assigned a volume from inference.
+
+
+### Fascicle 7 extended inspection — PDF pages 21–22 — 24 December 2026
+
+Two further page images were inspected:
+
+- PDF page 21: central running title `欽定協紀辨方書卷十`, printed folio marker 20.
+- PDF page 22: central running title `欽定協紀辨方書卷十`, printed folio marker 21.
+
+Both remain within volume 10. Their page observations have been added to `data/tongshu/scan_page_observations.csv`. The confirmed continuation now reaches PDF page 22 (folio 21). PDF pages 11, 15 and 17 have not been reliably inspected in this pass; the volume 11 title leaf and the end of volume 10 remain unresolved.
