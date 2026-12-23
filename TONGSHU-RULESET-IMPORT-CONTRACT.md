@@ -103,3 +103,22 @@ Upstream evidence:
 - CHANGELOG: https://github.com/6tail/lunar-javascript/blob/master/CHANGELOG.md
 - Package metadata and declared MIT licence: https://github.com/6tail/lunar-javascript/blob/master/package.json
 - Project README and feature description: https://github.com/6tail/lunar-javascript/blob/master/README.md
+
+
+### 6tail source-code inspection — embedded rules and fallback behaviour
+
+A direct review of the upstream `lunar.js` implementation found:
+- Daily activity suitability is read from a large embedded `DAY_YI_JI` encoded table.
+- Hourly activity suitability is read from an embedded `TIME_YI_JI` encoded table.
+- Day deity data is stored separately in `DAY_SHEN_SHA`.
+- The public methods `getDayYi`, `getDayJi`, `getTimeYi`, and `getTimeJi` return a generic `SHEN_SHA[0]` fallback item when the relevant table lookup yields no result.
+
+The inspected code does not itself identify the original almanac publication, author/source edition, or a rights grant for these encoded rule tables. The generic fallback also means a caller must not assume every returned array item is a genuine activity 宜/忌 entry without inspecting the library's fallback semantics.
+
+**Integration decision:** do not import these methods directly into My Luck Forecast as forecast signals. Any future evaluation must separately establish table provenance/licensing, document the intended school/section parameter, distinguish no-match from genuine rule entries, and compare a representative daily and hourly fixture set against an independently identified almanac edition.
+
+Technical locations reviewed:
+- https://github.com/6tail/lunar-javascript/blob/master/lunar.js (embedded `DAY_YI_JI`, `TIME_YI_JI`, `DAY_SHEN_SHA` tables and the four lookup methods).
+- https://github.com/6tail/lunar-javascript/blob/master/CHANGELOG.md (recorded changes to the default 宜忌 school and subsequent corrections).
+
+This is a source-code behaviour audit, not a legal conclusion about the upstream author's rights.
