@@ -41,15 +41,18 @@ The Hong Kong Observatory (HKO) publishes annual almanacs with solar-term dates 
 - 清明: 4 April 2025, 20:49 Hong Kong time.
 - 立秋: 7 August 2025, 13:52 Hong Kong time.
 
-The project's current low-order Meeus-style estimated provider was run against these three published observations:
-- 立春: 2 minutes 34 seconds early.
-- 清明: 8 minutes 14 seconds early.
-- 立秋: 1 minute 08 seconds late.
+The new `tests/test_hko_2025_jie_fixtures.py` fixture compares the estimated provider against HKO's 2025 Gregorian-Lunar Conversion Table for the local Gregorian date of **all 12 month-changing Jie terms**. All 12 dates match.
 
-The differing errors show why numerical root-finding precision must not be confused with astronomical model accuracy. The current estimated provider must remain explicitly provisional; near-boundary charts must not be presented as certain. A broader multi-year, all-12-Jie comparison is still needed before selecting a production provider.
+The same test compares three exact HKO Almanac timestamps:
+- 立春: 3 February 2025, 22:10 HKT — model 2 minutes 34 seconds early (within 3-minute fixture tolerance).
+- 清明: 4 April 2025, 20:49 HKT — model 8 minutes 14 seconds early (within 10-minute fixture tolerance).
+- 立秋: 7 August 2025, 13:52 HKT — model 1 minute 08 seconds late (within 2-minute fixture tolerance).
+
+This is a useful independent date-level check across the full Jie cycle for one year, but not yet multi-year time-of-day validation. The differing errors show why numerical root-finding precision must not be confused with astronomical model accuracy. The current estimated provider must remain explicitly provisional; near-boundary charts must not be presented as certain.
 
 HKO reference material:
 - 2025 Almanac index and contents: https://www.hko.gov.hk/en/gts/astron2025/almanac2025_index.htm
+- HKO 2025 Gregorian-Lunar Calendar Conversion Table (all 24 solar-term dates): https://my.weather.gov.hk/en/gts/time/calendar/pdf/files/2025e.pdf
 - 2025 Almanac PDF (February 立春): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=7
 - 2025 Almanac PDF (April 清明): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=10
 - 2025 Almanac PDF (August 立秋): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=15
@@ -57,7 +60,7 @@ HKO reference material:
 
 ## Remaining validation gates
 
-1. Expand HKO/independent almanac comparisons to all 12 Jie boundaries across multiple years.
+1. Expand HKO/independent almanac comparisons from the 2025 all-12-Jie date fixture to multiple years, including exact times for all 12 Jie terms where published.
 2. Compare solar-term instants against a second independent ephemeris/reference, documenting timescale and time-zone conversions.
 3. Verify Li Chun year rollover and each Jie month rollover immediately before/at/after the event, including local civil dates that differ from UTC.
 4. Independently validate the 2000-01-07 day-pillar anchor and a broad set of dates including leap years.
