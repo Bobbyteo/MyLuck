@@ -336,3 +336,24 @@ The evaluator is a software contract only; no traditional Tong Shu rule data is 
 Windows CI Build #54 (commit `4ef50d787e114d841d013f9a3dc244270dc5b625`) has completed source extraction, compatibility patching, frontend syntax validation, build-tool setup, the full automated test step, optional dependency removal and Python compilation successfully. The standalone executable build is still running at the time of this note. Do not count the build as fully successful or publish an artifact until the executable smoke test, installer, install/launch/uninstall and artifact upload steps pass.
 
 The run includes the corrected synthetic fixtures for explicitly scoped cross-activity suppression. Final test counts and artifact details remain pending.
+
+
+### Build #54 final result — 24 December 2026
+
+Build #54 completed successfully after the interim checkpoint above:
+- **283 tests passed; 248 subtests passed**.
+- The corrected cross-activity suppression tests passed.
+- Executable build and frozen smoke test passed.
+- Installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Artifact upload passed.
+
+Development artifact:
+- Artifact ID: `17686749554`
+- Name: `my-luck-forecast-windows-dev`
+- Size: 37,902,973 bytes.
+- SHA-256: `8475347caf1cc1030d7d0918ae9ed984ea3e066b8ad274b18ad182cf5933cec8`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51393225410
+- Expires: 6 January 2027.
+
+This verifies the development build and software-contract tests only. It does not validate historical Tong Shu rule data or make Phase 1 release-ready.
