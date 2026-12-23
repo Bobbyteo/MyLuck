@@ -328,3 +328,15 @@ Source record: https://commons.wikimedia.org/wiki/File:CADAL06056510_%E6%AC%BD%E
 **Methodological separation:** this is a different textual witness/collection from the 1741 Wuyingdian edition held in the Tianjin Library scan series. It is useful for independently checking wording, structure and possible transcription errors, but it must not be treated as page-equivalent or assumed identical. Any discrepancy must be logged as a variant and resolved against the explicitly selected Phase 1 source edition. Its Commons Public Domain Mark is useful rights evidence, not a jurisdiction-specific legal opinion.
 
 The witness metadata and the observed page-3 volume 9 title leaf are recorded in `data/tongshu/alternate_witnesses.csv`. No rule content is yet imported from this witness.
+
+
+### Page-by-page observations added for fascicles 6 and 7
+
+The new `data/tongshu/scan_page_observations.csv` records visible PDF-page evidence separately from the higher-level scan-part concordance:
+
+- Fascicle 6, PDF pages 2–3: volume 8 《義例六》, folio markers 1–2.
+- Fascicle 7, PDF pages 2–6: volume 10 《宜忌》, folio markers 1–5.
+
+The page-2 opening leaf for volume 10 and each of the next four folio markers were inspected visually. Fascicle 7 page 6 still shows volume 10; therefore volume 11's start is **after PDF page 6**, but its exact page remains unlocated. The volume 10 end page and volume 11 start must not be guessed from the adjacent fascicle's volume 12 start.
+
+The observation register intentionally distinguishes an opening leaf from continuation leaves and carries an explicit unresolved-boundary status. It is not an OCR transcript and does not yet encode the table contents.
