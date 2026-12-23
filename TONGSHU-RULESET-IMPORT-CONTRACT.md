@@ -340,3 +340,6 @@ The new `data/tongshu/scan_page_observations.csv` records visible PDF-page evide
 The page-2 opening leaf for volume 10 and each of the next four folio markers were inspected visually. Fascicle 7 page 6 still shows volume 10; therefore volume 11's start is **after PDF page 6**, but its exact page remains unlocated. The volume 10 end page and volume 11 start must not be guessed from the adjacent fascicle's volume 12 start.
 
 The observation register intentionally distinguishes an opening leaf from continuation leaves and carries an explicit unresolved-boundary status. It is not an OCR transcript and does not yet encode the table contents.
+
+
+The fascicle 7 page register has now been extended through PDF page 9. Pages 7–9 continue volume 10, with printed folio markers 6–8. Page 7 includes seasonal/use-matter headings; pages 8–9 continue the 宜忌 material. The exact start of volume 11 remains unlocated. See `data/tongshu/scan_page_observations.csv` for the page-by-page records.
