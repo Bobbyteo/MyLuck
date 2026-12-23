@@ -177,3 +177,15 @@ Reference:
 - Relevant daily entries: 17 December 甲辰 through 31 December 戊午.
 
 The fixture compares at local midday to isolate the civil-date Day Pillar and avoid conflating this test with the separately specified 23:00 Zi-hour rollover. The fixed Zi-hour behaviour remains covered by its dedicated tests.
+
+
+### Consolidated Day Pillar fixture inventory correction — 24 December 2026
+
+The newly added 2022 partial-month fixture means the total Day Pillar reference inventory is now **78 daily observations across five calendar years**:
+- 2022: 15 observations (17–31 December).
+- 2023: 15 observations (1–15 December).
+- 2024: 20 observations distributed across the year.
+- 2025: 13 observations distributed across the year.
+- 2027: 15 observations (1–15 March).
+
+This is sparse/partial-year validation, not full-year coverage. The earlier statement describing 63 observations across four years remains historically correct for the pre-2022 baseline but is superseded by this consolidated inventory. The new HKO 2022 fixture was included in Windows CI Build #49, which passed all 267 tests and 200 additional subtests.
