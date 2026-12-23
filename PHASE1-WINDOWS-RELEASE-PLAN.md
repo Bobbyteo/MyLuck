@@ -316,3 +316,16 @@ Important limitation: these are synthetic software-contract tests only. They do 
 The Wikimedia Commons record confirms fascicle 7 is the 1741 Wuyingdian scan from Tianjin Library, 95 PDF pages, file identifier `NLC892-GBZX0301011955-284830`, SHA-1 `ef8b27f1d96399e21909b259fe659d0b7c25887c`. The Commons collection index also confirms the surrounding fascicles in the same 24-fascicle edition. PDF page 23 remains only a candidate for the Volume 11 《用事》 opening; pages 23–25 are still **not visually verified**. The concordance and page-observation CSVs now preserve that candidate explicitly without upgrading it to a confirmed page.
 
 The public-domain scan file page: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_欽定協紀辨方書_三十六卷_第7冊.pdf
+
+
+### Tong Shu evaluator CI checkpoint — 24 December 2026
+
+The first evaluator implementation in commit `e22193e` passed Windows CI Build #52:
+- **281 tests passed; 248 subtests passed**.
+- Full Windows executable, installer, installation/launch/uninstall checks passed.
+- Development artifact ID `17687098724`, size 37,904,824 bytes, SHA-256 `870e13d9381b63cc8454bde95c36765682458dda9a4f947b9afafaf143ece3ca`.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51392686602
+
+A subsequent hardening change introduced explicit cross-activity suppression targets. Build #53 exposed two older synthetic fixtures that had not been updated with the newly required `target_activity_id`; **2 tests failed and 281 passed (248 subtests passed)**. This was a test-fixture compatibility issue found by CI. The fixtures have been corrected in commit `4ef50d7`; Build #54 is queued to re-run the full suite and packaging. No Build #53 artifact is treated as valid.
+
+The evaluator is a software contract only; no traditional Tong Shu rule data is included or forecast-enabled.
