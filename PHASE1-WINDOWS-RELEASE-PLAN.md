@@ -234,3 +234,8 @@ Development artifact:
 - Expires: 6 January 2027.
 
 This is a development build and packaging verification only. It does not mean Phase 1 is release-ready: the BaZi methodology still needs broader independent validation, and the Tong Shu ruleset still lacks an approved, rights-cleared activity/hour data set and validated forecast rules.
+
+
+### Full 24-hour BaZi pillar consistency regression — 24 December 2026
+
+Added a generated test in `tests/test_forecast_pillars.py` (via `patches/apply_ci_fixes.py`) that checks every hourly slot from 00:00 through 23:00. For each slot, it independently obtains the effective BaZi Day Pillar from the fixed 23:00 convention and verifies that the forecast's reported Day Pillar and Hour Pillar match the expected derivation. This complements the dedicated 00:00 and 23:00 edge tests. The next CI run must pass before this new regression is counted as verified.
