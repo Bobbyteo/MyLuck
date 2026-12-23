@@ -63,7 +63,11 @@ The same test compares three exact HKO Almanac timestamps:
 - 清明: 4 April 2025, 20:49 HKT — model 8 minutes 14 seconds early (within 10-minute fixture tolerance).
 - 立秋: 7 August 2025, 13:52 HKT — model 1 minute 08 seconds late (within 2-minute fixture tolerance).
 
-This is a useful independent date-level check across the full Jie cycle for one year, but not yet multi-year time-of-day validation. The differing errors show why numerical root-finding precision must not be confused with astronomical model accuracy. The current estimated provider must remain explicitly provisional; near-boundary charts must not be presented as certain.
+This is a useful independent date-level check across the full Jie cycle for one year, but not yet multi-year time-of-day validation.
+
+The second set, `tests/test_hko_2026_jie_times.py`, compares **all 12 exact 2026 HKT Jie timestamps** published by HKO's Date and Time of the 24 Solar Terms table. The largest observed difference is approximately **13 minutes 54 seconds** (立夏, 5 May 2026). The other sampled deviations also show that the low-order model is systematically early in these 2026 fixtures.
+
+As a result, the default manual-verification guard has been widened from 10 to **20 minutes**. A chart within this window of a Jie boundary is flagged for manual verification. This is a conservative mitigation based on the 2025–2026 observations, not proof that the provider's maximum error is bounded by 14 minutes for all years. The provider remains provisional and near-boundary charts must not be presented as certain.
 
 HKO reference material:
 - 2025 Almanac index and contents: https://www.hko.gov.hk/en/gts/astron2025/almanac2025_index.htm
@@ -71,11 +75,12 @@ HKO reference material:
 - 2025 Almanac PDF (February 立春): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=7
 - 2025 Almanac PDF (April 清明): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=10
 - 2025 Almanac PDF (August 立秋): https://my.weather.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf#page=15
+- HKO 2026 Date and Time of the 24 Solar Terms (the 12 exact HKT Jie observations): https://www.weather.gov.hk/en/gts/astronomy/Solar_Term.htm
 - HKO states its solar-term astronomical data are calculated based on data from the UK Hydrographic Office's Nautical Almanac Office and the US Naval Observatory: https://www.weather.gov.hk/tc/gts/astronomy/Solar_Term.htm
 
 ## Remaining validation gates
 
-1. Expand HKO/independent almanac comparisons from the 2025 all-12-Jie date fixture to multiple years, including exact times for all 12 Jie terms where published.
+1. Expand HKO/independent almanac comparisons beyond the 2025 date and 2026 timestamp fixtures, including older years and an independent second ephemeris.
 2. Compare solar-term instants against a second independent ephemeris/reference, documenting timescale and time-zone conversions.
 3. Verify Li Chun year rollover and each Jie month rollover immediately before/at/after the event, including local civil dates that differ from UTC.
 4. Expand the HKO Day Pillar comparison from the 13 sampled 2025 dates to a broad multi-year sample, including leap years and dates before/after Zi-hour boundaries.
