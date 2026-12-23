@@ -212,3 +212,25 @@ This remains a development artifact. Successful CI packaging does not close the 
 ### HKO 2022 Day Pillar fixture extension
 
 Added 15 consecutive official HKO daily Ganzhi observations for 17–31 December 2022. The fixture is generated into the Windows CI test suite by `patches/apply_ci_fixes.py`; the next workflow run will determine whether the engine matches all 15 labels. This is an independent reference comparison, not a claim of full-year or production accuracy.
+
+
+### Windows CI Build #49 — 24 December 2026
+
+Commit `17be96eb5f0e5781c720a1c0484ae6803ef7946a` passed the complete Windows workflow:
+- Frontend JavaScript syntax check.
+- Automated suite: **267 tests passed; 200 additional subtests passed**.
+- Python compilation.
+- Standalone executable build and frozen executable smoke test.
+- Inno Setup installer build.
+- Install, launch smoke test and uninstall.
+- Artifact upload.
+
+Development artifact:
+- Name: `my-luck-forecast-windows-dev`
+- Artifact ID: `17683962855`
+- Size: 37,891,569 bytes.
+- SHA-256: `4ff17ca8ebadff18ced70892f994aeef3d30a0240dad30b2eedf225e3405efdd`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51384390015
+- Expires: 6 January 2027.
+
+This is a development build and packaging verification only. It does not mean Phase 1 is release-ready: the BaZi methodology still needs broader independent validation, and the Tong Shu ruleset still lacks an approved, rights-cleared activity/hour data set and validated forecast rules.
