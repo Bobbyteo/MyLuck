@@ -440,3 +440,75 @@ patch_source_file("tests/test_solar_time.py", [
     ),
 ])
 print("Corrected solar-time standard-meridian calculation to exclude daylight-saving offset and added summer/winter regressions.")
+
+
+# Independent HKO 2025 reference fixtures for all twelve month-changing Jie
+# terms. HKO date-only annual conversion data cover all twelve; its Almanac
+# publishes exact local times for the selected Li Chun, Qing Ming and Li Qiu
+# observations. These are external reference fixtures, not self-generated.
+patch_source_file("tests/test_hko_2025_jie_fixtures.py", [
+    (
+        '"""HKO 2025 Jie reference fixtures."""',
+        '"""HKO 2025 Jie reference fixtures."""',
+        "idempotent HKO fixture module header",
+    ),
+])
+hko_fixture = root / "tests" / "test_hko_2025_jie_fixtures.py"
+hko_fixture.write_text(r'''"""Independent 2025 Jie-date fixtures transcribed from HKO publications.
+
+The date fixtures cover all 12 BaZi month-changing Jie terms. Three exact
+HKT timestamps are also checked against the 2025 HKO Almanac. The model is
+still estimated; passing date/time fixtures is not full ephemeris validation.
+"""
+import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from engine.solar_terms import solar_term_instant
+
+HKT = ZoneInfo("Asia/Hong_Kong")
+
+# HKO 2025 Gregorian-Lunar Calendar Conversion Table, Solar Terms section.
+# Values are Gregorian month/day in Hong Kong local time.
+HKO_2025_JIE_DATES = (
+    (285.0, (1, 5), "小寒"),
+    (315.0, (2, 3), "立春"),
+    (345.0, (3, 5), "驚蟄"),
+    (15.0, (4, 4), "清明"),
+    (45.0, (5, 5), "立夏"),
+    (75.0, (6, 5), "芒種"),
+    (105.0, (7, 7), "小暑"),
+    (135.0, (8, 7), "立秋"),
+    (165.0, (9, 7), "白露"),
+    (195.0, (10, 8), "寒露"),
+    (225.0, (11, 7), "立冬"),
+    (255.0, (12, 7), "大雪"),
+)
+
+# Exact times published in the HKO 2025 Almanac monthly pages.
+HKO_2025_JIE_TIMES = (
+    (315.0, datetime(2025, 2, 3, 22, 10, tzinfo=HKT), 180, "立春"),
+    (15.0, datetime(2025, 4, 4, 20, 49, tzinfo=HKT), 600, "清明"),
+    (135.0, datetime(2025, 8, 7, 13, 52, tzinfo=HKT), 120, "立秋"),
+)
+
+
+class HKO2025JieReferenceTests(unittest.TestCase):
+    def test_all_12_jie_match_hko_2025_local_dates(self):
+        for longitude, (month, day), name in HKO_2025_JIE_DATES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2025, longitude).astimezone(HKT)
+                self.assertEqual((actual.month, actual.day), (month, day))
+
+    def test_selected_jie_instants_match_hko_almanac_times_within_documented_limits(self):
+        for longitude, expected, tolerance_seconds, name in HKO_2025_JIE_TIMES:
+            with self.subTest(jie=name, longitude=longitude):
+                actual = solar_term_instant(2025, longitude).astimezone(HKT)
+                difference = abs((actual - expected).total_seconds())
+                self.assertLessEqual(difference, tolerance_seconds)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created all-12-Jie HKO 2025 date fixtures and selected exact-time comparisons.")
