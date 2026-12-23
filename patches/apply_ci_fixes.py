@@ -1780,3 +1780,15 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created 15 consecutive independent HKO 2027 daily Ganzhi fixtures.")
+
+
+# Align the legacy scoring test with the deliberately fail-closed production
+# default. Numeric output is exercised only by explicit policy-approved tests.
+patch_source_file("tests/test_remaining_modules.py", [
+    (
+        '        self.assertEqual(r[\'score\'],100)\n',
+        '        self.assertIsNone(r[\'score\'])\n'
+        '        self.assertEqual(r[\'status\'], \'SCORING_POLICY_NOT_APPROVED\')\n',
+        "legacy scoring test now verifies disabled-by-default numeric score",
+    ),
+])
