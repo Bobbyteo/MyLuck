@@ -310,3 +310,21 @@ Source file pages (1741 Wuyingdian edition, Tianjin Library scan series):
 
 
 The page-level scan-start observations are also maintained in `data/tongshu/source_scan_concordance.csv`. It is a navigation register, not a rules dataset: blank/unlocated volume boundaries remain explicitly unresolved, and no rule text has been imported from it.
+
+
+### Secondary comparison witness located: Siku Quanshu volume 9–10
+
+A separate scan is available in the Wikimedia Commons category:
+
+- File: `CADAL06056510 欽定協紀辨方書·卷九~卷十.djvu`
+- Collection: 四庫全書；子部；術數類.
+- Source institution: Zhejiang University, via the China Academic Digital Associative Library (CADAL record 06056510).
+- 231 DJVU pages.
+- PDF/DJVU preview page 2 is the Siku Quanshu title leaf; preview page 3 visibly begins `欽定協紀辨方書卷九`.
+- Commons file record identifies this as the Siku Quanshu text and carries a Public Domain Mark.
+
+Source record: https://commons.wikimedia.org/wiki/File:CADAL06056510_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8%C2%B7%E5%8D%B7%E4%B9%9D~%E5%8D%B7%E5%8D%81.djvu
+
+**Methodological separation:** this is a different textual witness/collection from the 1741 Wuyingdian edition held in the Tianjin Library scan series. It is useful for independently checking wording, structure and possible transcription errors, but it must not be treated as page-equivalent or assumed identical. Any discrepancy must be logged as a variant and resolved against the explicitly selected Phase 1 source edition. Its Commons Public Domain Mark is useful rights evidence, not a jurisdiction-specific legal opinion.
+
+The witness metadata and the observed page-3 volume 9 title leaf are recorded in `data/tongshu/alternate_witnesses.csv`. No rule content is yet imported from this witness.
