@@ -2961,3 +2961,35 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Created deterministic activity-specific Tong Shu evaluator and 11 synthetic contract tests; no historical rules were added.")
+
+
+# Tighten exact-target validation and cross-activity suppression semantics.
+patch_source_file("engine/tongshu_precedence.py", [
+    (
+        '        if rule_id in ids:\n            raise TongShuPrecedenceError(f"duplicate rule_id: {rule_id}")\n        ids.add(rule_id)\n        if effect not in ALLOWED_EFFECTS:',
+        '        if rule_id in ids:\n            raise TongShuPrecedenceError(f"duplicate rule_id: {rule_id}")\n        ids.add(rule_id)\n        if not isinstance(rule.get("activity_id"), str) or not rule["activity_id"].strip():\n            raise TongShuPrecedenceError(f"rules[{index}].activity_id is required")\n        if effect not in ALLOWED_EFFECTS:',
+        "require source activity on each rule",
+    ),
+    (
+        '        if rule.get("activity_id") == activity_id and _matches(selector, context):\n            matched.append(rule)',
+        '        if effect in {"SUPPRESS_YI", "SUPPRESS_JI"}:\n            target_activity = rule.get("target_activity_id")\n            if not isinstance(target_activity, str) or not target_activity.strip():\n                raise TongShuPrecedenceError(f"{rule_id} needs target_activity_id")\n            in_scope = target_activity == activity_id\n        else:\n            in_scope = rule["activity_id"] == activity_id\n        if in_scope and _matches(selector, context):\n            matched.append(rule)\n        if effect == "SUBSTITUTE_ACTIVITY":\n            target_activity = rule.get("substitute_activity_id")\n            if not isinstance(target_activity, str) or not target_activity.strip():\n                raise TongShuPrecedenceError(f"{rule_id} needs substitute_activity_id")',
+        "support explicitly scoped cross-activity suppressions and validate substitutions",
+    ),
+    (
+        '    direct = [r for r in matched if r["effect"] in {"YI", "JI"}]\n    suppressions = [r for r in matched if r["effect"] in {"SUPPRESS_YI", "SUPPRESS_JI"}]',
+        '    all_by_id = {r["rule_id"]: r for r in rules}\n    direct = [r for r in matched if r["effect"] in {"YI", "JI"}]\n    suppressions = [r for r in matched if r["effect"] in {"SUPPRESS_YI", "SUPPRESS_JI"}]',
+        "index all source rules for suppression target validation",
+    ),
+    (
+        '            if not isinstance(target, str) or not target:\n                raise TongShuPrecedenceError("suppression target IDs must be non-empty strings")\n            suppressed.add(target)',
+        '            if not isinstance(target, str) or not target:\n                raise TongShuPrecedenceError("suppression target IDs must be non-empty strings")\n            target_rule = all_by_id.get(target)\n            if target_rule is None:\n                raise TongShuPrecedenceError(f"suppression target does not exist: {target}")\n            expected_effect = "YI" if suppression["effect"] == "SUPPRESS_YI" else "JI"\n            if target_rule.get("effect") != expected_effect:\n                raise TongShuPrecedenceError(f"suppression target has wrong polarity: {target}")\n            if target_rule.get("activity_id") != suppression.get("target_activity_id"):\n                raise TongShuPrecedenceError(f"suppression target activity mismatch: {target}")\n            suppressed.add(target)',
+        "validate exact suppression target existence, polarity and activity",
+    ),
+])
+patch_source_file("tests/test_tongshu_precedence.py", [
+    (
+        '    def test_compound_all_condition(self):',
+        '    def test_cross_activity_suppression_targets_exact_other_activity_rule(self):\n        rules = [\n            rule("career-yi", "career", "YI"),\n            rule("travel-suppresses-career", "travel", "SUPPRESS_YI", target_activity_id="career", target_rule_ids=["career-yi"]),\n        ]\n        result = evaluate_activity(rules, activity_id="career", context={"day_branch": "巳"})\n        self.assertEqual(result["verdict"], "UNCLASSIFIED")\n        self.assertEqual(result["suppressed_rule_ids"], ["career-yi"])\n\n    def test_suppression_target_must_exist(self):\n        with self.assertRaises(TongShuPrecedenceError):\n            evaluate_activity([rule("suppress", "travel", "SUPPRESS_YI", target_activity_id="travel", target_rule_ids=["missing"])], activity_id="travel", context={"day_branch": "巳"})\n\n    def test_compound_all_condition(self):',
+        "test cross-activity suppression and exact target validation",
+    ),
+])
