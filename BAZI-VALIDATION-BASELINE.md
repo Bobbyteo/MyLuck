@@ -135,3 +135,31 @@ A fourth annual sample has been added in `tests/test_hko_2027_day_pillar_fixture
 
 Reference: HKO Almanac 2027, March daily calendar:
 - https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=8
+
+
+## HKO 2024 all-12-Jie exact-time comparison — 24 December 2026
+
+Added `tests/test_hko_2024_jie_times.py` using all twelve month-changing Jie timestamps from the Hong Kong Observatory Almanac 2024. The timestamps are transcribed in Hong Kong Time (UTC+8):
+
+| Jie | HKO 2024 timestamp (HKT) |
+|---|---|
+| 小寒 | 6 Jan 04:49 |
+| 立春 | 4 Feb 16:27 |
+| 驚蟄 | 5 Mar 10:23 |
+| 清明 | 4 Apr 15:02 |
+| 立夏 | 5 May 08:10 |
+| 芒種 | 5 Jun 12:10 |
+| 小暑 | 6 Jul 22:20 |
+| 立秋 | 7 Aug 08:09 |
+| 白露 | 7 Sep 11:11 |
+| 寒露 | 8 Oct 03:00 |
+| 立冬 | 7 Nov 06:20 |
+| 大雪 | 6 Dec 23:17 |
+
+Local execution against the checkpoint's current solar-term provider passed all twelve comparisons. The largest absolute residual is approximately **8 minutes 02 seconds** (驚蟄). All twelve are within the 10-minute test tolerance. This is a comparison against one official annual almanac, not proof of ephemeris-grade accuracy or full historical coverage.
+
+Primary source: Hong Kong Observatory Almanac 2024, published by HKO. Its introduction states the astronomical information is based on data provided by the HM Nautical Almanac Office (UK) and the United States Naval Observatory, with times in the almanac eight hours ahead of UTC. The relevant monthly solar-term entries appear in the January–December calendar pages.
+- PDF: https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf
+- HKO's official 24 Solar Terms 2024 sheet: https://www.hko.gov.hk/tc/gts/astron2024/files/2024SolarTerms24.pdf
+
+The 2024 fixture complements the 2025 date/exact-time fixtures and 2026 all-12-Jie exact-time fixtures. Keep the provisional 20-minute manual-review guard; do not narrow it based only on the 2024 residuals.
