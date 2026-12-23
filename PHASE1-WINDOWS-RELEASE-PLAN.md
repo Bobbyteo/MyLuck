@@ -151,3 +151,16 @@ This remains a **development artifact**, not a Phase 1 release. The automated in
 A specific public-domain scan has been identified: the 1741 Wuyingdian edition of 《钦定协纪辨方书》, Wikimedia Commons file NLC892-GBZX0301011955-284829 (volume 6, containing volumes 8–9). The source's volume 9 includes explicit time-god tables for day-stem and day-branch rules, four great auspicious times, and 贵登天门时; volume 10 contains activity 宜忌 and precedence rules. This narrows the hourly blocker from “no identified method” to “complete source-table transcription, formula review and fixture validation still required.” See TONGSHU-RULESET-IMPORT-CONTRACT.md for the scan metadata and exact source file.
 
 The same 1741 scan collection's corresponding volumes for volumes 10, 11 and 20–31 still need to be identified and checked. No Tong Shu signals are enabled until all required tables and exceptions are transcribed and independently reviewed.
+
+
+### Windows development build #44 — 23 December 2026
+
+- GitHub Actions run: https://github.com/Bobbyteo/MyLuck/actions/runs/51376968670
+- Result: all workflow stages passed, including frontend syntax, browser backup validator/restore tests, Python suite, executable smoke test, installer build, installation, launch and uninstall.
+- Python suite: **264 passed, 161 subtests passed**.
+- Browser backup tests: validation, export rejection for invalid local data, successful restore, profile clearing, and rollback after simulated storage-write failure all passed.
+- Artifact: `my-luck-forecast-windows-dev`, artifact ID `17682070455`, 37,894,091 bytes.
+- SHA-256: `e602bc9ef43e9cc2c3c00a5d0c4c061047df1e14b7d43dbcbd8a6f0e7e2f7837`.
+- Artifact expires 6 January 2027.
+
+This remains a development artifact. Automated backup tests do not replace manual user acceptance or resolve the outstanding daily/hourly forecast-methodology gates.
