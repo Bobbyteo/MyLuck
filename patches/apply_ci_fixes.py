@@ -1739,3 +1739,44 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ''', encoding="utf-8")
 print("Scoring now fails closed until an explicit policy approval, preserves correlated conflicts, and validates combined scores.")
+
+
+# Add a consecutive 15-day HKO 2027 daily Ganzhi comparison sample.
+hko_2027_day_fixture = root / "tests" / "test_hko_2027_day_pillar_fixtures.py"
+hko_2027_day_fixture.write_text(r'''"""Independent Day Pillar fixtures transcribed from HKO Almanac 2027."""
+import unittest
+from datetime import date, time
+
+from engine.bazi_core import day_pillar
+
+# HKO Almanac 2027 March daily calendar, 1–15 March.
+HKO_2027_DAY_PILLARS = (
+    (date(2027, 3, 1), "己卯"),
+    (date(2027, 3, 2), "庚辰"),
+    (date(2027, 3, 3), "辛巳"),
+    (date(2027, 3, 4), "壬午"),
+    (date(2027, 3, 5), "癸未"),
+    (date(2027, 3, 6), "甲申"),
+    (date(2027, 3, 7), "乙酉"),
+    (date(2027, 3, 8), "丙戌"),
+    (date(2027, 3, 9), "丁亥"),
+    (date(2027, 3, 10), "戊子"),
+    (date(2027, 3, 11), "己丑"),
+    (date(2027, 3, 12), "庚寅"),
+    (date(2027, 3, 13), "辛卯"),
+    (date(2027, 3, 14), "壬辰"),
+    (date(2027, 3, 15), "癸巳"),
+)
+
+
+class HKO2027DayPillarReferenceTests(unittest.TestCase):
+    def test_day_pillars_match_hko_daily_calendar_labels(self):
+        for civil_date, expected in HKO_2027_DAY_PILLARS:
+            with self.subTest(civil_date=civil_date):
+                self.assertEqual(day_pillar(civil_date, time(12, 0)).chinese, expected)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+''', encoding="utf-8")
+print("Created 15 consecutive independent HKO 2027 daily Ganzhi fixtures.")
