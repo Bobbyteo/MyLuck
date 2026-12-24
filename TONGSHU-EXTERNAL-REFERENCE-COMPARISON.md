@@ -71,3 +71,44 @@ A disagreement is recorded, not automatically treated as an error. A site is not
 ## Current conclusion
 
 For Phase 1, continue with the bounded Qing imperial Xie Ji Volume 11 activity-rule candidate, subject to primary-scan collation and independent review. Use Cellarius as a detailed classical-core provenance comparator; TongShuToday as a methodology and audit-trail comparator; Kaucim as a date/hour output comparator with an explicit Zi-hour incompatibility warning; and MyTongShu, CrystalStones and SHAstrology as supplementary references whose rule tables are not imported. Keep the separate hourly source/method gate open.
+
+
+## Same-date comparison sample: 24 December 2026 (UTC+8)
+
+A first comparison observation was made for the same Gregorian date on Kaucim, Cellarius and TongShuToday.
+
+### Calendar facts that agree
+
+- Day pillar: 壬申.
+- Day Officer: 成 (Success).
+- Clash: Tiger (沖虎).
+- Day guardian / path: 青龍 (Azure Dragon), Yellow Path.
+- Sha direction: South (煞南), where shown.
+
+Cellarius identifies the day pillar, officer, clash and sha with explicit Xie Ji volume references. TongShuToday identifies the date as a Success day, Azure Dragon / Yellow Path and Legs mansion. Kaucim shows the same 壬申 / Success / Tiger clash and south sha. These are useful cross-check observations, not proof that every site's implementation is independent.
+
+### Differences that must remain visible
+
+1. **Activity interpretation:** Kaucim presents the calendar's direct 宜 and 忌 lists. TongShuToday presents activity verdicts after its own published rule sequence. Those are not necessarily the same output contract. The fact that both mention travel, moving and wedding does not mean their full lists or precedence rules match.
+2. **Hour deity:** Kaucim's 24 December table identifies the 巳 hour as 天德 (Heavenly Virtue); TongShuToday identifies the same clock interval as 寶光 (Precious Light). This is a concrete discrepancy requiring source/method investigation, not a vote to select one.
+3. **Zi-hour boundary:** Kaucim explicitly labels 00:00–00:59 as early Zi and 23:00–23:59 as late Zi, assigning the late segment the next day's pillar. TongShuToday likewise displays separate early and late Zi intervals. My Luck Forecast keeps its fixed 23:00 effective-day boundary and must not inherit either site's date-label implementation without normalization.
+4. **Cellarius scope:** The date page validates the day facts, but its public almanac currently states that it does not yet list daily 宜/忌 or hourly selection. It is not a comparator for those fields.
+
+### What this means for My Luck Forecast
+
+- Use the shared 壬申 / 成 / Tiger clash / Azure Dragon / south sha observations as candidate date-fact regression cases after checking against primary source rules.
+- Do not infer that all downstream activity or hour results are correct because basic date facts agree.
+- Keep the 巳-hour deity disagreement as an open issue for the separate hourly-method research.
+- Store raw almanac 宜/忌 and a derived per-activity verdict as different data fields. Never equate a direct published 宜 list with a site's Good/Neutral/Not suited label.
+- No site output has been imported into the production ruleset.
+
+Sources for this single-date observation:
+- Kaucim 24 December 2026: https://www.kaucim.ai/en/tong-shu
+- Cellarius 24 December 2026: https://cellariushoroscope.com/en-gb/chinese-almanac/2026-12-24
+- TongShuToday 24 December 2026: https://tongshutoday.com/almanac/2026/day/dec-24
+
+## SHAstrology tool-provider clarification
+
+The SHAstrology tools index links its Tong Shu and Tong Shu Monthly tools to Chinese Metasoft (chinesemetasoft.com), rather than documenting a proprietary SHAstrology calculation method on the tools page. Treat Chinese Metasoft as the actual linked tool provider for future inspection. The current public landing page identifies its available Chinese metaphysics tools but does not expose enough Tong Shu rule provenance, coverage or data reuse terms to approve it as a rules source.
+
+Provider reference: https://chinesemetasoft.com/
