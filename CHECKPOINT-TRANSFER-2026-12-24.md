@@ -173,3 +173,12 @@ Research audit updated in `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` to record the
 **Windows CI:** Run #98 passed on the merged PR #3 commit; detailed test/build/artifact evidence is recorded above. It remains a development build, not final release acceptance.
 
 Latest main branch head immediately before this manifest update: `32cfabe9a9a453cba6b69c8452511fe12bf156b6`. This manifest update will create the new head; verify live `main` SHA on the next continuation.
+
+
+### NDL printed-fascicle identity correction — 25 December 2026
+
+The reduced-size image download for PID 2574127 completed successfully: 21 images, NDL IIIF canvases 85–105, workflow #4 https://github.com/Bobbyteo/MyLuck/actions/runs/51681579683, artifact 17805949197. Visual inspection shows the printed inner-margin marking on canvas 85 appears to read `卷十九`. The NDL Search parent record states 15 册; child item [9] (PID 2574127) is a physical catalogue item, not a guarantee that the scan is printed fascicle 卷九. **Do not use PID 2574127 as the Volume 9/fascicle 9 primary scan.**
+
+A research-only branch `research/ndl-volume9-fascicle-check` is checking another child item (PID 2574121, item [3]) as a candidate. The first run failed on the helper's PID allow-list; the list was extended on the branch and retry workflow #6 (run 51682351573) is in progress. Candidate identity remains unverified until original scan images show the printed fascicle heading. No transcription or production selector rules have been approved.
+
+NDL parent catalogue: https://ndlsearch.ndl.go.jp/books/R100000002-I000007567664. Child item [3]: https://ndlsearch.ndl.go.jp/books/R100000039-I2574121. Child item [9]: https://ndlsearch.ndl.go.jp/books/R100000039-I2574127.
