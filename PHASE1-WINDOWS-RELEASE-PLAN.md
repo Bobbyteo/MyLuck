@@ -413,3 +413,10 @@ The first 11 activity-to-Phase-1-category mappings are explicitly marked provisi
 The chapter's closing note also establishes a critical evaluator requirement: some activities have no positive 宜 list and only specify avoidance conditions. No positive 宜 evidence must not be fabricated from the absence of a 忌 match. The existing unclassified/fail-closed behaviour remains the default until explicit absence semantics are independently verified.
 
 Volume 11 does not supply a complete hourly auspicious-time table. Hourly forecasting remains a separate source and method gate. No daily rules have been enabled.
+
+
+### Explicit no-positive-宜 activity semantics — 24 December 2026
+
+Added evaluator support for a source-reviewed activity policy `SOURCE_HAS_NO_POSITIVE_YI_LIST`. This produces `NOT_LISTED_AS_AVOIDANCE` only when the selected source explicitly states that the activity has no positive 宜 list and no 忌 rule matches. It is not an affirmative 宜 result. Missing/unreviewed evidence remains `UNCLASSIFIED`, and a matching 忌 remains `JI`.
+
+Four regression tests were added: default missing-evidence behaviour, explicit no-宜 policy, 忌 still taking precedence, and invalid policy rejection. The change is in commit `064fbdd`; Windows CI has been triggered and must pass before this evaluator change is treated as verified.
