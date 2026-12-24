@@ -420,3 +420,10 @@ Volume 11 does not supply a complete hourly auspicious-time table. Hourly foreca
 Added evaluator support for a source-reviewed activity policy `SOURCE_HAS_NO_POSITIVE_YI_LIST`. This produces `NOT_LISTED_AS_AVOIDANCE` only when the selected source explicitly states that the activity has no positive 宜 list and no 忌 rule matches. It is not an affirmative 宜 result. Missing/unreviewed evidence remains `UNCLASSIFIED`, and a matching 忌 remains `JI`.
 
 Four regression tests were added: default missing-evidence behaviour, explicit no-宜 policy, 忌 still taking precedence, and invalid policy rejection. The change is in commit `064fbdd`; Windows CI has been triggered and must pass before this evaluator change is treated as verified.
+
+
+### Bounded Phase 1 Tong Shu method candidate — 24 December 2026
+
+Added `TONGSHU-METHOD-SELECTION-RECORD.md`. For the daily activity-specific 宜/忌 layer only, the Qing imperial 《欽定協紀辨方書》 Volume 11 《用事》 is selected as the primary historical method candidate. It is not a complete overall-day or hourly method. Dong Gong, Twelve Day Officer, hourly selection and BaZi comparison remain separate layers; no silent blending is permitted.
+
+The Siku Quanshu transcription is recorded as a secondary research witness, not product data. Its CC BY-SA transcription text will not be copied into the proprietary dataset. The 1741 Wuyingdian scan remains the intended primary edition, and source-page collation is still a release gate.
