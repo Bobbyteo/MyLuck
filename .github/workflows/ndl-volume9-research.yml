@@ -105,6 +105,47 @@ jobs:
               print(f"Indexed {len(canvases)} IIIF canvases.")
           PY
 
+      - name: Download limited IIIF scan frames around comparison locator
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          import json
+          import time
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          root = Path("ndl-volume9-research")
+          manifest = json.loads((root / "2574127-iiif-manifest.json").read_text(encoding="utf-8"))
+          canvases = manifest.get("sequences", [{}])[0].get("canvases", [])
+          frame_dir = root / "frames-85-105"
+          frame_dir.mkdir(exist_ok=True)
+          rows = []
+          for frame in range(85, 106):
+              canvas = canvases[frame - 1]
+              image_uri = canvas["images"][0]["resource"]["@id"]
+              image_url = image_uri.replace("/full/full/0/default.jpg", "/full/1200,/0/default.jpg")
+              request = Request(image_url, headers={"User-Agent": "MyLuckForecast-Research/1.0"})
+              with urlopen(request, timeout=90) as response:
+                  content = response.read()
+              destination = frame_dir / f"R{frame:07d}.jpg"
+              destination.write_bytes(content)
+              rows.append({
+                  "canvas_index": frame,
+                  "canvas_label": canvas.get("label", ""),
+                  "canvas_id": canvas.get("@id", ""),
+                  "image_url": image_url,
+                  "local_file": str(destination),
+                  "bytes": len(content),
+              })
+              print(f"Downloaded frame {frame}: {len(content)} bytes")
+              time.sleep(0.5)
+          with (root / "frames-85-105-index.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+              writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+              writer.writeheader()
+              writer.writerows(rows)
+          PY
+
       - name: Upload research-only locator results
         uses: actions/upload-artifact@v4
         with:
