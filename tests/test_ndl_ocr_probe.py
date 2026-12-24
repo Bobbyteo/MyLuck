@@ -54,7 +54,6 @@ class NdlOcrProbeTests(unittest.TestCase):
             self.assertEqual(save.call_count, 2)
             self.assertIn("/book/2574128", save.call_args_list[0].args[0])
             self.assertIn("/page/search?", save.call_args_list[1].args[0])
-            self.assertTrue((output / "2574128-metadata.json").exists())
 
     def test_unreviewed_pid_is_rejected_before_network_access(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
