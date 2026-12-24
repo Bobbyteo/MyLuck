@@ -71,3 +71,37 @@ Comparison pages:
 - MyTongShu: https://mytongshu.com/tong-shu/today
 - MingPan: https://mingpan.co/almanac
 - Satellite Feng Shui: https://www.satellitefengshui.com/tools/almanac
+
+
+## More specific public method disclosure — MyTongShu (reviewed 24 December 2026)
+
+The current public `Our method` page gives more detail than the general methodology summary:
+- Overall day verdict (吉 / 平 / 凶) is described as following the Dong Gong (董公) date-selection system, calculated from the solar month and the day's position in the 60-day cycle.
+- The page separately describes twelve Day Officers and published verdicts for eight everyday activities.
+- It explicitly states that the day verdict and activity verdict are separate layers and one does not override the other.
+- Its solar-term table is stated to cover 1900–2101 and to be checksum-verified.
+- Its public reading uses Malaysia time; personal chart inputs use the recorded local birth time/place, with boundary cases withheld rather than guessed.
+- Its public content says AI does not calculate or change the results; interpretations are generated from the method itself.
+
+References:
+- https://mytongshu.com/our-method
+- https://mytongshu.com/methodology
+- https://mytongshu.com/learn/how-to-read-tong-shu
+
+My Luck Forecast design decision:
+- Treat Dong Gong overall day verdict, Twelve Day Officer, activity-specific verdicts and hourly references as four separate method outputs.
+- Do not assume the activity list or the Dong Gong day verdict can be derived from the Qing imperial 《欽定協紀辨方書》 Volume 11. They are separate method/source questions until a documented historical cross-reference establishes otherwise.
+- The Phase 1 school-selection gate must explicitly state whether it adopts the Qing imperial Xie Ji method, Dong Gong, or a carefully bounded combination with independently justified precedence. Do not combine them merely because a commercial almanac presents them together.
+- Do not reproduce MyTongShu's eight activity mappings, rule table, solar-term data or personal calculations. Public disclosure is used only to understand its declared architecture and user-facing distinctions.
+
+## Additional 1741 Wuyingdian physical fascicle found — mapping unresolved
+
+Wikimedia Commons lists another primary scan from the same 1741 Wuyingdian edition and Tianjin Library collection:
+- File ID: NLC892-GBZX0301011955-284899
+- Physical fascicle label: 第11冊
+- 53 PDF pages; original file 23.73 MB.
+- The Commons page marks the mechanical scan as public domain.
+
+Important: `第11冊` is the eleventh physical fascicle in a 24-book set; it is **not proof that it contains 卷十一**. The exact juan/page mapping has not been visually checked. Register it as a candidate primary scan only, not as the confirmed Volume 11 opening.
+
+Reference: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284899_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC11%E5%86%8A.pdf
