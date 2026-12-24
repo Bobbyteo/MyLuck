@@ -70,3 +70,14 @@ Artifact expiry at checkpoint: 2027-01-07T13:07:31Z
 - #3 Zi-hour grouping and Tong Shu selector-date separation: https://github.com/Bobbyteo/MyLuck/pull/3
 
 This manifest indexes the exact code, patch, tests, source data, research records, workflow and original checkpoint ZIP already stored in this GitHub branch.
+
+
+## Continuation update — 24 December 2026
+
+Latest branch head after the first continuation pass: `82a81f588c3a9464f89aefc1d82902dd6f602a1c` (commit: "Clarify Volume 9 OCR draft scan provenance"). The original checkpoint commit and inventory above remain valid as the transfer baseline; this later commit adds a research clarification only.
+
+The preliminary OCR worksheet `TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-DRAFT.md` cites the Tianjin Library scan `NLC892-GBZX0301011955-284829`, fascicle 6, PDF page 97. This is a separate digital copy from the selected NDL Volume 9 scan PID `2574127`. Both are catalogued as 1741 Wuyingdian-edition material, but PDF page numbers and scan-frame identifiers are not interchangeable. The OCR candidate remains unverified and is not production data. Locate the corresponding table directly in NDL PID 2574127 and collate images/printed folios cell by cell before accepting any value.
+
+Current PR snapshot: PRs #1, #2 and #3 remain open and unmerged. PR #3 head is `82a81f588c3a9464f89aefc1d82902dd6f602a1c`; GitHub's latest PR snapshot reported `mergeable=false`, while commit comparison showed the branch 18 commits ahead of main and 0 behind. Recheck mergeability before any review/merge decision. No PR has been merged.
+
+Next research task: run the existing research-only NDL helper against PID 2574127 in an internet-enabled environment (metadata-only first, then targeted page searches for 時神從日干起者, 時神從日支起者, 四大吉時 and 貴登天門時). Treat OCR/page-search results only as locators; visually inspect original NDL page images and record PDF page, NDL frame and printed folio independently. If API access is unavailable, manually inspect the NDL scan. Keep Volume 9 selector-date basis at Zi unresolved and all hourly rules disabled.
