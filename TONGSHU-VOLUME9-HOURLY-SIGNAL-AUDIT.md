@@ -68,3 +68,44 @@ The ruleset importer now follows this audit's mandatory separation: it returns t
 
 The continuous clock interval remains 子时 23:00–01:00; this safeguard changes only the date context used for source selectors. BaZi calculation and its fixed day boundary are unchanged.
 
+
+
+## 24 December 2026 — Volume 9 table-structure collation update
+
+### 1741 witness identification
+
+The National Diet Library volume-9 scan is now directly identified at the file level:
+- NDL volume transcription: [9].
+- Persistent identifier: 2574127; DOI: 10.11501/2574127.
+- Publisher/edition: 內府刊朱墨套印, 乾隆六年 (1741).
+- Scan dimensions: 10,014 × 9,093 pixels; 105 PDF pages.
+- Source record: https://commons.wikimedia.org/wiki/File:NDL2574127_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%289%29.pdf
+
+This verifies that a high-resolution NDL scan of the correct 1741 textual volume is available. It does **not** yet identify the PDF pages or printed folios containing each hourly table. The actual page-by-page collation against this scan remains outstanding.
+
+### Table structure visible in the Siku Quanshu comparison witness
+
+The Siku Quanshu text and its associated page images provide a useful structural cross-check:
+- The day-stem section is headed 時神從日干起者 and contains columns for 日祿、天乙貴人、喜神、天官貴人、福星貴人、五不遇時、路空.
+- The day-branch section is headed 時神從日支起者 and contains 日建、日合、日馬、日破、日害、日刑 and the named time-god columns 青龍、明堂、天刑、朱雀、金匱、寶光、白虎、玉堂、天牢、元武、司命、勾陳.
+- Separate headings identify 時神隨月將者 / 四大吉時, 時神隨月將及日干支者 / 貴登天門時, and 時神隨日六旬者.
+- The page images show tabular columns indexed by 日干 or 日支 and hour-branch entries. They are helpful for finding the corresponding tables in the 1741 scan, but they are not a substitute for transcribing that edition.
+
+Comparison witnesses:
+- Wikisource Siku Quanshu Volume 9 transcription: https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B709
+- Siku-derived Volume 9 chapter and page images: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrk4bizp0 and https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrk4bk1mc
+
+The Wikisource text is CC BY-SA 4.0; it is a research locator and comparison witness only. Do not copy its transcription into the app's proprietary production dataset. The Shidianguji witness is also treated as a secondary comparison aid; its page images do not establish the 1741 Wuyingdian readings.
+
+### What remains unresolved
+
+Neither the headings nor the table layout state which civil-date convention supplies the 日干 / 日支 at the Zi boundary. The source's use of 日干 and 日支 identifies the selector inputs, but does not, by itself, establish whether the historical Tong Shu day selector uses the civil almanac date or the project's BaZi effective date for 23:00–00:59.
+
+Therefore:
+1. Do not adopt either date basis from these comparison witnesses.
+2. Keep the source basis as unresolved in the ruleset and selector inventory.
+3. Keep hourly rules unavailable until the 1741 scan, its related explanatory text and independent review establish the basis.
+4. Preserve the app's fixed BaZi 23:00 effective-day rollover without alteration.
+5. Continue page/folio mapping in NDL2574127, then collate the same tables against the 1741 Wuyingdian witness where available.
+
+No selector values have been accepted into production data and no hourly forecast signal has been enabled.
