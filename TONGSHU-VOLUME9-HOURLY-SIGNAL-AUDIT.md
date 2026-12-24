@@ -60,3 +60,11 @@ These contexts may share an instant and location, but their date-boundary semant
 ## Rights and transcription
 
 Wikisource labels the transcription text CC BY-SA 4.0. Use it for research and cross-check only. Independently transcribe the public-domain 1741 scan for the proprietary application dataset. Record scan page, printed folio, reviewer and reference fixture for every selector table. The scan catalogue alone does not identify the relevant Volume 9 pages.
+
+
+## Implementation safeguard — unresolved selector-date basis (24 December 2026)
+
+The ruleset importer now follows this audit's mandatory separation: it returns the Tong Shu civil almanac date and the BaZi effective date as distinct values, without selecting one for the historical day-stem/day-branch hour selectors. The source-date basis remains unresolved until verified from the selected 1741 edition. While unresolved or not independently verified, the importer returns no hourly rules. It does not assume that the BaZi 23:00 rollover determines the historical Tong Shu selector date.
+
+The continuous clock interval remains 子时 23:00–01:00; this safeguard changes only the date context used for source selectors. BaZi calculation and its fixed day boundary are unchanged.
+
