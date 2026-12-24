@@ -493,3 +493,8 @@ This distinction is required by the Volume 11 closing note, which explicitly ide
 ## Separate source scope for hourly rules
 
 The selected Volume 11 《用事》 activity chapter does not supply a complete hourly method. Volume 7 《義例五》 is separately under audit as a candidate source for Yellow/Black Path hour spirits, 四大吉時, 貴登天門時 and time exclusions. These must be transcribed, licensed/provenance-checked, independently validated and represented as distinct rule families. Do not create hourly rules by deriving them from Volume 11 activity selectors.
+
+
+## Fixed Zi-hour integration in hourly rule matching
+
+The ruleset module now provides `resolve_tongshu_hour_context(civil_date, local_time)` and `matching_hour_rules_for_local_time(...)`. The resolver maps the local wall-clock time to its double-hour branch and calls the fixed BaZi effective-day resolver. The matcher uses that effective date for source coverage and rule selection, not the raw civil date. Therefore 23:00 on D and 00:00 on D+1 use the same effective date D+1 and 子 branch; 01:00 begins 丑. The caller must convert the event instant to the ruleset's declared IANA timezone before passing local wall time. This is a calculation integration safeguard, not a source approval or an auspiciousness rule.
