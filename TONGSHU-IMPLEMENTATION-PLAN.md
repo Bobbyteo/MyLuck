@@ -132,3 +132,23 @@ Direct scan links:
 - Volume 9 day-branch/hour-god table page 96: same PDF, #page=96
 
 **Next:** obtain high-resolution page images for the relevant tables and transcribe them cell-by-cell, retaining both original scan page and printed leaf/page references. Do not implement any hourly formula from OCR alone.
+
+
+## 24 December 2026 — Volume 9 primary scan transcription findings
+
+The OCR-indexed 1741 Wuyingdian scan (Tianjin Library physical fascicle 第6冊) has now exposed the Volume 9 hourly selector headings and provisional values. The detailed cell-by-cell working record is in `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md`, section 10.
+
+The scan distinguishes at least six families: selectors from 日干, selectors from 日支, selectors following 月將, 勾陳／司命, 四大吉時, 贵登天門時, and selectors following the sixty-day cycle. These are separate source methods, not interchangeable labels for a generic auspicious-hour list.
+
+Two OCR-indexed rows were extracted:
+- 時神從日干起者: 甲寅、乙卯、丙巳、丁午、戊申、己酉、庚亥、辛子、壬丑、癸辰.
+- 時神從日支起者: only ten day-branch columns are visible in the extraction (子 through 酉); 戌 and 亥 are missing.
+
+The day-branch table is incomplete in the available extraction. The day-stem row and the remaining hourly families also require visual verification against the page image. No values have been imported into production data or used to generate forecasts.
+
+### Immediate next source tasks
+
+1. Manually collate every Volume 9 selector cell against the high-resolution page image, including missing 戌／亥 day-branch entries.
+2. Determine the intended day-stem/day-branch date basis for the source's hour selectors and document it explicitly; My Luck's fixed BaZi effective day remains 23:00 rollover regardless.
+3. Identify the 1741 Wuyingdian physical fascicle and scan pages containing textual 卷十《宜忌》 and 卷十一《用事》. Do not infer their physical fascicle numbers from textual volume numbers.
+4. Transcribe Volume 11 activity IDs and Volume 10 precedence/strength rules only after primary-page identity is confirmed.
