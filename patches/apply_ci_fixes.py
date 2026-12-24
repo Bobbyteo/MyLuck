@@ -3245,3 +3245,30 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "test source conformance gate and effective-date matching across Zi boundary",
     ),
 ])
+
+
+# Final build-time integrity guard: the generated Tong Shu importer must keep
+# the project's fixed continuous Zi interval and effective-date matching.
+tongshu_contract_path = root / "engine" / "tongshu_ruleset.py"
+tongshu_contract = tongshu_contract_path.read_text(encoding="utf-8")
+for required in (
+    '"zi_hour_convention"',
+    '23:00-01:00_continuous_effective_day_rollover_at_23:00',
+    'def resolve_tongshu_hour_context(',
+    'def matching_hour_rules_for_local_time(',
+    'context["effective_date"]',
+):
+    if required not in tongshu_contract:
+        raise SystemExit(f"Tong Shu fixed-Zi integrity guard failed: missing {required!r}")
+
+tongshu_contract_tests = (root / "tests" / "test_tongshu_ruleset.py").read_text(encoding="utf-8")
+for required in (
+    'test_hour_ruleset_rejects_incompatible_zi_convention',
+    'test_tongshu_hour_context_keeps_zi_continuous_across_midnight',
+    'test_all_twelve_double_hour_branch_boundaries',
+    'test_hour_rule_match_uses_effective_date_not_civil_date',
+):
+    if required not in tongshu_contract_tests:
+        raise SystemExit(f"Tong Shu fixed-Zi test guard failed: missing {required!r}")
+
+print("Verified Tong Shu importer's fixed Zi convention and effective-date regression tests.")
