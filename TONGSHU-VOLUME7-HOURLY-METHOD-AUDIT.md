@@ -180,3 +180,63 @@ Not established:
 - ManticArts transcription, Volume 7, page 8 recto and page 8 verso / page 9 recto, which displays the quoted 考原 rule followed by the compiler's 按: https://www.manticarts.com/zh-hant/texts/KR3g0051/007?page=1
 
 ManticArts identifies its text as the 四庫全書·文淵閣本. It is useful for locating folios and checking transcription, but it is not the 1741 Wuyingdian printing.
+
+
+## 10. Primary 1741 scan: Volume 9 hourly selector tables located — 24 December 2026
+
+A direct OCR-indexed page in the Wikimedia-hosted Tianjin Library scan has now been opened. The scan is the 1741 Wuyingdian edition, physical fascicle 第6冊, file identifier `NLC892-GBZX0301011955-284829`. The PDF's searchable extraction identifies textual 卷九／立成 in this same fascicle. This is primary-edition evidence, unlike the previously used Siku transcription.
+
+### 10.1 Source location
+
+- Scan: https://upload.wikimedia.org/wikipedia/commons/1/1a/NLC892-GBZX0301011955-284829_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC6%E5%86%8A.pdf
+- Volume 9 opening and 立成 title: scan page 62.
+- Day/time table region: scan page 96.
+- The PDF search extraction locates the relevant passage around its text lines 2979–3047 and the following time-god tables around lines 3094–3145. These are PDF extraction line references, not printed folio numbers.
+
+### 10.2 OCR-indexed transcription — time gods indexed by day stem
+
+The scan extraction labels this section **時神從日干起者** and gives the following day-stem to starting-branch sequence:
+
+| Day stem | 甲 | 乙 | 丙 | 丁 | 戊 | 己 | 庚 | 辛 | 壬 | 癸 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Extracted branch | 寅 | 卯 | 巳 | 午 | 申 | 酉 | 亥 | 子 | 丑 | 辰 |
+
+The same page separately lists 日祿、天乙貴人、喜神、福星貴人、五不遇時 and 路空. These are distinct selectors and must not be merged into the 時神 row.
+
+### 10.3 OCR-indexed transcription — time gods indexed by day branch
+
+The extraction labels another section **時神從日支起者** and returns only ten columns:
+
+| Day branch | 子 | 丑 | 寅 | 卯 | 辰 | 巳 | 午 | 未 | 申 | 酉 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Extracted branch | 酉 | 未 | 申 | 午 | 巳 | 辰 | 卯 | 寅 | 子 | 戌 |
+
+The extracted table omits 戌 and 亥 day columns. It is therefore incomplete and must not be padded, extrapolated or used as a complete selector. The original page image must be visually checked to determine whether the omitted columns are outside the OCR crop, on a continuation, or genuinely absent.
+
+### 10.4 Other hourly families explicitly distinguished by the scan
+
+The same Volume 9 region separately labels:
+- 時神隨月將者;
+- 勾陳 and 司命;
+- 四大吉時;
+- 時神隨月將及日干支者;
+- 貴登天門時;
+- 時神隨日六旬者.
+
+The extraction identifies 司命 as 午、申、戌、子、寅、辰 and 勾陳 as 未、酉、亥、丑、卯、巳 in a repeating sequence. The detailed seasonal/month and day-stem selectors for 四大吉時 and 貴登天門時 remain only partially extracted and are not transcribed as production data here.
+
+### 10.5 Important convention finding: no implicit day rollover
+
+The 1741 scan labels some hour selectors as indexed by 日干 and others by 日支, but the extracted page does **not** state whether the day stem/branch at the 子 interval should be taken from the civil midnight date or the effective BaZi day. That question must be answered by the source's complete textual method, not guessed from the table heading.
+
+For My Luck:
+- The BaZi effective day remains fixed to the project rule: 23:00–00:59 is one continuous Zi hour, and the day changes at 23:00.
+- The Tong Shu implementation must preserve a separate source-day context until the historical text's intended day index is established.
+- Do not use the incomplete day-branch table or infer the missing 戌/亥 columns.
+- Do not enable any of these hour signals merely because a selector table has been located.
+
+### 10.6 Transcription status
+
+**Status: primary-scan location confirmed; OCR transcription provisional; visual collation and independent fixtures outstanding.**
+
+The OCR/indexed text is useful for finding and drafting the table, but it is not a substitute for reading the original page image. In particular, the day-branch table is visibly incomplete in the text extraction. A second reviewer must confirm each cell against the page image before any import.
