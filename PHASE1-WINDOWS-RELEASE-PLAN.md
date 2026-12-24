@@ -397,3 +397,19 @@ The NII bibliographic record BA81953529 independently identifies Volume 10 as �
 MyTongShu's public `Our method` page now explicitly identifies its overall day verdict as Dong Gong (董公), based on solar month and the 60-day cycle, and separately identifies the Twelve Day Officers and eight activity-specific verdicts. This is not evidence that its method is identical to the Qing imperial 《欽定協紀辨方書》. Phase 1 must not combine Dong Gong and Qing imperial Xie Ji merely because both appear in a modern almanac interface. The selected method family and precedence between overall verdict, Day Officer, activity rules and hourly references remain a formal release gate.
 
 A further 1741 Wuyingdian/Tianjin Library scan is identified: NLC892-GBZX0301011955-284899, physical fascicle 第11冊, 53 pages. It is a primary scan candidate from the same edition, but physical fascicle number 11 is not the same as 卷十一. Its juan/page mapping remains unresolved pending visual inspection.
+
+
+### Volume 11 selector audit and first Phase 1 activity crosswalk — 24 December 2026
+
+Added:
+- `TONGSHU-VOLUME11-RULE-SELECTOR-AUDIT.md`
+- `data/tongshu/activity_category_crosswalk.csv`
+- `data/tongshu/selector_computation_inventory.csv`
+
+The Siku Quanshu Volume 11 transcription confirms three historical activity catalogues: 67 imperial-use, 37 civilian-use and 60 Tong Shu selection entries (164 entries before deduplication). The chapter then provides activity-specific 宜/忌 selectors. These selectors require the engine to calculate named day/month influences and stem/branch exceptions; they are not direct daily verdicts.
+
+The first 11 activity-to-Phase-1-category mappings are explicitly marked provisional and not forecast-eligible. This separates the historical activity vocabulary from the five modern product categories.
+
+The chapter's closing note also establishes a critical evaluator requirement: some activities have no positive 宜 list and only specify avoidance conditions. No positive 宜 evidence must not be fabricated from the absence of a 忌 match. The existing unclassified/fail-closed behaviour remains the default until explicit absence semantics are independently verified.
+
+Volume 11 does not supply a complete hourly auspicious-time table. Hourly forecasting remains a separate source and method gate. No daily rules have been enabled.
