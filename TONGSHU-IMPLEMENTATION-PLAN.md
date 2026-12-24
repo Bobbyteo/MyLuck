@@ -246,3 +246,16 @@ Official references:
 ### NDL helper response-format correction
 
 NDL documents the page-layout endpoint as structured XML, whereas the full-book endpoint is JSON. The generated research helper therefore saves page-layout responses as raw `.xml` files and keeps full-book OCR as JSON. This avoids assuming that both API families return the same format. XML reading order remains experimental and must be checked against the scan.
+
+
+### NDL API use and permission boundary
+
+The NDL Next Digital Library terms state that API use may be freely available without application except for commercial and continuous use; other uses should contact NDL. Therefore:
+
+- The probe is for limited manual research only.
+- Do not run it as a continuous scheduled crawler, CI download step or production app dependency.
+- Before any commercial or continuous API use, obtain NDL's permission/clarification.
+- The NDL material's Public Domain Mark does not automatically answer separate API-service terms or other rights questions.
+- Record that OCR text/layout was machine-generated and processed, retain source attribution and do not present NDL as having authored our corrected transcription.
+
+NDL's English terms: https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
