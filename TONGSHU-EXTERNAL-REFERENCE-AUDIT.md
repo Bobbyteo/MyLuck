@@ -132,3 +132,58 @@ References:
 - https://shastrology.com/tools/tong-shu/
 
 No third-party site's outputs are imported into production rules. Convention compatibility, historical source lineage, and permission to reuse data are separate requirements.
+
+
+## Six-site live review and sample-day comparison — 24 December 2026
+
+This section records the follow-up review of the six public sites previously suggested for Tong Shu / Chinese almanac comparison. It is a research and admission decision record only. No site output, private rule table, source code or proprietary data has been imported into My Luck Forecast.
+
+### Site-by-site findings and decisions
+
+1. **MyTongShu** — The public hour guide labels 子 as 23:00–00:59 and 丑 as 01:00–02:59. However, its methodology says day pillars follow a fixed civil-date sequence, so the public description does not preserve the project's 23:00 effective-day rollover across midnight. The current public date page exposes daily facts and activity verdicts but no public hourly selector table. Its methodology describes a Dong Gong-based overall day verdict and separately published activity markers; the internal rule table/source code is not disclosed. Retain for terminology, UI architecture and manually recorded day-level comparison only. Exclude its day/hour pillars from BaZi validation fixtures and do not ingest its activity data.
+
+2. **TongShuToday** — The live public page explicitly presents early 子 as 00:00–01:00 and late 子 as 23:00–00:00 (next day), and describes its public date as changing at midnight Malaysia time. Exclude calculated day, activity, clash and hour outputs from validation and ingestion. Its public precedence sequence may be studied as an example of editorial methodology, not adopted as My Luck's method.
+
+3. **Kaucim.ai** — The live Tong Shu page displays early and late 子 as separate two-hour entries. Its convention disclosure assigns 00:00–00:59 to the displayed date while 23:00–23:59 already uses the next day's pillar; its default BaZi day boundary is midnight. Exclude its calculated pillars, hour tables and activity outputs from validation and production data. Keep only as historical/editorial comparison.
+
+4. **Cellarius Horoscope** — Its BaZi methodology distinguishes School A (23:00 day rollover) and School B (midnight rollover), with School B as the default. Only an explicitly selected School A output can be considered for a controlled BaZi comparison after testing 23:00, 00:00 and 01:00. The separate daily almanac page is useful for manual comparison of daily facts and bibliographic source attribution, but does not provide a complete daily Yi/Ji or hourly selector dataset. Do not treat it as a production Tong Shu ruleset.
+
+5. **CrystalStones** — Its current almanac page displays the day pillar, Day Officer, mansion, clash and activity lists. The reviewed guide and daily page do not document the effective-day assignment across 23:00–01:00 or provide an auditable hourly selector table. Use only for manually recorded day-level comparisons; no BaZi/hour validation or data ingestion. Its terms reserve copyright in its content and tool design, so public accessibility is not permission to copy or redistribute.
+
+6. **SHAstrology** — The Tong Shu tool advertises daily Yi/Ji, clash and twelve two-hour periods, but the reviewed public page does not demonstrate the project's Zi effective-day convention. The page restricts use to personal purposes and prohibits copying, reproducing or redistributing the tool. Do not use its calculated output as validation evidence or ingest it; retain only feature-description research pending convention and rights clarification.
+
+### Sample date: 24 December 2026
+
+The publicly visible daily pages of MyTongShu, TongShuToday, Kaucim.ai, Cellarius and CrystalStones were compared for 24 December 2026. The displayed day-level fields converge on **壬申**, **Success 成**, and a **Tiger clash**. This agreement is a limited descriptive cross-check only; it does not prove that the sites use the same underlying method, edition, date-resolution convention or independent calculation.
+
+Their activity classifications differ. The public activity lists and verdicts are not identical, and MyTongShu explicitly describes a Dong Gong-based overall day verdict plus its own activity markers. These results must not be majority-voted, scraped or used as production fixtures. Record any future comparison with its site, exact URL, retrieval date, displayed timezone, selected settings and source-specific methodology.
+
+### Admission decision summary
+
+- Primary production methodology remains the selected historical source 《欽定協紀辨方書》, subject to scan collation, rights review, complete transcription, independent proof-reading and test fixtures.
+- MyTongShu: terminology/UI research and manually logged day-level comparison only; exclude its BaZi day/hour outputs and proprietary activity rules.
+- TongShuToday and Kaucim.ai: exclude calculated outputs because the observed Zi/date handling conflicts with the fixed convention.
+- Cellarius: optional School A is a controlled BaZi comparison candidate only; daily almanac fields are manual comparison only.
+- CrystalStones: manual day-level comparison only; no ingestion or BaZi/hour validation.
+- SHAstrology: feature-description research only; no calculation validation or reuse because convention is unverified and the tool is reuse-restricted.
+
+The machine-readable decisions are recorded in `data/tongshu/reference_admission_matrix.csv`. These admission decisions do not enable any production signal and do not change the selected classical ruleset.
+
+### Directly reviewed pages
+
+- MyTongShu methodology: https://mytongshu.com/methodology
+- MyTongShu accuracy notes: https://mytongshu.com/methodology/accuracy
+- MyTongShu 24 December almanac: https://mytongshu.com/tong-shu/today
+- TongShuToday methodology: https://tongshutoday.com/methodology
+- TongShuToday current almanac: https://tongshutoday.com/
+- Kaucim Tong Shu: https://www.kaucim.ai/en/tong-shu
+- Cellarius BaZi methodology: https://cellariushoroscope.com/en-gb/four-pillars-of-destiny
+- Cellarius 24 December almanac: https://cellariushoroscope.com/en-gb/chinese-almanac
+- CrystalStones 24 December almanac: https://crystalstones.com/almanac
+- CrystalStones Tong Shu guide: https://crystalstones.com/auspicious-dates/tong-shu
+- CrystalStones terms: https://crystalstones.com/terms
+- SHAstrology Tong Shu tool and usage notice: https://shastrology.com/tools/tong-shu/
+
+### Implementation boundary
+
+This is a documentation-only research update. No BaZi or Tong Shu calculation code, production rules, app UI, bundled datasets or forecast scores are changed or enabled by this review. The fixed continuous Zi-hour convention remains unchanged: 23:00–00:59 is one interval and the BaZi effective day rolls at 23:00.
