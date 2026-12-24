@@ -277,3 +277,11 @@ References:
 - NDL API specification: https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
 - NDL Commons volume index: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
 - NDL Volume 11 scan record: https://commons.wikimedia.org/wiki/File:NDL2574129_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%2811%29.pdf
+
+
+## Implementation status — separate Tong Shu and BaZi hour date contexts (24 December 2026)
+
+The ruleset importer has been corrected to preserve the distinction already required by this plan. The continuous Zi clock interval remains 23:00–01:00, but the date used by a historical Tong Shu day-stem/day-branch selector is no longer assumed to be the BaZi effective date.
+
+The resolver now exposes both the Tong Shu civil almanac date and the BaZi effective date. A candidate hourly ruleset must declare its source-defined selector-date basis as unresolved, civil_almanac_date or bazi_effective_date. The current Volume 9 basis remains unresolved, so hourly rule matching returns no rules until the source basis is documented and independently verified. This does not alter the fixed BaZi 23:00 rollover.
+
