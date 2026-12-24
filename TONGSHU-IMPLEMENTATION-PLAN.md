@@ -154,23 +154,9 @@ The day-branch table is incomplete in the available extraction. The day-stem row
 4. Transcribe Volume 11 activity IDs and Volume 10 precedence/strength rules only after primary-page identity is confirmed.
 
 
-## 24 December 2026 — original scan locations for Volumes 10 and 11 confirmed
+## Retracted — earlier Tianjin scan page claim
 
-The 1741 Wuyingdian scan in Tianjin Library physical fascicle **第7冊** is now visually collated at the volume-title level:
-
-- Scan ID: `NLC892-GBZX0301011955-284830`.
-- PDF pages 2–6: central running titles identify **卷十《宜忌》**.
-- PDF page 7: central running title identifies **卷十一《用事》** and marks the start of the Volume 11 chapter.
-- PDF page 8: continues Volume 11 and visibly begins activity-specific 宜/忌 material.
-- The Commons catalogue identifies the scan as the 1741 Wuyingdian edition and marks the public-domain historical scan accordingly.
-
-This resolves the previous uncertainty over whether Volumes 10 and 11 are in the same physical fascicle. Both are in fascicle 7. The visual evidence is at preview resolution and confirms chapter identity/page location only; no selector cell or activity rule has yet passed transcription review.
-
-Source catalogue:
-https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
-
-Next: obtain the high-resolution scan pages, transcribe Volume 10's time/day precedence and Volume 11's activity selectors separately, and add independent fixtures before enabling either daily or hourly Tong Shu results.
-
+The earlier assertion that PDF page 7 is the opening of Volume 11 is withdrawn. The structured scan-page register records pages 7–22 as Volume 10 continuation and pages 23–25 as unresolved candidates. The exact Volume 11 opening page in the Wuyingdian fascicle has not been verified. The NDL separately catalogued Volume 11 scan is a parallel edition witness, not evidence that the same folio appears at a particular page in the Wuyingdian scan.
 
 ## 24 December 2026 — scan evidence correction and activity mapping guard
 
@@ -196,3 +182,27 @@ Volume 10 and 11 scan records have been added to `data/tongshu/source_scan_conco
 
 
 The same NDL collection also provides Volume 9 《立成》 as NDL2574127 (DOI 10.11501/2574127; 105 pages; 10,014 × 9,093 pixels). This gives high-resolution parallel witnesses for all three key volumes: 9 《立成》, 10 《宜忌》 and 11 《用事》. These are catalogue-confirmed 1741 imperial palace red/black overprint edition volumes, but are not assumed identical to the Wuyingdian scan; cross-edition collation is required before production transcription.
+
+
+## NDL Next Digital Library OCR/API workflow (24 December 2026)
+
+NDL's Next Digital Library documents public APIs that can accelerate primary-source collation:
+
+- Book search: `https://lab.ndl.go.jp/dl/api/book/search?keyword=...`
+- Full OCR JSON: `https://lab.ndl.go.jp/dl/api/book/fulltext-json/{PID}`
+- Full OCR ZIP: `https://lab.ndl.go.jp/dl/api/book/fulltext/{PID}`
+- Page search: `https://lab.ndl.go.jp/dl/api/page/search?f-book={PID}&q-contents=...`
+- Page-level OCR/layout XML: `https://lab.ndl.go.jp/dl/api/page/layout/{PID}_{PAGE}`
+- IIIF image: `https://dl.ndl.go.jp/api/iiif/{PID}/R{FRAME}/full/full/0/default.jpg`
+
+NDL says OCR text includes page-coordinate information. It also says the structured XML layout and reading order are experimental and may contain errors. OCR is therefore a discovery aid only. Every rule selector, table cell and exception must be checked visually against the matching scan before acceptance.
+
+The Next Digital Library viewer search result confirms the 1741 book and a sample PID 2574125 for catalogue volume [7]. Exact PID mapping and OCR availability for the candidate Volume 9, 10 and 11 files (2574127, 2574128, 2574129) still require individual API checks. Do not assume the Wikimedia Commons file identifier and Next Digital Library PID are interchangeable without a successful metadata response.
+
+NDL technical references:
+- https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
+- https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
+- https://www.ndl.go.jp/en/dlib/standards/lod/uri
+- https://lab.ndl.go.jp/dl/book/2574125?page=13
+
+Next: verify each PID via Book API; if OCR is available, collect only the relevant pages and build a review sheet with OCR text, coordinates, page-image reference, corrected transcription, confidence and reviewer notes. No OCR-only rule activation.
