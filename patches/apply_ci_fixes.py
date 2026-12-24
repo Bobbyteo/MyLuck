@@ -3156,3 +3156,18 @@ patch_source_file("tests/test_tongshu_external_reference_fixtures.py", [
         "verify Kaucim's split display aligns with the fixed continuous 23:00-01:00 Zi-hour convention",
     ),
 ])
+
+
+# Strengthen fixed Zi-hour boundary regression at all four edges and both pillar stems.
+patch_source_file("tests/test_tongshu_external_reference_fixtures.py", [
+    (
+        'from engine.bazi_core import effective_day',
+        'from engine.bazi_core import effective_day, day_pillar, hour_pillar',
+        "import day/hour pillar helpers for Zi-hour cross-midnight validation",
+    ),
+    (
+        '        self.assertEqual(late_zi, early_zi)\n\n    def test_hour_branch_relation_is_not_an_auspicious_hour_verdict(self):',
+        '        self.assertEqual(late_zi, early_zi)\n        self.assertEqual(effective_day(date(2026, 12, 23), time(22, 59)), date(2026, 12, 23))\n        self.assertEqual(effective_day(date(2026, 12, 23), time(23, 59)), date(2026, 12, 24))\n        self.assertEqual(effective_day(date(2026, 12, 24), time(0, 59)), date(2026, 12, 24))\n        self.assertEqual(effective_day(date(2026, 12, 24), time(1, 0)), date(2026, 12, 24))\n        late_day = day_pillar(date(2026, 12, 23), local_time=time(23, 0))\n        early_day = day_pillar(date(2026, 12, 24), local_time=time(0, 0))\n        self.assertEqual(late_day.chinese, early_day.chinese)\n        self.assertEqual(\n            hour_pillar(late_day.stem_index, time(23, 0)).chinese,\n            hour_pillar(early_day.stem_index, time(0, 0)).chinese,\n        )\n\n    def test_hour_branch_relation_is_not_an_auspicious_hour_verdict(self):',
+        "assert Zi-hour interval, 23:00 rollover, 01:00 end and matching day/hour pillars across midnight",
+    ),
+])
