@@ -390,3 +390,10 @@ Added `TONGSHU-EXTERNAL-REFERENCE-AUDIT.md` and `data/tongshu/volume_structure_e
 MyTongShu's public pages were reviewed as a product/methodology reference only. The useful design distinction is that overall day verdict, Day Officer and activity-specific 宜/忌/Neutral are separate signals; general almanac facts are also distinguished from personal BaZi comparison. Its public timezone is MYT, so My Luck Forecast must not silently copy that timezone convention for Singapore users. The reviewed public method page does not disclose the full underlying rule table. No permission to reuse its calendar data, code or paid calculations is inferred.
 
 The NII bibliographic record BA81953529 independently identifies Volume 10 as 《宜忌》 and Volume 11 as 《用事》. This supports the chapter sequence, but it does not identify an exact page in the 1741 scan. The page-23 boundary remains unresolved pending direct visual inspection.
+
+
+### Tong Shu method-family distinction and additional primary scan candidate — 24 December 2026
+
+MyTongShu's public `Our method` page now explicitly identifies its overall day verdict as Dong Gong (董公), based on solar month and the 60-day cycle, and separately identifies the Twelve Day Officers and eight activity-specific verdicts. This is not evidence that its method is identical to the Qing imperial 《欽定協紀辨方書》. Phase 1 must not combine Dong Gong and Qing imperial Xie Ji merely because both appear in a modern almanac interface. The selected method family and precedence between overall verdict, Day Officer, activity rules and hourly references remain a formal release gate.
+
+A further 1741 Wuyingdian/Tianjin Library scan is identified: NLC892-GBZX0301011955-284899, physical fascicle 第11冊, 53 pages. It is a primary scan candidate from the same edition, but physical fascicle number 11 is not the same as 卷十一. Its juan/page mapping remains unresolved pending visual inspection.
