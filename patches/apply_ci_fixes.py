@@ -3193,7 +3193,7 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "import fixed Zi-hour Tong Shu context helpers",
     ),
     (
-        '    def test_no_matching_hour_rule_returns_none(self):',
+        '    def test_no_hour_match_returns_none(self):',
         '    def test_tongshu_hour_context_keeps_zi_continuous_across_midnight(self):\n        late = resolve_tongshu_hour_context(date(2026, 12, 23), time(23, 0))\n        early = resolve_tongshu_hour_context(date(2026, 12, 24), time(0, 59))\n        self.assertEqual(late, {"effective_date": date(2026, 12, 24), "hour_branch": "子"})\n        self.assertEqual(early, late)\n        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 24), time(1, 0))["hour_branch"], "丑")\n        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 23), time(22, 59))["hour_branch"], "亥")\n\n    def test_hour_rule_match_uses_effective_date_not_civil_date(self):\n        document = sample_ruleset()\n        document["hour_rules"][0]["hour_branch"] = "子"\n        late = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 0), activity_id="travel")\n        early = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 0), activity_id="travel")\n        self.assertEqual(late["effective_date"], date(2026, 12, 24))\n        self.assertEqual(early["effective_date"], date(2026, 12, 24))\n        self.assertEqual(late["rules"], early["rules"])\n        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")\n\n    def test_no_matching_hour_rule_returns_none(self):',
         "test Zi-hour continuity and effective-date-based hourly rules",
     ),
