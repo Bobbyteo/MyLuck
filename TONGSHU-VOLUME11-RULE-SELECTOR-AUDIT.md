@@ -1,0 +1,78 @@
+# Volume 11 activity-rule and selector audit
+
+Audit date: 24 December 2026
+
+## Source and confidence boundary
+
+The selected historical method family under investigation is the Qing imperial 《欽定協紀辨方書》, Volume 11 《用事》. The full text is available in a Siku Quanshu transcription at Wikisource and in a separate modern transcription at TaoDial. The chapter structure and sample selector relationships below are therefore **secondary-witness research evidence**, not yet a verified transcription from the selected 1741 Wuyingdian scan.
+
+References:
+- Wikisource Siku Quanshu text: https://zh.wikisource.org/zh/欽定協紀辨方書_(四庫全書本)/全覽1
+- TaoDial Volume 11 transcription: https://taodial.com/learn/classics/xie-ji-bian-fang-shu/read/011/
+- Selected 1741 Wuyingdian scan catalogue, fascicle 7: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+Wikisource labels its unstructured transcription text CC BY-SA. Do not copy that transcription into the proprietary application dataset. The underlying Qing-era work is public domain; product transcription must be made independently from the selected public-domain scan, with source page and reviewer recorded. TaoDial's transcription is a comparison reference only; its reuse rights have not been established.
+
+## Chapter structure confirmed by the text
+
+The introductory statement distinguishes:
+- Almanac annotation: activity is the organising thread and spirits/signals are the supporting factors.
+- Choosing an auspicious date: spirits/signals are the organising index and activities are the object of selection.
+
+The chapter combines three catalogues: 67 imperial-use activities, 37 civilian-use activities and 60 activities from the Tong Shu selection list. These are 164 catalogue entries before deduplication; repeated activities appear across lists. They are not 164 distinct modern user actions.
+
+Volume 11 then lists activity-specific 宜 and 忌 selectors. These selectors include day officers, named day/month spirits, stem/branch exceptions and calendar-date restrictions. They are not themselves daily values: the engine must calculate each named signal before it can evaluate an activity.
+
+## Sample activity families for Phase 1 mapping
+
+| Historical activity | Candidate modern display | Phase 1 category mapping | Method note |
+|---|---|---|---|
+| 行幸／遣使／出行 | Travel or journey | Travel and important activities | The source groups these terms as one rule family. |
+| 上官赴任 | Taking up an official post / starting a role | Career and work | Do not translate this narrowly as modern job application. |
+| 入學 | Beginning study / enrolment | Career and work | Candidate mapping; education may need its own UI subcategory. |
+| 宴會／會親友 | Banquet / meeting friends | Relationships and social interactions | Source explicitly treats these together. |
+| 結婚姻 | Marriage alliance / marriage arrangements | Relationships and social interactions | Keep separate from the wedding ceremony entry. |
+| 嫁娶 | Wedding / marriage ceremony | Relationships and social interactions | Distinct selector set from 結婚姻. |
+| 移徙／般移 | Moving residence | Travel and important activities | Do not collapse into ordinary travel. |
+| 求醫療病 | Seeking medical treatment | Health and energy | Traditional timing reference only; never medical advice or a reason to delay care. |
+| 開市 | Opening a market/business | Career and work; Wealth and financial opportunities | Multi-category display candidate. |
+| 立券／交易 | Signing contracts / transactions | Career and work; Wealth and financial opportunities | Distinguish legal/financial activity from general work. |
+| 納財 | Receiving/collecting wealth | Wealth and financial opportunities | Do not present as a promise of financial gain. |
+
+These are product taxonomy candidates, not final translations or approved rules. The machine-readable candidate crosswalk is in `data/tongshu/activity_category_crosswalk.csv`.
+
+## Selector semantics and examples
+
+The Siku witness distinguishes positive 宜 selectors from negative 忌 selectors for each activity. Examples from the text include:
+- Travel (行幸／遣使／出行): positive selectors include 驛馬 and 天馬; negative selectors include 往亡 and a 巳日 exception.
+- Taking up an official post (上官赴任): positive selectors include 官日, 守日, 相日 and 臨日; negative selectors include 月破 and 往亡.
+- Marriage ceremony (嫁娶): positive selectors include 天喜 and 不將; the listed negative conditions include 亥日.
+- Medical treatment (求醫療病): the text lists positive selectors such as 天醫 and negative selectors including 未日 and several lunar-date restrictions.
+- Opening a business (開市): positive selectors include 成日 and 開日; negative selectors include 月破 and 閉日.
+- Receiving wealth (納財): positive selectors include 母倉 and 天倉 as well as several date signals.
+
+These are illustrative names only. No date-level rule is enabled from this audit. The selector inventory is in `data/tongshu/selector_computation_inventory.csv`; every selector needs an implementation audit, independent reference fixtures and primary-scan collation.
+
+## Important exception: no positive 宜 is not the same as 宜
+
+The closing note explicitly identifies some activities (including 遠迴 and 乘船渡水) as having no positive 宜 days; the text says only their stated avoidance conditions are excluded, with no separate positive-day list. This means the evaluator needs to distinguish at least:
+1. Positive suitability evidence (宜).
+2. Explicit avoidance evidence (忌).
+3. Source explicitly states there is no positive 宜 list.
+4. No source evidence / not covered.
+5. Conflicting source evidence.
+
+Do not turn an activity with no positive 宜 rule into an affirmative 宜 result. Equally, do not treat a missing imported rule as the source's explicit no-宜 statement. Keep the current fail-closed unclassified behaviour unless an independently reviewed rule explicitly records the source's absence semantics.
+
+## Hourly rules are a separate evidence gap
+
+Volume 11's activity section supplies activity-specific day selectors. This chapter alone does not supply a complete hourly auspicious-time table. Phase 1's hourly forecast therefore needs a separately sourced and licensed hour-selection method, independently validated against a named edition. Do not manufacture hours from the activity 宜/忌 list or infer them from the Day Officer.
+
+## Engineering implications
+
+1. Build calculation support for the selector vocabulary before importing the activity rules.
+2. Preserve activity-specific rule IDs, source edition, juan, printed folio, scan page, polarity, selector, exceptions and review state.
+3. Support compound selectors and explicit day stem/branch exceptions.
+4. Support explicit no-positive-宜 semantics without converting missing evidence into neutral.
+5. Keep Dong Gong overall-day verdict, Twelve Day Officer, Qing Xie Ji activity rules and hourly selection as separate method outputs until a documented method policy approves their combination.
+6. No score or forecast eligibility until source scan collation, independent review and regression fixtures pass.
