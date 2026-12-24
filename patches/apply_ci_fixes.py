@@ -3009,3 +3009,41 @@ patch_source_file("tests/test_tongshu_precedence.py", [
         "ensure unrelated source rule does not suppress when selector fails",
     ),
 ])
+
+
+# Explicitly model source-declared activities with no positive 宜 list.
+# This is distinct from missing/unreviewed data: it never turns absence into YI.
+patch_source_file("engine/tongshu_precedence.py", [
+    (
+        'def evaluate_activity(rules: list[dict], *, activity_id: str,\n                      context: dict) -> dict:',
+        'def evaluate_activity(rules: list[dict], *, activity_id: str,\n                      context: dict,\n                      positive_evidence_policy: str = "REQUIRE_YI_MATCH") -> dict:',
+        "accept explicit source policy for activities with no positive 宜 list",
+    ),
+    (
+        '    if not isinstance(activity_id, str) or not activity_id.strip():\n        raise TongShuPrecedenceError("activity_id is required")\n\n    matched = []',
+        '    if not isinstance(activity_id, str) or not activity_id.strip():\n        raise TongShuPrecedenceError("activity_id is required")\n    if positive_evidence_policy not in {\n        "REQUIRE_YI_MATCH", "SOURCE_HAS_NO_POSITIVE_YI_LIST"\n    }:\n        raise TongShuPrecedenceError("invalid positive_evidence_policy")\n\n    matched = []',
+        "validate explicit no-positive-list policy",
+    ),
+    (
+        '    if explicit_unclassified and not yi and not ji:\n        verdict = "UNCLASSIFIED"\n\n    return {',
+        '    if explicit_unclassified and not yi and not ji:\n        verdict = "UNCLASSIFIED"\n    elif not yi and not ji and positive_evidence_policy == "SOURCE_HAS_NO_POSITIVE_YI_LIST":\n        verdict = "NOT_LISTED_AS_AVOIDANCE"\n\n    return {',
+        "return not-listed-as-avoidance only for explicitly reviewed no-宜 source entries",
+    ),
+    (
+        '        "activity_id": activity_id,\n        "verdict": verdict,',
+        '        "activity_id": activity_id,\n        "verdict": verdict,\n        "positive_evidence_policy": positive_evidence_policy,',
+        "include the source policy in the result trace",
+    ),
+    (
+        '        "notice": "No score is calculated; missing evidence remains UNCLASSIFIED.",',
+        '        "notice": ("No positive 宜 list is declared by the reviewed source; this is not an affirmative 宜 result." if verdict == "NOT_LISTED_AS_AVOIDANCE" else "No score is calculated; missing evidence remains UNCLASSIFIED."),',
+        "explain non-avoidance without implying suitability",
+    ),
+])
+patch_source_file("tests/test_tongshu_precedence.py", [
+    (
+        '    def test_compound_all_condition(self):',
+        '    def test_missing_evidence_stays_unclassified_by_default(self):\n        result = evaluate_activity([], activity_id="travel", context={})\n        self.assertEqual(result["verdict"], "UNCLASSIFIED")\n\n    def test_explicit_no_positive_yi_list_is_not_affirmative_yi(self):\n        result = evaluate_activity([], activity_id="long_return", context={},\n                                   positive_evidence_policy="SOURCE_HAS_NO_POSITIVE_YI_LIST")\n        self.assertEqual(result["verdict"], "NOT_LISTED_AS_AVOIDANCE")\n        self.assertNotEqual(result["verdict"], "YI")\n        self.assertIn("not an affirmative 宜", result["notice"])\n\n    def test_explicit_no_positive_yi_list_still_respects_ji(self):\n        result = evaluate_activity([rule("avoid", "long_return", "JI")],\n                                   activity_id="long_return", context={"day_branch": "巳"},\n                                   positive_evidence_policy="SOURCE_HAS_NO_POSITIVE_YI_LIST")\n        self.assertEqual(result["verdict"], "JI")\n\n    def test_invalid_positive_evidence_policy_is_rejected(self):\n        with self.assertRaises(TongShuPrecedenceError):\n            evaluate_activity([], activity_id="travel", context={},\n                              positive_evidence_policy="NEUTRAL")\n\n    def test_compound_all_condition(self):',
+        "test explicit source no-宜 semantics without converting missing data to YI",
+    ),
+])
