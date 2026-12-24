@@ -117,3 +117,19 @@ Page image witnesses:
 This resolves the physical-fascicle question: **both Volume 10 and Volume 11 are in fascicle 7**. The prior note that Volume 11 was not yet confirmed is superseded by this visual page-title confirmation.
 
 The previews establish page identity and section transition only. They are not sufficiently detailed for a dependable transcription of every activity selector. The next stage is high-resolution page capture and a structured two-person transcription, starting with the Volume 11 introduction and the first activity tables. No activity rule is enabled yet.
+
+
+## 24 December 2026 — correction to earlier primary-scan page claim
+
+A repository consistency check found that the earlier note in this audit claiming PDF pages 7–8 as Volume 11 is not supported by the structured scan observations currently recorded in `data/tongshu/scan_page_observations.csv`. That evidence register records PDF pages 7 and 8 as continued Volume 10 and records the transition around pages 23–25 as unresolved. The Commons file page confirms the scan is the 1741 Wuyingdian fascicle 7 and has 95 pages, but its published PDF dimensions are only 639 × 1,204 pixels; it does not supply a higher-resolution page image through the currently accessible file page.
+
+**Correction / status reset:**
+- Retract the prior assertion that PDF page 7 is the verified opening of Volume 11.
+- Treat PDF pages 2–22 as the currently recorded Volume 10 sequence, subject to page-level review.
+- Treat PDF pages 23–25 as candidates requiring visual verification of the central running title.
+- Volume 11 is **not yet primary-scan-confirmed** until the exact page with the 卷十一 running title is captured and checked.
+- No Volume 11 activity selector has been transcribed from the 1741 scan.
+
+This correction supersedes the earlier section above that described pages 7–8 as Volume 11. The Siku text remains a secondary witness for chapter structure and selector vocabulary only.
+
+Source catalogue and file metadata: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
