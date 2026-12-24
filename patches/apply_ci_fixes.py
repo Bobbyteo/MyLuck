@@ -3620,7 +3620,7 @@ def matching_hour_rules_for_local_time(document: dict, *, civil_date: date,
     if not isinstance(civil_date, date) or not isinstance(local_time, time):
         raise TongShuRulesetError("civil_date and local_time must be date and time objects")
     from engine.bazi_core import effective_day
-    branches = "子丑寅卯辰巳巳午未申酉戌亥"
+    branches = "子丑寅卯辰巳午未申酉戌亥"
     branch_index = ((local_time.hour + 1) // 2) % 12
     return {
         "civil_almanac_date": civil_date,
