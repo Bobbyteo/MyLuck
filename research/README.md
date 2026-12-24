@@ -61,3 +61,9 @@ python research/ndl_ocr_probe.py --pid 2574129 --skip-ocr --search-term "用事"
 ```
 
 The page-search API returns candidate page/frame hits and snippets. Treat search hits as navigation aids only. Verify the original scan image and record NDL frame, Commons PDF page and printed folio as separate identifiers.
+
+## NDL endpoint behaviour and test coverage
+
+The official API specification documents Book metadata, full-text OCR JSON, and Page search separately. The helper mirrors those distinct endpoints. Page-layout XML is experimental and should not be treated as reliable reading order.
+
+The repository's offline tests verify URL construction, JSON record normalization, metadata-only mode, targeted page-search mode and candidate-PID allowlisting. They do **not** make live network requests; live NDL API availability remains to be checked when the research helper is run manually.
