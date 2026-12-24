@@ -3198,3 +3198,12 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "test Zi-hour continuity and effective-date-based hourly rules",
     ),
 ])
+
+
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        'import unittest\n\nfrom engine.tongshu_ruleset import (',
+        'import unittest\nfrom datetime import date, time\n\nfrom engine.tongshu_ruleset import (',
+        "import date and time for fixed Zi-hour ruleset tests",
+    ),
+])
