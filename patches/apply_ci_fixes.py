@@ -3047,3 +3047,30 @@ patch_source_file("tests/test_tongshu_precedence.py", [
         "test explicit source no-宜 semantics without converting missing data to YI",
     ),
 ])
+
+
+# Validate and expose source-declared positive-evidence policy at ruleset level.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        '    activity_rules = document.get("activity_rules")\n    hour_rules = document.get("hour_rules")',
+        '    activity_policies = document.get("activity_policies", {})\n    if not isinstance(activity_policies, dict):\n        raise TongShuRulesetError("activity_policies must be an object")\n    allowed_activity_policies = {"REQUIRE_YI_MATCH", "SOURCE_HAS_NO_POSITIVE_YI_LIST"}\n    for activity_id, policy in activity_policies.items():\n        if not isinstance(activity_id, str) or not activity_id.strip():\n            raise TongShuRulesetError("activity_policies keys must be non-empty activity IDs")\n        if policy not in allowed_activity_policies:\n            raise TongShuRulesetError(f"invalid positive-evidence policy for {activity_id}")\n\n    activity_rules = document.get("activity_rules")\n    hour_rules = document.get("hour_rules")',
+        "validate optional activity-level source evidence policies",
+    ),
+    (
+        '        "activity_rule_count": len(activity_rules),\n        "hour_rule_count": len(hour_rules),',
+        '        "activity_rule_count": len(activity_rules),\n        "hour_rule_count": len(hour_rules),\n        "activity_policy_count": len(activity_policies),',
+        "report activity policy metadata count",
+    ),
+    (
+        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:',
+        'def positive_evidence_policy_for_activity(document: dict, *, activity_id: str) -> str:\n    """Return the reviewed source policy; missing metadata defaults fail-closed."""\n    validate_ruleset(document)\n    return document.get("activity_policies", {}).get(activity_id, "REQUIRE_YI_MATCH")\n\n\ndef matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:',
+        "expose activity positive-evidence policy with safe default",
+    ),
+])
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        'if __name__ == "__main__":',
+        '    def test_explicit_no_positive_yi_policy_is_validated(self):\n        document = sample_ruleset()\n        document["activity_policies"] = {"travel": "SOURCE_HAS_NO_POSITIVE_YI_LIST"}\n        result = validate_ruleset(document)\n        self.assertEqual(result["activity_policy_count"], 1)\n        self.assertEqual(positive_evidence_policy_for_activity(document, activity_id="travel"), "SOURCE_HAS_NO_POSITIVE_YI_LIST")\n\n    def test_missing_activity_policy_defaults_to_require_yi_match(self):\n        document = sample_ruleset()\n        self.assertEqual(positive_evidence_policy_for_activity(document, activity_id="travel"), "REQUIRE_YI_MATCH")\n\n    def test_invalid_activity_policy_is_rejected(self):\n        document = sample_ruleset()\n        document["activity_policies"] = {"travel": "NEUTRAL"}\n        with self.assertRaises(TongShuRulesetError):\n            validate_ruleset(document)\n\nif __name__ == "__main__":',
+        "test ruleset-level source no-positive-Yi metadata and fail-closed default",
+    ),
+])
