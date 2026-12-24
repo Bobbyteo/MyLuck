@@ -60,8 +60,9 @@ jobs:
         working-directory: my-luck-forecast-v0.8.2
         shell: pwsh
         run: |
-          $env:PYTHONPATH = '.'
+          $env:PYTHONPATH = '.;..'
           python -m pytest -q
+          python -m pytest -q ..\\tests
 
       - name: Remove optional Swiss Ephemeris test dependency before packaging
         working-directory: my-luck-forecast-v0.8.2
