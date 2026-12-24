@@ -545,3 +545,8 @@ Volume 7 《義例五》 is now registered as a separate primary-source candidat
 ### Mandatory Zi-hour source-screening rule — 24 December 2026
 
 Added a source gate to the external reference comparison. Kaucim's disclosed default late-Zi convention retains the old date's Day Pillar and is now excluded from My Luck Forecast validation; its optional next_day setting is not presumed active. MyTongShu explicitly defines the clock interval 23:00–00:59 and is retained only as an interval reference; its effective-day assignment remains unverified. Cellarius has no hourly method on its current public page. TongShuToday, Chinese Metasoft and CrystalStones are excluded from Zi-hour/hour-pillar validation until their effective-day treatment is explicitly demonstrated. Unknown sources are excluded, not assumed compatible.
+
+
+### Tong Shu hourly matcher enforces fixed Zi-hour effective date
+
+Added a resolver and wrapper in `engine/tongshu_ruleset.py` so hourly rules are matched against the fixed effective BaZi date. 23:00 on civil date D and 00:00 on D+1 resolve to the same effective date D+1 and 子 branch; 01:00 resolves to 丑. New tests cover the interval edges and verify that the hourly ruleset coverage check uses the effective date rather than the civil date. CI Build #65 will verify this integration and Windows packaging.
