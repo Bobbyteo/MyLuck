@@ -3223,7 +3223,7 @@ patch_source_file("engine/tongshu_ruleset.py", [
         "reject any hourly source that does not use the fixed continuous Zi-hour convention",
     ),
     (
-        '        if rule.get("polarity") not in POLARITIES:\n            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")\n\n    independently_reviewed',
+        '        if rule.get("hour_branch") not in BRANCHES:\n            raise TongShuRulesetError(f"{where}.hour_branch is invalid")\n        if rule.get("polarity") not in POLARITIES:\n            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")\n\n    independently_reviewed',
         '        if rule.get("polarity") not in POLARITIES:\n            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")\n        if rule.get("effective_date") is not None:\n            rule_date = _iso_date(rule["effective_date"], f"{where}.effective_date")\n            if not start <= rule_date <= end:\n                raise TongShuRulesetError(f"{where}.effective_date is outside ruleset coverage")\n\n    independently_reviewed',
         "validate optional effective-date selector on hourly rules",
     ),
