@@ -535,3 +535,8 @@ Added `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md`. Volume 7 《義例五》 covers 
 The same chapter identifies 天德黃道 as also known as 天對明星 / 寶光, resolving the apparent 巳-hour naming difference between Kaucim and TongShuToday / Chinese Metasoft as a likely alias difference rather than a calculation conflict.
 
 The Yellow/Black Path hour spirit, 四大吉時 and 貴登天門時 are separate outputs and must not be collapsed into one generic lucky-hour flag. No hourly method is enabled by this research note.
+
+
+### Volume 7 hourly source candidate — 24 December 2026
+
+Volume 7 《義例五》 is now registered as a separate primary-source candidate for the hourly layer. It covers Yellow/Black Path spirits, Four Great Auspicious Times, Nobleman Enters the Heavenly Gate and several time exclusions. It records multiple formula explanations; the selected 1741 scan must be collated before choosing the rule. The hour spirit, 四大吉時 and 貴登天門時 remain separate result fields. Volume 11 remains the source candidate for activity-specific daily 宜/忌 only.
