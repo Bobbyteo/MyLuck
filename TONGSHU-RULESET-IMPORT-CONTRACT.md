@@ -488,3 +488,8 @@ Each activity record must declare one of the following, independently reviewed a
 A matching 忌 rule continues to return JI even when the activity has no positive 宜 list. A source-declared no-宜 policy must be stored as activity metadata, not inferred from an empty imported rule array. The result must retain the policy in its audit trace and explain the non-avoidance wording.
 
 This distinction is required by the Volume 11 closing note, which explicitly identifies activities for which no positive 宜 days are specified while separately retaining avoidance conditions.
+
+
+## Separate source scope for hourly rules
+
+The selected Volume 11 《用事》 activity chapter does not supply a complete hourly method. Volume 7 《義例五》 is separately under audit as a candidate source for Yellow/Black Path hour spirits, 四大吉時, 貴登天門時 and time exclusions. These must be transcribed, licensed/provenance-checked, independently validated and represented as distinct rule families. Do not create hourly rules by deriving them from Volume 11 activity selectors.
