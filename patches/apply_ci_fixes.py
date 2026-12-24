@@ -3334,6 +3334,7 @@ def probe(pid: str, output: Path, pages: list[int]) -> None:
     metadata_url = f"{BASE}/book/{pid}"
     ocr_url = f"{BASE}/book/fulltext-json/{pid}"
 
+    print("RESEARCH USE ONLY: confirm NDL terms before commercial or continuous API use; do not integrate this probe into the app.")
     print(f"Fetching NDL metadata for PID {pid}...")
     save_json(metadata_url, output / f"{pid}-metadata.json")
     time.sleep(1.0)
