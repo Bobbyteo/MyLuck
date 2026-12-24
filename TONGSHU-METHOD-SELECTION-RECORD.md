@@ -87,3 +87,9 @@ A separate research audit has identified Volume 7 《義例五》 as a primary h
 This does not make the hourly method release-ready. The text records multiple explanations for assigning the twelve spirits to days and hours and distinguishes the Yellow/Black Path hour spirit from Four Great Auspicious Times and Nobleman Enters the Heavenly Gate. The selected 1741 Wuyingdian scan must be collated, the source's final adjudication identified, and the relevant algorithms independently validated. See `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md`.
 
 Volume 11 remains the bounded candidate for activity-specific daily 宜/忌. Volume 7 is the separate candidate for hourly selection. Do not infer hourly results from Volume 11 activity selectors.
+
+
+## External source conformance gate
+
+External reference material is not eligible for BaZi day/hour pillar or Tong Shu hour validation unless it demonstrably uses the fixed Zi hour 23:00–01:00 as one continuous interval and assigns both civil-date segments to the same effective BaZi day. Kaucim's documented default late-Zi convention is excluded; MyTongShu's 23:00–00:59 interval definition is retained only as a clock-interval reference until its effective-day assignment is verified. Other providers with unknown assignment are excluded from hour validation. See `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md` for the source-by-source screen.
+
