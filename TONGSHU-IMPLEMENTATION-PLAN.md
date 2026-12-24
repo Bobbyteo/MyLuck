@@ -241,3 +241,8 @@ Official references:
 - https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
 - https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
 - https://lab.ndl.go.jp/news/2025/2025-08-26/
+
+
+### NDL helper response-format correction
+
+NDL documents the page-layout endpoint as structured XML, whereas the full-book endpoint is JSON. The generated research helper therefore saves page-layout responses as raw `.xml` files and keeps full-book OCR as JSON. This avoids assuming that both API families return the same format. XML reading order remains experimental and must be checked against the scan.
