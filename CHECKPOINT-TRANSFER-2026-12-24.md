@@ -1,0 +1,72 @@
+# MyLuck — Checkpoint Transfer Manifest
+
+Checkpoint date: 2026-12-24
+Repository: https://github.com/Bobbyteo/MyLuck
+Source branch: `codex/fix-zi-hour-double-hour-grouping`
+Checkpoint commit: `0659d1d3250534217a03264002f014c25c709057`
+Pull request: https://github.com/Bobbyteo/MyLuck/pull/3
+Main branch at checkpoint: `966d4f202e16bbbad6a98e6e87148db0983cc35c`
+Status: complete source tree, patch, tests, data and research records are saved on the source branch. PR #3 remains open and unmerged.
+
+## Transfer instructions
+1. Continue from exact commit `0659d1d3250534217a03264002f014c25c709057` / branch `codex/fix-zi-hour-double-hour-grouping`, not main.
+2. Do not merge PR #3 without explicit user approval.
+3. Phase 1 scope: BaZi + Tong Shu only. Zi Wei Dou Shu is Phase 3.
+4. Preserve BaZi fixed Zi interval 23:00–01:00 with effective day rollover at 23:00. For effective BaZi day D, 子 comprises D-1 23:00 and D 00:00; D 23:00 belongs to D+1.
+5. Keep Tong Shu civil almanac date separate from BaZi effective date. Historical Volume 9 selector-date basis at Zi remains unresolved. No hourly production rules/signals until primary-source evidence and independent review establish it.
+6. Original checkpoint ZIP is unchanged. Build-time changes are applied by `patches/apply_ci_fixes.py`.
+7. Latest successful Windows CI Build #96 tested code at `dd4bc7227bed7151c2c87dd00beedd04fb2117a7`; later checkpoint commits update research docs/CSV only. Build #96 passed 304 app tests + 260 subtests, 5 research-helper tests, executable and installer build/install/launch/uninstall. Development build only, not release acceptance.
+8. Windows standalone installer first; iOS follows after Phase 1 Windows is usable.
+9. Next source task: locate exact hourly-table PDF pages and printed folios in NDL Volume 9 PID 2574127 and collate against 1741 Wuyingdian witness. OCR is discovery only; visually proof every cell.
+
+## Research state
+- 1741 NDL Volume 9 scan identified: PID 2574127, 105 pages, 10,014 × 9,093 px.
+- Siku Quanshu comparison witness identifies selector families based on day stem, day branch, monthly general, monthly general + day stem/branch, and 60-cycle.
+- Exact table pages/folios and full visual collation in the 1741 witness remain outstanding.
+- Secondary transcriptions are comparison witnesses only; do not import into product data.
+- Do not assume historical Tong Shu selector-date basis equals BaZi effective date.
+- No production hourly signal enabled.
+
+## Complete repository file inventory at checkpoint
+- `.github/workflows/windows-build.yml` (6367 bytes)
+- `BAZI-VALIDATION-BASELINE.md` (16483 bytes)
+- `PHASE1-WINDOWS-RELEASE-PLAN.md` (58062 bytes)
+- `README.md` (23 bytes)
+- `TONGSHU-ACTIVITY-PRECEDENCE-POLICY.md` (16467 bytes)
+- `TONGSHU-ACTIVITY-TAXONOMY.md` (8530 bytes)
+- `TONGSHU-EXTERNAL-REFERENCE-AUDIT.md` (10251 bytes)
+- `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md` (16989 bytes)
+- `TONGSHU-IMPLEMENTATION-PLAN.md` (26076 bytes)
+- `TONGSHU-METHOD-SELECTION-RECORD.md` (8071 bytes)
+- `TONGSHU-RULESET-IMPORT-CONTRACT.md` (50219 bytes)
+- `TONGSHU-VOLUME11-RULE-SELECTOR-AUDIT.md` (14768 bytes)
+- `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md` (19315 bytes)
+- `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` (8671 bytes)
+- `TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-DRAFT.md` (3780 bytes)
+- `data/tongshu/activity_category_crosswalk.csv` (2636 bytes)
+- `data/tongshu/alternate_witnesses.csv` (2846 bytes)
+- `data/tongshu/hourly_selector_inventory.csv` (10362 bytes)
+- `data/tongshu/reference_admission_matrix.csv` (2143 bytes)
+- `data/tongshu/scan_page_observations.csv` (7858 bytes)
+- `data/tongshu/selector_computation_inventory.csv` (4084 bytes)
+- `data/tongshu/source_scan_concordance.csv` (5365 bytes)
+- `data/tongshu/volume11_opening_evidence.csv` (792 bytes)
+- `data/tongshu/volume_structure_evidence.csv` (3789 bytes)
+- `my-luck-forecast-checkpoint-42.zip` (394841 bytes)
+- `patches/apply_ci_fixes.py` (209535 bytes)
+- `research/README.md` (4134 bytes)
+- `research/ndl_ocr_probe.py` (7058 bytes)
+- `tests/test_ndl_ocr_probe.py` (2828 bytes)
+
+## CI evidence
+Build #96: https://github.com/Bobbyteo/MyLuck/actions/runs/51591035135
+Development artifact ID: 17769837096
+SHA-256: `9ad76597307f8e798b9b9c3901947d1c9e59f2e8d7d4774f944874551915ab3b`
+Artifact expiry at checkpoint: 2027-01-07T13:07:31Z
+
+## Open PRs at checkpoint
+- #1 CI workflow path filter: https://github.com/Bobbyteo/MyLuck/pull/1
+- #2 six-site Tong Shu reference admission review: https://github.com/Bobbyteo/MyLuck/pull/2
+- #3 Zi-hour grouping and Tong Shu selector-date separation: https://github.com/Bobbyteo/MyLuck/pull/3
+
+This manifest indexes the exact code, patch, tests, source data, research records, workflow and original checkpoint ZIP already stored in this GitHub branch.
