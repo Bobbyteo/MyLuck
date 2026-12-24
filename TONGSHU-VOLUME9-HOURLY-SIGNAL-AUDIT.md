@@ -109,3 +109,36 @@ Therefore:
 5. Continue page/folio mapping in NDL2574127, then collate the same tables against the 1741 Wuyingdian witness where available.
 
 No selector values have been accepted into production data and no hourly forecast signal has been enabled.
+
+
+## NDL API route and page-search plan — continuation, 24 December 2026
+
+The official NDL Next Digital Library API documentation confirms these research endpoints:
+
+- Book metadata: `/dl/api/book/{PID}`.
+- Whole-book OCR JSON: `/dl/api/book/fulltext-json/{PID}`.
+- Page search: `/dl/api/page/search?f-book={PID}&q-contents={term}&size=100`.
+- Per-page OCR/layout XML: `/dl/api/page/layout/{PID}_{page}`.
+- Original scan image: IIIF Image API, `https://dl.ndl.go.jp/api/iiif/{PID}/R{7-digit-frame}/full/full/0/default.jpg`.
+
+The NDL documentation explicitly warns that the structured XML's inferred layout and reading order are automatically generated and may contain errors. OCR, page-search hits, and layout XML are locators only; visual inspection of the IIIF page image remains mandatory. The API documentation describes these as research-accessible interfaces; this project must still observe NDL's usage terms and avoid continuous/high-volume requests.
+
+For PID 2574127, run page searches separately for:
+1. `時神從日干起者`
+2. `時神從日支起者`
+3. `四大吉時`
+4. `貴登天門時`
+5. `時神隨日六旬者`
+6. `日祿` and `五不遇時` as fallback terms if heading OCR fails.
+
+For each hit, record the API-reported page/frame number and snippet. Then retrieve its page-layout record and the matching IIIF image. Identify the printed folio independently from the image; do not infer it from the frame number. Preserve separate fields for NDL PID, NDL frame, PDF page if a downloaded PDF is later created, and printed folio.
+
+### Access outcome in this continuation
+
+The official API documentation was reviewed and the documented endpoint/query structure was confirmed. The live JSON API and IIIF manifest endpoints did not return content through the current research access channel, so no page-search response, OCR page number, frame number, or printed folio has been verified in this continuation. No table values are newly transcribed. This is an access limitation, not evidence that the NDL API lacks the record. Continue with the existing research helper in an internet-enabled environment or inspect the NDL digital collection manually.
+
+Official API documentation: https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
+NDL digital item landing page: https://dl.ndl.go.jp/pid/2574127
+NDL scan catalogue inventory identifying PID 2574127 as Volume [9]: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
+
+No hourly rules, selector values, or selector-date basis are approved by this update.
