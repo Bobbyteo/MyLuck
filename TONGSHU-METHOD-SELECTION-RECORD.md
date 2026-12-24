@@ -78,3 +78,12 @@ Volume 9 identifies general hourly selectors calculated from the day stem, day b
 ### Calendar boundary safeguard
 
 The fixed 23:00 Zi-hour rollover is mandatory for BaZi in My Luck Forecast. Do not assume the same effective-day rule governs the Qing Xie Ji Tong Shu almanac date or its hourly selectors. Keep the BaZi effective day and Tong Shu almanac date as separate inputs until the selected source's date convention is verified.
+
+
+## Separate hourly source candidate: Volume 7 《義例五》
+
+A separate research audit has identified Volume 7 《義例五》 as a primary historical source candidate for the hourly layer. It covers the twelve Yellow/Black Path spirits, 四大吉時（四煞沒時）, 貴登天門時, 五不遇時, 九醜, 旬中空亡 and 截路空亡.
+
+This does not make the hourly method release-ready. The text records multiple explanations for assigning the twelve spirits to days and hours and distinguishes the Yellow/Black Path hour spirit from Four Great Auspicious Times and Nobleman Enters the Heavenly Gate. The selected 1741 Wuyingdian scan must be collated, the source's final adjudication identified, and the relevant algorithms independently validated. See `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md`.
+
+Volume 11 remains the bounded candidate for activity-specific daily 宜/忌. Volume 7 is the separate candidate for hourly selection. Do not infer hourly results from Volume 11 activity selectors.
