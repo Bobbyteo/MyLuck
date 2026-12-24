@@ -518,3 +518,16 @@ The resolver expects the caller to convert an instant into the ruleset's declare
 The Windows Build #74 run applied and tested the mandatory `zi_hour_convention` metadata, rejects an incompatible midnight-rollover declaration, and verifies date-specific hour rules against the effective date. The tests explicitly confirm that 23:00 on D and 00:00 on D+1 share the same effective day and that 01:00 begins Chou.
 
 Build #74 passed 298 automated tests and 248 additional subtests, then built, smoke-tested, installed, launched and uninstalled the Windows development package. This validates the implementation and packaging path, not the truth of any external traditional almanac data. A provider's declared convention remains subject to independent verification.
+
+
+## Fixed Zi-hour and effective-date requirements
+
+Every candidate hourly ruleset must explicitly declare this exact project convention in its provenance metadata:
+
+`zi_hour_convention = 23:00-01:00_continuous_effective_day_rollover_at_23:00`
+
+Any source that splits Zi into early/late periods, assigns 00:00–00:59 to a different effective BaZi day, or rolls the effective day at midnight is incompatible and must be excluded. Do not convert or adapt incompatible source tables to make them fit.
+
+The importer requires the exact convention string and rejects other values. Hourly matching must resolve the local clock interval first and match date-specific rules against the effective date returned by the fixed resolver, not the civil date. The 23:00–23:59 interval on civil date D and 00:00–00:59 on D+1 therefore share effective date D+1 and branch 子; 01:00 begins 丑.
+
+This software convention does not, by itself, prove that a historical selector indexed by 日干 or 日支 intended the same date label. Until the selected source edition explicitly resolves that interpretation, its day-stem/day-branch selector family remains ineligible. Do not substitute a midnight convention, split Zi, or silently infer source intent.
