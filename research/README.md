@@ -41,3 +41,23 @@ Official NDL documentation:
 - API specification: https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
 - English service and terms: https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
 - Structured XML announcement (26 August 2025): https://lab.ndl.go.jp/news/2025/2025-08-26/
+
+## Targeted discovery modes
+
+Confirm each NDL PID independently without downloading a large OCR file:
+
+```powershell
+python research/ndl_ocr_probe.py --pid 2574127 --metadata-only
+python research/ndl_ocr_probe.py --pid 2574128 --metadata-only
+python research/ndl_ocr_probe.py --pid 2574129 --metadata-only
+```
+
+Search within a volume for likely headings or table terms before downloading the complete OCR:
+
+```powershell
+python research/ndl_ocr_probe.py --pid 2574127 --skip-ocr --search-term "貴登天門" --search-term "四大吉時"
+python research/ndl_ocr_probe.py --pid 2574128 --skip-ocr --search-term "宜忌" --search-term "吉凶相抵"
+python research/ndl_ocr_probe.py --pid 2574129 --skip-ocr --search-term "用事" --search-term "開市"
+```
+
+The page-search API returns candidate page/frame hits and snippets. Treat search hits as navigation aids only. Verify the original scan image and record NDL frame, Commons PDF page and printed folio as separate identifiers.
