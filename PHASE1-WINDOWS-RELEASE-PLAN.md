@@ -674,3 +674,29 @@ Windows CI Build #93, commit `4c8d0e91f8eda77aa81ef98894388bcc3b825d9f`, passed:
 - Artifact expires 7 January 2027.
 
 This is a correction to date grouping and metadata only. It does not add any Tong Shu activity rules, auspicious-hour rules, forecast scores or new traditional-method claims. The Phase 1 methodology and Zi-hour convention remain unchanged.
+
+
+### Tong Shu hourly selector-date separation — 24 December 2026
+
+A source/code consistency audit found that the earlier Tong Shu hourly matcher automatically reused the BaZi effective date for all historical hourly selectors. That contradicted the Volume 9 source audit, which explicitly leaves the historical 日干/日支 selector date basis unresolved.
+
+The ruleset contract now keeps these concepts separate:
+- The continuous Zi clock interval remains 23:00–01:00.
+- The resolver exposes both the Tong Shu civil almanac date and the BaZi effective date, plus the hour branch; it does not choose a selector date.
+- A candidate ruleset must explicitly declare hour_selector_date_basis as unresolved, civil_almanac_date or bazi_effective_date.
+- A known basis requires a source reference and independent verification. Until then, hourly matching returns no rules with UNRESOLVED_SOURCE_DATE_BASIS.
+- Date-specific hourly rules use selector_date rather than the ambiguous effective_date field.
+- The current Volume 9 selector-date basis remains unresolved. No historical hourly rule is enabled and no auspicious-hour signal is generated.
+
+Windows CI Build #96, commit `dd4bc7227bed7151c2c87dd00beedd04fb2117a7`, passed:
+- **304 tests passed; 260 additional subtests passed**.
+- Five research-helper tests passed.
+- Frontend syntax validation and Python compilation passed.
+- Standalone executable build and frozen self-test passed.
+- Inno Setup installer build, install, launch self-test and uninstall passed.
+- Development artifact: `my-luck-forecast-windows-dev`, artifact ID `17769837096`, 37,911,231 bytes.
+- SHA-256: `9ad76597307f8e798b9b9c3901947d1c9e59f2e8d7d4774f944874551915ab3b`.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51591035135
+- Artifact expires 7 January 2027.
+
+This is a fail-closed source-date-context safeguard, not a decision that the historical Tong Shu selector uses either the civil almanac date or the BaZi effective date. The primary scan/textual method must establish that before hourly rules can be enabled.
