@@ -181,3 +181,15 @@ The Commons file page for fascicle 7 confirms the 1741 Wuyingdian edition, Tianj
 A second consistency correction was made to `data/tongshu/activity_category_crosswalk.csv`: 求醫療病 is no longer mapped to the Phase 1 Health and Energy category. The Health and Energy category is explicitly non-medical; traditional medical-treatment timing must not be presented as health guidance or as a reason to delay care.
 
 These corrections preserve the fail-closed state: no Volume 11 activity rule and no medical-treatment recommendation is enabled.
+
+
+## 24 December 2026 — high-resolution primary scan route identified
+
+The low-resolution Tianjin Library scan is no longer the only source option. Wikimedia Commons' category index lists the National Diet Library's 1741 edition scans by textual volume. Two exact files are now confirmed:
+
+- Volume 10 《宜忌》: NDL2574128, DOI 10.11501/2574128, 102 pages, 9,993 × 9,160 pixels.
+- Volume 11 《用事》: NDL2574129, DOI 10.11501/2574129, 102 pages, 9,993 × 9,070 pixels.
+
+The Commons file descriptions identify the National Diet Library as source, publication date 1741 乾隆六年, and 内府刊朱墨套印. This is a higher-resolution parallel scan suitable for visual collation. Exact page/folio mapping remains outstanding; the earlier unverified Tianjin PDF page 7 claim remains withdrawn.
+
+Volume 10 and 11 scan records have been added to `data/tongshu/source_scan_concordance.csv`; Volume 11 evidence is now marked as edition-volume verified but page-level pending. No rule data has been enabled.
