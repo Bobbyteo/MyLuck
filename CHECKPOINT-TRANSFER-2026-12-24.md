@@ -81,3 +81,14 @@ The preliminary OCR worksheet `TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-DRAFT.md` ci
 Current PR snapshot: PRs #1, #2 and #3 remain open and unmerged. PR #3 head is `82a81f588c3a9464f89aefc1d82902dd6f602a1c`; GitHub's latest PR snapshot reported `mergeable=false`, while commit comparison showed the branch 18 commits ahead of main and 0 behind. Recheck mergeability before any review/merge decision. No PR has been merged.
 
 Next research task: run the existing research-only NDL helper against PID 2574127 in an internet-enabled environment (metadata-only first, then targeted page searches for 時神從日干起者, 時神從日支起者, 四大吉時 and 貴登天門時). Treat OCR/page-search results only as locators; visually inspect original NDL page images and record PDF page, NDL frame and printed folio independently. If API access is unavailable, manually inspect the NDL scan. Keep Volume 9 selector-date basis at Zi unresolved and all hourly rules disabled.
+
+
+## Continuation update — NDL API research, 24 December 2026
+
+The official NDL Next Digital Library API documentation has now been checked. It documents book metadata, whole-book OCR JSON, page-level search, page layout XML and IIIF image retrieval. The NDL API documentation warns that automatically inferred layout/reading order may be erroneous; all OCR/layout results must remain discovery aids and be checked against the original scan image.
+
+For PID `2574127` (Volume [9] in the NDL backup inventory), the planned OCR searches are `時神從日干起者`, `時神從日支起者`, `四大吉時`, `貴登天門時`, `時神隨日六旬者`, and fallback terms `日祿` / `五不遇時`. Each hit must be tied separately to its NDL frame, any PDF page number, and the printed folio.
+
+The current research access channel could retrieve the official API documentation and catalogue landing page but not the live API JSON or IIIF manifest. Consequently, this continuation has **not** verified any NDL page/frame/folio and has not accepted any table value. The next action is to run the existing research-only helper in an internet-enabled environment or manually inspect the NDL collection. No hourly rules or selector-date basis are enabled.
+
+Latest branch head before this manifest update: `1049772582d5d95abff75512647046704f2441c5`. PR #3 remains open and unmerged; no merge was attempted.
