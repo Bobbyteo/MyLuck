@@ -11,8 +11,8 @@ The following public sites were suggested as comparison references for Phase 1 T
 
 | Reference | Publicly disclosed coverage and outputs | Method/source disclosure | Useful comparison role | Important limits / unresolved questions |
 |---|---|---|---|---|
-| Kaucim.ai | English daily almanac for 1902–2098; Yi/Ji, clash, sha direction, Day Officer, Yellow/Black Path, auspicious double-hours; Chinese terms with translations. | States records come from lunar-typescript calendar library; describes 12 Yellow Path hour gods and the officer cycle tied to solar months/Jie. | Strong day-level and hour-level output comparator; English term glossary; date-range regression samples. | Public page says 00:00–00:59 Zi belongs to the displayed date and 23:00–23:59 takes the next day's pillar. This is consistent with My Luck Forecast's fixed 23:00 effective-day rollover: 23:00 on civil date D and 00:00 on civil date D+1 both use effective BaZi day D+1. The site splits the continuous Zi hour across two date pages for display; test continuity across those pages. API/content reuse terms must be checked separately; MIT adapter licence does not license returned data. |
-| MyTongShu | Public daily reading; 2026/2027 calendar; MYT display; eight everyday activity verdicts; BaZi-personal layer. | Public method page says overall day verdict is Dong Gong, based on solar month and 60-day cycle; separately shows Day Officers and activity verdicts. | Compare UX, term translation, separation of general day verdict from activity verdict, MYT/UTC+8 display and personal-vs-general distinction. | Does not disclose its private activity tables in the public method summary. Do not copy mappings, rules, calculations or solar-term table. Opening hours/publication schedule is not calculation evidence. |
+| Kaucim.ai | English daily almanac for 1902–2098; Yi/Ji, clash, sha direction, Day Officer, Yellow/Black Path, auspicious double-hours; Chinese terms with translations. | States records come from lunar-typescript calendar library; describes 12 Yellow Path hour gods and the officer cycle tied to solar months/Jie. | Strong day-level and hour-level output comparator; English term glossary; date-range regression samples. | Its public MCP convention disclosure says late Zi (23:00–23:59) keeps the old date's day pillar by default; an optional late_zi=next_day setting changes this. The default is incompatible with My Luck Forecast and is excluded from all validation. Do not treat the optional setting as compliant until a specific request and both boundary segments are independently tested. API/content reuse terms must be checked separately; MIT adapter licence does not license returned data. |
+| MyTongShu | Public daily reading; 2026/2027 calendar; MYT display; eight everyday activity verdicts; BaZi-personal layer. Its hour guide explicitly defines Zi as 23:00–00:59 and Chou as 01:00–02:59. | Public method page says overall day verdict is Dong Gong, based on solar month and 60-day cycle; separately shows Day Officers and activity verdicts. | Compare UX, term translation, separation of general day verdict from activity verdict, MYT/UTC+8 display and personal-vs-general distinction. Use the hour guide only to confirm the clock interval; effective BaZi date assignment is not stated and its hour verdicts are excluded from validation. | Does not disclose its private activity tables in the public method summary. Do not copy mappings, rules, calculations or solar-term table. Opening hours/publication schedule is not calculation evidence. |
 | Cellarius Horoscope | Date picker 1900–2053; pillars, Chinese date, solar terms, Day Officer, Day Guardian, clash, sha, special days, selected folk layer. | Field-level source references to Qing imperial Xie Ji volumes. Explicitly separates classical core from folk material; notes no conclusive source rule for some fields. States Yi/Ji activity lists and hourly method are not yet included. | Best reference for source-by-source provenance, volume mapping, distinctions between classical and folk layers, and date-fact validation. | Not a Yi/Ji or auspicious-hour comparator on current public page. Its 28-mansion anchor is calibrated against lunar-python because the cited book does not supply the starting number. Its historical UTC+8 treatment needs date-specific care. |
 | SHAstrology | Public tools index lists Tong Shu / Tong Shu Monthly and Jie Qi calendar. | The retrieved public tools index does not expose a sufficiently detailed algorithm, rule source or data provenance for its Tong Shu output. | Potential additional black-box comparison after manually recording its exact output and date. | Methodology, date coverage, timezone, rule precedence, source edition and reuse terms remain unverified. Do not use as an authority or import data based on the tools index alone. |
 | CrystalStones | Public deterministic almanac describes day pillar, Day Officer, 28 Mansion, Yi/Ji, clash and auspicious hours. | Claims source lineage to a 1739 協紀辨方書 edition; describes day-selection as layered cycles. | Additional cross-check for the public almanac fields and activity/hour outputs. | The claimed 1739 source date differs from our selected 1741 Wuyingdian edition. Bibliographic relationship and exact source passages need verification. A public claim of deterministic/source-based output is not itself independent validation or a data licence. |
@@ -70,7 +70,7 @@ A disagreement is recorded, not automatically treated as an error. A site is not
 
 ## Current conclusion
 
-For Phase 1, continue with the bounded Qing imperial Xie Ji Volume 11 activity-rule candidate, subject to primary-scan collation and independent review. Use Cellarius as a detailed classical-core provenance comparator; TongShuToday as a methodology and audit-trail comparator; Kaucim as a date/hour output comparator whose split Zi-hour display is consistent with the fixed 23:00 effective-day rollover; and MyTongShu, CrystalStones and SHAstrology as supplementary references whose rule tables are not imported. Keep the separate hourly source/method gate open.
+For Phase 1, continue with the bounded Qing imperial Xie Ji Volume 11 activity-rule candidate, subject to primary-scan collation and independent review. Use Cellarius as a detailed classical-core provenance comparator; TongShuToday as a methodology and audit-trail comparator; Kaucim is excluded from BaZi/Tong Shu validation by default because its documented late-Zi default retains the old date's Day Pillar; MyTongShu may be used only as a 23:00–00:59 interval reference until its effective-day mapping is confirmed; and MyTongShu, CrystalStones and SHAstrology as supplementary references whose rule tables are not imported. Keep the separate hourly source/method gate open.
 
 
 ## Same-date comparison sample: 24 December 2026 (UTC+8)
@@ -147,3 +147,41 @@ References:
 - lunar-typescript repository: https://github.com/6tail/lunar-typescript
 - lunar-typescript MIT licence: https://github.com/6tail/lunar-typescript/blob/master/LICENSE
 - lunar-typescript package metadata: https://github.com/6tail/lunar-typescript/blob/master/package.json
+
+
+## Mandatory source-screening rule: Zi hour 23:00–01:00
+
+**No source may be used as a BaZi day-pillar, hour-pillar, Tong Shu hourly, or Zi-hour validation reference unless its displayed and calculated treatment respects one continuous Zi interval from 23:00 through 00:59 and the project's fixed effective-day assignment.** The effective BaZi day changes at 23:00. For civil date D, both 23:00–23:59 on D and 00:00–00:59 on D+1 belong to effective BaZi date D+1. The next branch, Chou, begins at 01:00.
+
+### Current source-screen results
+
+| Source | Evidence found | Zi interval screen | Effective-day assignment screen | Decision |
+|---|---|---|---|---|
+| Kaucim.ai | Its MCP convention disclosure says late Zi 23:00–23:59 keeps the old date's day pillar by default; an optional `late_zi=next_day` changes it. | It describes early and late Zi as separate windows. | Default directly conflicts with 23:00 rollover. | **Exclude its default output** from all My Luck validation. Do not cite its default calendar or chart as a conforming witness. Reconsider only if a specific request demonstrably enables next_day and test cases prove both segments share one effective day. |
+| MyTongShu | Public hour guide explicitly defines Zi as 23:00 to 00:59 and Chou from 01:00. | **Pass** for the two-hour clock interval. | The guide does not state which effective BaZi date/pillar is assigned to each segment. | Use only as an interval/glossary reference. **Exclude its hourly verdicts and pillar outputs** from effective-day validation until its date assignment is independently confirmed. |
+| Cellarius | Public almanac says daily Yi/Ji and hourly selection are not yet provided. | Not applicable. | Not disclosed for hourly output. | Exclude from hourly and Zi-boundary validation; retain only for eligible day-level fields. |
+| TongShuToday | Public pages show early/late Zi slots, but reviewed public method material does not establish that both segments share the project's effective day. | Split labels alone are not enough to pass. | Unverified. | **Exclude all Zi-hour/hour-pillar comparisons** pending explicit source evidence and boundary test cases. Other non-hour fields may be separately assessed. |
+| Chinese Metasoft (linked by SHAstrology) | Public charts show separate 00–01 and 23–24 slots. The displayed charts reviewed do not establish their day-pillar assignment across the date boundary. | Slot display alone does not establish one continuous effective-day treatment. | Unverified. | **Exclude all Zi-hour/hour-pillar comparisons** pending explicit proof. Do not count SHAstrology as an independent source; it links to this provider. |
+| CrystalStones | Public method description claims historical source lineage but no explicit effective-day treatment was verified in this audit. | Unverified. | Unverified. | **Exclude hourly and Zi-boundary comparisons** pending evidence. |
+
+A source marked excluded is not a weak vote and must not be included in majority counts, accuracy statistics, training/reference fixtures or user-facing source lists for those fields. Unknown means excluded until proven, not provisionally compatible.
+
+### Required evidence to reinstate a source
+
+A source must explicitly document or reproducibly demonstrate all of the following:
+1. Zi is exactly 23:00–01:00, with start included and 01:00 excluded.
+2. 23:00 and 23:59 on civil date D use effective BaZi date D+1.
+3. 00:00 and 00:59 on civil date D+1 continue to use that same effective BaZi date D+1.
+4. 01:00 on D+1 begins Chou and remains on effective BaZi date D+1.
+5. The Day Pillar and Hour Pillar at 23:00 and 00:00 are derived from the same effective Day Pillar; the Hour Pillar stem follows the project's fixed rule.
+6. The time zone and any solar-time correction are explicit and can be normalized without changing the civil-time Zi boundary.
+
+Do not infer conformance merely because a page labels a slot 子, shows two adjacent one-hour cells, or prints a 23:00–01:00 clock range. The effective date assignment must also pass.
+
+References inspected:
+- Kaucim convention disclosure: https://www.kaucim.ai/en/mcp
+- MyTongShu double-hour definition: https://mytongshu.com/learn/best-hours
+- Chinese Metasoft public day chart: https://chinesemetasoft.com/TongShu/Day
+- Cellarius public almanac: https://cellariushoroscope.com/en-gb/chinese-almanac
+- TongShuToday methodology: https://tongshutoday.com/methodology
+- CrystalStones method: https://crystalstones.com/auspicious-dates/tong-shu
