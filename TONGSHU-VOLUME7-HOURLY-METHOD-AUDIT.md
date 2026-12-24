@@ -81,7 +81,7 @@ Do not collapse all of these into one generic "lucky hour" boolean. A Yellow Pat
 
 ## 6. Zi-hour and timezone integration
 
-The project convention remains fixed: Zi hour is 23:00–01:00, beginning at 23:00 on the previous civil date; the BaZi effective day changes at 23:00. Kaucim's separate early/late Zi display is consistent with this effective-day assignment when its two civil-date segments are joined across pages. The implementation must preserve one continuous two-hour Zi interval and derive its Hour Pillar from the effective BaZi Day Pillar.
+The project convention remains fixed: Zi hour is 23:00–01:00, beginning at 23:00 on the previous civil date; the BaZi effective day changes at 23:00. Kaucim's documented default late-Zi rule is incompatible and its default output must be excluded; a split early/late display alone does not prove conformance. Only sources that demonstrate both segments share the effective day D+1 may be used. The implementation must preserve one continuous two-hour Zi interval and derive its Hour Pillar from the effective BaZi Day Pillar.
 
 Do not assume that every Tong Shu time-selection formula uses the same day context as BaZi merely because both use the twelve double-hours. Record separately:
 - civil event date/time and IANA timezone;
