@@ -46,6 +46,13 @@ def extract_records(payload: object) -> list[dict]:
     return [{"value": payload}]
 
 
+def build_page_search_url(pid: str, term: str, size: int = 100) -> str:
+    from urllib.parse import urlencode
+
+    query = urlencode({"f-book": pid, "q-contents": term, "size": size})
+    return f"{BASE}/page/search?{query}"
+
+
 def probe(pid: str, output: Path, pages: list[int], search_terms: list[str], metadata_only: bool, skip_ocr: bool) -> None:
     if pid not in CANDIDATE_PIDS:
         raise SystemExit(
@@ -63,11 +70,9 @@ def probe(pid: str, output: Path, pages: list[int], search_terms: list[str], met
         print("Metadata-only mode: skipping OCR and page requests.")
         return
 
-    from urllib.parse import urlencode
     for index, term in enumerate(search_terms, start=1):
         time.sleep(1.0)
-        query = urlencode({"f-book": pid, "q-contents": term, "size": 100})
-        search_url = f"{BASE}/page/search?{query}"
+        search_url = build_page_search_url(pid, term)
         try:
             save_json(search_url, output / f"{pid}-search-{index}.json")
             print(f"Saved page-search results for {term!r}.")
