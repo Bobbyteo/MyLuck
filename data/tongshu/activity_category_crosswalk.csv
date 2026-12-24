@@ -1,0 +1,12 @@
+activity_id,source_label,product_display_candidate,phase1_categories,source_chapter,source_list_membership,translation_status,category_status,forecast_eligibility,notes
+travel,行幸／遣使／出行,Travel or journey,travel_important_activities,Volume 11 用事,imperial_and_tongshu,review_required,provisional,not_eligible,"Source groups 行幸遣使出行同; not ordinary commuting by default."
+official_appointment,上官赴任,Taking up a post or starting a role,career_work,Volume 11 用事,imperial_and_tongshu,review_required,provisional,not_eligible,"Historical official appointment; modern role-starting mapping needs careful wording."
+education,入學,Beginning study or enrolment,career_work,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Could be a distinct education subcategory in UI."
+social_gathering,宴會／會親友,Banquet or meeting friends,relationships_social,Volume 11 用事,imperial_and_tongshu,review_required,provisional,not_eligible,"Source explicitly groups 宴會 and 會親友."
+marriage_arrangements,結婚姻,Marriage arrangements,relationships_social,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Keep separate from 嫁娶."
+wedding_ceremony,嫁娶,Wedding or marriage ceremony,relationships_social,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Separate selector set from 結婚姻."
+moving_residence,般移／移徙,Moving residence,travel_important_activities,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Do not collapse into general travel."
+medical_treatment,求醫療病,Seeking medical treatment,health_energy,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Cultural timing reference only; never medical advice or a reason to delay care."
+business_opening,開市,Opening a business,career_work;wealth_financial,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"No promise of commercial success."
+contracts_transactions,立券／交易,Signing contracts or transactions,career_work;wealth_financial,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"Keep separate from general income forecasts."
+receiving_wealth,納財,Receiving or collecting wealth,wealth_financial,Volume 11 用事,imperial_and_civilian_and_tongshu,review_required,provisional,not_eligible,"No promise of financial gain."
