@@ -97,3 +97,20 @@ Latest branch head before this manifest update: `1049772582d5d95abff755126470467
 ### Manifest head-pointer correction
 
 The preceding NDL API continuation note named `1049772582d5d95abff75512647046704f2441c5` as the head immediately before the manifest update. The audit file was committed after that point, so the correct branch head immediately before that manifest update was `2f9b248dd9a686028cd99fa00370ec2f6db3b82e`. The current manifest correction itself creates a new branch head; verify the live branch SHA from GitHub rather than treating any self-reported manifest SHA as current.
+
+## Main-branch consolidation — 24 December 2026
+
+**This section supersedes the earlier PR-state and merge-instruction notes above.** Those entries are retained as historical checkpoint snapshots and must not be treated as the current repository state.
+
+All three approved pull requests have now been merged into `main`:
+- PR #1 — Windows CI test-trigger fix. Merge commit: `1faa684e8b8c16d9c17492bafb5ce9aa68d17e19`.
+- PR #2 — six-site Tong Shu reference-admission audit. Merge commit: `e93c790b41ddc8a7191f1d103ebb8e252abf27d5`.
+- PR #3 — continuous Zi double-hour grouping and separation of Tong Shu selector date from BaZi effective date. Merge commit: `3e610056de0b928215240863c4acb7b78d0d74f8`.
+
+Verified current `main` head after the three merges: `3e610056de0b928215240863c4acb7b78d0d74f8` (PR #3 merge commit). GitHub reports PRs #1, #2 and #3 closed and merged. No PR remains open from this consolidation.
+
+The PR #3 mergeability flag had reported false before the merge, but GitHub accepted the merge operation using the exact reviewed head SHA. The final main branch was then read back and confirmed at the merge commit above.
+
+**Validation boundary:** the merge itself does not constitute a new Windows CI run or final release acceptance. The previously recorded Build #96 remains the latest verified development build evidence at the time of this manifest update. Check Actions for a post-merge run on main before treating the merged tree as freshly validated. Existing source-methodology safeguards remain unchanged: BaZi Zi is continuous 23:00–01:00 with effective-day rollover at 23:00; Tong Shu selector-date basis at Zi remains unresolved; no hourly production rules/signals or auspicious recommendations are enabled.
+
+**Next continuation:** start from `main` at `3e610056de0b928215240863c4acb7b78d0d74f8`, not from the former PR branch. Continue NDL Volume 9 primary-source collation and keep this manifest current. Windows Phase 1 remains BaZi + Tong Shu only; iOS remains deferred until the Windows Phase 1 release is usable.
