@@ -240,3 +240,19 @@ For My Luck:
 **Status: primary-scan location confirmed; OCR transcription provisional; visual collation and independent fixtures outstanding.**
 
 The OCR/indexed text is useful for finding and drafting the table, but it is not a substitute for reading the original page image. In particular, the day-branch table is visibly incomplete in the text extraction. A second reviewer must confirm each cell against the page image before any import.
+
+
+## 11. High-resolution NDL parallel witness for Volume 9 located
+
+The National Diet Library's 1741 red/black overprint edition has a separately catalogued Volume 9 file:
+
+- File: NDL2574127, DOI 10.11501/2574127.
+- Catalogue transcription volume: 9.
+- Publication: 1741 乾隆六年; publisher description 内府刊朱墨套印.
+- 105 pages; 10,014 × 9,093 pixels; 273.19 MB.
+- Commons file page identifies the National Diet Library as source and marks the scan public domain under the stated Japanese-law basis.
+
+This is a high-resolution **parallel edition witness**, not yet collation-confirmed as textually identical to the 1741 Wuyingdian copy in the Tianjin scan. It provides a practical source for locating and reading Volume 9's hourly tables. Every table must still be compared against the selected Wuyingdian witness where possible, and its day-stem/day-branch convention at Zi must be resolved before implementation.
+
+Source:
+https://commons.wikimedia.org/wiki/File:NDL2574127_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%289%29.pdf
