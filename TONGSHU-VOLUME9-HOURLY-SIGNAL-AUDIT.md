@@ -142,3 +142,47 @@ NDL digital item landing page: https://dl.ndl.go.jp/pid/2574127
 NDL scan catalogue inventory identifying PID 2574127 as Volume [9]: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
 
 No hourly rules, selector values, or selector-date basis are approved by this update.
+
+## Live NDL retrieval results — 25 December 2026
+
+The existing research helper was run successfully from a GitHub-hosted runner against the selected NDL PID. This supersedes the earlier statement that the current access channel could not retrieve the live API.
+
+### Confirmed catalogue metadata
+
+The NDL metadata endpoint returned:
+- PID: `2574127`
+- Title: `欽定協紀辨方書36卷`
+- Volume: `[9]`
+- Responsibility: `清允祿等奉敕撰`
+- Publisher: `内府刊朱墨套印`
+- Publication year: `1741` (乾隆6)
+- `autoTOCFlag=false`, `index=[]`, `autoTOCindex=[]`
+
+The IIIF Presentation manifest was also retrieved successfully. It contains one sequence with **105 canvases**, labelled 1 through 105. Canvas index N maps to the NDL IIIF image identifier `R{N padded to 7 digits}` (for example, canvas 97 maps to `R0000097`). The manifest's canvas index is not a printed folio number.
+
+### OCR/page-layout outcome
+
+Seven targeted page searches were run for:
+- `時神從日干起者`
+- `時神從日支起者`
+- `四大吉時`
+- `貴登天門時`
+- `時神隨日六旬者`
+- `日祿`
+- `五不遇時`
+
+All seven returned `hit=0` and an empty result list. This is consistent with the metadata's empty search index/TOC fields, but does **not** establish that the relevant tables are absent from the scan.
+
+The page-layout endpoint returned HTTP 500 for test frames 1, 50, 100 and 105. No OCR text, page-layout XML, or search hit has been obtained from this NDL volume so far.
+
+### Next image inspection
+
+A separate research-only workflow is downloading reduced-size IIIF images for NDL frames 85–105, using the manifest's exact image identifiers. The range is chosen only as a navigation lead because a different 1741 Wuyingdian scan's Volume 9 OCR candidate places the hourly selector headings near its PDF page 97. The Tianjin Library scan is a separate digital copy; its PDF page number must not be transferred to the NDL scan.
+
+Workflow:
+- Initial metadata/search probe: https://github.com/Bobbyteo/MyLuck/actions/runs/51681109808
+- Page-layout probe: https://github.com/Bobbyteo/MyLuck/actions/runs/51681339672
+- IIIF manifest/canvas-map probe: https://github.com/Bobbyteo/MyLuck/actions/runs/51681460179
+- Frame-image retrieval is queued/running from the latest research workflow update; verify the live run status before relying on any downloaded frames.
+
+The IIIF manifest and search/layout artifacts are research-only. No frame has yet been visually matched to the hourly tables, no printed folio has been identified, and no selector cell has been transcribed or approved. The Volume 9 selector-date basis at Zi remains unresolved; all hourly rules/signals remain disabled.
