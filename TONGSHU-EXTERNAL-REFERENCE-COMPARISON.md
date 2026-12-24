@@ -131,3 +131,19 @@ SHAstrology is therefore a directory/referrer for the Chinese Metasoft provider,
 References:
 - SHAstrology tools page: https://shastrology.com/tools/
 - Chinese Metasoft Tong Shu chart: https://chinesemetasoft.com/TongShu/Chart
+
+
+### Kaucim / lunar-typescript licensing and source-code candidate
+
+Kaucim states its almanac records come from the lunar-typescript calendar library. The public GitHub repository and package metadata identify lunar-typescript as MIT-licensed and advertise daily 宜忌, hourly 宜忌 and related almanac fields. This makes it a plausible code-level comparison or dependency candidate, but not automatic approval of its embedded rules as My Luck Forecast's historical method.
+
+The MIT licence applies to the repository/package as published; it does not independently demonstrate that every embedded traditional rule table has a documented source edition, school, or independent correctness validation. The earlier source-code audit also found that some empty 宜/忌 lookups may fall back to a generic deity value. My Luck Forecast must preserve the distinction between an actual activity-specific rule match and a library fallback. Do not treat a non-empty returned string as proof that an activity rule matched.
+
+Before any code reuse, pin an exact release/commit, preserve MIT notices, inspect the source tables and their provenance, and add independent fixtures. Before any data reuse, separately assess the data's provenance and intended commercial distribution.
+
+References:
+- Kaucim almanac method disclosure: https://www.kaucim.ai/en/tong-shu
+- Kaucim developer resources: https://www.kaucim.ai/developers
+- lunar-typescript repository: https://github.com/6tail/lunar-typescript
+- lunar-typescript MIT licence: https://github.com/6tail/lunar-typescript/blob/master/LICENSE
+- lunar-typescript package metadata: https://github.com/6tail/lunar-typescript/blob/master/package.json
