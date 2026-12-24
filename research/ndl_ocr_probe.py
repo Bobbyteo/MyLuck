@@ -46,7 +46,7 @@ def extract_records(payload: object) -> list[dict]:
     return [{"value": payload}]
 
 
-def probe(pid: str, output: Path, pages: list[int]) -> None:
+def probe(pid: str, output: Path, pages: list[int], search_terms: list[str], metadata_only: bool, skip_ocr: bool) -> None:
     if pid not in CANDIDATE_PIDS:
         raise SystemExit(
             f"PID {pid} is not in the reviewed candidate set: {sorted(CANDIDATE_PIDS)}"
@@ -57,24 +57,43 @@ def probe(pid: str, output: Path, pages: list[int]) -> None:
         "API use; do not integrate this probe into the app."
     )
     print(f"Fetching NDL metadata for PID {pid}...")
-    save_json(f"{BASE}/book/{pid}", output / f"{pid}-metadata.json")
-    time.sleep(1.0)
+    metadata = save_json(f"{BASE}/book/{pid}", output / f"{pid}-metadata.json")
+    print(f"Saved metadata response to {output / f'{pid}-metadata.json'}")
+    if metadata_only:
+        print("Metadata-only mode: skipping OCR and page requests.")
+        return
 
-    print(f"Fetching NDL OCR JSON for PID {pid}...")
-    try:
-        payload = save_json(
-            f"{BASE}/book/fulltext-json/{pid}",
-            output / f"{pid}-fulltext.json",
-        )
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-        (output / f"{pid}-fulltext-unavailable.txt").write_text(
-            f"OCR retrieval failed: {type(exc).__name__}: {exc}\n"
-            "Check NDL API eligibility, PID mapping and current service status.\n",
-            encoding="utf-8",
-        )
-        print(f"OCR unavailable for {pid}: {exc}")
-        payload = None
+    from urllib.parse import urlencode
+    for index, term in enumerate(search_terms, start=1):
+        time.sleep(1.0)
+        query = urlencode({"f-book": pid, "q-contents": term, "size": 100})
+        search_url = f"{BASE}/page/search?{query}"
+        try:
+            save_json(search_url, output / f"{pid}-search-{index}.json")
+            print(f"Saved page-search results for {term!r}.")
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            (output / f"{pid}-search-{index}-unavailable.txt").write_text(
+                f"Page search failed: {type(exc).__name__}: {exc}\\n",
+                encoding="utf-8",
+            )
+            print(f"Page search unavailable for {term!r}: {exc}")
 
+    payload = None
+    if not skip_ocr:
+        time.sleep(1.0)
+        print(f"Fetching NDL OCR JSON for PID {pid}...")
+        try:
+            payload = save_json(
+                f"{BASE}/book/fulltext-json/{pid}",
+                output / f"{pid}-fulltext.json",
+            )
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            (output / f"{pid}-fulltext-unavailable.txt").write_text(
+                f"OCR retrieval failed: {type(exc).__name__}: {exc}\\n"
+                "Check NDL API eligibility, PID mapping and current service status.\\n",
+                encoding="utf-8",
+            )
+            print(f"OCR unavailable for {pid}: {exc}")
     if payload is not None:
         records = extract_records(payload)
         csv_path = output / f"{pid}-ocr-review.csv"
@@ -133,8 +152,11 @@ def main() -> None:
     parser.add_argument("--pid", required=True, choices=sorted(CANDIDATE_PIDS))
     parser.add_argument("--output", type=Path, default=Path("ndl_ocr_research"))
     parser.add_argument("--page", type=int, action="append", default=[])
+    parser.add_argument("--search-term", action="append", default=[], help="Search OCR within the selected book; repeat for multiple terms.")
+    parser.add_argument("--metadata-only", action="store_true", help="Fetch only catalogue metadata to confirm PID/title/volume.")
+    parser.add_argument("--skip-ocr", action="store_true", help="Skip full-book OCR; page search/layout requests may still run.")
     args = parser.parse_args()
-    probe(args.pid, args.output, args.page)
+    probe(args.pid, args.output, args.page, args.search_term, args.metadata_only, args.skip_ocr)
 
 
 if __name__ == "__main__":
