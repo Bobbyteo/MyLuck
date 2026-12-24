@@ -114,3 +114,14 @@ The PR #3 mergeability flag had reported false before the merge, but GitHub acce
 **Validation boundary:** the merge itself does not constitute a new Windows CI run or final release acceptance. The previously recorded Build #96 remains the latest verified development build evidence at the time of this manifest update. Check Actions for a post-merge run on main before treating the merged tree as freshly validated. Existing source-methodology safeguards remain unchanged: BaZi Zi is continuous 23:00–01:00 with effective-day rollover at 23:00; Tong Shu selector-date basis at Zi remains unresolved; no hourly production rules/signals or auspicious recommendations are enabled.
 
 **Next continuation:** start from `main` at `3e610056de0b928215240863c4acb7b78d0d74f8`, not from the former PR branch. Continue NDL Volume 9 primary-source collation and keep this manifest current. Windows Phase 1 remains BaZi + Tong Shu only; iOS remains deferred until the Windows Phase 1 release is usable.
+
+### Post-merge CI and manifest pointer — 24 December 2026
+
+After the consolidation note above, the manifest was committed to `main` in commit `6d67d272b331e7e91507b9fccfbe7a1ebae1af60`. This is the current `main` head for continuation. The three PR merge commits remain in its ancestry; the manifest update itself changes documentation only.
+
+A fresh Windows workflow was triggered by the PR #3 merge:
+- Run #98: https://github.com/Bobbyteo/MyLuck/actions/runs/51594034583
+- Head commit tested: `3e610056de0b928215240863c4acb7b78d0d74f8`
+- Event: push to `main`
+- Status at this manifest update: **in progress**. Setup, checkout, source extraction, patch application, frontend syntax check and Python setup had completed; dependency installation was still running. Automated tests and Windows packaging had not yet completed.
+- Do not report this run as passed until GitHub records a successful conclusion. Build #96 remains the last completed successful Windows development build until then.
