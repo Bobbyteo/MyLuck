@@ -152,3 +152,21 @@ The day-branch table is incomplete in the available extraction. The day-stem row
 2. Determine the intended day-stem/day-branch date basis for the source's hour selectors and document it explicitly; My Luck's fixed BaZi effective day remains 23:00 rollover regardless.
 3. Identify the 1741 Wuyingdian physical fascicle and scan pages containing textual 卷十《宜忌》 and 卷十一《用事》. Do not infer their physical fascicle numbers from textual volume numbers.
 4. Transcribe Volume 11 activity IDs and Volume 10 precedence/strength rules only after primary-page identity is confirmed.
+
+
+## 24 December 2026 — original scan locations for Volumes 10 and 11 confirmed
+
+The 1741 Wuyingdian scan in Tianjin Library physical fascicle **第7冊** is now visually collated at the volume-title level:
+
+- Scan ID: `NLC892-GBZX0301011955-284830`.
+- PDF pages 2–6: central running titles identify **卷十《宜忌》**.
+- PDF page 7: central running title identifies **卷十一《用事》** and marks the start of the Volume 11 chapter.
+- PDF page 8: continues Volume 11 and visibly begins activity-specific 宜/忌 material.
+- The Commons catalogue identifies the scan as the 1741 Wuyingdian edition and marks the public-domain historical scan accordingly.
+
+This resolves the previous uncertainty over whether Volumes 10 and 11 are in the same physical fascicle. Both are in fascicle 7. The visual evidence is at preview resolution and confirms chapter identity/page location only; no selector cell or activity rule has yet passed transcription review.
+
+Source catalogue:
+https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+Next: obtain the high-resolution scan pages, transcribe Volume 10's time/day precedence and Volume 11's activity selectors separately, and add independent fixtures before enabling either daily or hourly Tong Shu results.
