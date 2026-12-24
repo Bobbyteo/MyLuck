@@ -3479,3 +3479,451 @@ for required in (
         raise SystemExit(f"Zi double-hour regression test guard failed: missing {required!r}")
 
 print("Applied and verified continuous Zi effective-day double-hour grouping.")
+
+
+# Keep Tong Shu selector-date context separate from the BaZi effective date.
+# The historical Volume 9 day-stem/day-branch selector basis is not yet
+# established from the selected 1741 edition. Never assume the BaZi 23:00
+# rollover is also the Tong Shu selector's date basis.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        r'''                  "timezone", "zi_hour_convention"):
+''',
+        r'''                  "timezone", "zi_hour_convention", "hour_selector_date_basis"):
+''',
+        "require an explicit Tong Shu hour-selector date basis",
+    ),
+    (
+        r'''    if provenance["zi_hour_convention"] != "23:00-01:00_continuous_effective_day_rollover_at_23:00":
+        raise TongShuRulesetError("hourly ruleset must use continuous Zi 23:00-01:00 with effective-day rollover at 23:00")
+''',
+        r'''    if provenance["zi_hour_convention"] != "23:00-01:00_continuous":
+        raise TongShuRulesetError("hourly ruleset must declare one continuous Zi clock interval from 23:00 to 01:00")
+    selector_basis = provenance["hour_selector_date_basis"]
+    allowed_selector_bases = {"unresolved", "civil_almanac_date", "bazi_effective_date"}
+    if selector_basis not in allowed_selector_bases:
+        raise TongShuRulesetError("hour_selector_date_basis must be unresolved, civil_almanac_date, or bazi_effective_date")
+    if selector_basis != "unresolved":
+        _required_text(provenance, "hour_selector_date_basis_reference", "provenance")
+    basis_verified = review.get("hour_selector_date_basis_verified") is True
+    if basis_verified and selector_basis == "unresolved":
+        raise TongShuRulesetError("an unresolved hour-selector date basis cannot be marked verified")
+    if basis_verified and not provenance.get("hour_selector_date_basis_reference"):
+        raise TongShuRulesetError("verified hour-selector date basis requires a source reference")
+''',
+        "separate Zi clock interval from source-defined selector-date basis",
+    ),
+    (
+        r'''        if rule.get("hour_branch") not in BRANCHES:
+            raise TongShuRulesetError(f"{where}.hour_branch is invalid")
+        if type(rule.get("polarity")) is not int or rule.get("polarity") not in POLARITIES:
+''',
+        r'''        if rule.get("hour_branch") not in BRANCHES:
+            raise TongShuRulesetError(f"{where}.hour_branch is invalid")
+        if "effective_date" in rule:
+            raise TongShuRulesetError(f"{where}.effective_date is ambiguous; use selector_date under the declared source basis")
+        if rule.get("selector_date") is not None:
+            _iso_date(rule["selector_date"], f"{where}.selector_date")
+        if type(rule.get("polarity")) is not int or rule.get("polarity") not in POLARITIES:
+''',
+        "replace ambiguous hourly effective_date selectors with selector_date",
+    ),
+    (
+        r'''    for index, rule in enumerate(hour_rules):
+        if rule.get("effective_date") is not None:
+            where = f"hour_rules[{index}]"
+            rule_date = _iso_date(rule["effective_date"], f"{where}.effective_date")
+            if not start <= rule_date <= end:
+                raise TongShuRulesetError(f"{where}.effective_date is outside ruleset coverage")
+    independently_reviewed = review.get("independent_review") is True
+    fixtures_passed = review.get("reference_fixtures_passed") is True
+    return {
+        "ruleset_id": provenance["ruleset_id"],
+        "status": "FORECAST_ELIGIBLE" if independently_reviewed and fixtures_passed
+                  else "IMPORTABLE_PENDING_INDEPENDENT_REVIEW",
+        "forecast_eligible": independently_reviewed and fixtures_passed,
+''',
+        r'''    for index, rule in enumerate(hour_rules):
+        if rule.get("selector_date") is not None:
+            where = f"hour_rules[{index}]"
+            rule_date = _iso_date(rule["selector_date"], f"{where}.selector_date")
+            if not start <= rule_date <= end:
+                raise TongShuRulesetError(f"{where}.selector_date is outside ruleset coverage")
+    independently_reviewed = review.get("independent_review") is True
+    fixtures_passed = review.get("reference_fixtures_passed") is True
+    basis_verified = review.get("hour_selector_date_basis_verified") is True
+    forecast_eligible = (
+        independently_reviewed and fixtures_passed and basis_verified
+        and selector_basis != "unresolved"
+    )
+    return {
+        "ruleset_id": provenance["ruleset_id"],
+        "status": "FORECAST_ELIGIBLE" if forecast_eligible
+                  else "IMPORTABLE_PENDING_INDEPENDENT_REVIEW",
+        "forecast_eligible": forecast_eligible,
+        "hour_selector_date_basis": selector_basis,
+        "hour_selector_date_basis_verified": basis_verified,
+''',
+        "require verified selector-date basis before forecast eligibility",
+    ),
+    (
+        r'''        "review_evidence": {
+            "independent_review": independently_reviewed,
+            "reference_fixtures_passed": fixtures_passed,
+        },
+''',
+        r'''        "review_evidence": {
+            "independent_review": independently_reviewed,
+            "reference_fixtures_passed": fixtures_passed,
+            "hour_selector_date_basis_verified": basis_verified,
+        },
+''',
+        "expose source date-basis verification in review evidence",
+    ),
+    (
+        r'''def resolve_tongshu_hour_context(civil_date: date, local_time: time) -> dict:
+    """Resolve hour branch and effective Tong Shu date under fixed Zi 23:00-01:00.
+
+    23:00-23:59 on civil date D and 00:00-00:59 on D+1 share
+    effective BaZi date D+1. Callers must first convert an instant to the
+    correct local wall time in the ruleset timezone.
+    """
+    if not isinstance(civil_date, date) or not isinstance(local_time, time):
+        raise TongShuRulesetError("civil_date and local_time must be date and time objects")
+    from engine.bazi_core import effective_day
+    branches = "子丑寅卯辰巳午未申酉戌亥"
+    branch_index = ((local_time.hour + 1) // 2) % 12
+    return {"effective_date": effective_day(civil_date, local_time),
+            "hour_branch": branches[branch_index]}
+
+
+def matching_hour_rules_for_local_time(document: dict, *, civil_date: date,
+                                       local_time: time, activity_id: str) -> dict:
+    """Match hourly rules against the effective date, never the raw civil date."""
+    context = resolve_tongshu_hour_context(civil_date, local_time)
+    rules = matching_hour_rules(document, on_date=context["effective_date"],
+                                activity_id=activity_id,
+                                hour_branch=context["hour_branch"])
+    if rules is not None:
+        rules = [rule for rule in rules
+                 if rule.get("effective_date") is None
+                 or rule["effective_date"] == context["effective_date"].isoformat()]
+    return {**context, "rules": rules}
+''',
+        r'''def resolve_tongshu_hour_context(civil_date: date, local_time: time) -> dict:
+    """Return separate civil-almanac and BaZi dates plus the continuous hour branch.
+
+    This helper does not choose the date basis for a historical Tong Shu
+    day-stem/day-branch selector. That basis must be declared and verified
+    from the selected source edition before an hourly rule can be matched.
+    """
+    if not isinstance(civil_date, date) or not isinstance(local_time, time):
+        raise TongShuRulesetError("civil_date and local_time must be date and time objects")
+    from engine.bazi_core import effective_day
+    branches = "子丑寅卯辰巳巳午未申酉戌亥"
+    branch_index = ((local_time.hour + 1) // 2) % 12
+    return {
+        "civil_almanac_date": civil_date,
+        "bazi_effective_date": effective_day(civil_date, local_time),
+        "hour_branch": branches[branch_index],
+    }
+
+
+def matching_hour_rules_for_local_time(document: dict, *, civil_date: date,
+                                       local_time: time, activity_id: str) -> dict:
+    """Match only when the ruleset's source-defined selector-date basis is verified."""
+    validation = validate_ruleset(document)
+    context = resolve_tongshu_hour_context(civil_date, local_time)
+    selector_basis = validation["hour_selector_date_basis"]
+    if (selector_basis == "unresolved"
+            or not validation["hour_selector_date_basis_verified"]):
+        return {
+            **context,
+            "selector_date_basis": selector_basis,
+            "selector_date": None,
+            "rules": None,
+            "status": "UNRESOLVED_SOURCE_DATE_BASIS",
+        }
+    selector_date = (
+        context["civil_almanac_date"]
+        if selector_basis == "civil_almanac_date"
+        else context["bazi_effective_date"]
+    )
+    rules = matching_hour_rules(
+        document, on_date=selector_date, activity_id=activity_id,
+        hour_branch=context["hour_branch"],
+    )
+    return {
+        **context,
+        "selector_date_basis": selector_basis,
+        "selector_date": selector_date,
+        "rules": rules,
+        "status": "MATCHED" if rules else "NO_MATCH",
+    }
+''',
+        "keep Tong Shu selector date separate and fail closed while unresolved",
+    ),
+    (
+        r'''def matching_hour_rules(document: dict, *, on_date: date, activity_id: str, hour_branch: str) -> list[dict] | None:
+    """Return explicit matching hour rules, or None when evidence is absent."""
+    validate_ruleset(document)
+    if not _date_is_covered(document, on_date):
+        return None
+    matches = [rule for rule in document["hour_rules"]
+               if rule["activity_id"] == activity_id and rule["hour_branch"] == hour_branch]
+    return matches or None
+''',
+        r'''def matching_hour_rules(document: dict, *, on_date: date, activity_id: str, hour_branch: str) -> list[dict] | None:
+    """Match on an explicitly supplied source-selector date, only after its basis is verified."""
+    validation = validate_ruleset(document)
+    if not validation["hour_selector_date_basis_verified"]:
+        return None
+    if not _date_is_covered(document, on_date):
+        return None
+    matches = [
+        rule for rule in document["hour_rules"]
+        if rule["activity_id"] == activity_id
+        and rule["hour_branch"] == hour_branch
+        and (rule.get("selector_date") is None
+             or rule["selector_date"] == on_date.isoformat())
+    ]
+    return matches or None
+''',
+        "block direct hourly matches until selector-date basis is verified",
+    ),
+])
+
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        r'''            "zi_hour_convention": "23:00-01:00_continuous_effective_day_rollover_at_23:00",
+''',
+        r'''            "zi_hour_convention": "23:00-01:00_continuous",
+            "hour_selector_date_basis": "unresolved",
+''',
+        "separate clock interval from unresolved Tong Shu selector-date basis in fixture",
+    ),
+    (
+        r'''        document["review"] = {"independent_review": True, "reference_fixtures_passed": True}
+        self.assertTrue(validate_ruleset(document)["forecast_eligible"])
+''',
+        r'''        document["provenance"]["hour_selector_date_basis"] = "bazi_effective_date"
+        document["provenance"]["hour_selector_date_basis_reference"] = "Synthetic contract fixture; not a historical source claim."
+        document["review"] = {
+            "independent_review": True,
+            "reference_fixtures_passed": True,
+            "hour_selector_date_basis_verified": True,
+        }
+        self.assertTrue(validate_ruleset(document)["forecast_eligible"])
+''',
+        "require explicit date-basis review for forecast eligibility",
+    ),
+    (
+        r'''    def test_tongshu_hour_context_keeps_zi_continuous_across_midnight(self):
+        late = resolve_tongshu_hour_context(date(2026, 12, 23), time(23, 0))
+        early = resolve_tongshu_hour_context(date(2026, 12, 24), time(0, 59))
+        self.assertEqual(late, {"effective_date": date(2026, 12, 24), "hour_branch": "子"})
+        self.assertEqual(early, late)
+        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 24), time(1, 0))["hour_branch"], "丑")
+        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 23), time(22, 59))["hour_branch"], "亥")
+''',
+        r'''    def test_tongshu_hour_context_keeps_bazi_zi_day_continuous_but_dates_separate(self):
+        late = resolve_tongshu_hour_context(date(2026, 12, 23), time(23, 0))
+        early = resolve_tongshu_hour_context(date(2026, 12, 24), time(0, 59))
+        self.assertEqual(late["civil_almanac_date"], date(2026, 12, 23))
+        self.assertEqual(early["civil_almanac_date"], date(2026, 12, 24))
+        self.assertEqual(late["bazi_effective_date"], date(2026, 12, 24))
+        self.assertEqual(early["bazi_effective_date"], date(2026, 12, 24))
+        self.assertEqual(late["hour_branch"], "子")
+        self.assertEqual(early["hour_branch"], "子")
+        chou = resolve_tongshu_hour_context(date(2026, 12, 24), time(1, 0))
+        self.assertEqual(chou["hour_branch"], "丑")
+        self.assertEqual(chou["bazi_effective_date"], date(2026, 12, 24))
+        hai = resolve_tongshu_hour_context(date(2026, 12, 23), time(22, 59))
+        self.assertEqual(hai["hour_branch"], "亥")
+''',
+        "test distinct Tong Shu civil date and continuous BaZi effective date",
+    ),
+    (
+        r'''                self.assertEqual(result["effective_date"], date(2026, 12, 25) if hour == 23 else date(2026, 12, 24))
+''',
+        r'''                self.assertEqual(result["bazi_effective_date"], date(2026, 12, 25) if hour == 23 else date(2026, 12, 24))
+                self.assertEqual(result["civil_almanac_date"], date(2026, 12, 24))
+''',
+        "assert both date contexts at every double-hour boundary",
+    ),
+    (
+        r'''    def test_hour_rule_match_uses_effective_date_not_civil_date(self):
+        document = sample_ruleset()
+        document["hour_rules"][0]["hour_branch"] = "子"
+        late = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 0), activity_id="travel")
+        early = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 0), activity_id="travel")
+        self.assertEqual(late["effective_date"], date(2026, 12, 24))
+        self.assertEqual(early["effective_date"], date(2026, 12, 24))
+        self.assertEqual(late["rules"], early["rules"])
+        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")
+''',
+        r'''    def test_unresolved_selector_date_basis_never_matches_hour_rules(self):
+        document = sample_ruleset()
+        document["hour_rules"][0]["hour_branch"] = "子"
+        late = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(23, 0), activity_id="travel")
+        early = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(0, 0), activity_id="travel")
+        for result in (late, early):
+            self.assertIsNone(result["selector_date"])
+            self.assertIsNone(result["rules"])
+            self.assertEqual(result["status"], "UNRESOLVED_SOURCE_DATE_BASIS")
+
+    def test_hour_rule_match_uses_explicit_verified_bazi_date_basis(self):
+        document = sample_ruleset()
+        document["provenance"]["hour_selector_date_basis"] = "bazi_effective_date"
+        document["provenance"]["hour_selector_date_basis_reference"] = "Synthetic contract fixture; not a historical source claim."
+        document["review"]["hour_selector_date_basis_verified"] = True
+        document["hour_rules"][0]["selector_date"] = "2026-12-24"
+        document["hour_rules"][0]["hour_branch"] = "子"
+        late = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(23, 0), activity_id="travel")
+        early = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(0, 0), activity_id="travel")
+        self.assertEqual(late["selector_date"], date(2026, 12, 24))
+        self.assertEqual(early["selector_date"], date(2026, 12, 24))
+        self.assertEqual(late["rules"], early["rules"])
+        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")
+
+    def test_hour_rule_match_can_use_explicit_verified_civil_almanac_basis(self):
+        document = sample_ruleset()
+        document["provenance"]["hour_selector_date_basis"] = "civil_almanac_date"
+        document["provenance"]["hour_selector_date_basis_reference"] = "Synthetic contract fixture; not a historical source claim."
+        document["review"]["hour_selector_date_basis_verified"] = True
+        document["hour_rules"][0]["selector_date"] = "2026-12-23"
+        document["hour_rules"][0]["hour_branch"] = "子"
+        late = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(23, 0), activity_id="travel")
+        early = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(0, 0), activity_id="travel")
+        self.assertEqual(late["selector_date"], date(2026, 12, 23))
+        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")
+        self.assertEqual(early["selector_date"], date(2026, 12, 24))
+        self.assertIsNone(early["rules"])
+''',
+        "replace implicit BaZi-date matching with explicit source-defined basis tests",
+    ),
+    (
+        r'''        document["provenance"]["zi_hour_convention"] = "midnight_rollover"
+''',
+        r'''        document["provenance"]["zi_hour_convention"] = "split_early_late_zi"
+''',
+        "reject split Zi clock intervals without conflating selector-date basis",
+    ),
+    (
+        r'''    def test_hour_rules_can_be_selected_by_effective_date(self):
+        document = sample_ruleset()
+        document["hour_rules"][0]["effective_date"] = "2026-12-24"
+        document["hour_rules"][0]["hour_branch"] = "子"
+        before_zi = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(22, 59), activity_id="travel")
+        late_start = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 0), activity_id="travel")
+        late_end = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 59), activity_id="travel")
+        early_start = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 0), activity_id="travel")
+        early_end = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 59), activity_id="travel")
+        chou_start = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(1, 0), activity_id="travel")
+        self.assertEqual(before_zi["rules"], None)
+        for result in (late_start, late_end, early_start, early_end):
+            self.assertEqual(result["effective_date"], date(2026, 12, 24))
+            self.assertEqual(result["hour_branch"], "子")
+            self.assertEqual(result["rules"][0]["rule_id"], "hour-1")
+        self.assertEqual(chou_start["effective_date"], date(2026, 12, 24))
+        self.assertEqual(chou_start["hour_branch"], "丑")
+        self.assertEqual(chou_start["rules"], None)
+''',
+        r'''    def test_hour_rules_can_be_selected_by_verified_source_date_basis(self):
+        document = sample_ruleset()
+        document["provenance"]["hour_selector_date_basis"] = "bazi_effective_date"
+        document["provenance"]["hour_selector_date_basis_reference"] = "Synthetic contract fixture; not a historical source claim."
+        document["review"]["hour_selector_date_basis_verified"] = True
+        document["hour_rules"][0]["selector_date"] = "2026-12-24"
+        document["hour_rules"][0]["hour_branch"] = "子"
+        before_zi = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(22, 59), activity_id="travel")
+        late_start = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(23, 0), activity_id="travel")
+        late_end = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 23),
+            local_time=time(23, 59), activity_id="travel")
+        early_start = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(0, 0), activity_id="travel")
+        early_end = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(0, 59), activity_id="travel")
+        chou_start = matching_hour_rules_for_local_time(
+            document, civil_date=date(2026, 12, 24),
+            local_time=time(1, 0), activity_id="travel")
+        self.assertIsNone(before_zi["rules"])
+        for result in (late_start, late_end, early_start, early_end):
+            self.assertEqual(result["selector_date"], date(2026, 12, 24))
+            self.assertEqual(result["hour_branch"], "子")
+            self.assertEqual(result["rules"][0]["rule_id"], "hour-1")
+        self.assertEqual(chou_start["selector_date"], date(2026, 12, 24))
+        self.assertEqual(chou_start["hour_branch"], "丑")
+        self.assertIsNone(chou_start["rules"])
+''',
+        "test selector-date matching only after explicit source basis verification",
+    ),
+    (
+        r'''    def test_no_matching_hour_rule_returns_none(self):
+''',
+        r'''    def test_unverified_basis_blocks_direct_hour_rule_matching(self):
+        document = sample_ruleset()
+        document["hour_rules"][0]["hour_branch"] = "子"
+        self.assertIsNone(matching_hour_rules(
+            document, on_date=date(2026, 12, 24),
+            activity_id="travel", hour_branch="子"))
+
+    def test_no_matching_hour_rule_returns_none(self):
+''',
+        "ensure direct hour-rule matcher also fails closed",
+    ),
+])
+
+# Final integrity guard: no Tong Shu hour selector may silently inherit the
+# BaZi effective date. Both date contexts remain visible and source basis is
+# required before any hourly rule can match.
+tongshu_ruleset_source = (root / "engine" / "tongshu_ruleset.py").read_text(encoding="utf-8")
+for required in (
+    '"hour_selector_date_basis"',
+    '"civil_almanac_date"',
+    '"bazi_effective_date"',
+    '"selector_date"',
+    '"UNRESOLVED_SOURCE_DATE_BASIS"',
+    '"hour_selector_date_basis_verified"',
+):
+    if required not in tongshu_ruleset_source:
+        raise SystemExit(f"Tong Shu date-context integrity guard failed: missing {required!r}")
+for forbidden in (
+    'return {"effective_date": effective_day(civil_date, local_time)',
+    'on_date=context["effective_date"]',
+    'rule.get("effective_date")',
+):
+    if forbidden in tongshu_ruleset_source:
+        raise SystemExit(f"Tong Shu date-context integrity guard found an implicit BaZi date assumption: {forbidden!r}")
+
+tongshu_ruleset_tests = (root / "tests" / "test_tongshu_ruleset.py").read_text(encoding="utf-8")
+for required in (
+    "test_tongshu_hour_context_keeps_bazi_zi_day_continuous_but_dates_separate",
+    "test_unresolved_selector_date_basis_never_matches_hour_rules",
+    "test_hour_rule_match_uses_explicit_verified_bazi_date_basis",
+    "test_hour_rule_match_can_use_explicit_verified_civil_almanac_basis",
+    "test_unverified_basis_blocks_direct_hour_rule_matching",
+):
+    if required not in tongshu_ruleset_tests:
+        raise SystemExit(f"Tong Shu date-context regression guard failed: missing {required!r}")
+
+print("Verified separate Tong Shu selector-date and BaZi effective-date contexts.")
