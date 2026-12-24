@@ -3070,3 +3070,47 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
     ),
 ])
 
+
+
+# Cross-site calendar-descriptor regression fixture (not a Yi/Ji or hour-rule fixture).
+tongshu_external_fixture = root / "tests" / "test_tongshu_external_reference_fixtures.py"
+tongshu_external_fixture.write_text(r'''"""Same-date Tong Shu descriptor comparison; external pages are not gold standards.
+
+24 Dec 2026 (UTC+8): Cellarius, Kaucim and TongShuToday publicly display
+the 壬申 day, 子 month branch, Success 成 Day Officer and Tiger clash.
+This tests only the existing deterministic descriptors. It does not import
+their Yi/Ji lists, hour gods, or any third-party rule tables.
+"""
+import unittest
+from datetime import date, time
+
+from engine.tongshu import assess_day, assess_hour, day_officer
+
+
+class ExternalTongShuDescriptorFixtureTests(unittest.TestCase):
+    def test_2026_12_24_day_officer_matches_published_comparison(self):
+        result = day_officer("子", "申")
+        self.assertEqual(result["name_zh"], "成")
+        self.assertEqual(result["index"], 8)
+        self.assertEqual(result["status"], "CALENDAR_DESCRIPTOR_ONLY")
+
+    def test_2026_12_24_general_clash_is_tiger(self):
+        result = assess_day(
+            date(2026, 12, 24), month_branch="子", day_branch="申",
+            user_zodiac_branch="寅",
+        )
+        self.assertTrue(result["personal_zodiac_clash"])
+        self.assertEqual(result["activity_suitability"],
+                         "NOT_ASSESSED_NO_VERIFIED_TONGSHU_ACTIVITY_DATA")
+        self.assertEqual(result["auspicious_hours"],
+                         "NOT_ASSESSED_NO_VERIFIED_TONGSHU_HOUR_DATA")
+
+    def test_hour_branch_relation_is_not_an_auspicious_hour_verdict(self):
+        result = assess_hour("申", time(9, 0))
+        self.assertEqual(result["hour_branch"], "巳")
+        self.assertEqual(result["status"], "BRANCH_RELATION_DESCRIPTOR_ONLY")
+        self.assertNotIn("auspicious", result)
+
+if __name__ == "__main__":
+    unittest.main()
+''', encoding="utf-8")
