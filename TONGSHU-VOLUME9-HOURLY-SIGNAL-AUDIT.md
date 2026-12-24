@@ -186,3 +186,20 @@ Workflow:
 - Frame-image retrieval is queued/running from the latest research workflow update; verify the live run status before relying on any downloaded frames.
 
 The IIIF manifest and search/layout artifacts are research-only. No frame has yet been visually matched to the hourly tables, no printed folio has been identified, and no selector cell has been transcribed or approved. The Volume 9 selector-date basis at Zi remains unresolved; all hourly rules/signals remain disabled.
+
+
+## Catalogue-volume versus printed-fascicle correction — 25 December 2026
+
+The successful limited image retrieval for NDL PID 2574127 is complete. Workflow #4 succeeded and downloaded 21 reduced-size IIIF images for canvases 85–105 (artifact 17805949197; SHA-256 `a842b8b93a242193d26a25322f52439b58400d93f2f1a1fed1818ffcecce7472`). The contact sheet and individual images were visually inspected.
+
+**Critical correction:** the NDL metadata field `volume: [9]` identifies the ninth physical item/volume in the NDL multi-volume catalogue record, not necessarily printed fascicle 卷九. The parent NDL Search record states the complete work is 15 册. On the retrieved scan, the printed inner-margin marking visible on canvas 85 appears to read `卷十九`; canvas 97 is from the same physical item and also shows later almanac tables. Therefore PID 2574127 must not be cited or used as the primary scan for printed fascicle 卷九. The earlier description of PID 2574127 as “Volume 9” was an ambiguity in the catalogue field and is superseded by this visual finding.
+
+Evidence:
+- NDL Search parent bibliographic record: https://ndlsearch.ndl.go.jp/books/R100000002-I000007567664 (15 册; child items [1]–[15]).
+- NDL child record for PID 2574127 is item [9]: https://ndlsearch.ndl.go.jp/books/R100000039-I2574127.
+- Retrieved image workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51681579683 (success; artifact 17805949197).
+- Visually inspected original NDL IIIF canvases 85 and 97 for PID 2574127. Canvas number is not a printed folio.
+
+A separate, research-only branch `research/ndl-volume9-fascicle-check` is testing the adjacent NDL child record PID 2574121 (catalogue item [3]) because the PID mapping must be established from printed fascicle headings rather than assumed from the item number. The first attempt failed because the helper's reviewed-PID allow-list did not include 2574121; the allow-list was extended on that branch and the retry is running as workflow #6 (run 51682351573). This candidate is not yet confirmed as fascicle 卷九. Do not infer that item [3] contains 卷九; inspect its scan before accepting it.
+
+No table values, hourly selector rules, or Zi-hour selector-date basis are approved. Production hourly signals remain disabled.
