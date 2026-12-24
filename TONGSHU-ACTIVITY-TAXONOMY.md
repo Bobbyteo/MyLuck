@@ -65,3 +65,18 @@ This confirms the rationale for keeping historical activity IDs separate from th
 
 Reference: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrr4rdde7
 Witness caveat: this is a Siku Quanshu digital transcription. The selected product transcription must still be checked against the 1741 Wuyingdian scan. The Source Library transcription is CC BY-NC-SA 4.0 and requires authorisation for AI training; do not copy it into product data.
+
+
+## Separate method families: Dong Gong versus Qing imperial Xie Ji
+
+MyTongShu's current public method disclosure describes its overall day verdict as Dong Gong (董公), based on solar month and the 60-day cycle, while separately presenting the Twelve Day Officers and eight activity verdicts. This is a declared method architecture, not a complete disclosure of its private rule tables.
+
+Do not treat this as equivalent to the Qing imperial 《欽定協紀辨方書》. Volume 11 《用事》 is an activity-organised historical chapter, but that fact alone does not prove it implements MyTongShu's Dong Gong daily activity algorithm.
+
+Before Phase 1 activity forecasts can be enabled, the product methodology must select and document its primary method family and the relationship among:
+1. Overall day verdict (if included).
+2. Twelve Day Officer.
+3. Activity-specific 宜 / 忌 / neutral.
+4. Hourly reference markers.
+
+No layer may silently override another. Any combined method must have an explicit, source-supported precedence table and independent fixtures. Public MyTongShu pages may inform UI distinctions only; do not copy its activity mappings, private tables, calculations or solar-term data.
