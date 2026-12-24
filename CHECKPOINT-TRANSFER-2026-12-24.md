@@ -1,0 +1,99 @@
+# MyLuck — Checkpoint Transfer Manifest
+
+Checkpoint date: 2026-12-24
+Repository: https://github.com/Bobbyteo/MyLuck
+Source branch: `codex/fix-zi-hour-double-hour-grouping`
+Checkpoint commit: `0659d1d3250534217a03264002f014c25c709057`
+Pull request: https://github.com/Bobbyteo/MyLuck/pull/3
+Main branch at checkpoint: `966d4f202e16bbbad6a98e6e87148db0983cc35c`
+Status: complete source tree, patch, tests, data and research records are saved on the source branch. PR #3 remains open and unmerged.
+
+## Transfer instructions
+1. Continue from exact commit `0659d1d3250534217a03264002f014c25c709057` / branch `codex/fix-zi-hour-double-hour-grouping`, not main.
+2. Do not merge PR #3 without explicit user approval.
+3. Phase 1 scope: BaZi + Tong Shu only. Zi Wei Dou Shu is Phase 3.
+4. Preserve BaZi fixed Zi interval 23:00–01:00 with effective day rollover at 23:00. For effective BaZi day D, 子 comprises D-1 23:00 and D 00:00; D 23:00 belongs to D+1.
+5. Keep Tong Shu civil almanac date separate from BaZi effective date. Historical Volume 9 selector-date basis at Zi remains unresolved. No hourly production rules/signals until primary-source evidence and independent review establish it.
+6. Original checkpoint ZIP is unchanged. Build-time changes are applied by `patches/apply_ci_fixes.py`.
+7. Latest successful Windows CI Build #96 tested code at `dd4bc7227bed7151c2c87dd00beedd04fb2117a7`; later checkpoint commits update research docs/CSV only. Build #96 passed 304 app tests + 260 subtests, 5 research-helper tests, executable and installer build/install/launch/uninstall. Development build only, not release acceptance.
+8. Windows standalone installer first; iOS follows after Phase 1 Windows is usable.
+9. Next source task: locate exact hourly-table PDF pages and printed folios in NDL Volume 9 PID 2574127 and collate against 1741 Wuyingdian witness. OCR is discovery only; visually proof every cell.
+
+## Research state
+- 1741 NDL Volume 9 scan identified: PID 2574127, 105 pages, 10,014 × 9,093 px.
+- Siku Quanshu comparison witness identifies selector families based on day stem, day branch, monthly general, monthly general + day stem/branch, and 60-cycle.
+- Exact table pages/folios and full visual collation in the 1741 witness remain outstanding.
+- Secondary transcriptions are comparison witnesses only; do not import into product data.
+- Do not assume historical Tong Shu selector-date basis equals BaZi effective date.
+- No production hourly signal enabled.
+
+## Complete repository file inventory at checkpoint
+- `.github/workflows/windows-build.yml` (6367 bytes)
+- `BAZI-VALIDATION-BASELINE.md` (16483 bytes)
+- `PHASE1-WINDOWS-RELEASE-PLAN.md` (58062 bytes)
+- `README.md` (23 bytes)
+- `TONGSHU-ACTIVITY-PRECEDENCE-POLICY.md` (16467 bytes)
+- `TONGSHU-ACTIVITY-TAXONOMY.md` (8530 bytes)
+- `TONGSHU-EXTERNAL-REFERENCE-AUDIT.md` (10251 bytes)
+- `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md` (16989 bytes)
+- `TONGSHU-IMPLEMENTATION-PLAN.md` (26076 bytes)
+- `TONGSHU-METHOD-SELECTION-RECORD.md` (8071 bytes)
+- `TONGSHU-RULESET-IMPORT-CONTRACT.md` (50219 bytes)
+- `TONGSHU-VOLUME11-RULE-SELECTOR-AUDIT.md` (14768 bytes)
+- `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md` (19315 bytes)
+- `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` (8671 bytes)
+- `TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-DRAFT.md` (3780 bytes)
+- `data/tongshu/activity_category_crosswalk.csv` (2636 bytes)
+- `data/tongshu/alternate_witnesses.csv` (2846 bytes)
+- `data/tongshu/hourly_selector_inventory.csv` (10362 bytes)
+- `data/tongshu/reference_admission_matrix.csv` (2143 bytes)
+- `data/tongshu/scan_page_observations.csv` (7858 bytes)
+- `data/tongshu/selector_computation_inventory.csv` (4084 bytes)
+- `data/tongshu/source_scan_concordance.csv` (5365 bytes)
+- `data/tongshu/volume11_opening_evidence.csv` (792 bytes)
+- `data/tongshu/volume_structure_evidence.csv` (3789 bytes)
+- `my-luck-forecast-checkpoint-42.zip` (394841 bytes)
+- `patches/apply_ci_fixes.py` (209535 bytes)
+- `research/README.md` (4134 bytes)
+- `research/ndl_ocr_probe.py` (7058 bytes)
+- `tests/test_ndl_ocr_probe.py` (2828 bytes)
+
+## CI evidence
+Build #96: https://github.com/Bobbyteo/MyLuck/actions/runs/51591035135
+Development artifact ID: 17769837096
+SHA-256: `9ad76597307f8e798b9b9c3901947d1c9e59f2e8d7d4774f944874551915ab3b`
+Artifact expiry at checkpoint: 2027-01-07T13:07:31Z
+
+## Open PRs at checkpoint
+- #1 CI workflow path filter: https://github.com/Bobbyteo/MyLuck/pull/1
+- #2 six-site Tong Shu reference admission review: https://github.com/Bobbyteo/MyLuck/pull/2
+- #3 Zi-hour grouping and Tong Shu selector-date separation: https://github.com/Bobbyteo/MyLuck/pull/3
+
+This manifest indexes the exact code, patch, tests, source data, research records, workflow and original checkpoint ZIP already stored in this GitHub branch.
+
+
+## Continuation update — 24 December 2026
+
+Latest branch head after the first continuation pass: `82a81f588c3a9464f89aefc1d82902dd6f602a1c` (commit: "Clarify Volume 9 OCR draft scan provenance"). The original checkpoint commit and inventory above remain valid as the transfer baseline; this later commit adds a research clarification only.
+
+The preliminary OCR worksheet `TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-DRAFT.md` cites the Tianjin Library scan `NLC892-GBZX0301011955-284829`, fascicle 6, PDF page 97. This is a separate digital copy from the selected NDL Volume 9 scan PID `2574127`. Both are catalogued as 1741 Wuyingdian-edition material, but PDF page numbers and scan-frame identifiers are not interchangeable. The OCR candidate remains unverified and is not production data. Locate the corresponding table directly in NDL PID 2574127 and collate images/printed folios cell by cell before accepting any value.
+
+Current PR snapshot: PRs #1, #2 and #3 remain open and unmerged. PR #3 head is `82a81f588c3a9464f89aefc1d82902dd6f602a1c`; GitHub's latest PR snapshot reported `mergeable=false`, while commit comparison showed the branch 18 commits ahead of main and 0 behind. Recheck mergeability before any review/merge decision. No PR has been merged.
+
+Next research task: run the existing research-only NDL helper against PID 2574127 in an internet-enabled environment (metadata-only first, then targeted page searches for 時神從日干起者, 時神從日支起者, 四大吉時 and 貴登天門時). Treat OCR/page-search results only as locators; visually inspect original NDL page images and record PDF page, NDL frame and printed folio independently. If API access is unavailable, manually inspect the NDL scan. Keep Volume 9 selector-date basis at Zi unresolved and all hourly rules disabled.
+
+
+## Continuation update — NDL API research, 24 December 2026
+
+The official NDL Next Digital Library API documentation has now been checked. It documents book metadata, whole-book OCR JSON, page-level search, page layout XML and IIIF image retrieval. The NDL API documentation warns that automatically inferred layout/reading order may be erroneous; all OCR/layout results must remain discovery aids and be checked against the original scan image.
+
+For PID `2574127` (Volume [9] in the NDL backup inventory), the planned OCR searches are `時神從日干起者`, `時神從日支起者`, `四大吉時`, `貴登天門時`, `時神隨日六旬者`, and fallback terms `日祿` / `五不遇時`. Each hit must be tied separately to its NDL frame, any PDF page number, and the printed folio.
+
+The current research access channel could retrieve the official API documentation and catalogue landing page but not the live API JSON or IIIF manifest. Consequently, this continuation has **not** verified any NDL page/frame/folio and has not accepted any table value. The next action is to run the existing research-only helper in an internet-enabled environment or manually inspect the NDL collection. No hourly rules or selector-date basis are enabled.
+
+Latest branch head before this manifest update: `1049772582d5d95abff75512647046704f2441c5`. PR #3 remains open and unmerged; no merge was attempted.
+
+
+### Manifest head-pointer correction
+
+The preceding NDL API continuation note named `1049772582d5d95abff75512647046704f2441c5` as the head immediately before the manifest update. The audit file was committed after that point, so the correct branch head immediately before that manifest update was `2f9b248dd9a686028cd99fa00370ec2f6db3b82e`. The current manifest correction itself creates a new branch head; verify the live branch SHA from GitHub rather than treating any self-reported manifest SHA as current.

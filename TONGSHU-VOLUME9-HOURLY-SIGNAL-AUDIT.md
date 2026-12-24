@@ -60,3 +60,85 @@ These contexts may share an instant and location, but their date-boundary semant
 ## Rights and transcription
 
 Wikisource labels the transcription text CC BY-SA 4.0. Use it for research and cross-check only. Independently transcribe the public-domain 1741 scan for the proprietary application dataset. Record scan page, printed folio, reviewer and reference fixture for every selector table. The scan catalogue alone does not identify the relevant Volume 9 pages.
+
+
+## Implementation safeguard — unresolved selector-date basis (24 December 2026)
+
+The ruleset importer now follows this audit's mandatory separation: it returns the Tong Shu civil almanac date and the BaZi effective date as distinct values, without selecting one for the historical day-stem/day-branch hour selectors. The source-date basis remains unresolved until verified from the selected 1741 edition. While unresolved or not independently verified, the importer returns no hourly rules. It does not assume that the BaZi 23:00 rollover determines the historical Tong Shu selector date.
+
+The continuous clock interval remains 子时 23:00–01:00; this safeguard changes only the date context used for source selectors. BaZi calculation and its fixed day boundary are unchanged.
+
+
+
+## 24 December 2026 — Volume 9 table-structure collation update
+
+### 1741 witness identification
+
+The National Diet Library volume-9 scan is now directly identified at the file level:
+- NDL volume transcription: [9].
+- Persistent identifier: 2574127; DOI: 10.11501/2574127.
+- Publisher/edition: 內府刊朱墨套印, 乾隆六年 (1741).
+- Scan dimensions: 10,014 × 9,093 pixels; 105 PDF pages.
+- Source record: https://commons.wikimedia.org/wiki/File:NDL2574127_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%289%29.pdf
+
+This verifies that a high-resolution NDL scan of the correct 1741 textual volume is available. It does **not** yet identify the PDF pages or printed folios containing each hourly table. The actual page-by-page collation against this scan remains outstanding.
+
+### Table structure visible in the Siku Quanshu comparison witness
+
+The Siku Quanshu text and its associated page images provide a useful structural cross-check:
+- The day-stem section is headed 時神從日干起者 and contains columns for 日祿、天乙貴人、喜神、天官貴人、福星貴人、五不遇時、路空.
+- The day-branch section is headed 時神從日支起者 and contains 日建、日合、日馬、日破、日害、日刑 and the named time-god columns 青龍、明堂、天刑、朱雀、金匱、寶光、白虎、玉堂、天牢、元武、司命、勾陳.
+- Separate headings identify 時神隨月將者 / 四大吉時, 時神隨月將及日干支者 / 貴登天門時, and 時神隨日六旬者.
+- The page images show tabular columns indexed by 日干 or 日支 and hour-branch entries. They are helpful for finding the corresponding tables in the 1741 scan, but they are not a substitute for transcribing that edition.
+
+Comparison witnesses:
+- Wikisource Siku Quanshu Volume 9 transcription: https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B709
+- Siku-derived Volume 9 chapter and page images: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrk4bizp0 and https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrk4bk1mc
+
+The Wikisource text is CC BY-SA 4.0; it is a research locator and comparison witness only. Do not copy its transcription into the app's proprietary production dataset. The Shidianguji witness is also treated as a secondary comparison aid; its page images do not establish the 1741 Wuyingdian readings.
+
+### What remains unresolved
+
+Neither the headings nor the table layout state which civil-date convention supplies the 日干 / 日支 at the Zi boundary. The source's use of 日干 and 日支 identifies the selector inputs, but does not, by itself, establish whether the historical Tong Shu day selector uses the civil almanac date or the project's BaZi effective date for 23:00–00:59.
+
+Therefore:
+1. Do not adopt either date basis from these comparison witnesses.
+2. Keep the source basis as unresolved in the ruleset and selector inventory.
+3. Keep hourly rules unavailable until the 1741 scan, its related explanatory text and independent review establish the basis.
+4. Preserve the app's fixed BaZi 23:00 effective-day rollover without alteration.
+5. Continue page/folio mapping in NDL2574127, then collate the same tables against the 1741 Wuyingdian witness where available.
+
+No selector values have been accepted into production data and no hourly forecast signal has been enabled.
+
+
+## NDL API route and page-search plan — continuation, 24 December 2026
+
+The official NDL Next Digital Library API documentation confirms these research endpoints:
+
+- Book metadata: `/dl/api/book/{PID}`.
+- Whole-book OCR JSON: `/dl/api/book/fulltext-json/{PID}`.
+- Page search: `/dl/api/page/search?f-book={PID}&q-contents={term}&size=100`.
+- Per-page OCR/layout XML: `/dl/api/page/layout/{PID}_{page}`.
+- Original scan image: IIIF Image API, `https://dl.ndl.go.jp/api/iiif/{PID}/R{7-digit-frame}/full/full/0/default.jpg`.
+
+The NDL documentation explicitly warns that the structured XML's inferred layout and reading order are automatically generated and may contain errors. OCR, page-search hits, and layout XML are locators only; visual inspection of the IIIF page image remains mandatory. The API documentation describes these as research-accessible interfaces; this project must still observe NDL's usage terms and avoid continuous/high-volume requests.
+
+For PID 2574127, run page searches separately for:
+1. `時神從日干起者`
+2. `時神從日支起者`
+3. `四大吉時`
+4. `貴登天門時`
+5. `時神隨日六旬者`
+6. `日祿` and `五不遇時` as fallback terms if heading OCR fails.
+
+For each hit, record the API-reported page/frame number and snippet. Then retrieve its page-layout record and the matching IIIF image. Identify the printed folio independently from the image; do not infer it from the frame number. Preserve separate fields for NDL PID, NDL frame, PDF page if a downloaded PDF is later created, and printed folio.
+
+### Access outcome in this continuation
+
+The official API documentation was reviewed and the documented endpoint/query structure was confirmed. The live JSON API and IIIF manifest endpoints did not return content through the current research access channel, so no page-search response, OCR page number, frame number, or printed folio has been verified in this continuation. No table values are newly transcribed. This is an access limitation, not evidence that the NDL API lacks the record. Continue with the existing research helper in an internet-enabled environment or inspect the NDL digital collection manually.
+
+Official API documentation: https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
+NDL digital item landing page: https://dl.ndl.go.jp/pid/2574127
+NDL scan catalogue inventory identifying PID 2574127 as Volume [9]: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
+
+No hourly rules, selector values, or selector-date basis are approved by this update.

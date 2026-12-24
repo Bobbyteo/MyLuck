@@ -495,52 +495,43 @@ This distinction is required by the Volume 11 closing note, which explicitly ide
 The selected Volume 11 《用事》 activity chapter does not supply a complete hourly method. Volume 7 《義例五》 is separately under audit as a candidate source for Yellow/Black Path hour spirits, 四大吉時, 貴登天門時 and time exclusions. These must be transcribed, licensed/provenance-checked, independently validated and represented as distinct rule families. Do not create hourly rules by deriving them from Volume 11 activity selectors.
 
 
-## Fixed Zi-hour integration in hourly rule matching
+## Continuous Zi clock interval and separate Tong Shu selector-date basis
 
-The ruleset module now provides `resolve_tongshu_hour_context(civil_date, local_time)` and `matching_hour_rules_for_local_time(...)`. The resolver maps the local wall-clock time to its double-hour branch and calls the fixed BaZi effective-day resolver. The matcher uses that effective date for source coverage and rule selection, not the raw civil date. Therefore 23:00 on D and 00:00 on D+1 use the same effective date D+1 and 子 branch; 01:00 begins 丑. The caller must convert the event instant to the ruleset's declared IANA timezone before passing local wall time. This is a calculation integration safeguard, not a source approval or an auspiciousness rule.
+The Tong Shu hour layer must preserve two distinct date contexts:
 
+- **BaZi effective date:** the project's fixed BaZi rule. The continuous Zi interval is 23:00–01:00, and the BaZi effective day rolls at 23:00. Thus 23:00–23:59 on civil date D and 00:00–00:59 on D+1 share BaZi effective date D+1.
+- **Tong Shu civil almanac date:** the date label used by the selected Tong Shu source. Its relationship to the day-stem/day-branch hourly selector must be established from that source's own historical method and cannot be inferred from the BaZi rule.
 
-## Mandatory Zi-hour convention metadata and effective-date selectors
+The resolve_tongshu_hour_context(civil_date, local_time) helper returns both civil_almanac_date and bazi_effective_date, together with the continuous double-hour branch. It does **not** choose a selector date.
 
-Every importable hourly ruleset must now declare the exact provenance field:
+Every candidate ruleset must declare:
 
-`zi_hour_convention = "23:00-01:00_continuous_effective_day_rollover_at_23:00"`
+- zi_hour_convention = "23:00-01:00_continuous" — this describes only the continuous clock interval, not the selector's date basis.
+- hour_selector_date_basis — one of unresolved, civil_almanac_date, or bazi_effective_date.
+- hour_selector_date_basis_reference — required when a basis is declared as known, pointing to the source evidence for that interpretation.
+- review.hour_selector_date_basis_verified = true — required before hourly rules can match or the ruleset can become forecast-eligible.
 
-Any other value, including midnight rollover or a split late/early Zi assignment, is rejected by the import validator. The field is mandatory because an hourly dataset cannot be imported into this project without an explicit convention statement.
+The current historical Volume 9 day-stem/day-branch selector basis remains **unresolved**. Therefore the selected ruleset must remain at hour_selector_date_basis = "unresolved"; matching_hour_rules_for_local_time(...) returns no rules and status UNRESOLVED_SOURCE_DATE_BASIS. The application must not silently substitute the BaZi effective date or the raw civil date.
 
-Hour rules may include an `effective_date` selector. When present, it must be a valid ISO date within the declared ruleset coverage. Local-time matching resolves the effective date first using the fixed 23:00 rollover, then filters the hour rule against that effective date and hour branch. Thus 23:00 on civil date D and 00:00 on D+1 can match the same dated Zi rule, while 01:00 begins Chou.
+Once the primary source's date basis has been established and independently reviewed, a ruleset may explicitly declare either civil_almanac_date or bazi_effective_date. Date-specific hourly rules use selector_date, not the ambiguous former effective_date field. Direct matching is also blocked until the source-date-basis review flag is true.
 
-The resolver expects the caller to convert an instant into the ruleset's declared IANA timezone before passing local date and time. It does not itself perform timezone conversion or solar-time correction. Source convention declarations still require independent evidence and review; a metadata string alone is not proof that the source actually conforms.
+This separation does not change the BaZi convention. It prevents the Tong Shu hourly layer from borrowing the BaZi date rollover without historical evidence. The clock branch remains continuous 子 from 23:00 through 00:59, and 01:00 begins 丑.
 
+## Historical CI note
 
-## CI verification — 24 December 2026
-
-The Windows Build #74 run applied and tested the mandatory `zi_hour_convention` metadata, rejects an incompatible midnight-rollover declaration, and verifies date-specific hour rules against the effective date. The tests explicitly confirm that 23:00 on D and 00:00 on D+1 share the same effective day and that 01:00 begins Chou.
-
-Build #74 passed 298 automated tests and 248 additional subtests, then built, smoke-tested, installed, launched and uninstalled the Windows development package. This validates the implementation and packaging path, not the truth of any external traditional almanac data. A provider's declared convention remains subject to independent verification.
-
-
-## Fixed Zi-hour and effective-date requirements
-
-Every candidate hourly ruleset must explicitly declare this exact project convention in its provenance metadata:
-
-`zi_hour_convention = 23:00-01:00_continuous_effective_day_rollover_at_23:00`
-
-Any source that splits Zi into early/late periods, assigns 00:00–00:59 to a different effective BaZi day, or rolls the effective day at midnight is incompatible and must be excluded. Do not convert or adapt incompatible source tables to make them fit.
-
-The importer requires the exact convention string and rejects other values. Hourly matching must resolve the local clock interval first and match date-specific rules against the effective date returned by the fixed resolver, not the civil date. The 23:00–23:59 interval on civil date D and 00:00–00:59 on D+1 therefore share effective date D+1 and branch 子; 01:00 begins 丑.
-
-This software convention does not, by itself, prove that a historical selector indexed by 日干 or 日支 intended the same date label. Until the selected source edition explicitly resolves that interpretation, its day-stem/day-branch selector family remains ineligible. Do not substitute a midnight convention, split Zi, or silently infer source intent.
+An earlier Windows Build #74 validated a matcher that used the BaZi effective date for all Tong Shu hour rules. A subsequent source audit identified that as an unsupported assumption. The earlier behaviour is superseded by the separate-date-context contract above; only a build that verifies the unresolved-basis fail-closed behaviour may be treated as current.
 
 
-## Mandatory hourly convention metadata
 
-Every candidate ruleset must include this exact provenance value:
+## Current verification — separate selector-date basis (24 December 2026)
 
-`zi_hour_convention = 23:00-01:00_continuous_effective_day_rollover_at_23:00`
+Windows Build #96 applied and tested the separate-date-context importer. The regression suite verifies:
+- continuous 子 clock-branch mapping while returning civil_almanac_date and bazi_effective_date separately;
+- unresolved selector-date basis returns no hourly rules;
+- a declared but unverified basis also blocks direct and local-time matching;
+- synthetic tests can exercise either explicit basis only when marked verified, without claiming which basis the historical Volume 9 source uses;
+- the ambiguous effective_date rule field is rejected in favour of selector_date.
 
-The importer rejects any other value. This is a hard project invariant, not a user preference. An hour-rule source that uses a midnight rollover, splits early/late Zi, or cannot demonstrate the effective date of its day-stem/day-branch selector is not eligible.
+Build #96 passed 304 application tests and 260 subtests, five research-helper tests, frontend syntax validation, Python compilation, Windows executable build and frozen self-test, installer build, install, launch and uninstall. Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51591035135. The artifact is a development build, not final release acceptance.
 
-For date-specific hour rules, matching is performed using the effective date returned by the fixed local-time resolver. The 23:00–23:59 interval on civil date D and 00:00–00:59 on D+1 both resolve to effective date D+1 and branch 子; 01:00 begins 丑. The caller must first convert the instant to the local wall-clock date/time in the declared IANA timezone.
-
-Regression tests cover incompatible convention rejection, all twelve double-hour boundaries, continuity across midnight, and effective-date matching. A build-time guard checks that the generated importer and these tests remain present.
+The actual Volume 9 day-stem/day-branch selector-date basis remains unresolved, so no hourly production signal is enabled.
