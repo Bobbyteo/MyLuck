@@ -473,3 +473,23 @@ The bounded Phase 1 candidate is now documented as a coherent three-volume sourc
 This improves the historical basis for both daily activity and general hourly selector layers. It does not yet prove activity-specific hour recommendations. The candidate remains blocked on 1741 Wuyingdian page/folio collation, independent selector calculations and reference fixtures.
 
 The fixed BaZi Zi-hour convention remains 23:00–01:00 with the BaZi day changing at 23:00. Do not automatically apply this BaZi effective-day convention to Tong Shu almanac date/hour-selector context without source evidence.
+
+
+### Windows Build #60 — activity policy metadata and no-positive-宜 semantics verified — 24 December 2026
+
+Build #60 completed successfully for commit `360bcf0`:
+- **290 tests passed; 248 additional subtests passed.**
+- Windows standalone executable built and smoke-tested.
+- Installer built.
+- Install, launch smoke test and uninstall passed.
+- Development artifact uploaded.
+
+Artifact:
+- ID: `17733401282`
+- Name: `my-luck-forecast-windows-dev`
+- Size: 37,904,554 bytes.
+- SHA-256: `734fcaead9be713b47272d5d137d66200f0d427f58c936bf82df8199cf12b9f5`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51499931451
+- Expiry: 7 January 2027.
+
+This verifies the ruleset's explicit activity-level positive-evidence policy metadata, the fail-closed default, and the evaluator's `NOT_LISTED_AS_AVOIDANCE` behaviour. It does not validate any historical date-selector calculations or activity rules, and it is still a development build rather than a release-ready application.
