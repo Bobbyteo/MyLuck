@@ -3062,8 +3062,8 @@ patch_source_file("engine/tongshu_ruleset.py", [
         "report activity policy metadata count",
     ),
     (
-        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:',
-        'def positive_evidence_policy_for_activity(document: dict, *, activity_id: str) -> str:\n    """Return the reviewed source policy; missing metadata defaults fail-closed."""\n    validate_ruleset(document)\n    return document.get("activity_policies", {}).get(activity_id, "REQUIRE_YI_MATCH")\n\n\ndef matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:',
+        'def matching_hour_rules(',
+        'def positive_evidence_policy_for_activity(document: dict, *, activity_id: str) -> str:\n    """Return the reviewed source policy; missing metadata defaults fail-closed."""\n    validate_ruleset(document)\n    return document.get("activity_policies", {}).get(activity_id, "REQUIRE_YI_MATCH")\n\n\ndef matching_hour_rules(',
         "expose activity positive-evidence policy with safe default",
     ),
 ])
