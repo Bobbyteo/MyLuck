@@ -608,3 +608,20 @@ Windows Actions run #74 (commit `60ffc644e370c9c088a19e1c6c7e2548446205b2`) comp
 - Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51507883491
 
 This is a development build and does not establish that any external Tong Shu ruleset is historically correct or licensed. The source evidence, commercial reuse rights, independent review and user acceptance gates remain open.
+
+
+### Windows Build #75 — expanded exact Zi-hour edge tests
+
+Windows Actions run #75 completed successfully on 24 December 2026 after expanding the effective-date matcher regression to cover 22:59, 23:00, 23:59, 00:00, 00:59 and 01:00.
+
+- 22:59 remains Hai and does not match a Zi-only rule.
+- 23:00 and 23:59 resolve to the next effective date and 子.
+- 00:00 and 00:59 on the following civil date remain on that same effective date and 子.
+- 01:00 starts 丑 on that effective date.
+- 298 automated tests and 248 additional subtests passed.
+- Frontend syntax, Python compilation, standalone executable, frozen smoke test, installer, install/launch/uninstall and artifact upload all passed.
+- Development artifact ID: `17738626244`, 37,909,048 bytes.
+- SHA-256: `46f1742e7234608bddd29b929f8d4fc291b9f897f37e69b1b001f6c65def0572`.
+- Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51511968073
+
+This validates the software boundary logic and packaging path. It does not validate the historical correctness or licensing of any external Tong Shu hourly dataset.
