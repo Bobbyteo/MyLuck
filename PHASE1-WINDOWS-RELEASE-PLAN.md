@@ -572,3 +572,17 @@ This verifies the new matcher integration and Windows packaging mechanics, not t
 ### Volume 7 source edition identity correction — 24 December 2026
 
 The Volume 7 audit now distinguishes the Siku Quanshu full-text witness, the later CADAL/Zhejiang University scan explicitly labelled 卷七, and the 1741 Wuyingdian physical fascicle 第7冊. The latter is not automatically textual 卷七. Although the 1741 edition is bibliographically confirmed, the specific 1741 卷七 leaves have not yet been positively identified. All Volume 7 formulas remain preliminary and cannot be implemented until collated against the correct 1741 pages.
+
+
+### Latest Windows Build #68 — final verification of fixed Zi-hour matcher
+
+After correcting the CI patch insertion anchor, Build #68 completed successfully with the same fixed Zi-hour ruleset matcher:
+- 296 tests passed; 248 additional subtests passed.
+- Frontend syntax validation and Python compilation passed.
+- Standalone executable and frozen smoke test passed.
+- Inno Setup installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Development artifact ID `17735696429`, 37,907,299 bytes, SHA-256 `ec6a6ee5914a5529c7aaa56d60a18ead73788c95b082269d0453a5546f0664e6`.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51505889583
+
+The CI patch now applies cleanly. This remains a development artifact and does not imply that the Tong Shu historical rule sets or forecast recommendations are release-ready.
