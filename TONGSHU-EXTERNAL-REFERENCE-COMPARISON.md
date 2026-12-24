@@ -22,7 +22,7 @@ The following public sites were suggested as comparison references for Phase 1 T
 
 ### Kaucim hour convention versus My Luck Forecast
 
-Kaucim describes the Zi double-hour as 23:00–01:00 and splits its display across midnight: 23:00–23:59 on civil date D uses the following effective BaZi day, while 00:00–00:59 on civil date D+1 uses that same effective day. This is consistent with My Luck Forecast's fixed, non-configurable convention. The important regression is continuity: the late-Zi segment on one date page and early-Zi segment on the next date page must derive from the same effective day. This is a display split, not a competing midnight-boundary school.
+Withdrawn: this earlier interpretation relied on a split display and overlooked Kaucim's explicit convention disclosure. Its default late-Zi rule keeps the old date's Day Pillar and is incompatible with My Luck Forecast. Do not use Kaucim's default output as a witness for the fixed 23:00 rollover.
 
 ### Day Officer and activity verdicts are not one universal layer
 
