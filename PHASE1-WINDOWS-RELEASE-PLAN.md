@@ -625,3 +625,22 @@ Windows Actions run #75 completed successfully on 24 December 2026 after expandi
 - Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51511968073
 
 This validates the software boundary logic and packaging path. It does not validate the historical correctness or licensing of any external Tong Shu hourly dataset.
+
+
+### Windows Build #76 — full twelve-branch boundary regression
+
+Windows Actions run #76 completed successfully on 24 December 2026 (commit `c38cf46774d8c687dfcd68655979b2dc253c7ecd`).
+
+The new regression iterates over all twelve traditional two-hour branch starting boundaries and verifies the expected branch and effective date. It also checks that 00:00 and 00:59 remain Zi and that 23:00 rolls to the next effective date.
+
+- 299 automated tests passed.
+- 260 additional subtests passed.
+- Frontend JavaScript syntax validation and Python compilation passed.
+- Standalone executable build and frozen executable smoke test passed.
+- Inno Setup installer build passed.
+- Install, launch smoke test, uninstall and artifact upload passed.
+- Development artifact ID: `17738976022`, 37,906,820 bytes.
+- SHA-256: `2179e1ad272f6864d20fc7108d6d79c3b54c81c3b6761f41a814922e3acb71b0`.
+- Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51514087626
+
+This verifies the twelve-branch clock mapping and packaging path. It does not validate Tong Shu source content or establish release readiness.
