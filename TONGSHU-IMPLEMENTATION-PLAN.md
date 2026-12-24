@@ -259,3 +259,21 @@ The NDL Next Digital Library terms state that API use may be freely available wi
 - Record that OCR text/layout was machine-generated and processed, retain source attribution and do not present NDL as having authored our corrected transcription.
 
 NDL's English terms: https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
+
+
+### Targeted NDL retrieval and offline tests (24 December 2026)
+
+The NDL API specification confirms the endpoint shapes used by the helper: book metadata at `/book/{PID}`, OCR JSON at `/book/fulltext-json/{PID}`, and page search at `/page/search?f-book={PID}&q-contents={TERM}`. Page search returns matching page/frame snippets and is preferable for initial page discovery to downloading the entire OCR payload. The helper now supports:
+- `--metadata-only` to confirm the PID/title/volume metadata without requesting OCR;
+- repeated `--search-term` parameters for targeted OCR page searches;
+- `--skip-ocr` to avoid a full-book download while searching or retrieving page layout;
+- full OCR JSON and coordinate export only when explicitly requested.
+
+The NDL Commons catalogue index independently lists PIDs 2574127, 2574128 and 2574129 as volumes 9, 10 and 11 respectively, all dated 1741 and identified as 内府刊朱墨套印. This confirms the public scan-to-volume mapping; it does not yet confirm that all three PIDs are included in the Next Digital Library OCR corpus. Metadata and OCR endpoint availability must still be checked separately.
+
+Five offline unit tests now cover OCR response-shape normalization, URL encoding of Chinese search terms, metadata-only no-download behaviour, targeted page-search mode, and rejection of unreviewed PIDs. These tests do not call NDL or claim that the live endpoints have been tested.
+
+References:
+- NDL API specification: https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
+- NDL Commons volume index: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
+- NDL Volume 11 scan record: https://commons.wikimedia.org/wiki/File:NDL2574129_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%2811%29.pdf
