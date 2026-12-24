@@ -1,0 +1,50 @@
+name: NDL Volume 9 research probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ndl-volume9-research.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndl-volume9-research
+  cancel-in-progress: false
+
+jobs:
+  locate-volume9-tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run limited NDL metadata and page-search probe
+        shell: bash
+        run: |
+          python research/ndl_ocr_probe.py \
+            --pid 2574127 \
+            --output ndl-volume9-research \
+            --skip-ocr \
+            --search-term '時神從日干起者' \
+            --search-term '時神從日支起者' \
+            --search-term '四大吉時' \
+            --search-term '貴登天門時' \
+            --search-term '時神隨日六旬者' \
+            --search-term '日祿' \
+            --search-term '五不遇時'
+
+      - name: Upload research-only locator results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ndl-volume9-page-search-research
+          path: ndl-volume9-research/
+          if-no-files-found: error
+          retention-days: 7
