@@ -92,3 +92,8 @@ For PID `2574127` (Volume [9] in the NDL backup inventory), the planned OCR sear
 The current research access channel could retrieve the official API documentation and catalogue landing page but not the live API JSON or IIIF manifest. Consequently, this continuation has **not** verified any NDL page/frame/folio and has not accepted any table value. The next action is to run the existing research-only helper in an internet-enabled environment or manually inspect the NDL collection. No hourly rules or selector-date basis are enabled.
 
 Latest branch head before this manifest update: `1049772582d5d95abff75512647046704f2441c5`. PR #3 remains open and unmerged; no merge was attempted.
+
+
+### Manifest head-pointer correction
+
+The preceding NDL API continuation note named `1049772582d5d95abff75512647046704f2441c5` as the head immediately before the manifest update. The audit file was committed after that point, so the correct branch head immediately before that manifest update was `2f9b248dd9a686028cd99fa00370ec2f6db3b82e`. The current manifest correction itself creates a new branch head; verify the live branch SHA from GitHub rather than treating any self-reported manifest SHA as current.
