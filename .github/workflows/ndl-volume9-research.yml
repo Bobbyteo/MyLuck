@@ -33,6 +33,10 @@ jobs:
             --pid 2574127 \
             --output ndl-volume9-research \
             --skip-ocr \
+            --page 1 \
+            --page 50 \
+            --page 100 \
+            --page 105 \
             --search-term '時神從日干起者' \
             --search-term '時神從日支起者' \
             --search-term '四大吉時' \
