@@ -125,3 +125,27 @@ A fresh Windows workflow was triggered by the PR #3 merge:
 - Event: push to `main`
 - Status at this manifest update: **in progress**. Setup, checkout, source extraction, patch application, frontend syntax check and Python setup had completed; dependency installation was still running. Automated tests and Windows packaging had not yet completed.
 - Do not report this run as passed until GitHub records a successful conclusion. Build #96 remains the last completed successful Windows development build until then.
+
+### Verified post-merge Windows CI and NDL research workflow — 25 December 2026
+
+**Windows CI Run #98 is complete and successful** on the PR #3 merge commit `3e610056de0b928215240863c4acb7b78d0d74f8`:
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51594034583
+- 304 application tests passed; 260 additional subtests passed.
+- 5 NDL research-helper tests passed.
+- Browser backup validation and restore tests passed.
+- Frontend syntax checks, Python compilation, standalone executable build and frozen self-test passed.
+- Inno Setup installer compiled; automated install, launch self-test and uninstall passed.
+- Development artifact ID: `17770453372`; size 37,908,191 bytes; artifact ZIP SHA-256: `4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`.
+- Installer SHA-256 from the build log: `14E2D3543219BA6EC789B1832DCD2C04D8AF79C6BFDA4517B52D5A1D7D395973`.
+- Artifact expires 2027-01-07T13:25:32Z.
+- This remains a development artifact, not final release acceptance. CI's automated restore checks do not replace a clean-machine/manual backup-and-restore test.
+
+A separate one-shot research workflow was added at `.github/workflows/ndl-volume9-research.yml` in commit `5681f7524ccf960244b7369269a2fc204aeb3ff4`. It runs the existing research-only helper for NDL PID 2574127, fetches metadata and seven targeted page-search terms, skips full-book OCR, and uploads results as a short-lived research artifact. No secrets are used and no results are imported into production data.
+
+NDL research workflow run #1:
+- https://github.com/Bobbyteo/MyLuck/actions/runs/51681109808
+- Head: `5681f7524ccf960244b7369269a2fc204aeb3ff4`
+- Status at this update: in progress; the limited metadata/page-search request step is still running. No page hits, NDL frame numbers, PDF page numbers, printed folios or selector values have yet been verified from this run.
+- Treat any returned OCR/search hits only as navigation aids; original scan images must be visually checked.
+
+Latest main branch commit at this update is expected to be the NDL workflow addition `5681f7524ccf960244b7369269a2fc204aeb3ff4`; verify live main head before continuation. The manifest update itself will create a new main commit.
