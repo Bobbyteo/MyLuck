@@ -567,3 +567,8 @@ Windows Build #67 passed:
 - Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51505739712
 
 This verifies the new matcher integration and Windows packaging mechanics, not the correctness of any pending historical Tong Shu rule table.
+
+
+### Volume 7 source edition identity correction — 24 December 2026
+
+The Volume 7 audit now distinguishes the Siku Quanshu full-text witness, the later CADAL/Zhejiang University scan explicitly labelled 卷七, and the 1741 Wuyingdian physical fascicle 第7冊. The latter is not automatically textual 卷七. Although the 1741 edition is bibliographically confirmed, the specific 1741 卷七 leaves have not yet been positively identified. All Volume 7 formulas remain preliminary and cannot be implemented until collated against the correct 1741 pages.
