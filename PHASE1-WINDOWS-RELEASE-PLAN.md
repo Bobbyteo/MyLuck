@@ -427,3 +427,23 @@ Four regression tests were added: default missing-evidence behaviour, explicit n
 Added `TONGSHU-METHOD-SELECTION-RECORD.md`. For the daily activity-specific 宜/忌 layer only, the Qing imperial 《欽定協紀辨方書》 Volume 11 《用事》 is selected as the primary historical method candidate. It is not a complete overall-day or hourly method. Dong Gong, Twelve Day Officer, hourly selection and BaZi comparison remain separate layers; no silent blending is permitted.
 
 The Siku Quanshu transcription is recorded as a secondary research witness, not product data. Its CC BY-SA transcription text will not be copied into the proprietary dataset. The 1741 Wuyingdian scan remains the intended primary edition, and source-page collation is still a release gate.
+
+
+### Windows Build #55 — explicit no-positive-宜 evaluator verified — 24 December 2026
+
+Build #55 completed successfully for commit `064fbdd`:
+- 287 tests passed; 248 additional subtests passed.
+- Windows executable and installer built.
+- Frozen executable smoke test passed.
+- Install, launch smoke test and uninstall passed.
+- Artifact uploaded.
+
+Artifact:
+- ID: `17733216507`
+- Name: `my-luck-forecast-windows-dev`
+- Size: 37,904,606 bytes.
+- SHA-256: `2e604ff56b809dd440b95c7647c1f6f80d1137ca229351378b7a3b0c79beeb16`
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51499125040
+- Expiry: 7 January 2027.
+
+This verifies the evaluator's explicit `SOURCE_HAS_NO_POSITIVE_YI_LIST` behaviour and its regression tests in the Windows build. It does not certify any historical activity rules or make Tong Shu forecasts release-eligible.
