@@ -90,7 +90,7 @@ Cellarius identifies the day pillar, officer, clash and sha with explicit Xie Ji
 ### Differences that must remain visible
 
 1. **Activity interpretation:** Kaucim presents the calendar's direct 宜 and 忌 lists. TongShuToday presents activity verdicts after its own published rule sequence. Those are not necessarily the same output contract. The fact that both mention travel, moving and wedding does not mean their full lists or precedence rules match.
-2. **Hour deity:** Kaucim's 24 December table identifies the 巳 hour as 天德 (Heavenly Virtue); TongShuToday identifies the same clock interval as 寶光 (Precious Light). This is a concrete discrepancy requiring source/method investigation, not a vote to select one.
+2. **Hour deity:** Kaucim's 24 December table identifies the 巳 hour as 天德 (Heavenly Virtue); TongShuToday identifies the same clock interval as 寶光 (Precious Light). Volume 7 of the Qing imperial Xie Ji identifies 天德黃道 as also called 天對明星 and 寶光, so these labels are likely aliases for the same spirit in this context. This is a translation/alias difference, not evidence of different hour calculations; the actual assignment formula still requires primary-source validation.
 3. **Zi-hour boundary:** Kaucim explicitly labels 00:00–00:59 as early Zi and 23:00–23:59 as late Zi, assigning the late segment the next day's pillar. TongShuToday likewise displays separate early and late Zi intervals. My Luck Forecast keeps its fixed 23:00 effective-day boundary; the split display is compatible, provided 23:00 on the previous civil date and 00:00 on the displayed date resolve to the same effective BaZi day.
 4. **Cellarius scope:** The date page validates the day facts, but its public almanac currently states that it does not yet list daily 宜/忌 or hourly selection. It is not a comparator for those fields.
 
@@ -98,7 +98,7 @@ Cellarius identifies the day pillar, officer, clash and sha with explicit Xie Ji
 
 - Use the shared 壬申 / 成 / Tiger clash / Azure Dragon / south sha observations as candidate date-fact regression cases after checking against primary source rules.
 - Do not infer that all downstream activity or hour results are correct because basic date facts agree.
-- Keep the 巳-hour deity disagreement as an open issue for the separate hourly-method research.
+- Record the 天德／寶光 alias consistently in the glossary; keep the underlying hourly assignment formula as an open validation task.
 - Store raw almanac 宜/忌 and a derived per-activity verdict as different data fields. Never equate a direct published 宜 list with a site's Good/Neutral/Not suited label.
 - No site output has been imported into the production ruleset.
 
