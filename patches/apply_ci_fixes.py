@@ -3228,9 +3228,9 @@ patch_source_file("engine/tongshu_ruleset.py", [
         "validate optional effective-date selector on hourly rules",
     ),
     (
-        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:\n    """Return explicit matching hour rules, or None when evidence is absent."""\n    validate_ruleset(document)\n    matches = [rule for rule in document["hour_rules"]\n               if rule["activity_id"] == activity_id and rule["hour_branch"] == hour_branch]\n    return matches or None',
-        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str,\n                         on_date: date | None = None) -> list[dict] | None:\n    """Return hour rules matching the effective date, or None without evidence."""\n    validate_ruleset(document)\n    matches = []\n    for rule in document["hour_rules"]:\n        if rule["activity_id"] != activity_id or rule["hour_branch"] != hour_branch:\n            continue\n        if rule.get("effective_date") is not None and rule["effective_date"] != (on_date.isoformat() if on_date else None):\n            continue\n        matches.append(rule)\n    return matches or None',
-        "match optional date-specific hourly rules using the effective Tong Shu date",
+        '    rules = matching_hour_rules(document, on_date=context["effective_date"],\n                                activity_id=activity_id,\n                                hour_branch=context["hour_branch"])',
+        '    rules = matching_hour_rules(document, activity_id=activity_id,\n                                hour_branch=context["hour_branch"])\n    if rules is not None:\n        rules = [rule for rule in rules\n                 if rule.get("effective_date") is None\n                 or rule["effective_date"] == context["effective_date"].isoformat()]',
+        "filter hourly rules using the effective date resolved from the fixed Zi-hour convention",
     ),
 ])
 patch_source_file("tests/test_tongshu_ruleset.py", [
