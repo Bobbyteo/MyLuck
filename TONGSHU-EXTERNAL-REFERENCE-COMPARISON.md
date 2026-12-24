@@ -112,3 +112,22 @@ Sources for this single-date observation:
 The SHAstrology tools index links its Tong Shu and Tong Shu Monthly tools to Chinese Metasoft (chinesemetasoft.com), rather than documenting a proprietary SHAstrology calculation method on the tools page. Treat Chinese Metasoft as the actual linked tool provider for future inspection. The current public landing page identifies its available Chinese metaphysics tools but does not expose enough Tong Shu rule provenance, coverage or data reuse terms to approve it as a rules source.
 
 Provider reference: https://chinesemetasoft.com/
+
+
+### Provider inspection: Chinese Metasoft behind the SHAstrology Tong Shu link
+
+The SHAstrology Tools page links its Tong Shu / Tong Shu Monthly entries directly to Chinese Metasoft. The linked Chinese Metasoft Tong Shu chart is publicly readable and, for 24 December 2026, displays:
+- Day Officer 9 — Success (成).
+- Day guardian / belt: Green Dragon.
+- Activity description tied to Success (成), with a list of supported and avoided activities.
+- An hourly table covering 00–01 through 23–24, with named hour gods.
+
+Its page footer reports Asia/Shanghai (UTC+8), longitude 120°. The page exposes substantial additional metaphysical layers, but the retrieved public chart does not yet provide a clear source-by-source provenance and rule precedence statement sufficient for adoption.
+
+For the same date, Chinese Metasoft and TongShuToday both label the 09:00–11:00 巳 interval as Precious Light (寶光), while Kaucim labels it Heavenly Virtue (天德). This sharpens the earlier discrepancy: two displayed outputs agree with each other, but that does not establish which source edition or calculation is correct. Keep the disagreement unresolved pending primary-source rule audit.
+
+SHAstrology is therefore a directory/referrer for the Chinese Metasoft provider, not a separate independent calculation source in the comparison count. Avoid double-counting SHAstrology and Chinese Metasoft as two independent witnesses.
+
+References:
+- SHAstrology tools page: https://shastrology.com/tools/
+- Chinese Metasoft Tong Shu chart: https://chinesemetasoft.com/TongShu/Chart
