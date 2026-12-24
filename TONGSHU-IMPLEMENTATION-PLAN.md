@@ -228,7 +228,7 @@ Official NDL API documentation confirms:
 - The OCR dataset is not universal: full-text retrieval is offered for eligible digitised books whose rights status is marked expired and which are included in NDL's dataset.
 - The layout/reading-order XML added in August 2025 is experimental and may contain errors.
 
-A research-only utility is now generated at `research/ndl_ocr_probe.py`. It is restricted to the three reviewed candidate PIDs (2574127, 2574128, 2574129), saves raw metadata and OCR JSON, exports a review CSV with OCR text and coordinate payload, and can retrieve selected page-layout records. It records retrieval failures rather than treating unavailable OCR as empty content. It does not ingest data into the app or create forecast rules.
+A standalone research-only utility is committed at `research/ndl_ocr_probe.py` in the repository. It is kept outside the packaged application source. It is restricted to the three reviewed candidate PIDs (2574127, 2574128, 2574129), saves raw metadata and OCR JSON, exports a review CSV with OCR text and coordinate payload, and can retrieve selected page-layout records. It records retrieval failures rather than treating unavailable OCR as empty content. It does not ingest data into the app or create forecast rules.
 
 Example after the next Windows CI artifact is built, or in a local Python 3.10+ environment:
 ```powershell
@@ -252,7 +252,7 @@ NDL documents the page-layout endpoint as structured XML, whereas the full-book 
 
 The NDL Next Digital Library terms state that API use may be freely available without application except for commercial and continuous use; other uses should contact NDL. Therefore:
 
-- The probe is for limited manual research only.
+- The standalone probe is for limited manual research only and is not part of the Windows installer.
 - Do not run it as a continuous scheduled crawler, CI download step or production app dependency.
 - Before any commercial or continuous API use, obtain NDL's permission/clarification.
 - The NDL material's Public Domain Mark does not automatically answer separate API-service terms or other rights questions.
