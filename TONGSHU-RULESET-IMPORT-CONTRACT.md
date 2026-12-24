@@ -498,3 +498,16 @@ The selected Volume 11 《用事》 activity chapter does not supply a complete 
 ## Fixed Zi-hour integration in hourly rule matching
 
 The ruleset module now provides `resolve_tongshu_hour_context(civil_date, local_time)` and `matching_hour_rules_for_local_time(...)`. The resolver maps the local wall-clock time to its double-hour branch and calls the fixed BaZi effective-day resolver. The matcher uses that effective date for source coverage and rule selection, not the raw civil date. Therefore 23:00 on D and 00:00 on D+1 use the same effective date D+1 and 子 branch; 01:00 begins 丑. The caller must convert the event instant to the ruleset's declared IANA timezone before passing local wall time. This is a calculation integration safeguard, not a source approval or an auspiciousness rule.
+
+
+## Mandatory Zi-hour convention metadata and effective-date selectors
+
+Every importable hourly ruleset must now declare the exact provenance field:
+
+`zi_hour_convention = "23:00-01:00_continuous_effective_day_rollover_at_23:00"`
+
+Any other value, including midnight rollover or a split late/early Zi assignment, is rejected by the import validator. The field is mandatory because an hourly dataset cannot be imported into this project without an explicit convention statement.
+
+Hour rules may include an `effective_date` selector. When present, it must be a valid ISO date within the declared ruleset coverage. Local-time matching resolves the effective date first using the fixed 23:00 rollover, then filters the hour rule against that effective date and hour branch. Thus 23:00 on civil date D and 00:00 on D+1 can match the same dated Zi rule, while 01:00 begins Chou.
+
+The resolver expects the caller to convert an instant into the ruleset's declared IANA timezone before passing local date and time. It does not itself perform timezone conversion or solar-time correction. Source convention declarations still require independent evidence and review; a metadata string alone is not proof that the source actually conforms.
