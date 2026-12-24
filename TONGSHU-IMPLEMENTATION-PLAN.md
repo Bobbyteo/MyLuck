@@ -193,3 +193,6 @@ The low-resolution Tianjin Library scan is no longer the only source option. Wik
 The Commons file descriptions identify the National Diet Library as source, publication date 1741 乾隆六年, and 内府刊朱墨套印. This is a higher-resolution parallel scan suitable for visual collation. Exact page/folio mapping remains outstanding; the earlier unverified Tianjin PDF page 7 claim remains withdrawn.
 
 Volume 10 and 11 scan records have been added to `data/tongshu/source_scan_concordance.csv`; Volume 11 evidence is now marked as edition-volume verified but page-level pending. No rule data has been enabled.
+
+
+The same NDL collection also provides Volume 9 《立成》 as NDL2574127 (DOI 10.11501/2574127; 105 pages; 10,014 × 9,093 pixels). This gives high-resolution parallel witnesses for all three key volumes: 9 《立成》, 10 《宜忌》 and 11 《用事》. These are catalogue-confirmed 1741 imperial palace red/black overprint edition volumes, but are not assumed identical to the Wuyingdian scan; cross-edition collation is required before production transcription.
