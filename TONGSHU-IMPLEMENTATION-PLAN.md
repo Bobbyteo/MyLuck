@@ -285,3 +285,14 @@ The ruleset importer has been corrected to preserve the distinction already requ
 
 The resolver now exposes both the Tong Shu civil almanac date and the BaZi effective date. A candidate hourly ruleset must declare its source-defined selector-date basis as unresolved, civil_almanac_date or bazi_effective_date. The current Volume 9 basis remains unresolved, so hourly rule matching returns no rules until the source basis is documented and independently verified. This does not alter the fixed BaZi 23:00 rollover.
 
+
+
+## 24 December 2026 — Volume 9 high-resolution witness and table-structure collation
+
+The high-resolution National Diet Library scan for textual Volume 9 is now verified at file level: NDL PID 2574127 / DOI 10.11501/2574127, catalogue volume [9], 1741 乾隆六年, 內府刊朱墨套印, 105 pages, 10,014 × 9,093 pixels. The file page is https://commons.wikimedia.org/wiki/File:NDL2574127_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%289%29.pdf.
+
+A Siku Quanshu comparison witness confirms the Volume 9 table families and headings: selectors from 日干, 日支, 月將, 月將 combined with 日干支, and 日六旬. The day-stem and day-branch table layouts are visible in the comparison witness's page images. This establishes the structure to search for in the 1741 scan, not the exact 1741 readings or page/folio locations.
+
+The 1741 scan's individual hourly-table pages and printed folios have not yet been located and visually collated. More importantly, the table headings do not define the historical selector date basis at 子时. The Tong Shu source date must therefore remain unresolved; the fixed BaZi effective-day rollover at 23:00 is not to be borrowed as an assumed Tong Shu selector rule. The ruleset importer now fails closed while that source question is unresolved.
+
+Next source task: locate the table headings and full table extents in NDL2574127, record PDF page and printed folio separately, and compare each table with the Wuyingdian witness. Do not import OCR-derived or secondary-witness cells into production.
