@@ -591,3 +591,20 @@ The CI patch now applies cleanly. This remains a development artifact and does n
 ### Enforced hourly-source Zi convention and effective-date matching — 24 December 2026
 
 The Tong Shu ruleset importer now requires an exact declaration of the fixed continuous Zi-hour convention. Incompatible or unspecified hour datasets are rejected. Optional date-specific hour selectors are validated against ruleset coverage and matched using the effective date resolved at 23:00, not the raw civil date. The caller remains responsible for timezone conversion before matching. The metadata declaration is not treated as independent proof; source evidence and review remain mandatory.
+
+
+### Windows Build #74 — Zi-hour import gate and effective-date matching verified
+
+Windows Actions run #74 (commit `60ffc644e370c9c088a19e1c6c7e2548446205b2`) completed successfully on 24 December 2026. It verified the stricter hourly ruleset convention metadata, the effective-date filter for date-specific hourly rules, and the regression tests for Zi continuity and the 01:00 Chou transition.
+
+- 298 automated tests passed.
+- 248 additional subtests passed.
+- Frontend syntax validation and Python compilation passed.
+- Standalone executable build and frozen executable smoke test passed.
+- Inno Setup installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Development artifact ID: `17736692717`, 37,909,193 bytes.
+- SHA-256: `3935cdcd09506f448c6e16dbd52005c8deb39d0fb1311cd9370e0f2b46a6b4f9`.
+- Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51507883491
+
+This is a development build and does not establish that any external Tong Shu ruleset is historically correct or licensed. The source evidence, commercial reuse rights, independent review and user acceptance gates remain open.
