@@ -493,3 +493,12 @@ Artifact:
 - Expiry: 7 January 2027.
 
 This verifies the ruleset's explicit activity-level positive-evidence policy metadata, the fail-closed default, and the evaluator's `NOT_LISTED_AS_AVOIDANCE` behaviour. It does not validate any historical date-selector calculations or activity rules, and it is still a development build rather than a release-ready application.
+
+
+### Six external Tong Shu references reviewed — 24 December 2026
+
+Added `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md`. The comparison distinguishes Kaucim's Yi/Ji and Yellow Path hours, MyTongShu's Dong Gong day verdict, Cellarius's source-cited classical core, SHAstrology's still-undocumented public tool method, CrystalStones' stated 1739 source lineage and TongShuToday's published deterministic rule order and editorial policy.
+
+No third-party activity tables, translations or API results have been imported. Kaucim's midnight split of Zi hour is explicitly incompatible with My Luck Forecast's fixed 23:00 effective-day rollover. Cellarius currently states its Yi/Ji and hourly tables are not yet included, so it is a calendar-fact/source-provenance comparator rather than an activity/hour reference. TongShuToday's neutral and precedence policy is treated as its own implementation, not a universal source rule.
+
+The bounded Volume 11 activity-rule candidate remains in place, subject to primary-scan collation. All hourly auspicious-time methods remain disabled pending separate source validation.
