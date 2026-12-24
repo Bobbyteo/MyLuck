@@ -133,3 +133,20 @@ A repository consistency check found that the earlier note in this audit claimin
 This correction supersedes the earlier section above that described pages 7–8 as Volume 11. The Siku text remains a secondary witness for chapter structure and selector vocabulary only.
 
 Source catalogue and file metadata: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+
+## 24 December 2026 — high-resolution NDL parallel scan located
+
+A better scan has now been identified in the National Diet Library digital collection and hosted on Wikimedia Commons. It is separately catalogued by printed volume, removing the ambiguity encountered with the low-resolution Tianjin fascicle:
+
+- **Volume 10:** NDL2574128, DOI 10.11501/2574128; 1741 乾隆六年, 内府刊朱墨套印; 102 pages; 9,993 × 9,160 pixels; 264.17 MB.
+- **Volume 11:** NDL2574129, DOI 10.11501/2574129; same edition and NDL collection; 102 pages; 9,993 × 9,070 pixels; 261.14 MB.
+- The Commons pages identify the National Diet Library as source and mark the scans as public-domain scans under their stated jurisdictional basis.
+
+This provides a practical high-resolution primary-edition route for reading the tables. It does **not** yet establish the exact PDF page/printed folio of the Volume 11 introduction or each activity table. The earlier Tianjin scan claim that PDF page 7 is Volume 11 remains retracted; do not cite it.
+
+Source records:
+- Volume 10: https://commons.wikimedia.org/wiki/File:NDL2574128_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%2810%29.pdf
+- Volume 11: https://commons.wikimedia.org/wiki/File:NDL2574129_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%2811%29.pdf
+
+Next step is to inspect the NDL viewer's 3,840-pixel page previews and map PDF page number to printed folio. Only after that will we transcribe activity selector cells. The Commons page identifies the files as scans of the 1741 edition; the product must still retain jurisdiction-specific rights review and attribution notes before redistribution.
