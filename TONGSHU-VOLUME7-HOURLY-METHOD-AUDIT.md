@@ -103,3 +103,21 @@ Do not assume that every Tong Shu time-selection formula uses the same day conte
 ## 8. Research conclusion
 
 Volume 7 supplies a plausible historical foundation for the hourly layer, but it also exposes method complexity and source-internal differences that modern almanacs may conceal. The immediate engineering task is to collate the selected primary scan and formalise the Yellow/Black Path hourly rule first. The Four Great Auspicious Times and Nobleman Enters the Heavenly Gate should remain separate, later submodules. No hourly forecast has been enabled by this audit.
+
+
+## Edition and scan identity audit — 24 December 2026
+
+A bibliographic check found that three resources previously grouped too loosely must be distinguished:
+
+1. **Wikisource full text:** the cited page explicitly labels the text as the 四庫全書本 and identifies 欽定協紀辨方書卷七／義例五. It is a useful searchable textual witness for locating passages, but it is not proof of wording in the selected 1741 Wuyingdian printing.
+2. **Source Library / CADAL06056508:** the scan is explicitly titled 卷七 and is a 98-page Zhejiang University Library / CADAL scan. Its catalog metadata describes a 四庫全書 witness and estimates the edition as 1779–1787. It is a later textual witness, not the 1741 Wuyingdian edition. It may assist collation, but must not be described as the selected primary printing.
+3. **Wikimedia Commons NLC892-GBZX0301011955-284830:** this is a 95-page scan labelled 第7冊 of a 24-book 1741 Wuyingdian set from Tianjin Library. “第7冊” is a physical book/fascicle label, not proof that the file contains textual 卷七. Its contents must be inspected before citing it for 卷七.
+
+The 1741 Wuyingdian edition itself is independently confirmed by the National Diet Library catalogue and Google Books bibliographic records, but the specific 1741 leaves for textual 卷七 have not yet been positively identified in the accessible scans. Consequently, the formulas in this audit remain a preliminary reading of the Siku full text and secondary transcription. **No formula from this audit is ready for production implementation until it is collated against the actual 1741 卷七 pages.**
+
+References:
+- Siku full text, explicit 卷七／義例五: https://zh.wikisource.org/zh/欽定協紀辨方書_(四庫全書本)/全覽1
+- CADAL / Zhejiang University scan explicitly labelled 卷七: https://commons.wikimedia.org/wiki/File:CADAL06056508_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8%C2%B7%E5%8D%B7%E4%B8%83.djvu
+- 1741 Wuyingdian physical fascicle 第7冊 (not yet mapped to textual juan): https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+- National Diet Library catalogue, 1741 edition: https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664
+- Google Books, 1741 Wuyingdian bibliographic record: https://books.google.com/books?id=OhKmveGMNzoC
