@@ -586,3 +586,8 @@ After correcting the CI patch insertion anchor, Build #68 completed successfully
 - Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51505889583
 
 The CI patch now applies cleanly. This remains a development artifact and does not imply that the Tong Shu historical rule sets or forecast recommendations are release-ready.
+
+
+### Enforced hourly-source Zi convention and effective-date matching — 24 December 2026
+
+The Tong Shu ruleset importer now requires an exact declaration of the fixed continuous Zi-hour convention. Incompatible or unspecified hour datasets are rejected. Optional date-specific hour selectors are validated against ruleset coverage and matched using the effective date resolved at 23:00, not the raw civil date. The caller remains responsible for timezone conversion before matching. The metadata declaration is not treated as independent proof; source evidence and review remain mandatory.
