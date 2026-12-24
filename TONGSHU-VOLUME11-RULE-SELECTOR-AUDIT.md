@@ -76,3 +76,26 @@ Volume 11's activity section supplies activity-specific day selectors. This chap
 4. Support explicit no-positive-宜 semantics without converting missing evidence into neutral.
 5. Keep Dong Gong overall-day verdict, Twelve Day Officer, Qing Xie Ji activity rules and hourly selection as separate method outputs until a documented method policy approves their combination.
 6. No score or forecast eligibility until source scan collation, independent review and regression fixtures pass.
+
+
+## 24 December 2026 — original-edition scan candidate narrowed to physical fascicle 7
+
+The 1741 Wuyingdian scan **第7冊**, file `NLC892-GBZX0301011955-284830`, is now visually confirmed to contain textual **卷十《宜忌》**:
+
+- PDF scan page 2: central running title reads 欽定協紀辨方書卷十; the page contains the opening Volume 10 material.
+- PDF scan page 3: central running title again reads 卷十 and the page displays the next table/list.
+- PDF scan pages 4 and 5: central running title reads 卷十; both continue the Volume 10 material.
+- Commons catalogue metadata identifies this as the 1741 Wuyingdian edition, physical fascicle 第7冊, from Tianjin Library; 95 scanned pages.
+
+Primary scan catalogue:
+https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
+
+Visual page witnesses:
+- Page 2: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf/page2-500px-NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf.jpg
+- Page 3: same Commons thumbnail pattern, page3.
+- Page 4: same Commons thumbnail pattern, page4.
+- Page 5: same Commons thumbnail pattern, page5.
+
+**Important correction:** this establishes Volume 10 in fascicle 7, not yet Volume 11. The next scan page(s) must be checked until the printed running title changes to 卷十一. Do not assume the full Volume 11 chapter is in this fascicle simply because Volume 10 begins here. The prior reference to fascicle 7 in this audit remains a candidate location for Volume 11, not a verified Volume 11 scan location.
+
+The page images are low-resolution previews sufficient to read the running title and confirm volume identity, but not adequate for character-by-character activity-rule transcription. Obtain original-resolution pages before extracting rule cells.
