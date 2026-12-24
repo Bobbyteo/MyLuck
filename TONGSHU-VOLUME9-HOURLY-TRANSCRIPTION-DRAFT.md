@@ -49,3 +49,10 @@ The following values are transcribed from the PDF's extracted text layer as a wo
 - Keep unverified entries out of the ruleset importer and all forecast outputs.
 
 This draft is a research worksheet only. It does not enable hourly auspiciousness, does not create a daily score, and must not be bundled as production rules.
+
+
+## Provenance clarification — separate NLC comparison scan (24 December 2026)
+
+This worksheet's OCR candidate was extracted from the Tianjin Library Commons scan `NLC892-GBZX0301011955-284829` (fascicle 6, PDF page 97). That is a separate digital copy from the project's selected National Diet Library Volume 9 scan, PID `2574127` (NDL Commons file `NDL2574127`, 105 PDF pages). Both are catalogued as 1741 Wuyingdian-edition material, but their PDF page numbers and image/frame identifiers are not interchangeable.
+
+Accordingly, the table values above remain an OCR-derived navigation candidate from the NLC copy only. They are not a verified transcription of NDL PID 2574127 and must not be imported into production. The next collation step is to locate the corresponding table and printed folio directly in the NDL scan, then compare the NLC and NDL images cell by cell. Record each institution's scan identifier, PDF page, NDL frame identifier (where applicable), and printed folio separately. Any variant or illegible cell remains unresolved until visually reviewed.
