@@ -475,3 +475,16 @@ These references provide useful design comparisons, not a ready-made licensed ru
 6. Obtain written permission before using either site's proprietary data, rule tables, compiled readings, text or software. This is a project compliance precaution, not a legal opinion.
 
 Status: both sites are now registered as methodology comparison references. Neither is approved as a source of importable Tong Shu production data. The existing release gate for rights-cleared, method-specific daily activity and auspicious-hour data remains in force.
+
+
+## Activity-level positive-evidence policy
+
+Each activity record must declare one of the following, independently reviewed against the selected source edition:
+
+- `REQUIRE_YI_MATCH`: a positive 宜 result requires at least one matching positive rule. Missing positive and negative evidence remains UNCLASSIFIED.
+- `SOURCE_HAS_NO_POSITIVE_YI_LIST`: the source explicitly provides no positive 宜 list for this activity. If no 忌 rule matches, the evaluator may return `NOT_LISTED_AS_AVOIDANCE`. This is **not** an affirmative 宜 result and must not be displayed as "auspicious", "suitable" or "recommended".
+- No other values are accepted. In particular, a missing/unreviewed activity record must never be assigned `SOURCE_HAS_NO_POSITIVE_YI_LIST`.
+
+A matching 忌 rule continues to return JI even when the activity has no positive 宜 list. A source-declared no-宜 policy must be stored as activity metadata, not inferred from an empty imported rule array. The result must retain the policy in its audit trace and explain the non-avoidance wording.
+
+This distinction is required by the Volume 11 closing note, which explicitly identifies activities for which no positive 宜 days are specified while separately retaining avoidance conditions.
