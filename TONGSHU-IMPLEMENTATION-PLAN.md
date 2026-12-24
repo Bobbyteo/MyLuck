@@ -213,3 +213,6 @@ Next: verify each PID via Book API; if OCR is available, collect only the releva
 MyTongShu's public method statement says day pillars follow the fixed civil-date sequence even though its glossary shows 子 as 23:00–00:59. Its day- and hour-pillar outputs are therefore excluded as validation fixtures. Kaucim's default late-Zi rule and TongShuToday's split Zi listings are also excluded. Cellarius defaults to midnight and is not admitted unless a separate 23:00 profile can be captured and independently checked. CrystalStones and SHAstrology remain unverified and are not admitted.
 
 The project will not relax the fixed convention to fit a reference source. A source must prove that 23:00–00:59 is one continuous Zi interval and that both halves use the same effective BaZi day, with the effective day rolling at 23:00. A displayed 子 label or clock interval alone is insufficient.
+
+
+A machine-readable admission register has been added at `data/tongshu/reference_admission_matrix.csv`. It records the observed Zi clock interval, effective-day behaviour, admission status and permitted research use for MyTongShu, Kaucim.ai, Cellarius, TongShuToday, CrystalStones and SHAstrology. This register is a source-screening aid, not an endorsement of any source's calculation accuracy.
