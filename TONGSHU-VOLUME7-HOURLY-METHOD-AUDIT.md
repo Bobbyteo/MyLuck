@@ -1,0 +1,105 @@
+# Volume 7 hourly and Yellow/Black Path method audit
+
+Audit date: 24 December 2026
+Status: historical method candidate; not yet approved for production calculations.
+
+## 1. Source scope
+
+The Qing imperial 《欽定協紀辨方書》 Volume 7 《義例五》 is a relevant primary-method candidate for the Phase 1 hourly layer. Its table of contents and text cover:
+- 黃道黑道十二神 (twelve Yellow/Black Path spirits), for both day and time.
+- 天乙貴人 and other nobleman/star systems.
+- 四大吉時（四煞沒時）.
+- 貴登天門時.
+- 五不遇時, 九醜, 旬中空亡 and 截路空亡.
+
+The available full-text witness is the Siku Quanshu transcription; ManticArts provides a page-by-page transcription with folio labels; Xuebz provides a modern annotated transcription and explanation. These are research witnesses, not the selected 1741 Wuyingdian scan. Do not copy modern translations, diagrams or explanatory prose into the proprietary product. Each formula must be collated against the intended primary scan before production use.
+
+References:
+- Siku Quanshu text: https://zh.wikisource.org/zh/欽定協紀辨方書_(四庫全書本)/全覽1
+- ManticArts Volume 7 transcription: https://www.manticarts.com/zh-hant/texts/KR3g0051/007?page=1
+- Xuebz annotated Volume 7: https://xuebz.com/baike/guoxue/xiejibianfangshu/7-juan7
+
+## 2. Twelve Yellow/Black Path spirits
+
+The chapter identifies six Yellow Path spirits:
+- 青龍 — Green Dragon
+- 明堂 — Bright Hall
+- 金匱 — Golden Coffer
+- 天德 — Heavenly Virtue
+- 玉堂 — Jade Hall
+- 司命 — Life Governor
+
+And six Black Path spirits:
+- 天刑 — Heavenly Punishment
+- 朱雀 — Vermilion Bird
+- 白虎 — White Tiger
+- 天牢 — Heavenly Jail
+- 元武／玄武 — Black Tortoise
+- 勾陳 — Hooked Array
+
+The text gives different explanatory traditions and cycles for assigning the spirits to dates and hours. It includes Li Dingzuo's starting-branch explanation, a 考原 rule for starting the daily sequence and hourly sequence, and a later explicit 按 section that proposes using 天罡加建: add the Tian Gang to 建, using 月建 for date selection and 日建 for time selection. This is a source-internal method discussion, not one simple unambiguous formula.
+
+**Do not implement a convenient sequence copied from a modern site without first resolving which formula the selected edition adopts and how the chapter's 按 section relates to the preceding quotations.** The primary scan collation and a method-selection note must record the chosen interpretation.
+
+## 3. 天德 and 寶光 naming reconciliation
+
+Volume 7 explicitly notes that the Yellow Path spirit 天德 is also called 天對明星 and 寶光. Therefore the 24 December 2026 labels seen on Kaucim (天德) and on TongShuToday / Chinese Metasoft (寶光, Precious Light) are alternate names for the same Yellow Path spirit in this source context, not necessarily different hour calculations.
+
+The external comparison document has been updated to avoid treating this label difference as a calculation conflict. Exact hour assignment still needs to be checked against the primary formula.
+
+## 4. Do not conflate three different time-selection outputs
+
+Volume 7 discusses several related but distinct systems:
+
+### A. Yellow/Black Path hour spirit
+The twelve spirits are assigned to the twelve double-hours using a day-based method. The Yellow Path six and Black Path six are displayed as the spirit governing that hour. This is the most direct candidate for a 12-slot hour table.
+
+### B. 四大吉時（四煞沒時）
+The chapter separately describes the Four Great Auspicious Times, based on 月將加時 and the four-sha method. The cited rule groups months into:
+- 四孟月 (寅申巳亥): 甲、丙、庚、壬 hours.
+- 四仲月 (子午卯酉): 癸、乙、丁、辛 hours.
+- 四季月 (辰戌丑未): 艮、巽、坤、乾 hours.
+
+This is not simply the six Yellow Path hour spirits. The rule uses 24-mountain / stem-and-direction concepts and requires careful conversion to modern local clock intervals before any display.
+
+### C. 貴登天門時（神藏煞沒）
+The chapter treats this as a separate Great Six Ren (大六壬) timing method based on 月將加時 and the Heavenly Nobleman reaching 乾亥 (the Heavenly Gate). It explicitly distinguishes this from 四煞沒時 and discusses day stem, yin/yang nobleman and double-mountain time boundaries.
+
+This method is substantially more involved than a simple 12-branch hourly table. It must remain a separate optional traditional marker unless fully transcribed, implemented and validated.
+
+The chapter also lists 五不遇時, 九醜, 旬中空亡 and 截路空亡. These are potential warning/exception layers, not interchangeable with the three outputs above.
+
+## 5. Project display and calculation proposal
+
+Subject to primary-source validation, the app should keep separate fields for:
+1. Hour's Yellow/Black Path spirit and its source label.
+2. Four Great Auspicious Times (only after 24-mountain/time conversion is validated).
+3. Nobleman Enters the Heavenly Gate (only after the full 六壬 calculation is validated).
+4. Additional hour exclusions (五不遇時, 九醜, 旬空, 截路空亡), each with its own source and rule explanation.
+
+Do not collapse all of these into one generic "lucky hour" boolean. A Yellow Path hour does not automatically mean every activity is suitable, and an hour exclusion must not be inferred from a day-level clash.
+
+## 6. Zi-hour and timezone integration
+
+The project convention remains fixed: Zi hour is 23:00–01:00, beginning at 23:00 on the previous civil date; the BaZi effective day changes at 23:00. Kaucim's separate early/late Zi display is consistent with this effective-day assignment when its two civil-date segments are joined across pages. The implementation must preserve one continuous two-hour Zi interval and derive its Hour Pillar from the effective BaZi Day Pillar.
+
+Do not assume that every Tong Shu time-selection formula uses the same day context as BaZi merely because both use the twelve double-hours. Record separately:
+- civil event date/time and IANA timezone;
+- BaZi effective day under the fixed 23:00 rule;
+- Tong Shu almanac date context as defined by the selected source;
+- local clock interval of each double-hour.
+
+## 7. Release gates
+
+1. Collate Volume 7's relevant folios against the 1741 Wuyingdian scan.
+2. Record the exact source wording and the chosen rule among the source's quoted and adjudicated formulae.
+3. Build calculation tables from the selected method, not from a third-party output.
+4. Create independent date/hour fixtures across all 12 day branches and relevant solar-month groups.
+5. Compare the resulting Yellow/Black Path hour spirits against multiple published calendars, recording disagreements rather than majority-voting.
+6. Independently validate the Four Great Auspicious Times conversion and the Nobleman Enters the Heavenly Gate algorithm before enabling either.
+7. Verify the Zi-hour continuity, timezone and local-time presentation.
+8. Keep hourly recommendations disabled until all applicable gates pass.
+
+## 8. Research conclusion
+
+Volume 7 supplies a plausible historical foundation for the hourly layer, but it also exposes method complexity and source-internal differences that modern almanacs may conceal. The immediate engineering task is to collate the selected primary scan and formalise the Yellow/Black Path hourly rule first. The Four Great Auspicious Times and Nobleman Enters the Heavenly Gate should remain separate, later submodules. No hourly forecast has been enabled by this audit.
