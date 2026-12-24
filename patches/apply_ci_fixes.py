@@ -3229,7 +3229,7 @@ patch_source_file("engine/tongshu_ruleset.py", [
     ),
     (
         '    rules = matching_hour_rules(document, on_date=context["effective_date"],\n                                activity_id=activity_id,\n                                hour_branch=context["hour_branch"])',
-        '    rules = matching_hour_rules(document, activity_id=activity_id,\n                                hour_branch=context["hour_branch"])\n    if rules is not None:\n        rules = [rule for rule in rules\n                 if rule.get("effective_date") is None\n                 or rule["effective_date"] == context["effective_date"].isoformat()]',
+        '    rules = matching_hour_rules(document, on_date=context["effective_date"],\n                                activity_id=activity_id,\n                                hour_branch=context["hour_branch"])\n    if rules is not None:\n        rules = [rule for rule in rules\n                 if rule.get("effective_date") is None\n                 or rule["effective_date"] == context["effective_date"].isoformat()]',
         "filter hourly rules using the effective date resolved from the fixed Zi-hour convention",
     ),
 ])
