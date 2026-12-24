@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           python research/ndl_ocr_probe.py \
-            --pid 2574127 \
+            --pid 2574121 \
             --output ndl-volume9-research \
             --skip-ocr \
             --page 1 \
@@ -58,8 +58,8 @@ jobs:
           out = Path("ndl-volume9-research")
           out.mkdir(exist_ok=True)
           urls = [
-              "https://www.dl.ndl.go.jp/api/iiif/2574127/manifest.json",
-              "https://dl.ndl.go.jp/api/iiif/2574127/manifest.json",
+              "https://www.dl.ndl.go.jp/api/iiif/2574121/manifest.json",
+              "https://dl.ndl.go.jp/api/iiif/2574121/manifest.json",
           ]
           payload = None
           failures = []
@@ -68,7 +68,7 @@ jobs:
                   req = Request(url, headers={"User-Agent": "MyLuckForecast-Research/1.0"})
                   with urlopen(req, timeout=90) as response:
                       payload = json.loads(response.read().decode("utf-8"))
-                  (out / "2574127-iiif-manifest.json").write_text(
+                  (out / "2574121-iiif-manifest.json").write_text(
                       json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
                   )
                   print(f"Saved IIIF manifest from {url}")
@@ -76,7 +76,7 @@ jobs:
               except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
                   failures.append(f"{url}: {type(exc).__name__}: {exc}")
           if payload is None:
-              (out / "2574127-iiif-manifest-unavailable.txt").write_text(
+              (out / "2574121-iiif-manifest-unavailable.txt").write_text(
                   "\\n".join(failures) + "\\n", encoding="utf-8"
               )
               print("IIIF manifest unavailable; " + " | ".join(failures))
@@ -94,7 +94,7 @@ jobs:
                           "label": canvas.get("label", ""),
                           "image_uri": image_uri,
                       })
-              with (out / "2574127-iiif-canvas-index.csv").open(
+              with (out / "2574121-iiif-canvas-index.csv").open(
                   "w", encoding="utf-8-sig", newline=""
               ) as stream:
                   writer = csv.DictWriter(
@@ -116,12 +116,12 @@ jobs:
           from urllib.request import Request, urlopen
 
           root = Path("ndl-volume9-research")
-          manifest = json.loads((root / "2574127-iiif-manifest.json").read_text(encoding="utf-8"))
+          manifest = json.loads((root / "2574121-iiif-manifest.json").read_text(encoding="utf-8"))
           canvases = manifest.get("sequences", [{}])[0].get("canvases", [])
-          frame_dir = root / "frames-85-105"
+          frame_dir = root / "frames-1-21"
           frame_dir.mkdir(exist_ok=True)
           rows = []
-          for frame in range(85, 106):
+          for frame in range(1, 22):
               canvas = canvases[frame - 1]
               image_uri = canvas["images"][0]["resource"]["@id"]
               image_url = image_uri.replace("/full/full/0/default.jpg", "/full/1200,/0/default.jpg")
@@ -140,7 +140,7 @@ jobs:
               })
               print(f"Downloaded frame {frame}: {len(content)} bytes")
               time.sleep(0.5)
-          with (root / "frames-85-105-index.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+          with (root / "frames-1-21-index.csv").open("w", encoding="utf-8-sig", newline="") as stream:
               writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
               writer.writeheader()
               writer.writerows(rows)
