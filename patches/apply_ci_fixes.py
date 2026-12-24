@@ -3141,3 +3141,18 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "test accessor defaults to fail-closed policy",
     ),
 ])
+
+
+# Cross-date Zi-hour continuity: the two civil-date segments share one effective BaZi day.
+patch_source_file("tests/test_tongshu_external_reference_fixtures.py", [
+    (
+        'from engine.tongshu import assess_day, assess_hour, day_officer',
+        'from engine.tongshu import assess_day, assess_hour, day_officer\nfrom engine.bazi_core import effective_day',
+        "import fixed Zi-hour effective-day resolver for external comparison",
+    ),
+    (
+        '    def test_hour_branch_relation_is_not_an_auspicious_hour_verdict(self):',
+        '    def test_zi_hour_segments_across_midnight_share_effective_bazi_day(self):\n        late_zi = effective_day(date(2026, 12, 23), time(23, 0))\n        early_zi = effective_day(date(2026, 12, 24), time(0, 0))\n        self.assertEqual(late_zi, date(2026, 12, 24))\n        self.assertEqual(early_zi, date(2026, 12, 24))\n        self.assertEqual(late_zi, early_zi)\n\n    def test_hour_branch_relation_is_not_an_auspicious_hour_verdict(self):',
+        "verify Kaucim's split display aligns with the fixed continuous 23:00-01:00 Zi-hour convention",
+    ),
+])
