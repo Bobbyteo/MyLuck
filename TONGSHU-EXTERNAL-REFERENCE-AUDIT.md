@@ -108,3 +108,27 @@ Reference: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284899_
 
 
 See `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md` for the six-site method and rights comparison, including the Kaucim Zi-hour continuity check and the distinction between primary sources and black-box output references.
+
+
+## Fixed Zi-hour compatibility audit — 24 December 2026
+
+The MyTongShu public method disclosure and double-hour guide were reviewed directly:
+
+- Its double-hour guide correctly gives 子 as 23:00–00:59.
+- Its methodology states that day pillars follow a fixed civil-date sequence.
+- That means its published description does not establish one continuous effective BaZi day across 23:00–01:00; its civil-date day sequence changes at midnight.
+- **Decision:** exclude MyTongShu day-pillar and hour-pillar outputs as Phase 1 validation fixtures. Retain its public material only for terminology and user-experience research. Do not copy its activity rules or proprietary data.
+
+Kaucim's published default keeps late Zi on the current date and makes next-day rollover an option; exclude the default. Cellarius defaults to midnight (School B) with a separate 23:00 option; only a separately captured and explicitly selected 23:00 profile could be assessed, but it is not an approved Tong Shu ruleset. TongShuToday visibly separates 子 00:00–01:00 and 子 23:00–00:00 and is excluded. CrystalStones and SHAstrology remain unverified for this exact effective-date requirement; SHAstrology also states personal-use-only restrictions on its tool page.
+
+References:
+- https://mytongshu.com/our-method
+- https://mytongshu.com/methodology
+- https://mytongshu.com/learn/best-hours
+- https://www.kaucim.ai/en/mcp
+- https://cellariushoroscope.com/en-gb/four-pillars-of-destiny
+- https://tongshutoday.com/
+- https://crystalstones.com/almanac
+- https://shastrology.com/tools/tong-shu/
+
+No third-party site's outputs are imported into production rules. Convention compatibility, historical source lineage, and permission to reuse data are separate requirements.
