@@ -6,6 +6,7 @@ name: Windows desktop build
     paths:
       - 'my-luck-forecast-checkpoint-42.zip'
       - 'patches/**'
+      - 'research/**'
       - '.github/workflows/windows-build.yml'
 
 permissions:
@@ -70,7 +71,9 @@ jobs:
       - name: Compile Python sources
         working-directory: my-luck-forecast-v0.8.2
         shell: pwsh
-        run: python -m compileall -q engine desktop_entry.py run_diagnostic.py
+        run: |
+          python -m compileall -q engine desktop_entry.py run_diagnostic.py
+          python -m py_compile ..\\research\\ndl_ocr_probe.py
 
       - name: Build standalone executable
         working-directory: my-luck-forecast-v0.8.2
