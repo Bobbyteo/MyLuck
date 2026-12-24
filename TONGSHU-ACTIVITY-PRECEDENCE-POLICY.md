@@ -123,3 +123,18 @@ A second scan witness covering Volumes 11–12 has been identified: CADAL0606768
 The Source Library record reports the underlying work as public domain but separately licenses its OCR/transcription CC BY-NC-SA 4.0 and states AI training requires authorisation. My Luck Forecast will therefore not import that site's OCR/transcription into product data. Use the public-domain scan image as a comparison witness, with attribution and edition distinction preserved.
 
 The 1741 Wuyingdian fascicle 7 page-23 candidate has been corrected in the concordance: it is now explicitly marked Volume 10/11 unresolved, consistent with the page-observation ledger. No page boundary has been upgraded to verified on the basis of the alternate witness.
+
+
+## 7. Explicit no-positive-宜 source declarations
+
+The Volume 11 closing note identifies some activities for which the source provides no positive 宜 day list and states that, apart from their explicit 忌 conditions, no day is unsuitable. This is a source-declared rule policy, not missing data.
+
+The evaluator now distinguishes:
+- `UNCLASSIFIED`: source coverage or matching evidence is absent, incomplete or not independently reviewed.
+- `NOT_LISTED_AS_AVOIDANCE`: the reviewed source explicitly declares no positive 宜 list for this activity, and no 忌 selector matches. This must never be displayed as 宜, auspicious or recommended.
+- `YI` / `JI`: only when explicit, reviewed rules match.
+- `CONFLICT_REVIEW`: unresolved positive and negative evidence.
+
+The activity metadata must explicitly declare `SOURCE_HAS_NO_POSITIVE_YI_LIST`; missing metadata defaults to `REQUIRE_YI_MATCH`. A matching 忌 continues to return JI. Do not infer this policy merely because the imported activity rule list is empty.
+
+Regression coverage was added to the deterministic evaluator in commit `064fbdd`. The ruleset schema metadata validation is being added separately; the latest passing Windows test evidence should be checked before treating the complete metadata path as verified.
