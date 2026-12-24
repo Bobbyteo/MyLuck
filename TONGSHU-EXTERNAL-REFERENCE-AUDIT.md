@@ -105,3 +105,6 @@ Wikimedia Commons lists another primary scan from the same 1741 Wuyingdian editi
 Important: `第11冊` is the eleventh physical fascicle in a 24-book set; it is **not proof that it contains 卷十一**. The exact juan/page mapping has not been visually checked. Register it as a candidate primary scan only, not as the confirmed Volume 11 opening.
 
 Reference: https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284899_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC11%E5%86%8A.pdf
+
+
+See `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md` for the six-site method and rights comparison, including the Kaucim Zi-hour incompatibility and the distinction between primary sources and black-box output references.
