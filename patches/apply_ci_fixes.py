@@ -3207,3 +3207,41 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "import date and time for fixed Zi-hour ruleset tests",
     ),
 ])
+
+
+# Enforce the project's fixed Zi-hour convention in imported Tong Shu data,
+# and make date-specific hour selectors match the effective (23:00 rollover) date.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        '    for field in ("ruleset_id", "name", "version", "publisher", "edition",\n                  "license_name", "attribution", "calendar_convention",\n                  "method_notes", "retrieved_on", "coverage_start", "coverage_end",\n                  "timezone"):\n',
+        '    for field in ("ruleset_id", "name", "version", "publisher", "edition",\n                  "license_name", "attribution", "calendar_convention",\n                  "method_notes", "retrieved_on", "coverage_start", "coverage_end",\n                  "timezone", "zi_hour_convention"):\n',
+        "require explicit Zi-hour convention in every imported hourly ruleset",
+    ),
+    (
+        '    _https_url(license_url, "provenance.license_url")\n',
+        '    _https_url(license_url, "provenance.license_url")\n    if provenance["zi_hour_convention"] != "23:00-01:00_continuous_effective_day_rollover_at_23:00":\n        raise TongShuRulesetError("hourly ruleset must use continuous Zi 23:00-01:00 with effective-day rollover at 23:00")\n',
+        "reject any hourly source that does not use the fixed continuous Zi-hour convention",
+    ),
+    (
+        '        if rule.get("polarity") not in POLARITIES:\n            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")\n\n    independently_reviewed',
+        '        if rule.get("polarity") not in POLARITIES:\n            raise TongShuRulesetError(f"{where}.polarity must be an integer from -2 to 2")\n        if rule.get("effective_date") is not None:\n            rule_date = _iso_date(rule["effective_date"], f"{where}.effective_date")\n            if not start <= rule_date <= end:\n                raise TongShuRulesetError(f"{where}.effective_date is outside ruleset coverage")\n\n    independently_reviewed',
+        "validate optional effective-date selector on hourly rules",
+    ),
+    (
+        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str) -> list[dict] | None:\n    """Return explicit matching hour rules, or None when evidence is absent."""\n    validate_ruleset(document)\n    matches = [rule for rule in document["hour_rules"]\n               if rule["activity_id"] == activity_id and rule["hour_branch"] == hour_branch]\n    return matches or None',
+        'def matching_hour_rules(document: dict, *, activity_id: str, hour_branch: str,\n                         on_date: date | None = None) -> list[dict] | None:\n    """Return hour rules matching the effective date, or None without evidence."""\n    validate_ruleset(document)\n    matches = []\n    for rule in document["hour_rules"]:\n        if rule["activity_id"] != activity_id or rule["hour_branch"] != hour_branch:\n            continue\n        if rule.get("effective_date") is not None and rule["effective_date"] != (on_date.isoformat() if on_date else None):\n            continue\n        matches.append(rule)\n    return matches or None',
+        "match optional date-specific hourly rules using the effective Tong Shu date",
+    ),
+])
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        '            "timezone": "Asia/Singapore",\n',
+        '            "timezone": "Asia/Singapore",\n            "zi_hour_convention": "23:00-01:00_continuous_effective_day_rollover_at_23:00",\n',
+        "declare the fixed Zi-hour convention in test source metadata",
+    ),
+    (
+        '    def test_no_matching_hour_rule_returns_none(self):',
+        '    def test_hour_ruleset_rejects_incompatible_zi_convention(self):\n        document = sample_ruleset()\n        document["provenance"]["zi_hour_convention"] = "midnight_rollover"\n        with self.assertRaises(TongShuRulesetError):\n            validate_ruleset(document)\n\n    def test_hour_rules_can_be_selected_by_effective_date(self):\n        document = sample_ruleset()\n        document["hour_rules"][0]["effective_date"] = "2026-12-24"\n        late = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 0), activity_id="travel")\n        early = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 0), activity_id="travel")\n        next_hour = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(1, 0), activity_id="travel")\n        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")\n        self.assertEqual(early["rules"][0]["rule_id"], "hour-1")\n        self.assertEqual(next_hour["rules"], None)\n\n    def test_no_matching_hour_rule_returns_none(self):',
+        "test source conformance gate and effective-date matching across Zi boundary",
+    ),
+])
