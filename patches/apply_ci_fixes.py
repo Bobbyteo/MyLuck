@@ -3272,3 +3272,210 @@ for required in (
         raise SystemExit(f"Tong Shu fixed-Zi test guard failed: missing {required!r}")
 
 print("Verified Tong Shu importer's fixed Zi convention and effective-date regression tests.")
+
+
+# Correct the effective-day grouping of the continuous Zi double-hour.
+# The selected BaZi date D begins at 23:00 on D-1. Therefore its 子 period
+# consists of 23:00 on D-1 plus 00:00 on D; 23:00 on D belongs to D+1.
+patch_source_file("engine/forecast.py", [
+    (
+        r'''from datetime import date, datetime, time
+''',
+        r'''from datetime import date, datetime, time, timedelta
+''',
+        "add previous-day date arithmetic for Zi period",
+    ),
+    (
+        r'''from engine.bazi_core import (day_pillar, BRANCHES, hour_branch_index, hour_pillar,
+                              four_pillars_from_resolved_context)
+''',
+        r'''from engine.bazi_core import (day_pillar, BRANCHES, hour_branch_index, hour_pillar,
+                              effective_day, four_pillars_from_resolved_context)
+''',
+        "import fixed effective-day resolver",
+    ),
+    (
+        r'''def build_traditional_double_hours(hourly_descriptors: list[dict]) -> list[dict]:
+    """Group clock-hour descriptors into the 12 traditional two-hour periods.
+
+    Zi is represented as 23:00–01:00 and wraps across midnight. This is a
+    presentation grouping only: it does not label any period auspicious.
+    """
+    by_hour = {int(item["hour"][:2]): item for item in hourly_descriptors}
+    if set(by_hour) != set(range(24)):
+        raise ValueError("hourly_descriptors must contain exactly one entry per clock hour")
+    periods = []
+    for branch_index, branch in enumerate(BRANCHES):
+        start = (23 + branch_index * 2) % 24
+        end = (start + 2) % 24
+        hours = [start, (start + 1) % 24]
+        periods.append({
+            "branch": branch,
+            "period": f"{start:02d}:00–{end:02d}:00",
+            "crosses_midnight": start == 23,
+            "clock_hours": [by_hour[h] for h in hours],
+            "status": "TRADITIONAL_TIME_DIVISION_ONLY",
+            "notice": "A traditional time division, not an auspiciousness assessment.",
+        })
+    return periods
+''',
+        r'''def build_traditional_double_hours(
+    hourly_descriptors: list[dict], *,
+    zi_previous_day_descriptor: dict | None = None,
+    effective_bazi_date: date | None = None,
+) -> list[dict]:
+    """Group the 24 hours belonging to one effective BaZi day.
+
+    The effective BaZi day D runs from 23:00 on civil date D-1 to 23:00
+    on civil date D. Its 子 period is therefore D-1 23:00 plus D 00:00.
+    The 23:00 row on D starts the next effective BaZi day and is deliberately
+    not grouped with D 00:00. This is a time-division display, not a Tong Shu
+    auspiciousness assessment.
+    """
+    by_hour = {int(item["hour"][:2]): item for item in hourly_descriptors}
+    if set(by_hour) != set(range(24)):
+        raise ValueError("hourly_descriptors must contain exactly one entry per clock hour")
+    if not isinstance(effective_bazi_date, date):
+        raise ValueError("effective_bazi_date is required")
+    if not isinstance(zi_previous_day_descriptor, dict):
+        raise ValueError("the previous civil day's 23:00 Zi descriptor is required")
+    expected_date = effective_bazi_date.isoformat()
+    if zi_previous_day_descriptor.get("hour") != "23:00":
+        raise ValueError("the previous-day Zi descriptor must represent 23:00")
+    if zi_previous_day_descriptor.get("effective_bazi_date") != expected_date:
+        raise ValueError("the previous-day Zi descriptor has the wrong effective BaZi date")
+    if by_hour[0].get("effective_bazi_date") != expected_date:
+        raise ValueError("the selected date's 00:00 descriptor has the wrong effective BaZi date")
+
+    periods = []
+    for branch_index, branch in enumerate(BRANCHES):
+        start = (23 + branch_index * 2) % 24
+        end = (start + 2) % 24
+        if branch_index == 0:
+            period_hours = [zi_previous_day_descriptor, by_hour[0]]
+            start_date = zi_previous_day_descriptor["civil_date"]
+            end_date = by_hour[0]["civil_date"]
+        else:
+            period_hours = [by_hour[start], by_hour[(start + 1) % 24]]
+            start_date = effective_bazi_date.isoformat()
+            end_date = effective_bazi_date.isoformat()
+        periods.append({
+            "branch": branch,
+            "period": f"{start:02d}:00–{end:02d}:00",
+            "crosses_midnight": start == 23,
+            "effective_bazi_date": expected_date,
+            "start_local": f"{start_date}T{start:02d}:00",
+            "end_local": f"{end_date}T{end:02d}:00",
+            "clock_hours": period_hours,
+            "status": "TRADITIONAL_TIME_DIVISION_ONLY",
+            "notice": "A traditional time division, not an auspiciousness assessment.",
+        })
+    return periods
+''',
+        "group Zi with previous-day 23:00 and selected-day 00:00",
+    ),
+    (
+        r'''        hours.append({"hour": f"{h:02d}:00", "day_pillar": hour_day_pillar.to_dict(),
+                      "hour_pillar": hp.to_dict(), "traditional_period": branch, **descriptor})
+    category_scores = [aggregate([], category=c) for c in CATEGORIES]
+''',
+        r'''        hours.append({"hour": f"{h:02d}:00",
+                      "civil_date": selected_date.isoformat(),
+                      "effective_bazi_date": effective_day(selected_date, t).isoformat(),
+                      "day_pillar": hour_day_pillar.to_dict(),
+                      "hour_pillar": hp.to_dict(), "traditional_period": branch, **descriptor})
+
+    previous_zi_date = selected_date - timedelta(days=1)
+    previous_zi_time = time(23, 0)
+    previous_zi_day = day_pillar(previous_zi_date, previous_zi_time)
+    previous_zi_hour = hour_pillar(previous_zi_day.stem_index, previous_zi_time)
+    previous_zi_descriptor = {
+        "hour": "23:00",
+        "civil_date": previous_zi_date.isoformat(),
+        "effective_bazi_date": effective_day(previous_zi_date, previous_zi_time).isoformat(),
+        "day_pillar": previous_zi_day.to_dict(),
+        "hour_pillar": previous_zi_hour.to_dict(),
+        "traditional_period": "子",
+        **assess_hour(day_branch, previous_zi_time),
+    }
+    category_scores = [aggregate([], category=c) for c in CATEGORIES]
+''',
+        "attach civil and effective dates and construct prior-day Zi segment",
+    ),
+    (
+        r'''        "hourly_descriptors": hours,
+        "traditional_double_hours": build_traditional_double_hours(hours),
+''',
+        r'''        "hourly_descriptors_basis": "selected_civil_date_clock_hours",
+        "hourly_descriptors": hours,
+        "traditional_double_hours_basis": "effective_bazi_date",
+        "traditional_double_hours": build_traditional_double_hours(
+            hours,
+            zi_previous_day_descriptor=previous_zi_descriptor,
+            effective_bazi_date=selected_date,
+        ),
+''',
+        "label the distinct civil-date and effective-day report bases",
+    ),
+])
+
+patch_source_file("tests/test_traditional_double_hours.py", [
+    (
+        r'''        self.assertTrue(periods[0]["crosses_midnight"])
+''',
+        r'''        self.assertTrue(periods[0]["crosses_midnight"])
+        self.assertEqual(periods[0]["effective_bazi_date"], "2026-12-23")
+        self.assertEqual(periods[0]["start_local"], "2026-12-22T23:00")
+        self.assertEqual(periods[0]["end_local"], "2026-12-23T01:00")
+''',
+        "assert Zi period date span and effective date",
+    ),
+    (
+        r'''    def test_periods_cover_each_clock_hour_once(self):
+''',
+        r'''    def test_zi_period_uses_previous_civil_day_23_and_selected_day_00(self):
+        selected = date(2026, 12, 23)
+        report = build_daily_diagnostic(selected)
+        zi = report["traditional_double_hours"][0]
+        previous_23, selected_00 = zi["clock_hours"]
+        self.assertEqual(previous_23["civil_date"], "2026-12-22")
+        self.assertEqual(selected_00["civil_date"], "2026-12-23")
+        self.assertEqual(previous_23["effective_bazi_date"], selected.isoformat())
+        self.assertEqual(selected_00["effective_bazi_date"], selected.isoformat())
+        self.assertEqual(previous_23["day_pillar"]["chinese"], selected_00["day_pillar"]["chinese"])
+        self.assertEqual(previous_23["hour_pillar"]["chinese"], selected_00["hour_pillar"]["chinese"])
+
+    def test_selected_date_23_hour_belongs_to_next_effective_day(self):
+        selected = date(2026, 12, 23)
+        report = build_daily_diagnostic(selected)
+        zi = report["traditional_double_hours"][0]
+        selected_23 = report["hourly_descriptors"][23]
+        self.assertEqual(selected_23["civil_date"], selected.isoformat())
+        self.assertEqual(selected_23["effective_bazi_date"], "2026-12-24")
+        self.assertNotEqual(selected_23["civil_date"], zi["clock_hours"][0]["civil_date"])
+        self.assertEqual(zi["effective_bazi_date"], selected.isoformat())
+
+    def test_periods_cover_each_clock_hour_once(self):
+''',
+        "add regression tests for continuous Zi effective-day grouping",
+    ),
+])
+
+# Guard the fixed-Zi grouping after the build-time patch has been applied.
+forecast_source = (root / "engine" / "forecast.py").read_text(encoding="utf-8")
+for required in (
+    '"effective_bazi_date": effective_day(selected_date, t).isoformat()',
+    'zi_previous_day_descriptor=previous_zi_descriptor',
+    '"traditional_double_hours_basis": "effective_bazi_date"',
+):
+    if required not in forecast_source:
+        raise SystemExit(f"Zi double-hour grouping integrity guard failed: missing {required!r}")
+double_hour_tests = (root / "tests" / "test_traditional_double_hours.py").read_text(encoding="utf-8")
+for required in (
+    "test_zi_period_uses_previous_civil_day_23_and_selected_day_00",
+    "test_selected_date_23_hour_belongs_to_next_effective_day",
+):
+    if required not in double_hour_tests:
+        raise SystemExit(f"Zi double-hour regression test guard failed: missing {required!r}")
+
+print("Applied and verified continuous Zi effective-day double-hour grouping.")
