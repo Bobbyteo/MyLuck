@@ -138,3 +138,50 @@ The evaluator now distinguishes:
 The activity metadata must explicitly declare `SOURCE_HAS_NO_POSITIVE_YI_LIST`; missing metadata defaults to `REQUIRE_YI_MATCH`. A matching 忌 continues to return JI. Do not infer this policy merely because the imported activity rule list is empty.
 
 Regression coverage was added to the deterministic evaluator in commit `064fbdd`. The ruleset schema metadata validation is being added separately; the latest passing Windows test evidence should be checked before treating the complete metadata path as verified.
+
+
+## 10. Additional cross-witness findings — 24 December 2026
+
+A closer reading of the searchable Siku Quanshu transcription of Volumes 9–11 has produced several useful implementation constraints. This is a **parallel textual witness only**. It is not the selected 1741 Wuyingdian transcription, and none of the following is activated as a production rule until reconciled against the 1741 scan.
+
+### 10.1 Volume 10 uses six qualitative strength classes
+
+The Siku text's discussion following the 平日 example describes six ordered qualitative cases for balancing auspicious and inauspicious influences:
+
+1. **上吉** — auspicious factors prevail over inauspicious factors; follow 宜, not 忌.
+2. **上次吉** — favourable and unfavourable factors balance; when the specified 德-type support is present, follow 宜, not 忌; otherwise retain both sides according to the stated pattern.
+3. **中等吉** — favourable factors do not overcome unfavourable factors; with the specified 德 support, follow 宜, not 忌; without it, follow 忌, not 宜.
+4. **中次凶** — unfavourable factors prevail; the specified 德 support only brings the result to a balance, while without it the result remains 忌, not 宜.
+5. **下凶** — further unfavourable factors compound the result; even with the specified 德 support, follow 忌, not 宜; without it, all activities are 忌.
+6. **最下凶** — the most severe compound case; even with 德 support, all activities remain 忌.
+
+Implementation consequence: store a source-defined qualitative class and the exact supporting selector combination. Do not turn these classes into arbitrary numeric weights. A class may only be used where the selected edition provides the matching class and the full conditions are transcribed.
+
+### 10.2 Yellow/Black Path labels are not activity rules by themselves
+
+The Siku text says the six Yellow Path markers (青龙、明堂、金匮、宝光、玉堂、司命) follow the accompanying auspicious gods when combined with them, and follow the inauspicious gods when combined with those. It also cautions against assigning them a standalone fixed 宜 list. This supports keeping a general hour-quality marker separate from an activity-specific hour verdict. Verify the exact 1741 wording and time tables before implementation.
+
+### 10.3 Volume 9 has distinct time-selector families
+
+The Siku Volume 9 index distinguishes:
+- time gods derived from the day stem (日禄、天乙贵人、喜神、天官贵人、福星贵人、五不遇时、路空);
+- time gods derived from the day branch (日建、日合、日马、日破、日害、日刑 and the six Yellow/Black Path markers);
+- time gods following the month general (月将);
+- 四大吉时;
+- 贵登天门时, with day-stem-specific day/night variants.
+
+These are separate selector families, not one interchangeable “auspicious hour” formula. The Phase 1 hourly model must preserve which family produced each signal, the date/day context, and its precedence. The selected project Zi rule still applies to every family: 23:00–01:00 is continuous, effective day rolls at 23:00, and both portions must use the same effective BaZi day.
+
+### 10.4 Volume 11 has multiple historical activity lists
+
+The Siku Volume 11 text distinguishes the 67 imperial activities, 37 civilian activities and 60 Tong Shu selection activities. This is a useful reminder not to collapse the historical activity vocabulary into the five modern product categories. Phase 1 should select a documented, relevant activity subset; preserve each historical activity ID; then map to modern categories as a separate product layer.
+
+### 10.5 Source-edition and licence controls
+
+The Siku Quanshu transcription is used only to locate concepts and identify candidate rules for collation. It is not a substitute for the 1741 Wuyingdian scan, and its CC BY-SA transcription must not be copied wholesale into the application. The Volume 9 tables and all six strength classes remain pending direct 1741 scan verification and independent review.
+
+References:
+- Siku Volume 9: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷09
+- Siku Volume 10: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷10
+- Siku Volume 11: https://zh.wikisource.org/zh-hans/欽定協紀辨方書_(四庫全書本)/卷11
+- Selected 1741 scan catalogue: https://commons.wikimedia.org/wiki/Commons:Library_back_up_project/file_list/NDL/197
