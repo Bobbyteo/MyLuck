@@ -149,3 +149,27 @@ NDL research workflow run #1:
 - Treat any returned OCR/search hits only as navigation aids; original scan images must be visually checked.
 
 Latest main branch commit at this update is expected to be the NDL workflow addition `5681f7524ccf960244b7369269a2fc204aeb3ff4`; verify live main head before continuation. The manifest update itself will create a new main commit.
+
+### NDL live retrieval and frame-inspection continuation — 25 December 2026
+
+This continuation supersedes the earlier note that live NDL JSON/IIIF endpoints could not be retrieved.
+
+**Verified NDL metadata for PID 2574127:** title `欽定協紀辨方書36卷`, Volume `[9]`, responsibility `清允祿等奉敕撰`, publisher `内府刊朱墨套印`, publication year 1741 (乾隆6). Metadata reports `autoTOCFlag=false`, `index=[]` and `autoTOCindex=[]`.
+
+**Verified IIIF manifest:** successfully retrieved from NDL. It contains 105 canvases labelled 1–105. Canvas N maps to image identifier `R{N padded to seven digits}`; e.g. canvas 97 maps to `R0000097`. Canvas/frame index is not the printed folio.
+
+**OCR search/layout results:** all seven targeted searches returned zero hits; layout requests for frames 1, 50, 100 and 105 returned HTTP 500. These are service/index outcomes, not evidence that the tables are absent. No page-search hit, layout text or printed folio has been verified.
+
+**Frame image retrieval:** a research-only step is attempting reduced-size IIIF image downloads for frames 85–105. This range is a navigation lead only, because a different Tianjin Library scan of the same 1741 work has an OCR candidate near its PDF page 97. That PDF page is not an NDL frame or folio. Do not transfer its numbering or OCR values to PID 2574127.
+
+Relevant research workflows:
+- Metadata + seven page searches, successful: https://github.com/Bobbyteo/MyLuck/actions/runs/51681109808 (artifact 17805898891).
+- Page-layout tests, successful workflow but four HTTP 500 responses: https://github.com/Bobbyteo/MyLuck/actions/runs/51681339672 (artifact 17806589869).
+- IIIF manifest and 105-canvas map, successfully retrieved: https://github.com/Bobbyteo/MyLuck/actions/runs/51681460179 (artifact 17805604659).
+- Reduced-size NDL frame-image retrieval: https://github.com/Bobbyteo/MyLuck/actions/runs/51681579683; at manifest update, frame-download step remains in progress. Verify final job status and artifact before relying on it.
+
+Research audit updated in `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` to record these facts. No production selector values, rules or date-basis decisions have been accepted. Volume 9 selector-date basis at Zi remains unresolved and hourly production signals remain disabled.
+
+**Windows CI:** Run #98 passed on the merged PR #3 commit; detailed test/build/artifact evidence is recorded above. It remains a development build, not final release acceptance.
+
+Latest main branch head immediately before this manifest update: `32cfabe9a9a453cba6b69c8452511fe12bf156b6`. This manifest update will create the new head; verify live `main` SHA on the next continuation.
