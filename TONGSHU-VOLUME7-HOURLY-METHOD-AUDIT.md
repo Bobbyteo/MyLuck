@@ -121,3 +121,62 @@ References:
 - 1741 Wuyingdian physical fascicle 第7冊 (not yet mapped to textual juan): https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
 - National Diet Library catalogue, 1741 edition: https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664
 - Google Books, 1741 Wuyingdian bibliographic record: https://books.google.com/books?id=OhKmveGMNzoC
+
+
+## 9. Textual extraction from the searchable Volume 7 witness — 24 December 2026
+
+The searchable Siku Quanshu transcription and the ManticArts page-by-page transcription were checked against one another for the relevant 《義例五》 passage. Both locate the same sequence in the section beginning 黃道黑道.
+
+### 9.1 The chapter's quoted 考原 formula
+
+The text first quotes a rule attributed to 《考原》. It gives a set of starting branches for the twelve spirits and then states:
+
+> 起時則子日申時起青龍酉時為明堂依次順數
+
+Operationally, this is a candidate table-sequence rule: on a 子 day, 申 hour starts at 青龍, 酉 is 明堂, and the sequence proceeds in order. This is not yet selected for My Luck because the same passage proceeds to a compiler's own 按 section that discusses a different basis.
+
+### 9.2 The compiler's subsequent 按 method
+
+The following section assigns the twelve spirit names to branches:
+
+| Branch | Spirit |
+|---|---|
+| 子 | 司命 |
+| 丑 | 勾陳 |
+| 寅 | 青龍 |
+| 卯 | 明堂 |
+| 辰 | 天刑 |
+| 巳 | 朱雀 |
+| 午 | 金匱 |
+| 未 | 天德 |
+| 申 | 白虎 |
+| 酉 | 玉堂 |
+| 戌 | 天牢 |
+| 亥 | 元武 |
+
+It then states the method as **天罡加於建上**, and explicitly distinguishes date selection from time selection: date selection adds 天罡 to 月建; time selection adds 天罡 to 日建. The spirit governing the resulting branch determines whether the influence is auspicious or inauspicious. The text further explains 天罡 by reference to 厭對、招摇 and 六儀.
+
+This is a substantive methodological distinction. The chapter does not merely provide one universal list of hourly spirit labels. It presents an earlier quoted 考原 sequence and then a compiler's adjudicating discussion based on 天罡 and 建. A modern implementation that uses only the simple sequence may therefore select a different interpretation from the chapter's later 按.
+
+### 9.3 What is established and what remains unresolved
+
+Established from the Siku witness and corroborating transcription:
+- Volume 7 contains the quoted 子日申時起青龍 hourly sequence.
+- The compiler's subsequent 按 maps the twelve spirits to the twelve branches as tabulated above.
+- The compiler's method distinguishes time selection (日建) from date selection (月建).
+- The text separately treats 四大吉時 and 貴登天門時; neither should be folded into the Yellow/Black Path hour result.
+
+Not established:
+- Whether the selected 1741 Wuyingdian textual 卷七 uses precisely the same wording and layout.
+- The exact operational derivation of 天罡 for every date/time input, including its calendar/time context and conversion to the modern two-hour branch.
+- Which formula should be treated as the production rule after the compiler's commentary is reconciled with the quoted 《考原》 passage.
+- Independent expected outputs across the twelve day branches and all relevant month groups.
+
+**Implementation remains blocked.** The Siku text is a searchable research witness, not a substitute for collation against the selected 1741 Wuyingdian textual 卷七. Do not turn the table above into a production formula until the unresolved derivation and edition questions are answered.
+
+### 9.4 Checked witnesses
+
+- Siku Quanshu full text, Volume 7, 《義例五》, especially the 黃道黑道 passage: https://zh.wikisource.org/zh/欽定協紀辨方書_(四庫全書本)/全覽1
+- ManticArts transcription, Volume 7, page 8 recto and page 8 verso / page 9 recto, which displays the quoted 考原 rule followed by the compiler's 按: https://www.manticarts.com/zh-hant/texts/KR3g0051/007?page=1
+
+ManticArts identifies its text as the 四庫全書·文淵閣本. It is useful for locating folios and checking transcription, but it is not the 1741 Wuyingdian printing.
