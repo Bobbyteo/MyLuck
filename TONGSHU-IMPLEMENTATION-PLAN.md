@@ -111,3 +111,24 @@ Implementation must therefore keep explicit fields for:
 5. day stem/branch inputs actually used by each Volume 9 time-selector family.
 
 No Tong Shu hour selector indexed by 日干 or 日支 may be evaluated if its source-defined day context is unresolved. Do not substitute a midnight convention, split early/late Zi, or change the fixed BaZi convention to make an external website agree. External site outputs that do not explicitly pass the continuous Zi and effective-day screen remain excluded from validation and data ingestion.
+
+
+## 24 December 2026 — primary-scan confirmation for Volume 9
+
+A targeted search has now located direct OCR/indexed page references inside the **1741 Wuyingdian edition**, rather than relying only on the Siku transcription:
+
+- The Wikimedia-hosted Tianjin Library scan is physical fascicle **第6冊**, file identifier `NLC892-GBZX0301011955-284829`.
+- Indexed page 62 of that scan shows the heading **欽定協紀辨方書卷九／立成** and the opening text of Volume 9.
+- Indexed page 75 also identifies 卷九／立成 and shows the original table layout.
+- Indexed page 89 shows the six-path spirit table headings including 青龍、明堂、天刑、朱雀、金匱 and associated branches.
+- Indexed page 96 shows the day-branch/day-building table and six-path sequence headings, including 青龍、助堂、天刑、朱雀、金匱、寶光、白虎、玉堂、天牢、元武.
+
+This is a meaningful bibliographic correction: the exact 1741 scan fascicle containing textual 卷九 is now positively identified as **第6冊**, not inferred from a fascicle number. The search-indexed page extracts establish page location and visible headings; they do not yet constitute a complete manual transcription of the original table cells.
+
+Direct scan links:
+- Volume 9 opening, scan page 62: https://upload.wikimedia.org/wikipedia/commons/1/1a/NLC892-GBZX0301011955-284829_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC6%E5%86%8A.pdf#page=62
+- Volume 9 table page 75: same PDF, #page=75
+- Volume 9 six-path table page 89: same PDF, #page=89
+- Volume 9 day-branch/hour-god table page 96: same PDF, #page=96
+
+**Next:** obtain high-resolution page images for the relevant tables and transcribe them cell-by-cell, retaining both original scan page and printed leaf/page references. Do not implement any hourly formula from OCR alone.
