@@ -502,3 +502,10 @@ Added `TONGSHU-EXTERNAL-REFERENCE-COMPARISON.md`. The comparison distinguishes K
 No third-party activity tables, translations or API results have been imported. Kaucim's midnight split of Zi hour is explicitly incompatible with My Luck Forecast's fixed 23:00 effective-day rollover. Cellarius currently states its Yi/Ji and hourly tables are not yet included, so it is a calendar-fact/source-provenance comparator rather than an activity/hour reference. TongShuToday's neutral and precedence policy is treated as its own implementation, not a universal source rule.
 
 The bounded Volume 11 activity-rule candidate remains in place, subject to primary-scan collation. All hourly auspicious-time methods remain disabled pending separate source validation.
+
+
+### External same-date descriptor regression fixture — 24 December 2026
+
+Added `tests/test_tongshu_external_reference_fixtures.py` through the CI patch script. It uses the public comparison date 24 December 2026 (UTC+8), where Kaucim, Cellarius and TongShuToday show the 壬申 day, 子 month branch, 成 (Success) Day Officer and Tiger clash. The tests validate only the existing day-officer and clash descriptors and explicitly assert that activity suitability and auspicious hours remain unassessed without verified rule datasets.
+
+The fixture does not treat the websites as authoritative or import their Yi/Ji lists or hour-god outputs. CI run #61 is required to verify the new tests and Windows packaging.
