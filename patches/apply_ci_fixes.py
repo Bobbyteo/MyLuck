@@ -3375,9 +3375,10 @@ def probe(pid: str, output: Path, pages: list[int]) -> None:
         time.sleep(1.0)
         url = f"{BASE}/page/layout/{pid}_{page}"
         try:
-            save_json(url, output / f"{pid}-page-{page}-layout.json")
+            layout_bytes = fetch_bytes(url)
+            (output / f"{pid}-page-{page}-layout.xml").write_bytes(layout_bytes)
             print(f"Saved structured OCR layout for page {page}")
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (HTTPError, URLError, TimeoutError) as exc:
             (output / f"{pid}-page-{page}-layout-unavailable.txt").write_text(
                 f"Page layout retrieval failed: {type(exc).__name__}: {exc}\\n",
                 encoding="utf-8",
