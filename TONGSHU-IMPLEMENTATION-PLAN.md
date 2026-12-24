@@ -90,3 +90,24 @@ Importability is not forecast eligibility. A rule is forecast-eligible only afte
 ## Release gate
 
 No daily or hourly Tong Shu recommendation may be shown until the complete chosen method subset is transcribed, reviewed and validated. Until then, the Phase 1 UI must continue to disclose that Tong Shu activity suitability and auspicious-hour recommendations are not available.
+
+
+## Mandatory separation of BaZi and Tong Shu date contexts
+
+The fixed project Zi-hour convention is not negotiable:
+
+- The clock interval is one continuous 子时 from 23:00 through 00:59.
+- The BaZi effective day changes at 23:00.
+- The BaZi Day Pillar and Hour Pillar calculation at both 23:00–23:59 and 00:00–00:59 use the same effective day; the Hour Pillar stem is derived from that effective Day Pillar.
+- 01:00 begins 丑时.
+
+Do not silently assume that every historical Tong Shu time-selector table uses the same day context as the BaZi Hour Pillar. Volume 9 classifies some time gods as arising from the day stem or day branch, but the searchable secondary witness does not by itself establish which day label is used at the 23:00–01:00 boundary. This must be resolved from the selected source edition and its own rules before the Tong Shu hourly layer is enabled.
+
+Implementation must therefore keep explicit fields for:
+1. civil local date/time and IANA timezone;
+2. BaZi effective date under the fixed 23:00 rule;
+3. Tong Shu almanac date context under the selected Xie Ji method;
+4. two-hour branch for the local clock time;
+5. day stem/branch inputs actually used by each Volume 9 time-selector family.
+
+No Tong Shu hour selector indexed by 日干 or 日支 may be evaluated if its source-defined day context is unresolved. Do not substitute a midnight convention, split early/late Zi, or change the fixed BaZi convention to make an external website agree. External site outputs that do not explicitly pass the continuous Zi and effective-day screen remain excluded from validation and data ingestion.
