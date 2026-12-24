@@ -540,3 +540,8 @@ The Yellow/Black Path hour spirit, 四大吉時 and 貴登天門時 are separate
 ### Volume 7 hourly source candidate — 24 December 2026
 
 Volume 7 《義例五》 is now registered as a separate primary-source candidate for the hourly layer. It covers Yellow/Black Path spirits, Four Great Auspicious Times, Nobleman Enters the Heavenly Gate and several time exclusions. It records multiple formula explanations; the selected 1741 scan must be collated before choosing the rule. The hour spirit, 四大吉時 and 貴登天門時 remain separate result fields. Volume 11 remains the source candidate for activity-specific daily 宜/忌 only.
+
+
+### Mandatory Zi-hour source-screening rule — 24 December 2026
+
+Added a source gate to the external reference comparison. Kaucim's disclosed default late-Zi convention retains the old date's Day Pillar and is now excluded from My Luck Forecast validation; its optional next_day setting is not presumed active. MyTongShu explicitly defines the clock interval 23:00–00:59 and is retained only as an interval reference; its effective-day assignment remains unverified. Cellarius has no hourly method on its current public page. TongShuToday, Chinese Metasoft and CrystalStones are excluded from Zi-hour/hour-pillar validation until their effective-day treatment is explicitly demonstrated. Unknown sources are excluded, not assumed compatible.
