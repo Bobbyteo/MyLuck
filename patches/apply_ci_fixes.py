@@ -3171,3 +3171,30 @@ patch_source_file("tests/test_tongshu_external_reference_fixtures.py", [
         "assert Zi-hour interval, 23:00 rollover, 01:00 end and matching day/hour pillars across midnight",
     ),
 ])
+
+
+# Resolve Tong Shu hour rules using the fixed continuous Zi-hour effective date.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        'from datetime import date\n',
+        'from datetime import date, time\n',
+        "import local wall-clock time for fixed Zi-hour context resolution",
+    ),
+    (
+        'def activity_positive_evidence_policy(document: dict, *, activity_id: str) -> str:',
+        'def resolve_tongshu_hour_context(civil_date: date, local_time: time) -> dict:\n    """Resolve hour branch and effective Tong Shu date under fixed Zi 23:00-01:00.\n\n    23:00-23:59 on civil date D and 00:00-00:59 on D+1 share\n    effective BaZi date D+1. Callers must first convert an instant to the\n    correct local wall time in the ruleset timezone.\n    """\n    if not isinstance(civil_date, date) or not isinstance(local_time, time):\n        raise TongShuRulesetError("civil_date and local_time must be date and time objects")\n    from engine.bazi_core import effective_day\n    branches = "子丑寅卯辰巳午未申酉戌亥"\n    branch_index = ((local_time.hour + 1) // 2) % 12\n    return {"effective_date": effective_day(civil_date, local_time),\n            "hour_branch": branches[branch_index]}\n\n\ndef matching_hour_rules_for_local_time(document: dict, *, civil_date: date,\n                                       local_time: time, activity_id: str) -> dict:\n    """Match hourly rules against the effective date, never the raw civil date."""\n    context = resolve_tongshu_hour_context(civil_date, local_time)\n    rules = matching_hour_rules(document, on_date=context["effective_date"],\n                                activity_id=activity_id,\n                                hour_branch=context["hour_branch"])\n    return {**context, "rules": rules}\n\n\ndef activity_positive_evidence_policy(document: dict, *, activity_id: str) -> str:',
+        "add fixed Zi-hour Tong Shu context resolver and effective-date rule matcher",
+    ),
+])
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        '    activity_positive_evidence_policy, validate_ruleset,',
+        '    activity_positive_evidence_policy, validate_ruleset,\n    resolve_tongshu_hour_context, matching_hour_rules_for_local_time,',
+        "import fixed Zi-hour Tong Shu context helpers",
+    ),
+    (
+        '    def test_no_matching_hour_rule_returns_none(self):',
+        '    def test_tongshu_hour_context_keeps_zi_continuous_across_midnight(self):\n        late = resolve_tongshu_hour_context(date(2026, 12, 23), time(23, 0))\n        early = resolve_tongshu_hour_context(date(2026, 12, 24), time(0, 59))\n        self.assertEqual(late, {"effective_date": date(2026, 12, 24), "hour_branch": "子"})\n        self.assertEqual(early, late)\n        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 24), time(1, 0))["hour_branch"], "丑")\n        self.assertEqual(resolve_tongshu_hour_context(date(2026, 12, 23), time(22, 59))["hour_branch"], "亥")\n\n    def test_hour_rule_match_uses_effective_date_not_civil_date(self):\n        document = sample_ruleset()\n        document["hour_rules"][0]["hour_branch"] = "子"\n        late = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 23), local_time=time(23, 0), activity_id="travel")\n        early = matching_hour_rules_for_local_time(document, civil_date=date(2026, 12, 24), local_time=time(0, 0), activity_id="travel")\n        self.assertEqual(late["effective_date"], date(2026, 12, 24))\n        self.assertEqual(early["effective_date"], date(2026, 12, 24))\n        self.assertEqual(late["rules"], early["rules"])\n        self.assertEqual(late["rules"][0]["rule_id"], "hour-1")\n\n    def test_no_matching_hour_rule_returns_none(self):',
+        "test Zi-hour continuity and effective-date-based hourly rules",
+    ),
+])
