@@ -511,3 +511,10 @@ Any other value, including midnight rollover or a split late/early Zi assignment
 Hour rules may include an `effective_date` selector. When present, it must be a valid ISO date within the declared ruleset coverage. Local-time matching resolves the effective date first using the fixed 23:00 rollover, then filters the hour rule against that effective date and hour branch. Thus 23:00 on civil date D and 00:00 on D+1 can match the same dated Zi rule, while 01:00 begins Chou.
 
 The resolver expects the caller to convert an instant into the ruleset's declared IANA timezone before passing local date and time. It does not itself perform timezone conversion or solar-time correction. Source convention declarations still require independent evidence and review; a metadata string alone is not proof that the source actually conforms.
+
+
+## CI verification — 24 December 2026
+
+The Windows Build #74 run applied and tested the mandatory `zi_hour_convention` metadata, rejects an incompatible midnight-rollover declaration, and verifies date-specific hour rules against the effective date. The tests explicitly confirm that 23:00 on D and 00:00 on D+1 share the same effective day and that 01:00 begins Chou.
+
+Build #74 passed 298 automated tests and 248 additional subtests, then built, smoke-tested, installed, launched and uninstalled the Windows development package. This validates the implementation and packaging path, not the truth of any external traditional almanac data. A provider's declared convention remains subject to independent verification.
