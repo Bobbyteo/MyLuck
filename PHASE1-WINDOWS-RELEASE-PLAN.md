@@ -461,3 +461,15 @@ The Siku Quanshu transcription of Volume 9 《立成》 identifies a dedicated h
 Added `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` and `data/tongshu/hourly_selector_inventory.csv`. This establishes a historical source candidate for general hourly selectors, not activity-specific hourly recommendations. The 1741 scan still needs page/folio collation and all selector calculations need independent fixtures.
 
 Important: keep BaZi's fixed 23:00 Zi-hour effective-day rule unchanged, but do not automatically apply that BaZi day-boundary convention to Tong Shu hourly selector date context without source evidence. Keep the BaZi effective day and Tong Shu almanac date as separate calculation inputs.
+
+
+### Qing Xie Ji candidate source family expanded to Volumes 9–11 — 24 December 2026
+
+The bounded Phase 1 candidate is now documented as a coherent three-volume source family:
+- Volume 9 《立成》: calculation tables for time/day/month/year selectors, including dedicated hourly selectors.
+- Volume 10 《宜忌》: selector meanings, relative strength, interactions, exceptions and 《铺注条例》 precedence.
+- Volume 11 《用事》: activity vocabulary and activity-specific 宜/忌 selector relationships.
+
+This improves the historical basis for both daily activity and general hourly selector layers. It does not yet prove activity-specific hour recommendations. The candidate remains blocked on 1741 Wuyingdian page/folio collation, independent selector calculations and reference fixtures.
+
+The fixed BaZi Zi-hour convention remains 23:00–01:00 with the BaZi day changing at 23:00. Do not automatically apply this BaZi effective-day convention to Tong Shu almanac date/hour-selector context without source evidence.
