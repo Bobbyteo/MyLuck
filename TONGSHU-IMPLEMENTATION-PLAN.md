@@ -216,3 +216,28 @@ The project will not relax the fixed convention to fit a reference source. A sou
 
 
 A machine-readable admission register has been added at `data/tongshu/reference_admission_matrix.csv`. It records the observed Zi clock interval, effective-day behaviour, admission status and permitted research use for MyTongShu, Kaucim.ai, Cellarius, TongShuToday, CrystalStones and SHAstrology. This register is a source-screening aid, not an endorsement of any source's calculation accuracy.
+
+
+## 24 December 2026 — NDL OCR retrieval helper added
+
+Official NDL API documentation confirms:
+- Book metadata: `/dl/api/book/{PID}`.
+- Full OCR JSON with text and coordinate data: `/dl/api/book/fulltext-json/{PID}`.
+- Full OCR ZIP: `/dl/api/book/fulltext/{PID}`.
+- Page-level structured OCR/layout: `/dl/api/page/layout/{PID}_{PAGE}`.
+- The OCR dataset is not universal: full-text retrieval is offered for eligible digitised books whose rights status is marked expired and which are included in NDL's dataset.
+- The layout/reading-order XML added in August 2025 is experimental and may contain errors.
+
+A research-only utility is now generated at `research/ndl_ocr_probe.py`. It is restricted to the three reviewed candidate PIDs (2574127, 2574128, 2574129), saves raw metadata and OCR JSON, exports a review CSV with OCR text and coordinate payload, and can retrieve selected page-layout records. It records retrieval failures rather than treating unavailable OCR as empty content. It does not ingest data into the app or create forecast rules.
+
+Example after the next Windows CI artifact is built, or in a local Python 3.10+ environment:
+```powershell
+python research/ndl_ocr_probe.py --pid 2574129 --output ndl_ocr_research --page 1 --page 2
+```
+
+The first task is to verify the exact NDL PID-to-volume mapping through the metadata response and confirm OCR endpoint eligibility. Then use OCR snippets to locate likely pages, visually inspect original scans, record PDF page and printed folio separately, and have a second reviewer confirm every selector. OCR confidence or search hits alone do not make a rule eligible.
+
+Official references:
+- https://lab.ndl.go.jp/service/tsugidigi/apiinfo/
+- https://lab.ndl.go.jp/service/tsugidigi/tsugidigi_en/
+- https://lab.ndl.go.jp/news/2025/2025-08-26/
