@@ -550,3 +550,20 @@ Added a source gate to the external reference comparison. Kaucim's disclosed def
 ### Tong Shu hourly matcher enforces fixed Zi-hour effective date
 
 Added a resolver and wrapper in `engine/tongshu_ruleset.py` so hourly rules are matched against the fixed effective BaZi date. 23:00 on civil date D and 00:00 on D+1 resolve to the same effective date D+1 and 子 branch; 01:00 resolves to 丑. New tests cover the interval edges and verify that the hourly ruleset coverage check uses the effective date rather than the civil date. CI Build #65 will verify this integration and Windows packaging.
+
+
+### Fixed Zi-hour Tong Shu matcher and Windows Build #67 — 24 December 2026
+
+Added `resolve_tongshu_hour_context` and `matching_hour_rules_for_local_time` to the ruleset engine. The matcher resolves the fixed effective date before checking source coverage or selecting hour rules. Regression tests verify:
+- 23:00 on civil date D and 00:59 on D+1 both map to effective date D+1 and 子.
+- 01:00 begins 丑; 22:59 remains 亥 on the current effective day.
+- The late-Zi and early-Zi hourly rule lookups return the same source-backed rule and use the same effective date.
+
+Windows Build #67 passed:
+- 296 tests passed; 248 additional subtests passed.
+- Standalone executable, frozen smoke test and installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Development artifact ID `17734837658`, 37,907,755 bytes, SHA-256 `d9cde1050c78ed3fe6a96a0addbc24f2abbc46c35cc5f31a46e6957a94348633`.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51505739712
+
+This verifies the new matcher integration and Windows packaging mechanics, not the correctness of any pending historical Tong Shu rule table.
