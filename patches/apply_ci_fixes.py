@@ -3882,6 +3882,8 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
 ''',
         r'''    def test_unverified_basis_blocks_direct_hour_rule_matching(self):
         document = sample_ruleset()
+        document["provenance"]["hour_selector_date_basis"] = "bazi_effective_date"
+        document["provenance"]["hour_selector_date_basis_reference"] = "Synthetic contract fixture; not a historical source claim."
         document["hour_rules"][0]["hour_branch"] = "子"
         self.assertIsNone(matching_hour_rules(
             document, on_date=date(2026, 12, 24),
