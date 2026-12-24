@@ -3074,3 +3074,12 @@ patch_source_file("tests/test_tongshu_ruleset.py", [
         "test ruleset-level source no-positive-Yi metadata and fail-closed default",
     ),
 ])
+
+
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        '    TongShuRulesetError, matching_activity_rules, matching_hour_rules,\n    validate_ruleset,',
+        '    TongShuRulesetError, matching_activity_rules, matching_hour_rules,\n    positive_evidence_policy_for_activity, validate_ruleset,',
+        "import activity-level positive-evidence policy accessor in ruleset tests",
+    ),
+])
