@@ -447,3 +447,17 @@ Artifact:
 - Expiry: 7 January 2027.
 
 This verifies the evaluator's explicit `SOURCE_HAS_NO_POSITIVE_YI_LIST` behaviour and its regression tests in the Windows build. It does not certify any historical activity rules or make Tong Shu forecasts release-eligible.
+
+
+### Volume 9 hourly selector source identified — 24 December 2026
+
+The Siku Quanshu transcription of Volume 9 《立成》 identifies a dedicated hourly-selector layer, grouped by calculation basis:
+- From day stem: 日祿、天乙貴人、喜神、天官貴人、福星貴人、五不遇時、路空.
+- From day branch: 日建、日合、日馬、日破、日害、日刑 and the twelve-hour sequence of 青龍、明堂、天刑、朱雀、金匱、寶光、白虎、玉堂、天牢、元武、司命、勾陳.
+- From 月將: 四大吉時.
+- From 月將 plus day stem/branch: 貴登天門時 and 九醜.
+- A further 時神隨日六旬者 section is identified; its full table remains to be transcribed.
+
+Added `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md` and `data/tongshu/hourly_selector_inventory.csv`. This establishes a historical source candidate for general hourly selectors, not activity-specific hourly recommendations. The 1741 scan still needs page/folio collation and all selector calculations need independent fixtures.
+
+Important: keep BaZi's fixed 23:00 Zi-hour effective-day rule unchanged, but do not automatically apply that BaZi day-boundary convention to Tong Shu hourly selector date context without source evidence. Keep the BaZi effective day and Tong Shu almanac date as separate calculation inputs.
