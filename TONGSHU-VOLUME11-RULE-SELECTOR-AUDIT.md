@@ -99,3 +99,21 @@ Visual page witnesses:
 **Important correction:** this establishes Volume 10 in fascicle 7, not yet Volume 11. The next scan page(s) must be checked until the printed running title changes to 卷十一. Do not assume the full Volume 11 chapter is in this fascicle simply because Volume 10 begins here. The prior reference to fascicle 7 in this audit remains a candidate location for Volume 11, not a verified Volume 11 scan location.
 
 The page images are low-resolution previews sufficient to read the running title and confirm volume identity, but not adequate for character-by-character activity-rule transcription. Obtain original-resolution pages before extracting rule cells.
+
+
+## 24 December 2026 — Volume 11 primary-scan location confirmed
+
+Further page-by-page visual inspection of the same 1741 Wuyingdian fascicle 7 confirms the transition from Volume 10 to Volume 11:
+
+- **PDF scan page 7**: central running title visibly reads 欽定協紀辨方書卷十一《用事》. This is the opening page of the Volume 11 section. The page contains the chapter's opening activity-method text and initial catalogue material.
+- **PDF scan page 8**: continuation of the Volume 11 activity material; the visible columns begin listing 宜/忌 activity conditions.
+- PDF scan pages 2–6 are Volume 10 《宜忌》; their central running titles identify 卷十.
+- Physical fascicle: 第7冊, scan ID `NLC892-GBZX0301011955-284830`, 1741 Wuyingdian edition, 95 PDF pages.
+
+Page image witnesses:
+- Volume 11 opening, page 7: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf/page7-500px-NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf.jpg
+- Volume 11 continuation, page 8: same thumbnail path with `page8`.
+
+This resolves the physical-fascicle question: **both Volume 10 and Volume 11 are in fascicle 7**. The prior note that Volume 11 was not yet confirmed is superseded by this visual page-title confirmation.
+
+The previews establish page identity and section transition only. They are not sufficiently detailed for a dependable transcription of every activity selector. The next stage is high-resolution page capture and a structured two-person transcription, starting with the Volume 11 introduction and the first activity tables. No activity rule is enabled yet.
