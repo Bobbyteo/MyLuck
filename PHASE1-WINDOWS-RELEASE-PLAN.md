@@ -509,3 +509,20 @@ The bounded Volume 11 activity-rule candidate remains in place, subject to prima
 Added `tests/test_tongshu_external_reference_fixtures.py` through the CI patch script. It uses the public comparison date 24 December 2026 (UTC+8), where Kaucim, Cellarius and TongShuToday show the 壬申 day, 子 month branch, 成 (Success) Day Officer and Tiger clash. The tests validate only the existing day-officer and clash descriptors and explicitly assert that activity suitability and auspicious hours remain unassessed without verified rule datasets.
 
 The fixture does not treat the websites as authoritative or import their Yi/Ji lists or hour-god outputs. CI run #61 is required to verify the new tests and Windows packaging.
+
+
+### External reference Zi-hour continuity regression and Windows Build #63 — 24 December 2026
+
+The Kaucim page's split early/late Zi display was re-evaluated and correctly classified as consistent with the fixed My Luck Forecast convention. For civil date D, 23:00–23:59 resolves to effective BaZi day D+1; 00:00–00:59 on D+1 resolves to the same effective day D+1. The site splits the continuous 23:00–01:00 Zi period across daily pages; this is a presentation detail, not a competing day-boundary convention.
+
+Added a regression to `tests/test_tongshu_external_reference_fixtures.py` asserting that 23:00 on 23 December 2026 and 00:00 on 24 December 2026 resolve to the same effective BaZi date, 24 December 2026.
+
+Windows CI Build #63 passed all steps:
+- 294 automated tests passed; 248 additional subtests passed.
+- Standalone executable build and frozen executable smoke test passed.
+- Inno Setup installer build passed.
+- Install, launch smoke test and uninstall passed.
+- Development artifact uploaded: ID `17734430221`, 37,902,336 bytes, SHA-256 `2ff0dd9422df11fabdbb61ef7d2a6469430f828c50c415b4709376195f97efeb`.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51501802736
+
+This is still a development build. It does not validate the pending Volume 11 activity rules, hourly almanac method, complete forecast aggregation or final user acceptance.
