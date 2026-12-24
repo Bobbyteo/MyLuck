@@ -3114,3 +3114,30 @@ class ExternalTongShuDescriptorFixtureTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 ''', encoding="utf-8")
+
+
+# Public accessor for the per-activity evidence policy; missing metadata stays strict.
+patch_source_file("engine/tongshu_ruleset.py", [
+    (
+        'def matching_hour_rules(document: dict, *, on_date: date, activity_id: str, hour_branch: str) -> list[dict] | None:',
+        'def activity_positive_evidence_policy(document: dict, *, activity_id: str) -> str:\n    """Return the source-reviewed policy; absent metadata defaults to requiring 宜 evidence."""\n    validate_ruleset(document)\n    if not isinstance(activity_id, str) or not activity_id.strip():\n        raise TongShuRulesetError("activity_id is required")\n    return document.get("activity_policies", {}).get(activity_id, "REQUIRE_YI_MATCH")\n\n\ndef matching_hour_rules(document: dict, *, on_date: date, activity_id: str, hour_branch: str) -> list[dict] | None:',
+        "expose source-reviewed activity positive-evidence policy with strict default",
+    ),
+])
+patch_source_file("tests/test_tongshu_ruleset.py", [
+    (
+        '    TongShuRulesetError, matching_activity_rules, matching_hour_rules,\n    validate_ruleset,',
+        '    TongShuRulesetError, matching_activity_rules, matching_hour_rules,\n    activity_positive_evidence_policy, validate_ruleset,',
+        "import activity positive-evidence policy accessor",
+    ),
+    (
+        'self.assertEqual(document.get("activity_policies", {}).get("travel", "REQUIRE_YI_MATCH"), "SOURCE_HAS_NO_POSITIVE_YI_LIST")',
+        'self.assertEqual(activity_positive_evidence_policy(document, activity_id="travel"), "SOURCE_HAS_NO_POSITIVE_YI_LIST")',
+        "test accessor returns explicit source policy",
+    ),
+    (
+        'self.assertEqual(document.get("activity_policies", {}).get("travel", "REQUIRE_YI_MATCH"), "REQUIRE_YI_MATCH")',
+        'self.assertEqual(activity_positive_evidence_policy(document, activity_id="travel"), "REQUIRE_YI_MATCH")',
+        "test accessor defaults to fail-closed policy",
+    ),
+])
