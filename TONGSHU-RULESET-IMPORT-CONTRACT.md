@@ -521,3 +521,17 @@ This separation does not change the BaZi convention. It prevents the Tong Shu ho
 
 An earlier Windows Build #74 validated a matcher that used the BaZi effective date for all Tong Shu hour rules. A subsequent source audit identified that as an unsupported assumption. The earlier behaviour is superseded by the separate-date-context contract above; only a build that verifies the unresolved-basis fail-closed behaviour may be treated as current.
 
+
+
+## Current verification — separate selector-date basis (24 December 2026)
+
+Windows Build #96 applied and tested the separate-date-context importer. The regression suite verifies:
+- continuous 子 clock-branch mapping while returning civil_almanac_date and bazi_effective_date separately;
+- unresolved selector-date basis returns no hourly rules;
+- a declared but unverified basis also blocks direct and local-time matching;
+- synthetic tests can exercise either explicit basis only when marked verified, without claiming which basis the historical Volume 9 source uses;
+- the ambiguous effective_date rule field is rejected in favour of selector_date.
+
+Build #96 passed 304 application tests and 260 subtests, five research-helper tests, frontend syntax validation, Python compilation, Windows executable build and frozen self-test, installer build, install, launch and uninstall. Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51591035135. The artifact is a development build, not final release acceptance.
+
+The actual Volume 9 day-stem/day-branch selector-date basis remains unresolved, so no hourly production signal is enabled.
