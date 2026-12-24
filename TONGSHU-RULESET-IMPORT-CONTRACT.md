@@ -531,3 +531,16 @@ Any source that splits Zi into early/late periods, assigns 00:00–00:59 to a di
 The importer requires the exact convention string and rejects other values. Hourly matching must resolve the local clock interval first and match date-specific rules against the effective date returned by the fixed resolver, not the civil date. The 23:00–23:59 interval on civil date D and 00:00–00:59 on D+1 therefore share effective date D+1 and branch 子; 01:00 begins 丑.
 
 This software convention does not, by itself, prove that a historical selector indexed by 日干 or 日支 intended the same date label. Until the selected source edition explicitly resolves that interpretation, its day-stem/day-branch selector family remains ineligible. Do not substitute a midnight convention, split Zi, or silently infer source intent.
+
+
+## Mandatory hourly convention metadata
+
+Every candidate ruleset must include this exact provenance value:
+
+`zi_hour_convention = 23:00-01:00_continuous_effective_day_rollover_at_23:00`
+
+The importer rejects any other value. This is a hard project invariant, not a user preference. An hour-rule source that uses a midnight rollover, splits early/late Zi, or cannot demonstrate the effective date of its day-stem/day-branch selector is not eligible.
+
+For date-specific hour rules, matching is performed using the effective date returned by the fixed local-time resolver. The 23:00–23:59 interval on civil date D and 00:00–00:59 on D+1 both resolve to effective date D+1 and branch 子; 01:00 begins 丑. The caller must first convert the instant to the local wall-clock date/time in the declared IANA timezone.
+
+Regression tests cover incompatible convention rejection, all twelve double-hour boundaries, continuity across midnight, and effective-date matching. A build-time guard checks that the generated importer and these tests remain present.
