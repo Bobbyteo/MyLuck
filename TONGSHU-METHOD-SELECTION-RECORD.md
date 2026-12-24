@@ -57,3 +57,24 @@ This is suitable as the historical source basis for a daily activity suitability
 Wikisource's page identifies its transcription text as CC BY-SA. The product must independently transcribe from the public-domain historical scan rather than copy the Wikisource transcription into the proprietary dataset. TaoDial is a secondary comparison reference only. No permission to use MyTongShu data or private rule tables is inferred from its public method disclosure.
 
 This record selects only a bounded source candidate for the Phase 1 activity layer. It does not certify the source transcription, selector calculations, daily forecasts or hourly forecasts as release-ready.
+
+
+## 7. Expanded source family after Volume 9 discovery — 24 December 2026
+
+The candidate is now a coherent three-volume source family, not Volume 11 in isolation:
+
+| Volume | Traditional title | Role in the candidate |
+|---|---|---|
+| 9 | 立成 | Calculation tables for year, month, day and time selectors, including dedicated time-selector groups. |
+| 10 | 宜忌 | Defines the meaning, relative force, interactions, exceptions and 《铺注条例》 precedence for auspicious/inauspicious indicators. |
+| 11 | 用事 | Supplies the activity catalogue and activity-specific 宜/忌 selector relationships. |
+
+This is a stronger historical basis for Phase 1 than trying to reproduce a modern website's composite verdict. The three volumes form a method family within the Qing imperial Xie Ji work. It remains a **candidate pending primary scan collation and independent validation**, not a production-approved method.
+
+### Hourly scope refinement
+
+Volume 9 identifies general hourly selectors calculated from the day stem, day branch, monthly general and 60-cycle. It does not yet establish a complete activity-to-hour rule table. The Phase 1 app may eventually show a general hourly selector layer and an activity-specific hourly layer separately, but only after the source and precedence rules establish which outputs are justified.
+
+### Calendar boundary safeguard
+
+The fixed 23:00 Zi-hour rollover is mandatory for BaZi in My Luck Forecast. Do not assume the same effective-day rule governs the Qing Xie Ji Tong Shu almanac date or its hourly selectors. Keep the BaZi effective day and Tong Shu almanac date as separate inputs until the selected source's date convention is verified.
