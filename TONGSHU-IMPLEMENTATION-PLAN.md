@@ -170,3 +170,14 @@ Source catalogue:
 https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011955-284830_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E5%8D%81%E5%85%AD%E5%8D%B7_%E7%AC%AC7%E5%86%8A.pdf
 
 Next: obtain the high-resolution scan pages, transcribe Volume 10's time/day precedence and Volume 11's activity selectors separately, and add independent fixtures before enabling either daily or hourly Tong Shu results.
+
+
+## 24 December 2026 — scan evidence correction and activity mapping guard
+
+A cross-file consistency audit identified that the earlier narrative claim that Volume 11 begins on PDF page 7 was inconsistent with the scan-page register. The structured register currently records pages 7–22 as Volume 10 continuation and pages 23–25 as unresolved candidates. The Volume 11 primary-scan location is therefore reset to **unverified** until the running title is read from an actual page image. The earlier page-7/page-8 Volume 11 claim is retracted; it must not be used as transcription provenance.
+
+The Commons file page for fascicle 7 confirms the 1741 Wuyingdian edition, Tianjin Library provenance and a 95-page PDF, but reports page dimensions of only 639 × 1,204 pixels. That is not a high-resolution transcription source. We need to obtain a better scan from the library or locate a separate high-resolution digitisation before character-level transcription.
+
+A second consistency correction was made to `data/tongshu/activity_category_crosswalk.csv`: 求醫療病 is no longer mapped to the Phase 1 Health and Energy category. The Health and Energy category is explicitly non-medical; traditional medical-treatment timing must not be presented as health guidance or as a reason to delay care.
+
+These corrections preserve the fail-closed state: no Volume 11 activity rule and no medical-treatment recommendation is enabled.
