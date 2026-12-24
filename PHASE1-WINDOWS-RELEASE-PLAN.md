@@ -526,3 +526,12 @@ Windows CI Build #63 passed all steps:
 - Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51501802736
 
 This is still a development build. It does not validate the pending Volume 11 activity rules, hourly almanac method, complete forecast aggregation or final user acceptance.
+
+
+### Volume 7 hourly method research — 24 December 2026
+
+Added `TONGSHU-VOLUME7-HOURLY-METHOD-AUDIT.md`. Volume 7 《義例五》 covers Yellow/Black Path spirits, Four Great Auspicious Times, Nobleman Enters the Heavenly Gate and several time exclusions. The source contains multiple explanations for assigning the twelve spirits to dates and hours, including a later 天罡加建 rule; the exact selected formula must be collated against the 1741 primary scan before implementation.
+
+The same chapter identifies 天德黃道 as also known as 天對明星 / 寶光, resolving the apparent 巳-hour naming difference between Kaucim and TongShuToday / Chinese Metasoft as a likely alias difference rather than a calculation conflict.
+
+The Yellow/Black Path hour spirit, 四大吉時 and 貴登天門時 are separate outputs and must not be collapsed into one generic lucky-hour flag. No hourly method is enabled by this research note.
