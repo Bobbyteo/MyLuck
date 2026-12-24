@@ -3421,12 +3421,12 @@ patch_source_file("engine/forecast.py", [
 
 patch_source_file("tests/test_traditional_double_hours.py", [
     (
-        r'''        self.assertTrue(periods[0]["crosses_midnight"])
+        r'''        self.assertTrue(periods[0]['crosses_midnight'])
 ''',
-        r'''        self.assertTrue(periods[0]["crosses_midnight"])
-        self.assertEqual(periods[0]["effective_bazi_date"], "2026-12-23")
-        self.assertEqual(periods[0]["start_local"], "2026-12-22T23:00")
-        self.assertEqual(periods[0]["end_local"], "2026-12-23T01:00")
+        r'''        self.assertTrue(periods[0]['crosses_midnight'])
+        self.assertEqual(periods[0]['effective_bazi_date'], '2026-12-23')
+        self.assertEqual(periods[0]['start_local'], '2026-12-22T23:00')
+        self.assertEqual(periods[0]['end_local'], '2026-12-23T01:00')
 ''',
         "assert Zi period date span and effective date",
     ),
