@@ -126,3 +126,13 @@ This review checked live methodology pages and, where accessible, actual public 
 - SHAstrology Tong Shu tool and its terms: https://shastrology.com/tools/tong-shu/
 
 No output from these websites has been imported into the Phase 1 production ruleset. Their public pages are research evidence only; reuse rights, effective-date convention, and exact source lineage remain separate gates.
+
+
+## Additional MyTongShu Zi-day compatibility finding (24 December 2026)
+
+Direct review of the public method page now resolves an earlier uncertainty. Although its double-hour guide displays 子 23:00–00:59, its methodology says day pillars follow a fixed civil-date sequence. A matching hour-branch interval does not establish a matching effective day pillar. The project therefore excludes MyTongShu's day-pillar and hour-pillar outputs as validation fixtures, retaining only terminology and UI research. Its proprietary activity verdicts remain excluded.
+
+References:
+- https://mytongshu.com/our-method
+- https://mytongshu.com/methodology
+- https://mytongshu.com/learn/best-hours
