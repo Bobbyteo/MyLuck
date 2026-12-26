@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 BASE = "https://lab.ndl.go.jp/dl/api"
-CANDIDATE_PIDS = {"2574121", "2574122", "2574127", "2574128", "2574129", "2574130"}
+CANDIDATE_PIDS = {"2574121", "2574122", "2574123", "2574127", "2574128", "2574129", "2574130"}
 
 
 def fetch_bytes(url: str) -> bytes:
