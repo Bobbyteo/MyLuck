@@ -140,3 +140,12 @@ The first pass recorded the two table headings, their row-key sequences and visi
 - Independent verification: pending.
 - Zi-hour selector date basis: unresolved.
 - Production hourly rules/signals: disabled.
+
+
+### High-resolution cell-isolation pass — 26 December 2026
+
+A further inspection was made directly against the five 3000 × 2813 original NDL images retrieved by workflow #16, with particular attention to frame `R0000036` (the T01 day-stem table and the opening portion of T02). The full spread and enlarged crops confirm that the printed table is arranged as ruled cells with compact vertical Chinese text. The crop attempts made in this pass did not establish a sufficiently reliable cell-to-column coordinate map for a diplomatic transcription: some crop boundaries included adjacent cells, and several entries require character-level separation. **No mapping-cell characters are therefore promoted into the transcription ledger in this pass.** This is intentional; visual proximity or a familiar traditional formula is not sufficient evidence for assigning a character to a specific cell.
+
+The next transcription pass must first create a coordinate map from the original full spread: record each table's outer border, every vertical column rule, every horizontal row rule, and the header-to-body boundary. Then generate one crop per individual cell, retaining a neighbouring rule and the relevant row/column headings as context. Transcribe only cells whose characters and cell assignment are both clear; mark uncertain characters `[字?]` and uncertain cell assignment as disputed rather than guessing. Keep the 1741 NDL reading separate from any Siku comparison reading.
+
+Review status remains unchanged: T01/T02 headings and key sequences are preliminary; T02 has 18 visible selector columns; no mapping cells are approved; no independent second-person verification has occurred; printed folio is not established; historical selector-date basis at Zi remains unresolved; all hourly production rules/signals remain disabled. No application code or production data changed.
