@@ -336,3 +336,31 @@ No individual selector cell has yet been transcribed, double-entered, or indepen
 3. Collate the 1741 scan against the Siku comparison witness, recording variants rather than silently normalising them.
 4. Obtain independent second-person verification and create test fixtures before any rules are accepted.
 5. Investigate the source's explanatory text and other primary evidence for the selector date at 23:00–00:59. Keep this question unresolved until evidence is sufficient.
+
+
+## High-resolution primary-scan inspection — 26 December 2026
+
+Research workflow #16 completed successfully on branch `research/ndl-volume9-fascicle-check`:
+- Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51924680817
+- Commit: `5162331b16a086fe5cd83fb15daa0d24b98e9f2f`
+- Artifact: `ndl-volume9-page-search-research`, ID `17902822174`
+- Artifact SHA-256: `99e4eeea1d02a595ebc7d792c1f3ab573ce39644f5bbc38ea50b56e26e51e6a9`
+- Artifact contains high-resolution images for NDL PID `2574123`, frames 35–39, each 3000 × 2813 pixels.
+
+The five original images were individually inspected. They confirm and refine the table map:
+
+| NDL canvas/frame | Direct visual observation from 3000 px image |
+|---|---|
+| 35 / `R0000035` | Seasonal-day material, including `日神按節氣取日數者` and `日神按月朔取日數者`; `時神從日干起者` section begins on this spread. |
+| 36 / `R0000036` | Day-stem selector columns on one side and day-branch selector columns on the facing side. Visible labels include `日祿`、`天乙貴人`、`喜神`、`天官貴人`、`福星貴人`、`五不遇時`、`路空` and `日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`. |
+| 37 / `R0000037` | Continuation of day-branch time gods; the spread also visibly contains `時神隨月將者`、`四大吉時`、`時神隨月將及日干支者` and `貴登天門時`. |
+| 38 / `R0000038` | `九醜` section and its associated tabular entries. |
+| 39 / `R0000039` | `時神隨日六旬者` heading and associated 60-cycle table; explanatory 宜忌 text follows. |
+
+The image labels and edge/running headings identify the work and section, but a distinct printed folio numeral could not be read with sufficient confidence from these five spreads. Therefore record only NDL canvas/frame identifiers at this stage; do not equate canvas 35–39 with printed folios 35–39 or invent folio numbers.
+
+This is a structural/source-location finding only. No individual selector cell has been transcribed, double-entered, independently reviewed or accepted. The historical date basis for selectors at Zi remains unresolved. Keep Tong Shu civil almanac date separate from BaZi effective date; all hourly production rules and signals remain disabled.
+
+### Next transcription protocol
+
+Prepare a diplomatic worksheet with one source cell per row. Preserve exact characters, table heading, row/column coordinates, NDL PID, IIIF frame, image dimensions, any printed folio only if independently legible, uncertainty notes, and comparison-witness variant. Transcribe the primary scan first, then collate against the Siku witness without silently normalising differences. Obtain independent second-person verification before creating executable rules or fixtures.
