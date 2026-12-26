@@ -1,4 +1,4 @@
-name: NDL printed-fascicle research probe # PID 2574130 candidate
+name: NDL printed-fascicle research probe # PID 2574130 candidate; allow-list updated
 
 on:
   workflow_dispatch:
