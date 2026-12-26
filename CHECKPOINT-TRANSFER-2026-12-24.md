@@ -189,3 +189,12 @@ NDL parent catalogue: https://ndlsearch.ndl.go.jp/books/R100000002-I000007567664
 PID 2574121 (catalogue item [3]) scan retrieval succeeded: workflow #6 https://github.com/Bobbyteo/MyLuck/actions/runs/51682351573, artifact 17807458216, SHA-256 `4f9e2bbfa4402b9ae5d93700ca35c42b7ff6ef0d93f957979b176b4c516f8732`. Visual inspection of IIIF canvas 2 / frame R0000002 shows the printed title `欽定協紀辨方書卷五`; OCR footer also identifies `卷五·義例三`. Reject PID 2574121 as printed Volume 9 source.
 
 Next candidate: PID 2574129 (catalogue item [11]); research workflow #7 run 51892673686 is queued/running on branch `research/ndl-volume9-fascicle-check`. Candidate identity must be verified from its scan title page and printed running headings. The catalogue's 15 physical items do not map directly to the work's 36 printed fascicles. No production hourly selectors or Zi-hour date basis accepted.
+
+
+### NDL candidate item [11] rejected; item [12] next — 26 December 2026
+
+PID 2574129 (catalogue item [11]) limited scan retrieval completed successfully: workflow #7 https://github.com/Bobbyteo/MyLuck/actions/runs/51892673686, artifact ID 17890256970, SHA-256 `92cef218ae47005a158bf24d85d4f5e414aff37543180397c2c22d69c11e4715`. Visual inspection of IIIF canvas 2 / frame R0000002 shows the printed title `欽定協紀辨方書卷二十三` and heading `月表四`. Reject PID 2574129 as printed Volume 9 source.
+
+The three directly inspected candidates are now: PID 2574127 / item [9] = printed 卷十九; PID 2574121 / item [3] = printed 卷五; PID 2574129 / item [11] = printed 卷二十三. These findings confirm that NDL physical-item numbering is not the printed fascicle numbering.
+
+Next research-only probe: PID 2574130 / catalogue item [12]. Verify its original title page and printed running headings; do not infer the fascicle from catalogue item number. No hourly tables, selector values, or Zi-hour selector-date basis have been approved. Continue to keep Tong Shu selector date separate from the fixed BaZi effective date.
