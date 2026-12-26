@@ -214,3 +214,14 @@ Visual inspection of canvas 2 (NDL IIIF frame R0000002) clearly shows the title-
 The next limited probe targets PID 2574129 / catalogue item [11], based on the public catalogue mirror listing it as item [11]. This is only a candidate; no printed fascicle identity has yet been established. Workflow #7: https://github.com/Bobbyteo/MyLuck/actions/runs/51892673686 (queued at the time of this note). Inspect title page and printed running headings before accepting any scan.
 
 The 15-volume parent NDL record and its item numbering are not a mapping to the 36 printed fascicles. The source scan's own printed heading remains the acceptance criterion. No hourly table values, selector rules, or Zi-hour date basis are approved.
+
+
+## NDL candidate item [11] rejected; next item [12] probe — 26 December 2026
+
+The limited IIIF retrieval for PID 2574129 (NDL catalogue item [11]) completed successfully. Workflow #7: https://github.com/Bobbyteo/MyLuck/actions/runs/51892673686; artifact ID 17890256970; SHA-256 `92cef218ae47005a158bf24d85d4f5e414aff37543180397c2c22d69c11e4715`. The artifact contains IIIF canvases 1–21 and the metadata/search results.
+
+Visual inspection of original canvas 2 / frame R0000002 shows the title-page heading `欽定協紀辨方書卷二十三`; the adjacent heading identifies `月表四`. This directly establishes that PID 2574129 / catalogue item [11] is printed fascicle 卷二十三, not 卷九. Reject it as the Volume 9 primary scan. Do not treat catalogue item [11] as printed fascicle 卷十一.
+
+The next probe will target PID 2574130 / catalogue item [12]. This is a candidate only; its printed fascicle identity is unknown until its title page and running headings are visually inspected. The public NDL parent record describes 15 physical 册, not a one-to-one mapping to the 36 printed fascicles. Catalogue item numbering is not an acceptance criterion.
+
+No table values, hourly selector rules, or Zi-hour selector-date basis are approved. The BaZi 23:00 effective-day convention remains fixed; Tong Shu selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
