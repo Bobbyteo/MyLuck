@@ -322,3 +322,15 @@ A printed folio numeral could not be read confidently from these spreads. Contin
 Main was verified at `64d9b4ada0a157c59848613a7ec98b7d3997bb89` before this documentation update. The high-resolution workflow and its artifact are on the research branch; that branch remains unmerged and must not be merged without explicit user approval. This continuation changes research documentation only, not application code.
 
 Next: create a diplomatic one-cell-per-row transcription worksheet for frames 35–39, record coordinates and uncertainties, collate the 1741 witness against Siku without normalising variants, then arrange independent second-person verification. Keep the selector-date question unresolved until primary evidence and independent review settle it.
+
+
+### Transcription worksheet added — 26 December 2026
+
+A diplomatic transcription worksheet has been added: [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md). It records the verified source-image register, selector-family headings, required one-cell-per-row transcription fields, uncertainty/variant handling and independent-review controls. It deliberately contains no transcribed selector values. Printed folio remains blank where not confidently legible; NDL frame numbers are not folio numbers. The worksheet explicitly preserves the unresolved Zi-hour selector-date basis and keeps all hourly production signals disabled.
+
+Main-branch documentation commits in this continuation:
+- Audit update: `8a28e28d7ca2fd7b116b9a163066df18104e889b`.
+- Checkpoint update: `e6ff604c0839310ed18ad7d20fb4eceb1864297e`.
+- Transcription worksheet: `fc83278b11716df5526223dd94e3b1fbd9914f72`.
+
+The live main branch head is verified at `fc83278b11716df5526223dd94e3b1fbd9914f72`. These are research/documentation changes only; no app code was changed and no further PR was merged. Research branch `research/ndl-volume9-fascicle-check` remains separate and unmerged.
