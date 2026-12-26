@@ -355,3 +355,27 @@ The worksheet was updated in commit `0f44fbe93aeed33bb0282f4ccff242fac863f59a`:
 - [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md)
 
 The full 18-column boundary has been visually traced across frames 36–37, including the transition to the separate 月將 table. Independent second-person verification remains pending. Printed folio remains unverified. The historical selector-date basis at Zi remains unresolved; hourly production rules/signals remain disabled. No application code changed.
+
+
+## Continuation handoff — Volume 9 high-resolution transcription review (26 December 2026)
+
+The correct primary scan remains NDL PID `2574123`, positively identified from the printed title page as `欽定協紀辨方書卷九` / `立成`. High-resolution original frames 35–39 were retrieved by research workflow #16 (success): https://github.com/Bobbyteo/MyLuck/actions/runs/51924680817. Artifact ID `17902822174`; SHA-256 `99e4eeea1d02a595ebc7d792c1f3ab573ce39644f5bbc38ea50b56e26e51e6a9`. The five image files are 3000 × 2813 px.
+
+The latest high-resolution visual review focused on frame `R0000036`. It reconfirmed the ruled layout of the T01 day-stem table and the adjacent T02 day-branch material, but the initial crop attempts did not reliably isolate every individual cell from adjacent entries. No mapping-cell character has therefore been accepted or added to the transcription ledger. The worksheet records this conservative result and the required next procedure: map the full table borders and all row/column rules first, then create one context-preserving crop per cell, with uncertainty and cell-assignment ambiguity explicitly marked.
+
+Current research status:
+- T01 headings and day-stem row-key sequence: preliminary visual transcription only.
+- T02 headings and day-branch row-key sequence: preliminary visual transcription only; 18 selector headings are recorded across frames 36–37.
+- T01/T02 mapping cells: **not transcribed / none approved**.
+- Siku witness collation: pending.
+- Independent second-person verification: pending.
+- Printed folio: not confidently legible; continue to cite NDL frame IDs, not folio numbers.
+- Historical Tong Shu selector-date basis at Zi: unresolved.
+- Hourly production rules, favourable-hour labels, activity recommendations and forecast signals: disabled.
+- No application code or production data changed in this continuation.
+
+Updated worksheet: [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md). The worksheet update was committed as `853b2d8f99345af476c5cf2683195a4e970a7e30`. The research branch `research/ndl-volume9-fascicle-check` remains separate and unmerged; no PR was merged.
+
+**Verified main head immediately before this manifest update:** `853b2d8f99345af476c5cf2683195a4e970a7e30`. The manifest update itself will create a new main commit; verify the live main SHA after the write.
+
+Next task: establish the precise T01/T02 grid geometry from the original full-resolution spreads, create and label context-preserving single-cell crops, then transcribe only visually unambiguous cells. Keep all existing BaZi/Tong Shu date-separation safeguards unchanged.
