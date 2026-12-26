@@ -225,3 +225,12 @@ Visual inspection of original canvas 2 / frame R0000002 shows the title-page hea
 The next probe will target PID 2574130 / catalogue item [12]. This is a candidate only; its printed fascicle identity is unknown until its title page and running headings are visually inspected. The public NDL parent record describes 15 physical 册, not a one-to-one mapping to the 36 printed fascicles. Catalogue item numbering is not an acceptance criterion.
 
 No table values, hourly selector rules, or Zi-hour selector-date basis are approved. The BaZi 23:00 effective-day convention remains fixed; Tong Shu selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
+
+
+## NDL candidate item [12] rejected; next candidate PID 2574128 — 26 December 2026
+
+The corrected limited IIIF probe for PID 2574130 (NDL catalogue item [12]) completed successfully. Workflow #9: https://github.com/Bobbyteo/MyLuck/actions/runs/51893379341; artifact ID 17891260060; SHA-256 `217cb7a5e5a5ccd6ec97618c9176fdebbfadcdb1c2f40f6e13d0163ac4e76c2a`. The artifact contains canvases 1–21 and metadata/search output.
+
+Visual inspection of original canvas 2 / frame R0000002 clearly shows the printed title `欽定協紀辨方書卷二十六`; the adjacent heading is `月表七`. Therefore PID 2574130 / catalogue item [12] is printed fascicle 卷二十六, not 卷九. Reject it as the Volume 9 primary scan. The earlier run for this candidate failed before retrieval because PID 2574130 had not yet been added to the research helper allow-list; after adding it, the corrected run succeeded.
+
+The next candidate is PID 2574128, already present in the reviewed helper allow-list. Verify the NDL child-record number and inspect its original title page and printed running headings. Do not infer printed fascicle identity from catalogue item numbering. No table values, hourly selector rules, or Zi-hour selector-date basis are approved. Hourly production signals remain disabled.
