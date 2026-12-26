@@ -257,3 +257,34 @@ The NDL parent record has 15 physical catalogue items; their item numbers do not
 Research-only workflow #11 completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51919837784; artifact ID 17901262060; artifact SHA-256 `999b712689e9c04f8f266b51d004f37605144776938508e1b130aa17798748b0`. The NDL metadata identifies PID 2574122 as catalogue volume [4] of the 36-volume work. Visual inspection of original IIIF canvas 2 / frame R0000002 (1200 × 1100) clearly shows the printed title-page heading `欽定協紀辨方書卷七` and adjacent heading `義例五`. Therefore PID 2574122 is printed fascicle 卷七, not 卷九. Reject it as the Volume 9 primary scan. This is direct visual evidence, not OCR or an inference from the catalogue item number.
 
 Six candidates visually rejected to date: PID 2574127/item [9] = printed 卷十九; PID 2574121/item [3] = printed 卷五; PID 2574129/item [11] = printed 卷二十三; PID 2574130/item [12] = printed 卷二十六; PID 2574128 = printed 卷二十; PID 2574122/item [4] = printed 卷七. Continue systematically through the remaining NDL physical catalogue items. The catalogue item number and printed fascicle number are distinct. No hourly table values, selector rules, or Zi-hour selector-date basis are approved; hourly production signals remain disabled.
+
+
+## Printed fascicle 卷九 located — 26 December 2026
+
+A visually inspected NDL original scan has now positively identified printed fascicle 卷九 《立成》.
+
+### Primary scan identity
+
+- NDL PID: `2574123`
+- IIIF manifest: `https://www.dl.ndl.go.jp/api/iiif/2574123/manifest.json`
+- NDL research workflow #12: https://github.com/Bobbyteo/MyLuck/actions/runs/51921198849 (success)
+- Artifact ID: `17901207749`
+- Artifact SHA-256: `829e459df3beab9d32ff71d7900312d4e65191ddf0f2fb2ea5611cb6ffc1f00c`
+- Original IIIF canvas 2 / frame `R0000002` (1200 × 1125 px) visually displays the printed title `欽定協紀辨方書卷九` and section title `立成`.
+- NDL metadata and the printed title page are distinct evidence: the acceptance is based on the visible printed title page, not the catalogue child-item number.
+
+This is the first confirmed scan of printed 卷九 in the current candidate search. It supersedes the previous candidate-only status. Six other candidates remain rejected as recorded above; the parent NDL catalogue's 15 physical items are not a one-to-one mapping to the 36 printed fascicles.
+
+### Initial scan inspection and scope
+
+Original canvases 3–21 were also visually inspected at reduced size. They show tables/sections including `金神從歲干起者`, `年神從歲支取納甲卦變者`, `年神從歲支順行者`, `月神從歲干起者`, `月神從三元起者`, `月神從八節九宮順逆行者`, `月神從月納音起者`, and related annual/monthly table material. These are direct visual navigation observations only; no table cells have been transcribed or accepted.
+
+The hourly selector tables identified in the Siku comparison witness have **not yet been located in the inspected NDL canvases 1–21**. The next task is to retrieve and inspect the remaining canvases 22–105, locate the original headings for `時神從日干起者`, `時神從日支起者`, `時神隨月將者`, `時神隨月將及日干支者`, and `時神隨日六旬者`, then record each NDL canvas and printed folio independently. OCR/page-search results remain locators only.
+
+### Workflow trigger correction
+
+The earlier commit `b35f8a4d45c3eacb5a95bf319c50571585ce1cf9` triggered workflow #13 while a temporary incomplete workflow file was present. That temporary workflow version omitted the IIIF-manifest retrieval step and must not be used as evidence. It was immediately corrected in commit `72ac439989381c62e9a79232139882eafe0a2de4`, which triggered workflow #14. Workflow #12 on commit `a560afb79b45a0fea0def8d004467098ef04a589` independently completed successfully and produced the artifact used for this positive identification. Verify run #14's status separately; do not conflate it with the valid #12 artifact.
+
+### Methodology status unchanged
+
+The printed Volume 9 source is now located, but no hourly selector table has yet been transcribed, independently verified, or approved. In particular, the historical selector-date basis at Zi remains unresolved. Keep Tong Shu civil almanac date separate from BaZi effective date; do not assume the BaZi 23:00 rollover determines the historical Tong Shu selector date. No hourly rules, selector values, auspicious-hour recommendations or forecast signals are enabled. The fixed BaZi 子时 convention remains continuously 23:00–01:00 with effective-day rollover at 23:00.
