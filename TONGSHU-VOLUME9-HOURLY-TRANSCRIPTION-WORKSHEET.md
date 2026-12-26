@@ -149,3 +149,18 @@ A further inspection was made directly against the five 3000 × 2813 original ND
 The next transcription pass must first create a coordinate map from the original full spread: record each table's outer border, every vertical column rule, every horizontal row rule, and the header-to-body boundary. Then generate one crop per individual cell, retaining a neighbouring rule and the relevant row/column headings as context. Transcribe only cells whose characters and cell assignment are both clear; mark uncertain characters `[字?]` and uncertain cell assignment as disputed rather than guessing. Keep the 1741 NDL reading separate from any Siku comparison reading.
 
 Review status remains unchanged: T01/T02 headings and key sequences are preliminary; T02 has 18 visible selector columns; no mapping cells are approved; no independent second-person verification has occurred; printed folio is not established; historical selector-date basis at Zi remains unresolved; all hourly production rules/signals remain disabled. No application code or production data changed.
+
+
+### Frame 36 crop review — table orientation and ink confirmation (26 December 2026)
+
+The enlarged frame-36 crops were reviewed against the full 3000 × 2813 source image, including `R36-left-table.png`, `R36-right-table.png`, and the selector-column crops retained in the research workspace.
+
+Direct visual observations:
+- The right-hand table is headed `時神從日干起者`; its input-key heading is `日干`, with the ten stem keys arranged in the source's vertical table layout.
+- The selector headings on this table are visibly printed in mixed black and red ink. In particular, the red heading reads `天乙貴人` (three characters); this resolves the earlier question about whether the red-ink heading was a different label. The other visible headings remain as previously inventoried.
+- The facing left-hand table is headed `時神從日支起者`. The enlarged crop confirms the six day-relation headings and the opening time-god headings on this spread. The ruled body contains compact vertical entries; cell assignment must follow the actual horizontal and vertical rules, not visual alignment inferred from a narrow column crop.
+- The frame-36 page edge and binding gutter are visible in the crops. They are not table borders and must be excluded when establishing the coordinate grid.
+
+This crop review improves heading/reading-orientation confidence but **does not constitute a transcription of the body mappings**. The existing per-column zooms are not yet a complete one-cell-per-record set with all four cell boundaries and both headers preserved. No mapping value has been entered or approved. The red-ink `天乙貴人` reading is a direct visual reading from the 1741 image, but still awaits independent second-reader confirmation.
+
+Next, establish the exact ruled grid from the full frame-36 image and create a crop index with source-pixel bounding boxes. Each cell crop should include its row-key and selector heading in a linked context crop. Preserve original orientation and image pixels; any contrast/rotation derivatives must be supplementary, never replacements for the source.
