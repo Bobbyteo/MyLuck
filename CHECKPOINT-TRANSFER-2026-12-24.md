@@ -299,3 +299,26 @@ No individual selector cell has yet been transcribed, double-entered, or indepen
 3. Collate the 1741 scan against the Siku comparison witness, recording variants rather than silently normalising them.
 4. Obtain independent second-person verification and create test fixtures before any rules are accepted.
 5. Investigate the source's explanatory text and other primary evidence for the selector date at 23:00–00:59. Keep this question unresolved until evidence is sufficient.
+
+
+## Continuation update — high-resolution Volume 9 hourly tables (26 December 2026)
+
+### Research workflow #16 completed
+
+The high-resolution retrieval workflow succeeded on the research-only branch `research/ndl-volume9-fascicle-check`:
+- Workflow: https://github.com/Bobbyteo/MyLuck/actions/runs/51924680817
+- Workflow commit: `5162331b16a086fe5cd83fb15daa0d24b98e9f2f`
+- Artifact ID: `17902822174`, name `ndl-volume9-page-search-research`
+- Artifact SHA-256: `99e4eeea1d02a595ebc7d792c1f3ab573ce39644f5bbc38ea50b56e26e51e6a9`
+- Artifact expiry: 2027-01-02T08:58:25Z
+- Retrieved five original NDL PID 2574123 images: frames 35–39, 3000 × 2813 px each.
+
+All five images were individually inspected. The table layout is now more clearly confirmed: frame 35 includes the seasonal-day selectors and the beginning of `時神從日干起者`; frame 36 contains the day-stem and day-branch selector columns; frame 37 continues the day-branch selectors and shows `時神隨月將者` / `四大吉時` and `時神隨月將及日干支者` / `貴登天門時`; frame 38 shows `九醜`; frame 39 shows `時神隨日六旬者` and explanatory 宜忌 text.
+
+A printed folio numeral could not be read confidently from these spreads. Continue to use NDL canvas/frame identifiers only; never equate them with printed folio numbers. No individual cell has been transcribed or approved, and the historical Tong Shu selector-date basis at Zi remains unresolved. Hourly production rules/signals remain disabled.
+
+### Current repository and next work
+
+Main was verified at `64d9b4ada0a157c59848613a7ec98b7d3997bb89` before this documentation update. The high-resolution workflow and its artifact are on the research branch; that branch remains unmerged and must not be merged without explicit user approval. This continuation changes research documentation only, not application code.
+
+Next: create a diplomatic one-cell-per-row transcription worksheet for frames 35–39, record coordinates and uncertainties, collate the 1741 witness against Siku without normalising variants, then arrange independent second-person verification. Keep the selector-date question unresolved until primary evidence and independent review settle it.
