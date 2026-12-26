@@ -1,4 +1,4 @@
-name: NDL printed-fascicle research probe # PID 2574123 candidate
+name: NDL printed-fascicle research probe # PID 2574123 candidate; trigger refresh 2026-12-26
 
 on:
   workflow_dispatch:
@@ -51,66 +51,6 @@ jobs:
           python - <<'PY'
           import csv
           import json
-          from pathlib import Path
-          from urllib.error import HTTPError, URLError
-          from urllib.request import Request, urlopen
-
-          out = Path("ndl-volume9-research")
-          out.mkdir(exist_ok=True)
-          urls = [
-              "https://www.dl.ndl.go.jp/api/iiif/2574123/manifest.json",
-              "https://dl.ndl.go.jp/api/iiif/2574123/manifest.json",
-          ]
-          payload = None
-          failures = []
-          for url in urls:
-              try:
-                  req = Request(url, headers={"User-Agent": "MyLuckForecast-Research/1.0"})
-                  with urlopen(req, timeout=90) as response:
-                      payload = json.loads(response.read().decode("utf-8"))
-                  (out / "2574123-iiif-manifest.json").write_text(
-                      json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-                  )
-                  print(f"Saved IIIF manifest from {url}")
-                  break
-              except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-                  failures.append(f"{url}: {type(exc).__name__}: {exc}")
-          if payload is None:
-              (out / "2574123-iiif-manifest-unavailable.txt").write_text(
-                  "\\n".join(failures) + "\\n", encoding="utf-8"
-              )
-              print("IIIF manifest unavailable; " + " | ".join(failures))
-          else:
-              canvases = []
-              for seq in payload.get("sequences", []):
-                  for index, canvas in enumerate(seq.get("canvases", []), start=1):
-                      image_uri = ""
-                      images = canvas.get("images", [])
-                      if images:
-                          image_uri = images[0].get("resource", {}).get("@id", "")
-                      canvases.append({
-                          "canvas_index": index,
-                          "canvas_id": canvas.get("@id", ""),
-                          "label": canvas.get("label", ""),
-                          "image_uri": image_uri,
-                      })
-              with (out / "2574123-iiif-canvas-index.csv").open(
-                  "w", encoding="utf-8-sig", newline=""
-              ) as stream:
-                  writer = csv.DictWriter(
-                      stream, fieldnames=["canvas_index", "canvas_id", "label", "image_uri"]
-                  )
-                  writer.writeheader()
-                  writer.writerows(canvases)
-              print(f"Indexed {len(canvases)} IIIF canvases.")
-          PY
-
-      - name: Download limited IIIF scan frames around comparison locator
-        shell: bash
-        run: |
-          python - <<'PY'
-          import csv
-          import json
           import time
           from pathlib import Path
           from urllib.request import Request, urlopen
@@ -130,14 +70,7 @@ jobs:
                   content = response.read()
               destination = frame_dir / f"R{frame:07d}.jpg"
               destination.write_bytes(content)
-              rows.append({
-                  "canvas_index": frame,
-                  "canvas_label": canvas.get("label", ""),
-                  "canvas_id": canvas.get("@id", ""),
-                  "image_url": image_url,
-                  "local_file": str(destination),
-                  "bytes": len(content),
-              })
+              rows.append({"canvas_index": frame, "canvas_label": canvas.get("label", ""), "canvas_id": canvas.get("@id", ""), "image_url": image_url, "local_file": str(destination), "bytes": len(content)})
               print(f"Downloaded frame {frame}: {len(content)} bytes")
               time.sleep(0.5)
           with (root / "frames-1-21-index.csv").open("w", encoding="utf-8-sig", newline="") as stream:
