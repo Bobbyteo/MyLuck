@@ -203,3 +203,14 @@ Evidence:
 A separate, research-only branch `research/ndl-volume9-fascicle-check` is testing the adjacent NDL child record PID 2574121 (catalogue item [3]) because the PID mapping must be established from printed fascicle headings rather than assumed from the item number. The first attempt failed because the helper's reviewed-PID allow-list did not include 2574121; the allow-list was extended on that branch and the retry is running as workflow #6 (run 51682351573). This candidate is not yet confirmed as fascicle 卷九. Do not infer that item [3] contains 卷九; inspect its scan before accepting it.
 
 No table values, hourly selector rules, or Zi-hour selector-date basis are approved. Production hourly signals remain disabled.
+
+
+## Candidate item [3] rejected; item [11] probe — 26 December 2026
+
+The limited IIIF image workflow for PID 2574121 (NDL catalogue item [3]) completed successfully. Artifact: https://github.com/Bobbyteo/MyLuck/actions/runs/51682351573, artifact ID 17807458216, SHA-256 `4f9e2bbfa4402b9ae5d93700ca35c42b7ff6ef0d93f957979b176b4c516f8732`. It contains canvases 1–21 and the metadata/search results.
+
+Visual inspection of canvas 2 (NDL IIIF frame R0000002) clearly shows the title-page heading `欽定協紀辨方書卷五`; the inner-margin text also identifies `卷五·義例三`. OCR search result for 日祿 on page 48 includes the page footer `欽定協紀辨方書巻五義例三`. Thus PID 2574121 / catalogue item [3] is printed fascicle 卷五, not 卷九. Reject it as a Volume 9 source. This is direct scan evidence, not an inference from item number.
+
+The next limited probe targets PID 2574129 / catalogue item [11], based on the public catalogue mirror listing it as item [11]. This is only a candidate; no printed fascicle identity has yet been established. Workflow #7: https://github.com/Bobbyteo/MyLuck/actions/runs/51892673686 (queued at the time of this note). Inspect title page and printed running headings before accepting any scan.
+
+The 15-volume parent NDL record and its item numbering are not a mapping to the 36 printed fascicles. The source scan's own printed heading remains the acceptance criterion. No hourly table values, selector rules, or Zi-hour date basis are approved.
