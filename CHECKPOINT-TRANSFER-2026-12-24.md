@@ -258,3 +258,44 @@ Methodology remains unchanged: Volume 9 scan identity is confirmed, but the hour
 Workflow #14 on the restored complete workflow definition completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51921848402. Artifact ID `17901224550`, SHA-256 `737dd393446afe9f24aa51b393dd3a0b7b989f9a183fc8f67136da0fe3b9349e`. This independently confirms the corrected PID 2574123 retrieval workflow runs end-to-end. Workflow #13 (temporary incomplete definition) failed as expected and is excluded from source evidence.
 
 A new research-only workflow #15 has now been triggered to retrieve the remaining canvases 22–105 for the confirmed PID 2574123 scan: https://github.com/Bobbyteo/MyLuck/actions/runs/51922251352. It is in progress; no output from this run has yet been inspected. The research branch remains unmerged.
+
+
+## Primary-scan hourly table locations identified — 26 December 2026
+
+The full reduced-size IIIF scan retrieval for NDL PID `2574123` completed successfully.
+
+- Research workflow #15: https://github.com/Bobbyteo/MyLuck/actions/runs/51922251352 (success)
+- Artifact ID: `17902485913`
+- Artifact SHA-256: `766427ceb1c179154bbaecd950be8b910adaa9eb32ab74c9ef180d391f3cf422`
+- Retrieved original IIIF canvases 22–105 (84 images); together with the earlier canvases 1–21, the 105-canvas Volume 9 scan has now been visually navigated.
+- Image dimensions in this retrieval are 1200 px wide. Use the NDL original IIIF service for larger crops when preparing diplomatic transcription.
+
+### Visually located selector headings and tables
+
+The following are direct visual observations from original NDL images, not OCR-only hits:
+
+| NDL canvas / frame | Visible content |
+|---|---|
+| 35 / `R0000035` | Heading `時神從日干起者`; adjacent material includes `日神按節氣取日數者`, `四離`, `四絕` and `氣往亡`. |
+| 36 / `R0000036` | Day-stem columns visibly include `日祿`, `天乙貴人`, `喜神`, `天官貴人`, `福星貴人`, `五不遇時`, `路空`; the facing page begins/continues the day-branch group with `日建`, `日合`, `日馬`, `日破`, `日害`, `日刑`. |
+| 37 / `R0000037` | Continuation of day-branch time-god columns, including `天刑`, `朱雀`, `金匱`, `寶光`, `白虎`, `玉堂`, `天牢`, `元武`, `司命`; also visible are headings `時神隨月將者`, `四大吉時`, `時神隨月將及日干支者`, and `貴登天門時`. |
+| 38 / `R0000038` | Continuation of table material, including the section labelled `九醜`; inspect at full resolution to establish exact table boundaries and column continuities. |
+| 39 / `R0000039` | Heading `時神隨日六旬者` and its associated 60-cycle table. |
+
+**Important numbering rule:** these are NDL IIIF canvas/frame references. They are not asserted to be printed folio numbers. The printed folio must be transcribed from the original page markings independently; do not equate frame 35 with printed folio 35.
+
+### What this establishes
+
+The primary 1741 Wuyingdian scan has now been positively identified as printed 卷九 《立成》, and the original images for the expected hourly selector families have been located. This resolves the source-location blocker and provides the first primary-witness page map for the hour-selector transcription.
+
+### What remains unapproved
+
+No individual selector cell has yet been transcribed, double-entered, or independently checked. The headings and table layout do not establish the historical selector-date basis at the Zi boundary. No hourly selector values/rules, activity recommendations, favourable-hour labels, or forecast signals are enabled. Continue to keep Tong Shu civil almanac date separate from BaZi effective date; BaZi's fixed continuous 23:00–01:00 convention and 23:00 effective-day rollover remain unchanged.
+
+### Next source-collation work
+
+1. Retrieve full-resolution/cropped originals for canvases 35–39 and capture all table boundaries, row/column headings and any printed folio markings.
+2. Make a diplomatic transcription worksheet with one source cell per row, preserving original characters, table coordinates, NDL frame, printed folio (only once visually established), and uncertainty notes.
+3. Collate the 1741 scan against the Siku comparison witness, recording variants rather than silently normalising them.
+4. Obtain independent second-person verification and create test fixtures before any rules are accepted.
+5. Investigate the source's explanatory text and other primary evidence for the selector date at 23:00–00:59. Keep this question unresolved until evidence is sufficient.
