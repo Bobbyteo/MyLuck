@@ -251,3 +251,10 @@ A temporary workflow edit at commit `b35f8a4d45c3eacb5a95bf319c50571585ce1cf9` t
 Latest audit update is recorded in `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md`. Main-branch documentation update is in progress; verify the live main SHA after both documentation commits.
 
 Methodology remains unchanged: Volume 9 scan identity is confirmed, but the hourly selector tables, cell values, historical Zi selector-date basis, rights review and independent verification remain outstanding. No Tong Shu hourly rules or signals are enabled. BaZi's fixed continuous 23:00–01:00 Zi convention remains unchanged. Phase 1 remains BaZi + Tong Shu only; Windows first, iOS deferred. Windows Build #98 remains a development build, not final release acceptance.
+
+
+### Follow-up workflow verification — 26 December 2026
+
+Workflow #14 on the restored complete workflow definition completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51921848402. Artifact ID `17901224550`, SHA-256 `737dd393446afe9f24aa51b393dd3a0b7b989f9a183fc8f67136da0fe3b9349e`. This independently confirms the corrected PID 2574123 retrieval workflow runs end-to-end. Workflow #13 (temporary incomplete definition) failed as expected and is excluded from source evidence.
+
+A new research-only workflow #15 has now been triggered to retrieve the remaining canvases 22–105 for the confirmed PID 2574123 scan: https://github.com/Bobbyteo/MyLuck/actions/runs/51922251352. It is in progress; no output from this run has yet been inspected. The research branch remains unmerged.
