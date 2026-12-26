@@ -288,3 +288,10 @@ The earlier commit `b35f8a4d45c3eacb5a95bf319c50571585ce1cf9` triggered workflow
 ### Methodology status unchanged
 
 The printed Volume 9 source is now located, but no hourly selector table has yet been transcribed, independently verified, or approved. In particular, the historical selector-date basis at Zi remains unresolved. Keep Tong Shu civil almanac date separate from BaZi effective date; do not assume the BaZi 23:00 rollover determines the historical Tong Shu selector date. No hourly rules, selector values, auspicious-hour recommendations or forecast signals are enabled. The fixed BaZi 子时 convention remains continuously 23:00–01:00 with effective-day rollover at 23:00.
+
+
+### Follow-up workflow verification — 26 December 2026
+
+Workflow #14 on the restored complete workflow definition completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51921848402. Artifact ID `17901224550`, SHA-256 `737dd393446afe9f24aa51b393dd3a0b7b989f9a183fc8f67136da0fe3b9349e`. This independently confirms the corrected PID 2574123 retrieval workflow runs end-to-end. Workflow #13 (temporary incomplete definition) failed as expected and is excluded from source evidence.
+
+A new research-only workflow #15 has now been triggered to retrieve the remaining canvases 22–105 for the confirmed PID 2574123 scan: https://github.com/Bobbyteo/MyLuck/actions/runs/51922251352. It is in progress; no output from this run has yet been inspected. The research branch remains unmerged.
