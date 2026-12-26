@@ -250,3 +250,10 @@ Four inspected NDL candidates are now rejected:
 - PID 2574128 — printed 卷二十.
 
 The NDL parent record has 15 physical catalogue items; their item numbers do not map one-to-one to the work's 36 printed fascicles. Continue checking the remaining child items systematically, using the original title page and running headings as the acceptance criterion. No hourly table values, selector rules, or Zi-hour selector-date basis are approved. BaZi's fixed continuous Zi interval and 23:00 effective-day rollover remain unchanged; Tong Shu selector-date basis remains unresolved and hourly production signals remain disabled.
+
+
+## NDL candidate PID 2574122 rejected — 26 December 2026
+
+Research-only workflow #11 completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51919837784; artifact ID 17901262060; artifact SHA-256 `999b712689e9c04f8f266b51d004f37605144776938508e1b130aa17798748b0`. The NDL metadata identifies PID 2574122 as catalogue volume [4] of the 36-volume work. Visual inspection of original IIIF canvas 2 / frame R0000002 (1200 × 1100) clearly shows the printed title-page heading `欽定協紀辨方書卷七` and adjacent heading `義例五`. Therefore PID 2574122 is printed fascicle 卷七, not 卷九. Reject it as the Volume 9 primary scan. This is direct visual evidence, not OCR or an inference from the catalogue item number.
+
+Six candidates visually rejected to date: PID 2574127/item [9] = printed 卷十九; PID 2574121/item [3] = printed 卷五; PID 2574129/item [11] = printed 卷二十三; PID 2574130/item [12] = printed 卷二十六; PID 2574128 = printed 卷二十; PID 2574122/item [4] = printed 卷七. Continue systematically through the remaining NDL physical catalogue items. The catalogue item number and printed fascicle number are distinct. No hourly table values, selector rules, or Zi-hour selector-date basis are approved; hourly production signals remain disabled.
