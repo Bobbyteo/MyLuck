@@ -221,3 +221,12 @@ Directly inspected NDL candidates rejected to date:
 The NDL parent record has 15 physical catalogue items, which do not map one-to-one to the 36 printed fascicles. Continue with remaining NDL child items; inspect original title pages/running headings and never infer printed fascicle from item number. Research branch remains separate and must not be merged without explicit user approval.
 
 Audit updated on main immediately before this checkpoint note: see `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md`. No hourly selector values/rules or selector-date basis have been approved. BaZi Zi remains continuously 23:00–01:00 with effective-day rollover at 23:00; Tong Shu selector-date basis at Zi remains unresolved and hourly production signals remain disabled. Phase 1 remains BaZi + Tong Shu only; Windows release first, iOS deferred. Latest app CI evidence remains development Build #98, not final release acceptance.
+
+
+## Continuation checkpoint — NDL candidate PID 2574122 rejected (26 December 2026)
+
+Workflow #11 completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51919837784. Artifact ID 17901262060; SHA-256 `999b712689e9c04f8f266b51d004f37605144776938508e1b130aa17798748b0`. Metadata identifies PID 2574122 as catalogue item [4]. Original IIIF canvas 2 / frame R0000002 was visually inspected; the title page clearly reads `欽定協紀辨方書卷七`, with adjacent heading `義例五`. Reject PID 2574122 as printed 卷九.
+
+Six directly inspected candidates rejected: PID 2574127/item [9] = printed 卷十九; PID 2574121/item [3] = printed 卷五; PID 2574129/item [11] = printed 卷二十三; PID 2574130/item [12] = printed 卷二十六; PID 2574128 = printed 卷二十; PID 2574122/item [4] = printed 卷七. Continue remaining catalogue items using original scan title pages and running headings. Do not infer fascicle from item number.
+
+Research branch remains unmerged. Phase 1 scope and all fixed BaZi Zi-hour conventions unchanged. No Tong Shu hourly selector rules/date basis approved; production hourly signals disabled. Latest Windows evidence remains development CI Build #98, not final release acceptance.
