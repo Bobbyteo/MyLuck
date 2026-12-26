@@ -397,3 +397,10 @@ The original frame R0000036 (3000 × 2813) was re-extracted from the verified wo
 The detailed worksheet records the approximate T01 table envelope, the exploratory crop result, and the corrected next procedure: refine actual text lanes/baselines against the 日干 key column, preserve row-key and selector-heading context, and mark any ambiguous assignment as disputed. Worksheet update commit: 3f6fb6c45456b99ecd3bdb68e635e05c2704e029.
 
 No app code or production data changed. No PR was merged. Research branch remains separate and unmerged. The historical Volume 9 selector-date basis at Zi remains unresolved; all hourly production signals remain disabled. Verify the live main head after this checkpoint update.
+
+
+### Frame 36 T01 provisional ruled-grid mapping — 26 December 2026
+
+The original NDL frame R0000036 (3000 × 2813) was inspected at source-pixel level. A repeatable provisional crop grid was established: eight lanes (seven selector lanes plus the 日干 key lane) using approximate x boundaries 1560, 1690, 1810, 1940, 2070, 2195, 2325, 2450, 2585; ten row bands using y boundaries 1208 + 100n for n=0…10. An 80-crop contact sheet was visually reviewed. The rightmost key lane aligns with the ten stems 甲乙丙丁戊己庚辛壬癸, giving a usable row anchor. Some selector entries contain paired branch characters within a band. The grid and crops remain provisional; edge fragments and glyph-to-cell assignment still require refinement. No selector mapping values have been transcribed, inferred or approved.
+
+Detailed coordinates and the crop-review qualification are recorded in TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md, update commit c97adc5f2853957679f3dfaa9d0d70df1fe1b857. No application code or production data changed. No PR was merged. Research branch remains separate and unmerged. The historical Volume 9 selector-date basis at Zi remains unresolved; all hourly production signals remain disabled.
