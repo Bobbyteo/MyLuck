@@ -182,3 +182,10 @@ The reduced-size image download for PID 2574127 completed successfully: 21 image
 A research-only branch `research/ndl-volume9-fascicle-check` is checking another child item (PID 2574121, item [3]) as a candidate. The first run failed on the helper's PID allow-list; the list was extended on the branch and retry workflow #6 (run 51682351573) is in progress. Candidate identity remains unverified until original scan images show the printed fascicle heading. No transcription or production selector rules have been approved.
 
 NDL parent catalogue: https://ndlsearch.ndl.go.jp/books/R100000002-I000007567664. Child item [3]: https://ndlsearch.ndl.go.jp/books/R100000039-I2574121. Child item [9]: https://ndlsearch.ndl.go.jp/books/R100000039-I2574127.
+
+
+### NDL candidate item [3] rejected; item [11] under test — 26 December 2026
+
+PID 2574121 (catalogue item [3]) scan retrieval succeeded: workflow #6 https://github.com/Bobbyteo/MyLuck/actions/runs/51682351573, artifact 17807458216, SHA-256 `4f9e2bbfa4402b9ae5d93700ca35c42b7ff6ef0d93f957979b176b4c516f8732`. Visual inspection of IIIF canvas 2 / frame R0000002 shows the printed title `欽定協紀辨方書卷五`; OCR footer also identifies `卷五·義例三`. Reject PID 2574121 as printed Volume 9 source.
+
+Next candidate: PID 2574129 (catalogue item [11]); research workflow #7 run 51892673686 is queued/running on branch `research/ndl-volume9-fascicle-check`. Candidate identity must be verified from its scan title page and printed running headings. The catalogue's 15 physical items do not map directly to the work's 36 printed fascicles. No production hourly selectors or Zi-hour date basis accepted.
