@@ -334,3 +334,14 @@ Main-branch documentation commits in this continuation:
 - Transcription worksheet: `fc83278b11716df5526223dd94e3b1fbd9914f72`.
 
 The live main branch head is verified at `fc83278b11716df5526223dd94e3b1fbd9914f72`. These are research/documentation changes only; no app code was changed and no further PR was merged. Research branch `research/ndl-volume9-fascicle-check` remains separate and unmerged.
+
+
+### Preliminary Volume 9 transcription batch — 26 December 2026
+
+The first transcription pass is recorded in [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md). Using the 3000 × 2813 source images for frames `R0000036` and `R0000037`, the input headings and key sequences were transcribed:
+- `時神從日干起者`: input key `日干`, sequence `甲乙丙丁戊己庚辛壬癸`; visible columns `日祿`、`天乙貴人`、`喜神`、`天官貴人`、`福星貴人`、`五不遇時`、`路空`.
+- `時神從日支起者`: input key `日支`, sequence `子丑寅卯辰巳午未申酉戌亥`; visible columns on frame 36 `日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`、`青龍`、`明堂`, with continuation headings on frame 37 `天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`.
+
+This is only a preliminary transcription of headings and input-key labels. Mapping cells have not yet been transcribed, and independent verification is pending. In particular, the red-ink `天乙貴人` heading and the continuity of all day-branch columns across the spread must be independently checked. No selector algorithms or production rules have been enabled. The historical selector-date basis at Zi remains unresolved.
+
+Documentation commit for this worksheet update: `e5345399772226eb40d474120adff57e111dba80`. No application code changed and no PR was merged.
