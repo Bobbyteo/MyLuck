@@ -388,3 +388,12 @@ A further visual review of the original 3000 × 2813 NDL frame `R0000036` and en
 This resolves the preliminary visual reading of the red heading, but it does not validate any selector body value. Existing column zooms are not yet a complete one-cell-per-record evidence set with exact row/column assignment. No mapping cells were transcribed or approved, and independent second-reader confirmation remains pending. The updated worksheet is [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md), commit `d8c64e841f01f45b762b056a5faa8e2542f23ff9`.
 
 Next: map exact ruled-grid pixel coordinates on frame 36, then create linked cell/context crops that preserve both row and column headings. Do not infer body values from familiar formulas. Zi-hour selector-date basis remains unresolved; hourly production signals remain disabled. No app code changed.
+
+
+### Frame 36 T01 coordinate-mapping continuation — 26 December 2026
+
+The original frame R0000036 (3000 × 2813) was re-extracted from the verified workflow #16 artifact and examined with source-pixel overlays. A first exploratory crop set was generated for the seven T01 selector headings across the ten 日干 keys, with separate key/header context. Review of its contact sheet showed that the approximate equal-height row bands and column boundaries do not yet isolate every entry unambiguously; the body layout cannot yet be treated as a simple ten-row ruled grid. These crops are exploratory only. **No selector mapping value was transcribed, inferred, or approved.**
+
+The detailed worksheet records the approximate T01 table envelope, the exploratory crop result, and the corrected next procedure: refine actual text lanes/baselines against the 日干 key column, preserve row-key and selector-heading context, and mark any ambiguous assignment as disputed. Worksheet update commit: 3f6fb6c45456b99ecd3bdb68e635e05c2704e029.
+
+No app code or production data changed. No PR was merged. Research branch remains separate and unmerged. The historical Volume 9 selector-date basis at Zi remains unresolved; all hourly production signals remain disabled. Verify the live main head after this checkpoint update.
