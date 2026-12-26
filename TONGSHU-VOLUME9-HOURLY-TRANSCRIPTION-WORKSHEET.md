@@ -24,16 +24,71 @@ Artifact ID: `17902822174`; SHA-256: `99e4eeea1d02a595ebc7d792c1f3ab573ce39644f5
 
 | Table ID | Source heading / visible label | Primary frame(s) | Expected input family | Transcription status |
 |---|---|---|---|---|
-| V9-T01 | 時神從日干起者 | 35–36 | 日干 | Headings located; cells not transcribed |
-| V9-T02 | 時神從日支起者 | 36–37 | 日支 | Headings located; cells not transcribed |
+| V9-T01 | 時神從日干起者 | 35–36 | 日干 | Headings and row-key sequence transcribed; selector cells pending |
+| V9-T02 | 時神從日支起者 | 36–37 | 日支 | Headings and row-key sequence transcribed; selector cells pending |
 | V9-T03 | 時神隨月將者 / 四大吉時 | 37 | 月將 | Headings located; cells not transcribed |
 | V9-T04 | 時神隨月將及日干支者 / 貴登天門時 | 37 | 月將 + 日干支 | Headings located; cells not transcribed |
 | V9-T05 | 九醜 | 38 | To be established from full table and explanatory text | Section located; cells not transcribed |
 | V9-T06 | 時神隨日六旬者 | 39 | 六旬 / sexagenary-cycle position | Heading located; cells not transcribed |
 
+## Preliminary diplomatic transcription — headings and row keys
+
+The following is a transcription of **table headings and input-key labels only**, not the selector mapping values. It was read from the 3000 px source images. Character-level values below are preserved as printed; no algorithmic interpretation is implied.
+
+### V9-T01 — 時神從日干起者
+
+- Source: NDL PID `2574123`, frame `R0000036`, right-hand page, image crop `R0000036-right-crop.png` and `stem_header.png`.
+- Input-key heading: `日干`.
+- Row-key sequence, top to bottom in the printed key column: `甲、乙、丙、丁、戊、己、庚、辛、壬、癸`.
+- Visible selector headings, read right-to-left across the printed columns: `日祿`、`天乙貴人`、`喜神`、`天官貴人`、`福星貴人`、`五不遇時`、`路空`.
+- The red-ink heading in the second selector column is read as `天乙貴人`; retain this reading for independent confirmation against the full-resolution original before treating it as final.
+- Selector mapping cells: **not transcribed in this batch**. Do not infer values from familiar formulas or from the neighbouring rows.
+
+### V9-T02 — 時神從日支起者
+
+- Source: NDL PID `2574123`, frames `R0000036` and `R0000037`, day-branch table spread.
+- Input-key heading: `日支`.
+- Row-key sequence, top to bottom in the printed key column: `子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥`.
+- Visible selector headings on frame `R0000036`, read right-to-left: `日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`、`青龍`、`明堂`.
+- Continuation headings visible on frame `R0000037`: `天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`.
+- The exact boundary/continuity of every column across the page spread must be checked against the full scan before any data cells are entered.
+- Selector mapping cells: **not transcribed in this batch**.
+
+### Preliminary transcription ledger — verified header/key items
+
+| Item ID | Table | Frame | Printed heading / key | Reading | Confidence | Independent verification |
+|---|---|---|---|---|---|---|
+| V9-T01-H01 | T01 | R0000036 | Input key | 日干 | High | Pending |
+| V9-T01-K01 | T01 | R0000036 | Row-key sequence | 甲乙丙丁戊己庚辛壬癸 | High | Pending |
+| V9-T01-C01 | T01 | R0000036 | Selector heading | 日祿 | High | Pending |
+| V9-T01-C02 | T01 | R0000036 | Selector heading | 天乙貴人 | Medium-high; red print | Pending |
+| V9-T01-C03 | T01 | R0000036 | Selector heading | 喜神 | High | Pending |
+| V9-T01-C04 | T01 | R0000036 | Selector heading | 天官貴人 | High | Pending |
+| V9-T01-C05 | T01 | R0000036 | Selector heading | 福星貴人 | High | Pending |
+| V9-T01-C06 | T01 | R0000036 | Selector heading | 五不遇時 | High | Pending |
+| V9-T01-C07 | T01 | R0000036 | Selector heading | 路空 | High | Pending |
+| V9-T02-H01 | T02 | R0000036 | Input key | 日支 | High | Pending |
+| V9-T02-K01 | T02 | R0000036 | Row-key sequence | 子丑寅卯辰巳午未申酉戌亥 | High | Pending |
+| V9-T02-C01 | T02 | R0000036 | Selector heading | 日建 | High | Pending |
+| V9-T02-C02 | T02 | R0000036 | Selector heading | 日合 | High | Pending |
+| V9-T02-C03 | T02 | R0000036 | Selector heading | 日馬 | High | Pending |
+| V9-T02-C04 | T02 | R0000036 | Selector heading | 日破 | High | Pending |
+| V9-T02-C05 | T02 | R0000036 | Selector heading | 日害 | High | Pending |
+| V9-T02-C06 | T02 | R0000036 | Selector heading | 日刑 | High | Pending |
+| V9-T02-C07 | T02 | R0000036 | Selector heading | 青龍 | High | Pending |
+| V9-T02-C08 | T02 | R0000036 | Selector heading | 明堂 | High | Pending |
+| V9-T02-C09 | T02 | R0000037 | Selector heading, continuation | 天刑 | High | Pending |
+| V9-T02-C10 | T02 | R0000037 | Selector heading, continuation | 朱雀 | High | Pending |
+| V9-T02-C11 | T02 | R0000037 | Selector heading, continuation | 金匱 | High | Pending |
+| V9-T02-C12 | T02 | R0000037 | Selector heading, continuation | 寶光 | High | Pending |
+| V9-T02-C13 | T02 | R0000037 | Selector heading, continuation | 白虎 | High | Pending |
+| V9-T02-C14 | T02 | R0000037 | Selector heading, continuation | 玉堂 | High | Pending |
+| V9-T02-C15 | T02 | R0000037 | Selector heading, continuation | 天牢 | High | Pending |
+| V9-T02-C16 | T02 | R0000037 | Selector heading, continuation | 元武 | High | Pending |
+
 ## Diplomatic transcription ledger
 
-Create one row for **each individual source cell**. Do not combine multiple characters or cells into a derived rule. Preserve original traditional characters and punctuation/spacing where visible.
+For the actual mapping table, create one row for **each individual source cell**. Do not combine multiple characters or cells into a derived rule. Preserve original traditional characters and punctuation/spacing where visible.
 
 | Field | Required content |
 |---|---|
@@ -68,15 +123,16 @@ Create one row for **each individual source cell**. Do not combine multiple char
 
 ## First transcription batch
 
-Start with V9-T01 and V9-T02 on frames 35–37. Before entering cell values, create tightly bounded crops for each complete table, including all row/column headings and table borders. Record the crop coordinates in the ledger. Then proceed to V9-T03–V9-T06.
+The first pass has now recorded the two table headings, their row-key sequences and visible selector-column headings. The actual day-stem/day-branch mapping cells remain outstanding. Next, crop each full table with its complete borders and headings, then transcribe one source cell at a time. Record printed folio only if it becomes independently legible. Collate against the Siku witness only after the primary reading is recorded.
 
 ## Review status
 
 - Primary scan identity: verified from printed title page, 卷九《立成》.
 - Hourly selector page locations: visually located.
 - High-resolution frames 35–39: retrieved and visually inspected.
+- Preliminary T01/T02 headings and row-key sequences: transcribed; independent verification pending.
+- T01/T02 mapping cells: not yet transcribed.
 - Printed folio numbers: not yet established.
-- Cell transcription: not started / none approved.
 - Independent verification: pending.
 - Zi-hour selector date basis: unresolved.
 - Production hourly rules/signals: disabled.
