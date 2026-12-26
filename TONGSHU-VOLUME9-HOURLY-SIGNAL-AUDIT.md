@@ -234,3 +234,19 @@ The corrected limited IIIF probe for PID 2574130 (NDL catalogue item [12]) compl
 Visual inspection of original canvas 2 / frame R0000002 clearly shows the printed title `欽定協紀辨方書卷二十六`; the adjacent heading is `月表七`. Therefore PID 2574130 / catalogue item [12] is printed fascicle 卷二十六, not 卷九. Reject it as the Volume 9 primary scan. The earlier run for this candidate failed before retrieval because PID 2574130 had not yet been added to the research helper allow-list; after adding it, the corrected run succeeded.
 
 The next candidate is PID 2574128, already present in the reviewed helper allow-list. Verify the NDL child-record number and inspect its original title page and printed running headings. Do not infer printed fascicle identity from catalogue item numbering. No table values, hourly selector rules, or Zi-hour selector-date basis are approved. Hourly production signals remain disabled.
+
+
+## NDL candidate PID 2574128 rejected — 26 December 2026
+
+The research-only NDL probe for PID 2574128 completed successfully: workflow #10 https://github.com/Bobbyteo/MyLuck/actions/runs/51918721460; artifact ID 17900227544; artifact SHA-256 `4dffeef717512a9d89cf613067556c5adc8495cc931e779bd70c03eb1211f2b7`. The artifact contains NDL IIIF canvases 1–21 and the associated manifest, canvas index and metadata.
+
+Visual inspection of original canvas 2 / frame R0000002 (1200 × 1100 image) clearly shows the printed title-page heading `欽定協紀辨方書卷二十`; the adjacent section heading is `月表一`. Therefore PID 2574128 is printed fascicle 卷二十, not 卷九. Reject it as the Volume 9 primary scan. This is direct visual evidence, not an inference from the NDL catalogue item number or OCR.
+
+Four inspected NDL candidates are now rejected:
+- PID 2574127 / catalogue item [9] — printed 卷十九.
+- PID 2574121 / catalogue item [3] — printed 卷五.
+- PID 2574129 / catalogue item [11] — printed 卷二十三.
+- PID 2574130 / catalogue item [12] — printed 卷二十六.
+- PID 2574128 — printed 卷二十.
+
+The NDL parent record has 15 physical catalogue items; their item numbers do not map one-to-one to the work's 36 printed fascicles. Continue checking the remaining child items systematically, using the original title page and running headings as the acceptance criterion. No hourly table values, selector rules, or Zi-hour selector-date basis are approved. BaZi's fixed continuous Zi interval and 23:00 effective-day rollover remain unchanged; Tong Shu selector-date basis remains unresolved and hourly production signals remain disabled.
