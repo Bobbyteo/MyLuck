@@ -345,3 +345,13 @@ The first transcription pass is recorded in [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTIO
 This is only a preliminary transcription of headings and input-key labels. Mapping cells have not yet been transcribed, and independent verification is pending. In particular, the red-ink `天乙貴人` heading and the continuity of all day-branch columns across the spread must be independently checked. No selector algorithms or production rules have been enabled. The historical selector-date basis at Zi remains unresolved.
 
 Documentation commit for this worksheet update: `e5345399772226eb40d474120adff57e111dba80`. No application code changed and no PR was merged.
+
+
+### Volume 9 table-boundary reinspection — 26 December 2026
+
+A second visual inspection of the 3000 × 2813 original NDL frames `R0000036` and `R0000037` corrected the preliminary day-branch selector heading inventory. The first pass had stopped at `元武`; frame `R0000037` (left-hand page) also visibly carries `司命` and `勾陳` immediately before the separate `時神隨月將者` table. The T02 inventory is now recorded as 18 selector columns: six day-relation columns (`日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`) plus twelve named time-god columns (`青龍`、`明堂`、`天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`、`司命`、`勾陳`). This is a heading/layout correction only; no mapping-cell values were transcribed or inferred.
+
+The worksheet was updated in commit `0f44fbe93aeed33bb0282f4ccff242fac863f59a`:
+- [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md)
+
+The full 18-column boundary has been visually traced across frames 36–37, including the transition to the separate 月將 table. Independent second-person verification remains pending. Printed folio remains unverified. The historical selector-date basis at Zi remains unresolved; hourly production rules/signals remain disabled. No application code changed.
