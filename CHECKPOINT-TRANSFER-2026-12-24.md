@@ -205,3 +205,19 @@ Next research-only probe: PID 2574130 / catalogue item [12]. Verify its original
 PID 2574130 / NDL catalogue item [12] scan probe succeeded: workflow #9 https://github.com/Bobbyteo/MyLuck/actions/runs/51893379341, artifact ID 17891260060, SHA-256 `217cb7a5e5a5ccd6ec97618c9176fdebbfadcdb1c2f40f6e13d0163ac4e76c2a`. Visual inspection of original IIIF canvas 2 / frame R0000002 shows printed title `欽定協紀辨方書卷二十六` and adjacent heading `月表七`. Reject as printed Volume 9.
 
 The three previous candidates remain rejected: PID 2574127 = printed 卷十九; PID 2574121 = printed 卷五; PID 2574129 = printed 卷二十三. The next candidate to inspect is PID 2574128 (already included in the research helper's approved candidate allow-list). Verify its public child-record identity and inspect the original title page before accepting it. No table values or Tong Shu selector rules have been approved; Zi-hour selector-date basis remains unresolved and hourly signals disabled.
+
+
+## Continuation checkpoint — NDL candidate PID 2574128 rejected (26 December 2026)
+
+Latest research-only workflow #10 completed successfully: https://github.com/Bobbyteo/MyLuck/actions/runs/51918721460. Artifact ID 17900227544; SHA-256 `4dffeef717512a9d89cf613067556c5adc8495cc931e779bd70c03eb1211f2b7`. Original IIIF canvas 2 / frame R0000002 was visually inspected; its title page reads `欽定協紀辨方書卷二十` with adjacent heading `月表一`. PID 2574128 is therefore printed 卷二十, not 卷九, and is rejected.
+
+Directly inspected NDL candidates rejected to date:
+- PID 2574127 / catalogue item [9] = printed 卷十九.
+- PID 2574121 / catalogue item [3] = printed 卷五.
+- PID 2574129 / catalogue item [11] = printed 卷二十三.
+- PID 2574130 / catalogue item [12] = printed 卷二十六.
+- PID 2574128 = printed 卷二十.
+
+The NDL parent record has 15 physical catalogue items, which do not map one-to-one to the 36 printed fascicles. Continue with remaining NDL child items; inspect original title pages/running headings and never infer printed fascicle from item number. Research branch remains separate and must not be merged without explicit user approval.
+
+Audit updated on main immediately before this checkpoint note: see `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md`. No hourly selector values/rules or selector-date basis have been approved. BaZi Zi remains continuously 23:00–01:00 with effective-day rollover at 23:00; Tong Shu selector-date basis at Zi remains unresolved and hourly production signals remain disabled. Phase 1 remains BaZi + Tong Shu only; Windows release first, iOS deferred. Latest app CI evidence remains development Build #98, not final release acceptance.
