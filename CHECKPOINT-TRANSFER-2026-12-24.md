@@ -379,3 +379,12 @@ Updated worksheet: [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://g
 **Verified main head immediately before this manifest update:** `853b2d8f99345af476c5cf2683195a4e970a7e30`. The manifest update itself will create a new main commit; verify the live main SHA after the write.
 
 Next task: establish the precise T01/T02 grid geometry from the original full-resolution spreads, create and label context-preserving single-cell crops, then transcribe only visually unambiguous cells. Keep all existing BaZi/Tong Shu date-separation safeguards unchanged.
+
+
+### Frame 36 crop and heading review — 26 December 2026
+
+A further visual review of the original 3000 × 2813 NDL frame `R0000036` and enlarged crops confirms the table orientation and ink treatment. The right-hand `時神從日干起者` table uses the `日干` key sequence; the red-ink selector heading is legible as `天乙貴人`. The facing `時神從日支起者` table's day-relation and opening time-god headings are also visible. The page edge and binding gutter must not be mistaken for table borders when mapping crop coordinates.
+
+This resolves the preliminary visual reading of the red heading, but it does not validate any selector body value. Existing column zooms are not yet a complete one-cell-per-record evidence set with exact row/column assignment. No mapping cells were transcribed or approved, and independent second-reader confirmation remains pending. The updated worksheet is [TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md](https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md), commit `d8c64e841f01f45b762b056a5faa8e2542f23ff9`.
+
+Next: map exact ruled-grid pixel coordinates on frame 36, then create linked cell/context crops that preserve both row and column headings. Do not infer body values from familiar formulas. Zi-hour selector-date basis remains unresolved; hourly production signals remain disabled. No app code changed.
