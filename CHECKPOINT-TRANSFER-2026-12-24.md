@@ -230,3 +230,24 @@ Workflow #11 completed successfully: https://github.com/Bobbyteo/MyLuck/actions/
 Six directly inspected candidates rejected: PID 2574127/item [9] = printed 卷十九; PID 2574121/item [3] = printed 卷五; PID 2574129/item [11] = printed 卷二十三; PID 2574130/item [12] = printed 卷二十六; PID 2574128 = printed 卷二十; PID 2574122/item [4] = printed 卷七. Continue remaining catalogue items using original scan title pages and running headings. Do not infer fascicle from item number.
 
 Research branch remains unmerged. Phase 1 scope and all fixed BaZi Zi-hour conventions unchanged. No Tong Shu hourly selector rules/date basis approved; production hourly signals disabled. Latest Windows evidence remains development CI Build #98, not final release acceptance.
+
+
+## Continuation update — printed 卷九 scan positively identified (26 December 2026)
+
+The correct NDL scan for printed fascicle 卷九 《立成》 has been located and visually verified.
+
+- NDL PID: `2574123`
+- Workflow #12: https://github.com/Bobbyteo/MyLuck/actions/runs/51921198849 (success)
+- Artifact ID: `17901207749`; SHA-256: `829e459df3beab9d32ff71d7900312d4e65191ddf0f2fb2ea5611cb6ffc1f00c`
+- Original IIIF canvas 2 / frame `R0000002` visibly reads `欽定協紀辨方書卷九` and `立成`.
+- Original canvases 3–21 were also inspected. They show annual/monthly table material; hourly selector tables have not yet been located in these first 21 canvases.
+
+The scan identity is confirmed from the printed title page, not inferred from NDL catalogue item numbering. The six previously rejected candidates remain rejected as detailed in the audit.
+
+**Next research task:** retrieve and inspect the remaining NDL canvases 22–105 for the hourly selector headings and tables. Record NDL canvas/frame and printed folio separately. OCR/search hits are navigation aids only; visually inspect the original scan before transcription. No selector cells have been transcribed or accepted yet.
+
+A temporary workflow edit at commit `b35f8a4d45c3eacb5a95bf319c50571585ce1cf9` triggered run #13 with an incomplete workflow definition; it omitted the IIIF manifest retrieval step and is not a valid scan result. The workflow was restored in commit `72ac439989381c62e9a79232139882eafe0a2de4`, triggering run #14. The successful run #12 artifact is the valid evidence for PID 2574123. Check run #14 independently; do not use run #13's result.
+
+Latest audit update is recorded in `TONGSHU-VOLUME9-HOURLY-SIGNAL-AUDIT.md`. Main-branch documentation update is in progress; verify the live main SHA after both documentation commits.
+
+Methodology remains unchanged: Volume 9 scan identity is confirmed, but the hourly selector tables, cell values, historical Zi selector-date basis, rights review and independent verification remain outstanding. No Tong Shu hourly rules or signals are enabled. BaZi's fixed continuous 23:00–01:00 Zi convention remains unchanged. Phase 1 remains BaZi + Tong Shu only; Windows first, iOS deferred. Windows Build #98 remains a development build, not final release acceptance.
