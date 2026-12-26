@@ -50,8 +50,10 @@ The following is a transcription of **table headings and input-key labels only**
 - Input-key heading: `日支`.
 - Row-key sequence, top to bottom in the printed key column: `子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥`.
 - Visible selector headings on frame `R0000036`, read right-to-left: `日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`、`青龍`、`明堂`.
-- Continuation headings visible on frame `R0000037`: `天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`.
-- The exact boundary/continuity of every column across the page spread must be checked against the full scan before any data cells are entered.
+- Continuation headings visible on frame `R0000037` (right-hand page): `天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`.
+- Further continuation headings visible on frame `R0000037` (left-hand page), immediately before the separate 月將 tables: `司命`、`勾陳`.
+- The complete heading run therefore contains 18 selector columns: the six day-relation columns `日建`、`日合`、`日馬`、`日破`、`日害`、`日刑`, followed by the twelve named time-god columns `青龍`、`明堂`、`天刑`、`朱雀`、`金匱`、`寶光`、`白虎`、`玉堂`、`天牢`、`元武`、`司命`、`勾陳`. The last two headings were missed in the first pass and are added here as a correction.
+- The table boundary is now visually traced across frames 36 and 37, including the transition to the separate `時神隨月將者` table. Do not infer any selector-cell values from this layout.
 - Selector mapping cells: **not transcribed in this batch**.
 
 ### Preliminary transcription ledger — verified header/key items
@@ -85,6 +87,8 @@ The following is a transcription of **table headings and input-key labels only**
 | V9-T02-C14 | T02 | R0000037 | Selector heading, continuation | 玉堂 | High | Pending |
 | V9-T02-C15 | T02 | R0000037 | Selector heading, continuation | 天牢 | High | Pending |
 | V9-T02-C16 | T02 | R0000037 | Selector heading, continuation | 元武 | High | Pending |
+| V9-T02-C17 | T02 | R0000037 | Selector heading, further continuation | 司命 | High | Pending |
+| V9-T02-C18 | T02 | R0000037 | Selector heading, further continuation | 勾陳 | High | Pending |
 
 ## Diplomatic transcription ledger
 
@@ -123,14 +127,14 @@ For the actual mapping table, create one row for **each individual source cell**
 
 ## First transcription batch
 
-The first pass has now recorded the two table headings, their row-key sequences and visible selector-column headings. The actual day-stem/day-branch mapping cells remain outstanding. Next, crop each full table with its complete borders and headings, then transcribe one source cell at a time. Record printed folio only if it becomes independently legible. Collate against the Siku witness only after the primary reading is recorded.
+The first pass recorded the two table headings, their row-key sequences and visible selector-column headings. A second visual pass across frame 37 found two additional T02 continuation headings, `司命` and `勾陳`, which were missing from the initial list; the worksheet now records all 18 visible selector columns and the transition into the separate 月將 tables. The actual day-stem/day-branch mapping cells remain outstanding. Next, isolate complete table columns with borders and headings, then transcribe one source cell at a time. Record printed folio only if it becomes independently legible. Collate against the Siku witness only after the primary reading is recorded.
 
 ## Review status
 
 - Primary scan identity: verified from printed title page, 卷九《立成》.
 - Hourly selector page locations: visually located.
 - High-resolution frames 35–39: retrieved and visually inspected.
-- Preliminary T01/T02 headings and row-key sequences: transcribed; independent verification pending.
+- Preliminary T01/T02 headings and row-key sequences: visually rechecked; T02 list corrected to include `司命` and `勾陳`; independent verification pending.
 - T01/T02 mapping cells: not yet transcribed.
 - Printed folio numbers: not yet established.
 - Independent verification: pending.
