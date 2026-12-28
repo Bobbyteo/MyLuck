@@ -1,0 +1,111 @@
+# Windows Phase 1 Source-Level Audit — 2026-12-29
+
+Scope: exact application tree used by the Windows CI build, after Checkpoint 42 archive extraction and the current CI compatibility patch. This is an engineering audit, not release acceptance.
+
+## Source snapshot provenance
+
+- Temporary audit PR: [#12](https://github.com/Bobbyteo/MyLuck/pull/12), now closed after retrieval.
+- Windows workflow run: [#129](https://github.com/Bobbyteo/MyLuck/actions/runs/52336726369), completed successfully.
+- Source artifact: `my-luck-forecast-windows-source-audit`, artifact ID `18066238484`.
+- Artifact SHA-256: `6d5eacd3dcf93483f687d9f5011a7773e298a207373ec9c9cc1b13b03fa01676`.
+- Artifact size: 404,420 bytes; 3-day retention, expires 2026-12-31.
+- Snapshot contains the exact patched application tree, but not the repository's `.github/workflows` directory. That omission explains why one repository-level installer-config test cannot pass when the snapshot is tested in isolation; the full Windows CI run includes the repository root and passed.
+- The downloaded artifact was extracted and inspected in the audit environment. No production source was changed by this audit.
+
+## Test evidence
+
+### Full Windows CI (run #129)
+All workflow steps passed:
+- source extraction and compatibility patch;
+- frontend JavaScript syntax validation;
+- Python test suite;
+- Python compilation;
+- PyInstaller standalone executable build and frozen smoke test;
+- Inno Setup installer build;
+- install, launch smoke test and uninstall.
+
+Development build artifact:
+- ID `18066583303`
+- SHA-256 `848dfb911076c6233cb6b1c436528b607140d8964e6e54a732ef38bdde651c2e`
+- expires 2027-01-11.
+
+This remains a development build, not an accepted release.
+
+### Independent audit-environment checks
+- `python -m pytest -q --ignore=tests/test_windows_installer_config.py`: 301 passed, 260 subtests passed.
+- `node --check app.js`: passed.
+- `node --check service-worker.js`: passed.
+- `node tests/test_frontend_backup.js`: passed.
+- Running the entire extracted snapshot's pytest suite without the ignore produced 303 passes, 260 subtests passed and one failure because `.github/workflows/windows-build.yml` is outside the source-only artifact. The failed test reads repository CI configuration, not application code.
+
+## Findings — release blockers
+
+### 1. Two competing local data stores (high priority)
+
+The browser UI stores profile and journal records in Web Storage:
+- `myLuckForecast.profile.v1`
+- `myLuckForecast.journal.v1`
+
+The Python desktop runtime separately creates a SQLite database under `Path.home() / ".my-luck-forecast"` and exposes `/api/profile`, `/api/journal`, `/api/backup` and `/api/restore`.
+
+The inspected `app.js` does not call those profile/journal/backup/restore API endpoints. The UI's backup is a browser-localStorage JSON format (`backupVersion: 1`); the backend's SQLite backup uses a different `format: my-luck-forecast-backup-v1` schema. Thus, the SQLite storage and its robust API backup tests do not currently protect the records actually created by the UI. This is a split-brain architecture and a release blocker for persistence/backup acceptance.
+
+The desktop shell does not configure an explicit WebView2 storage profile path. Therefore the actual Web Storage location and its relationship to app uninstall/reinstall must be tested on a clean Windows account. The app currently describes profile/journal as browser-local data, which is consistent with the UI but not with the existence of a second backend store.
+
+**Recommended direction:** make SQLite the single authoritative local store for profile and journal, configure a deliberate per-user data location, connect the UI to the existing API, migrate existing localStorage records once with verification and rollback, and make the UI backup/restore use the same versioned backend format. Keep data local; no cloud sync is required. Do not delete legacy browser data until migration is verified.
+
+### 2. Birth-time accuracy and birthplace fields are not part of calculation requests
+
+The UI collects `timeAccuracy`, `birthPlace` and `residence`, and saves them to the browser profile. The BaZi request currently sends only the converted birth instant, manually entered IANA timezone and selected Da Yun gender convention. It does not send the recorded time-accuracy classification, birthplace, residence, longitude or solar-time mode.
+
+The calculation endpoint defaults to civil time. This is transparent in the engine's limitations, but approximate/unknown birth times are not currently reflected in the report. The UI also does not resolve birthplace into historical IANA timezone/coordinates.
+
+**Required:** carry time-accuracy metadata into the report and prominently qualify or suppress boundary-sensitive outputs when the birth time is approximate/unknown. Preserve civil-time as the current declared default until the project's solar-time convention and lineage implications are independently decided. Add birthplace/timezone/longitude resolution only with verified historical data and clear user review.
+
+### 3. Solar-term provider is explicitly provisional
+
+The production chart builder uses the low-order Meeus-style solar-longitude implementation in `engine/solar_terms.py`. The optional Swiss Ephemeris adapter is separate and is not the default provider. The workflow installs `pyswisseph` for tests, then removes it before packaging; the current executable therefore must not be described as using the Swiss provider.
+
+Comparison against HKO published Jie timestamps in the existing 2023–2026 fixtures shows a largest sampled 2026 residual of approximately 13m53s. Existing 20-minute manual-review guard tests use the model's own computed boundary, not the published HKO timestamp. This does not establish that a birth within 15 minutes of a true published boundary is always flagged.
+
+[PR #13](https://github.com/Bobbyteo/MyLuck/pull/13) now proposes a 30-minute conservative manual-review guard, tests at ±15 minutes from every published HKO 2026 Jie time, and an independently fixed 2022 Li Chun reference timestamp. PR #13 is still under Windows CI validation; do not treat it as merged or released. Even if passed, the guard does not make the low-order provider authoritative. A higher-precision, rights-cleared provider and broader independent validation remain release gates.
+
+The optional Swiss adapter's previous 2022 regression test derived the expected date from the actual result, so it did not independently verify the date. PR #13 pins it to HKO Almanac 2022's 4 February 04:51 HKT (3 February 20:51 UTC), allowing 30 seconds for HKO's minute-level publication. HKO source: https://www.weather.gov.hk/en/gts/astron2022/files/HKO_almanac_2022.pdf#page=7
+
+### 4. Fixed Zi-hour day/hour pillars are implemented, but one branch descriptor was stale
+
+The engine applies the fixed continuous 23:00–01:00 convention to effective day and hour pillars. However, the 23:00 row's `opposes_day_branch` descriptor was calculated against the selected civil day's noon Day Branch instead of the next effective day's branch.
+
+Reproduction: 2026-01-08 is 壬午; its 23:00 row belongs to the next effective day 癸未. The old code compared 子 against 午 and reported an opposition, although the effective day branch is 未. The previous civil date's 23:00 Zi segment correctly belongs to the selected effective date and should retain the selected day's branch.
+
+PR #13 corrects the descriptor to use the hour's effective Day Pillar branch and adds a regression for both Zi segments. The patch is pending CI; the issue is not yet fixed on main.
+
+### 5. Tong Shu is still a descriptor-only partial implementation
+
+The current production `engine/tongshu.py` calculates the 12 Day Officers and simple branch-opposition descriptors. It explicitly does not include activity 宜忌, daily stars, 28 mansions, sanctions, verified auspicious-hour rules or complete date-selection data. The activity finder reports unavailable data. The research rule-set/prototype is not connected to the production daily-report path, and no historical selector values are approved for use.
+
+This is consistent with fail-closed behaviour, but it is not yet the complete Phase 1 Tong Shu capability. Continue primary-source transcription, rights clearance and independent second-reader validation. Keep hourly recommendations disabled.
+
+### 6. Scoring is correctly disabled
+
+The daily diagnostic returns null category scores and a null overall score when verified production rule data is absent. The UI describes the report as diagnostic/provisional rather than a fortune prediction. Preserve this fail-closed behaviour until BaZi and Tong Shu rule evidence and aggregation policy are approved.
+
+### 7. Additional product/QA observations
+
+- The local API and static UI servers bind to `127.0.0.1`; the API rejects non-local hosts and non-approved browser origins. This is a positive baseline, but the local API still has no per-install secret/token and should remain loopback-only.
+- The Windows installer is per-user under `%LOCALAPPDATA%\Programs\My Luck Forecast` and does not require administrator privileges. The SQLite data directory is outside the install folder and is not removed by uninstall; document retention and provide an explicit data deletion/export path.
+- The app's hourly diagnostic UI renders generic status strings because it looks for `branch`/label fields while the API returns `hour_branch`. It currently does not present the intended useful branch descriptor. This is a UI integration defect to address with the hourly screen.
+- Extra engine modules (I Ching, Tarot, Flying Stars, Zi Wei, numerology and moon phase) are present in the workbench facade/catalog but are not active in the current visible Phase 1 flow and remain score-disabled. Keep them clearly gated and out of Phase 1 release scope.
+
+## Prioritised remediation sequence
+
+1. **P0 — Correct data authority:** choose SQLite as the single local source of truth, connect UI CRUD and backup/restore, migrate existing browser records safely, configure a dedicated per-user WebView2 data profile and document uninstall retention.
+2. **P0 — BaZi timing reliability:** complete PR #13 CI and review; add birth-time accuracy warnings; continue independent HKO/ephemeris fixtures and choose a rights-cleared high-precision provider before production chart claims.
+3. **P0 — Complete Tong Shu evidence:** rights-cleared Volume 9/10/11 source transcription, second-reader sign-off, explicit date semantics, selector fixtures and only then integrate supported activity/hour rules.
+4. **P1 — UI correctness:** render actual hourly branch/time and effective-day descriptors; ensure UI explicitly communicates unsupported/partial states.
+5. **P1 — Windows acceptance:** clean Windows install/restart/upgrade, data persistence, migration, backup/restore, offline, local API, uninstall retention and privacy verification.
+6. **P1 — Release source structure:** reduce reliance on a large build-time patch script and establish a normal reviewable application source tree. Keep the original checkpoint archive immutable until migration is fully verified.
+
+## Status
+
+The source-level audit is now possible and has identified concrete, testable blockers. The previous assumption that persistence was merely an unresolved design question is superseded: the current UI and backend demonstrably use separate stores. No app source changes have been merged as a result of this audit. PR #13 contains the first targeted calculation fix/test improvements and is awaiting CI.
