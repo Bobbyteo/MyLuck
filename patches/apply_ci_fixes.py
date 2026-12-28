@@ -4092,3 +4092,68 @@ console.log("Browser backup and hourly diagnostic rendering tests passed.");""",
         "add synthetic UI tests for actual API field mapping and Zi-hour effective date",
     ),
 ])
+
+
+# Render all civil-clock hour rows and the traditional double-hour groupings
+# from the actual API response. A branch opposition is descriptive only.
+patch_source_file("app.js", [
+    (
+        """async function loadDailyDiagnostic(){""",
+        """function formatHourlyDiagnostic(report){
+  const rows=(report.hourly_descriptors||[]).map(x=>{
+    const pillar=x.day_pillar||{};
+    const relation=x.opposes_day_branch===true?'Opposes the effective day branch':x.opposes_day_branch===false?'Does not oppose the effective day branch':'Branch relation unavailable';
+    return '<li><strong>'+escapeHtml(x.hour||'Time unavailable')+'</strong> · '+escapeHtml(x.hour_branch||'Branch unavailable')+'时 · effective BaZi date '+escapeHtml(x.effective_bazi_date||'—')+' · day pillar '+escapeHtml(pillar.chinese||'—')+' · '+escapeHtml(relation)+'</li>';
+  }).join('');
+  const periods=(report.traditional_double_hours||[]).map(x=>{
+    const segments=(x.clock_hours||[]).map(h=>escapeHtml(h.civil_date||'—')+' '+escapeHtml(h.hour||'—')+' (effective '+escapeHtml(h.effective_bazi_date||'—')+')').join(' + ');
+    return '<li><strong>'+escapeHtml(x.branch||'—')+'时 '+escapeHtml(x.period||'')+'</strong> · '+segments+'</li>';
+  }).join('');
+  return '<li><strong>24 civil-clock hour descriptors</strong></li>'+(rows||'<li>No hourly descriptors supplied.</li>')+'<li><strong>12 traditional double-hours</strong></li>'+(periods||'<li>No double-hour grouping supplied.</li>')+'<li class="muted">Branch opposition is a calendar relationship only, not an auspicious/inauspicious verdict. 子 is one continuous 23:00–01:00 interval: the 23:00 segment belongs to the next effective BaZi date; 00:00 uses that same effective date.</li>';
+}
+async function loadDailyDiagnostic(){""",
+        "add hourly diagnostic formatter and preserve async loader",
+    ),
+])
+
+app_path = root / "app.js"
+app_source = app_path.read_text(encoding="utf-8")
+pattern = r"    const hours=.*?\\.join\\(''\\);"
+app_source, count = re.subn(pattern, "    const hours=formatHourlyDiagnostic(report);", app_source, count=1)
+if count != 1:
+    raise SystemExit("Could not safely replace the old hourly descriptor list.")
+app_path.write_text(app_source, encoding="utf-8")
+
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        """console.log("Browser backup validation and restore tests passed.");""",
+        """const hourlyStart = app.indexOf("function formatHourlyDiagnostic");
+const hourlyEnd = app.indexOf("async function loadDailyDiagnostic", hourlyStart);
+assert.ok(hourlyStart >= 0 && hourlyEnd > hourlyStart, "hourly formatter must exist");
+const hourlySandbox = { escapeHtml: value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])) };
+vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
+const sampleHours = Array.from({length:24}, (_, hour) => ({
+  hour: String(hour).padStart(2,"0")+":00", hour_branch: hour===23 || hour===0 ? "子" : "丑",
+  effective_bazi_date: hour===23 ? "2026-12-24" : "2026-12-23",
+  day_pillar: {chinese: hour===23 ? "癸未" : "壬午"},
+  opposes_day_branch: hour===23 ? false : hour===0 ? true : null
+}));
+const hourlyHtml = hourlySandbox.formatHourlyDiagnostic({
+  hourly_descriptors: sampleHours,
+  traditional_double_hours: [{branch:"子",period:"23:00–01:00",clock_hours:[
+    {civil_date:"2026-12-23",hour:"23:00",effective_bazi_date:"2026-12-24"},
+    {civil_date:"2026-12-24",hour:"00:00",effective_bazi_date:"2026-12-24"}
+  ]}]
+});
+assert.match(hourlyHtml, /24 civil-clock hour descriptors/);
+assert.match(hourlyHtml, /23:00/);
+assert.match(hourlyHtml, /00:00/);
+assert.match(hourlyHtml, /2026-12-24/);
+assert.match(hourlyHtml, /Opposes the effective day branch/);
+assert.match(hourlyHtml, /not an auspicious\\/inauspicious verdict/);
+assert.match(hourlyHtml, /12 traditional double-hours/);
+assert.doesNotMatch(hourlyHtml, /<script>/);
+console.log("Browser backup and hourly diagnostic rendering tests passed.");""",
+        "add synthetic frontend tests for actual hourly fields and Zi effective date",
+    ),
+])
