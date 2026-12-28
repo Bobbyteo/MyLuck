@@ -53,3 +53,6 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [Verified Windows source-level audit](WINDOWS-SOURCE-AUDIT-2026-12-29.md)
 
 - [Windows local data migration plan](WINDOWS-DATA-MIGRATION-PLAN.md)
+
+- [Phase 1 forecast signal and aggregation policy (draft)](PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md)
+- [Tong Shu primary-source transcription ledger](TONGSHU-TRANSCRIPTION-LEDGER.md)
