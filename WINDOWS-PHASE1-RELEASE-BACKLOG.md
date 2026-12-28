@@ -90,3 +90,14 @@ The audit confirms a P0 split-brain storage issue: UI profile/journal/backup are
 Additional P0: current production BaZi uses the low-order Meeus-style solar-term provider; the optional Swiss adapter is not the default and pyswisseph is removed before packaging. The sampled 2026 HKO Jie residual reaches about 13m53s. PR #13 proposes a 30-minute conservative review guard, tests against published HKO boundaries and a Zi-hour branch descriptor correction; it remains pending full CI. Birth-time accuracy/place metadata is collected but not sent into the calculation request. Production Tong Shu is limited to Day Officers/basic branch descriptors; no activity/hour rules are integrated.
 
 CI run #129 passed all Windows build/install smoke steps. This validates the development build pipeline, not product acceptance. Overall completion percentage remains withheld until these P0 workstreams and the actual Phase 1 acceptance are closed.
+
+
+## Recent completed remediations — 2026-12-29
+
+- PR #18: hourly diagnostic UI now displays actual API descriptors for all 24 clock hours and 12 traditional double-hours, including effective BaZi dates; branch opposition is descriptive only.
+- PR #20: birth-time accuracy and birthplace metadata now flow into BaZi reports; uncertainty is qualified, Unknown is the default, and no timezone/longitude is inferred from birthplace.
+- PR #26: Windows CI now fails immediately if either Python test suite returns non-zero, preventing false-green builds.
+
+Validation: PR #20 run #201 and PR #26 run #210 each passed 313 app tests/284 subtests, 25 repository tests/6 subtests, frontend checks, EXE/installer build and install/launch/uninstall smoke tests. Main run #216 is pending final verification.
+
+Remaining P0 work is unchanged: unify localStorage/SQLite and implement loss-safe migration; replace or validate the provisional solar-term provider; complete rights-cleared Tong Shu source transcription and production selector rules; then perform clean Windows manual acceptance.
