@@ -197,3 +197,14 @@ Research-only Tong Shu PR #5 passed workflow #132 and merged into the research b
 
 - PR #27 is the refreshed branch against the latest main. It carries the stored time accuracy into BaZi reports, compares both endpoints for approximate intervals, flags unknown Hour Pillar as unestablished, retains birthplace/residence as plain text without geocoding, and includes exact/approx15/approx2/unknown/location tests.
 - PR #27 Windows workflow run #213 is in progress. Earlier base PR #22 was closed as superseded; do not merge until #27's latest complete Windows CI run succeeds.
+
+
+## BaZi birth-time context and fail-fast CI merged — 2026-12-29
+
+PR #20 merged as `9baa8e3a42aa709b522351680136b04d8ee19f66`: report now carries birth-time accuracy and birthplace metadata, qualifies day/hour pillars for approximate/unknown time, flags possible Zi rollover uncertainty, states that birthplace is not used to infer timezone/longitude, and defaults accuracy to Unknown. PR run #201 logs confirmed 313 app tests/284 subtests and 25 repo tests/6 subtests passed, plus EXE/installer/install/uninstall checks.
+
+PR #26 merged as `204b8694de189593cab7cdfee26a00b7e1b098f3`: each pytest suite now checks `$LASTEXITCODE` immediately, preventing masked failures. Branch run #210 passed 313 app tests/284 subtests and 25 repo tests/6 subtests, plus packaging/install checks. Main push run #216 is in progress.
+
+Earlier main run #174 failed because the hourly renderer test included the async loader prefix; PR #20 corrected the test extraction. The first PR #20 run's five fixture failures were masked by the old workflow; the later run #201 logs were inspected and both suites passed. Fail-fast is now merged.
+
+Remaining P0: localStorage/SQLite split-brain migration, provisional low-order solar-term provider, and incomplete production Tong Shu data/rules.
