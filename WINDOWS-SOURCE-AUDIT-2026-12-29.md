@@ -148,3 +148,10 @@ The Windows workflow previously ran two pytest commands in one PowerShell step w
 The initial PR #20 test run exposed five old report-fixture failures because the new context assumed `local_birth_time` always existed. A timezone-based fallback was added; the subsequent PR run #201 logs confirmed both test suites passed. The previous main run #174's Node test failure was also corrected by excluding the async loader declaration from the formatter VM test slice.
 
 **Still unresolved:** LocalStorage/SQLite split-brain persistence and migration, provisional low-order solar-term provider, and incomplete production Tong Shu source/rules. These remain blockers for Phase 1 release acceptance.
+
+
+## Default-branch CI verification and storage migration work — 2026-12-29
+
+The fail-fast CI correction is now verified on main. Workflow run #216 on commit `204b8694de189593cab7cdfee26a00b7e1b098f3` passed 313 application tests/284 subtests and 25 repository tests/6 subtests, plus frontend checks, compile, frozen executable, installer and install/launch/uninstall. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd`.
+
+PR #28 is implementing the backend foundation for safe localStorage-to-SQLite migration: transactional/idempotent migration, conflict refusal if SQLite is populated, status and delete endpoints. It is under Windows CI and is not yet merged or connected to the UI.
