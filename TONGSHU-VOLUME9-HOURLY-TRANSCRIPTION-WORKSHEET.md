@@ -328,3 +328,20 @@ Re-opened original frame R0000037 around the two gutter-side columns labelled �
 The neighbouring Volume 9 selector families on frame 37 remain inventoried by heading only: 時神隨月將者, 四大吉時, 時神隨月將及日干支者, 貴登天門時. They require their own table-boundary and input-key analysis before transcription. In particular, do not merge 月將-based tables or 貴登天門時 into the T01/T02 day-stem/day-branch lookup schema without source evidence.
 
 No new T01/T02 cell mapping is approved by this follow-up pass beyond the single provisional candidate above. No hourly production signal, recommendation or score is enabled.
+
+
+### Additional linked-card review and Volume 10/11 source-location research — 28 December 2026
+
+#### T01 row 甲: renewed inspection of two cells
+
+The revised linked evidence cards were reopened for row 甲. The 天官貴人 entry in the T01 lane is visually consistent with 酉 on the crop (frame R0000036, cell bounds x=1925–2045, y=1208–1308). This remains a provisional first-reader candidate only; the linked-card caption itself states that no transcription is accepted, and a second independent reader is still required. The 路空 cell crop (x=1565–1685, same row band) contains a visibly multi-part/uncertain mark; it is not transcribed. No value is inferred from adjacent cells or a lookup formula. The other five row-甲 cells remain untranscribed pending character comparison and second-reader review.
+
+#### Volume 10/11 scan discovery — candidate fascicle only
+
+The NDL bibliographic record for the 1741 Wuyingdian set identifies the parent work as 36 juan in 15 physical fascicles. The NDL fascicle record labelled [6] is PID 2574124, has an IIIF manifest at https://dl.ndl.go.jp/api/iiif/2574124/manifest.json, and carries PDM rights metadata. This is the adjacent NDL fascicle after the already-confirmed Volume 9 source PID 2574123 ([5]). It is now the next scan candidate to inspect for the printed Volume 10 《宜忌》 and Volume 11 《用事》 openings and their boundary leaf. **The printed contents of PID 2574124 have not yet been visually confirmed**, so do not yet label its pages as Volume 10 or 11, extract rules from it, or treat the fascicle number [6] as a printed juan number.
+
+The Siku Quanshu transcription is useful only as a parallel chapter-structure witness: it identifies 卷十 as 宜忌 and 卷十一 as 用事. Its text describes Volume 10 as interpreting the 宜忌 of spirits and Volume 11 as organising 宜忌 by activity. Keep it separate from the 1741 Wuyingdian image witness. No source transcription, activity selector, precedence rule or production signal has been accepted from the secondary transcription.
+
+Next source step: obtain and visually inspect PID 2574124's IIIF canvases; record (a) NDL canvas/frame index, (b) printed juan title and printed folio, (c) opening/ending boundary, and (d) any intervening juan. Only after this mapping is confirmed should page-level Volume 10/11 extraction begin.
+
+No new mapping values are approved. No production hourly signal or daily activity recommendation is enabled.
