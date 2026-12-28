@@ -2130,7 +2130,7 @@ patch_source_file("tests/test_local_api.py", [
         "        self.req('/api/profile', {'profile': {'displayName': 'Different'}})\n"
         "        self.req('/api/restore', backup)\n"
         "        self.req('/api/restore', backup)\n"
-        "        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Backup')\n"
+        "        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Backup')\n"
         "        self.assertEqual(len(self.req('/api/journal')['entries']), 1)\n"
         "\n"
         "    def test_restore_accepts_bounded_payload_larger_than_normal_api_limit(self):\n"
@@ -4530,8 +4530,8 @@ patch_source_file("tests/test_local_api.py", [
         legacy = {
             'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01', 'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
             'journal': [
-                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
                 {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
             ],
         }
         migrated = self.req('/api/migrate-browser-data', legacy)
