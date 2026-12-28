@@ -260,3 +260,61 @@ The NDL next-generation reader page for PID 2574125 is discoverable, but the web
 ### Current limitation
 
 This pass produced a new catalogue/reader lead but no new primary-page visual confirmation, no new transcription, and no application-code changes.
+
+
+## Parallel Volume 10/11 content-structure pass — 28 December 2026
+
+### Volume 10 secondary-witness content inventory
+
+A fresh indexed retrieval of the Siku Quanshu Wikisource Volume 10 transcription confirms the chapter opening and its contents sequence. This is a secondary witness and is not a substitute for 1741 NDL image transcription.
+
+The opening states the editorial principle: 宜忌 is determined by the nature (情) and force (力) of spirits and their relative interaction (分合/相勝); blanket treatment of every 凶煞 as overriding all 吉神 regardless of strength is explicitly criticised.
+
+The chapter's listed spirit/topic sequence begins:
+天德/月德/天德合/月德合; 月空; 天恩; 天赦; 母倉; 天願; 月恩/四相/時德; 陽德/陰德; 王日; 官日/守日/相日; 民日; 三合; 臨日; 驛馬〈天后〉; 天馬; 建日〈兵福〉; 除日〈吉期/兵寶〉; 滿日〈天巫/福德〉; followed by the 建除十二日 family (平、定、執、破、危、成、收、開、閉 and associated stars), then other selectors including 兵吉、六合、六儀、五富、天倉, 無祿日, 反支, 上朔、四離、四絶、晦日, 長星、短星 and 百忌日. The exact full sequence and pagination must be checked against the primary 1741 scan before treating it as a source inventory.
+
+### Volume 10 global 鋪註條例: candidate rule classes
+
+The secondary text gives explicit classes of global application rules:
+1. Activity synonym/canonicalisation: where 宣政事 and 布政事 are both favourable, annotate only the canonical 宣政事; similarly prefer 營建宮室 over a duplicate 修宮室 label.
+2. Relative-strength precedence: 吉足勝凶 generally follows 宜 rather than 忌, except 德猶忌之事.
+3. Balanced conflict: 吉凶相抵 yields neither 宜 nor 忌, with named exceptions.
+4. Protective virtue-day exceptions: 德合、赦願、月恩、四相、時德 days suppress specified prohibitions, unless 德猶忌 or 從忌不從宜 conditions apply.
+5. Paired activity suppression: specific day-branch prohibitions suppress related positive annotations (e.g. 寅祭祀 vs 求福祈嗣; 卯穿井 vs 開渠; 壬開渠 vs 穿井; 巳出行 vs 出師遣使; 酉宴會 vs 慶賜賞賀; 丁剃頭 vs 整容).
+6. Reciprocal suppression: where certain negative annotations apply, related positive annotations such as 祈福/求嗣 or public appointment activities may be omitted.
+7. Distinct negative-only / positive-only cases must be preserved as stated; do not reduce these conventions to a generic numeric score.
+
+These are transcription candidates for the 1741 image review, not production rules. Preserve exact classical wording, variant glyphs, and exceptions. A future transcription must distinguish source statements from modern normalisation and interpretation.
+
+### Volume 11 activity taxonomy: secondary-witness inventory
+
+The Volume 11 Siku Quanshu transcription explicitly states that it combines:
+- 67 御用 activities,
+- 37 民用 activities,
+- 60 通書 activities.
+
+It explains the two perspectives: almanac annotation is activity-led (事為經、神為緯); date selection is spirit-led with activity as the organising key (神為目、事為綱). It then places 宜忌 under each activity. This confirms that Volume 11 should be modelled as an activity-indexed rule catalogue, not as a flat list of generic lucky/unlucky hours.
+
+The 67/37/60 counts are chapter-level secondary-witness facts; do not assume all are distinct after collation, and do not hard-code categories until the 1741 pages and source vocabulary are transcribed.
+
+### Proposed parallel extraction artifacts (design only)
+
+A. Volume 10 rule register: one row per source clause, with fields for clause ID, section, exact text, spirit(s), activity term(s), condition, exception, precedence class, outcome (宜/忌/neither/conditional), page/folio locator, witness, reviewer and verification status.
+
+B. Volume 11 activity register: one row per activity heading and sub-entry, with exact source term, activity group (御用/民用/通書), attached宜 clauses, attached忌 clauses, conditional spirits, cross-references, page/folio locator, witness, reviewer and status.
+
+C. Cross-volume link table: connect Volume 11 activity entries to Volume 10 spirit/precedence clauses without flattening their source relationships. Preserve multiple-to-many relationships and unresolved links.
+
+D. Concordance: NDL PID, physical item, PDF page, IIIF canvas, printed juan, printed folio, title/running header, image URI, scan quality, independent witness locator.
+
+### Parallel retrieval status
+
+Search results reconfirm official NDL IIIF manifest URL pattern and NDL's documented manifest URI format, but no successful manifest JSON/image retrieval for PID 2574125 has yet been obtained in this pass. The NDL reader at page 13 remains a visual inspection lead only. PID 2574123 PDF pages 105–111 also remain uninspected.
+
+### Source links
+- Wikisource Volume 10 Siku text: https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷10
+- Wikisource Volume 11 Siku text: https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷11
+- NDL IIIF interface specification: https://dl.ndl.go.jp/static/files/IIIF_interface_En.pdf
+- NDL item [7] reader: https://lab.ndl.go.jp/dl/book/2574125?page=13
+
+No primary Volume 10 title leaf/page boundary has been confirmed in this pass. No production rule values, test fixtures, scores or recommendations are approved.
