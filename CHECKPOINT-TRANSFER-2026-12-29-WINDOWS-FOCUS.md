@@ -125,3 +125,18 @@ Sources: https://www.astro.com/swisseph/swephinfo_e.htm ; https://github.com/ast
 PR #11: https://github.com/Bobbyteo/MyLuck/pull/11 adds a `pull_request` trigger with the existing path filters, leaving `workflow_dispatch`, `push`, permissions and build steps intact. Workflow run 52336277978 was observed running on the PR. At checkpoint update time the Windows job had passed source extraction, patch application, Node/frontend checks and build-tool installation; the automated test suite was still in progress. Merge only after complete successful workflow and diff review.
 
 PR #5 research branch now includes evaluator tests for fail-closed missing data, verification gating, priority resolution, conflict review, required/forbidden signals, NEITHER and validation errors. New evaluator tests have not yet run. No historic Tong Shu selector values or production integration were added.
+
+
+## Source-level audit completed — 2026-12-29
+
+Obtained the exact patched app tree from temporary audit PR #12 (source artifact #18066238484; SHA-256 `6d5eacd3dcf93483f687d9f5011a7773e298a207373ec9c9cc1b13b03fa01676`). Full report: [WINDOWS-SOURCE-AUDIT-2026-12-29.md](WINDOWS-SOURCE-AUDIT-2026-12-29.md).
+
+Windows workflow run #129 passed all steps: 304 tests, 260 subtests, Python compile, frontend syntax, frozen EXE smoke, installer build and install/launch/uninstall smoke. Local source-only run passed 301 tests and 260 subtests after excluding the repository-level installer-config test because the source artifact intentionally omits `.github/workflows`; Node syntax and frontend backup tests passed.
+
+Confirmed P0: UI profile/journal/backup remain in localStorage while the backend separately creates SQLite and exposes unconnected profile/journal/backup APIs with a different backup format. UI-created records are not covered by SQLite backup tests. Recommended SQLite single source of truth with one-time localStorage migration, deliberate per-user storage location and one backup format.
+
+Other blockers: the production BaZi provider is the low-order Meeus-style implementation (not optional Swiss Ephemeris); sampled 2026 HKO residual reaches ~13m53s; birth-time accuracy/place metadata is collected but not used by the calculation request; Tong Shu production output is limited to Day Officers and branch descriptors; hourly UI field mapping is wrong. Full detail and remediation order are in the audit report.
+
+PR #13 is the first targeted calculation correction: fix the 23:00 descriptor's stale day-branch input, widen the provisional Jie guard to 30 minutes with tests against published HKO times, and replace the self-referential 2022 Swiss test expectation with an HKO fixed timestamp. Earlier push run #139 failed on a patch-script syntax error; that was corrected. Latest PR run #140 has passed source extraction, patch application and frontend checks and is still progressing. Do not merge until full Windows CI passes.
+
+PR #11 is merged after successful run #123. Temporary source-snapshot PRs #6 and #12 are closed after artifact retrieval. No application source changes from the audit have been merged.
