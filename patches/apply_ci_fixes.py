@@ -4404,3 +4404,156 @@ patch_source_file("engine/storage.py", [
         "add safe migration, status, profile clear and journal delete methods",
     ),
 ])
+
+
+patch_source_file("engine/storage.py", [
+    (
+        """class LocalStore:""",
+        """class StorageConflictError(RuntimeError):
+    """Legacy browser data cannot be imported over existing SQLite records."""
+
+
+class LocalStore:""",
+        "define explicit non-destructive migration conflict",
+    ),
+])
+
+patch_source_file("engine/local_api.py", [
+    (
+        """from engine.storage import LocalStore""",
+        """from engine.storage import LocalStore, StorageConflictError""",
+        "import local storage migration conflict type",
+    ),
+    (
+        """limit = MAX_BACKUP_BODY if urlparse(self.path).path == '/api/restore' else MAX_BODY""",
+        """limit = MAX_BACKUP_BODY if urlparse(self.path).path in {'/api/restore', '/api/migrate-browser-data'} else MAX_BODY""",
+        "allow bounded legacy migration payload size",
+    ),
+    (
+        """self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')""",
+        """self.send_header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')""",
+        "allow same-origin local profile and journal deletion",
+    ),
+    (
+        """        if path == '/api/profile': return self._send(200,{'profile':self.store.load_profile()})""",
+        """        if path == '/api/storage/status': return self._send(200,self.store.storage_status())
+        if path == '/api/profile': return self._send(200,{'profile':self.store.load_profile()})""",
+        "expose local storage and migration status",
+    ),
+    (
+        """            if path == '/api/profile':
+                if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
+        """            if path == '/api/migrate-browser-data':
+                result = self.store.migrate_browser_data(data.get('profile'), data.get('journal', []))
+                return self._send(200, result)
+            if path == '/api/profile':
+                if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
+        "expose transactional one-time browser data migration endpoint",
+    ),
+    (
+        """        except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
+            return self._send(400,{'error':str(exc)})
+
+def serve""",
+        """        except StorageConflictError as exc:
+            return self._send(409, {'error': str(exc), 'code': 'STORAGE_CONFLICT'})
+        except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
+            return self._send(400,{'error':str(exc)})
+
+    def do_DELETE(self):
+        if not self._request_is_local():
+            return self._send(403, {'error': 'Local requests only'})
+        path = urlparse(self.path).path
+        if path == '/api/profile':
+            deleted = self.store.clear_profile()
+            return self._send(200, {'deleted': deleted})
+        prefix = '/api/journal/'
+        if path.startswith(prefix):
+            raw_id = path[len(prefix):]
+            if not raw_id.isdigit():
+                return self._send(404, {'error': 'Not found'})
+            deleted = self.store.delete_journal(int(raw_id))
+            return self._send(200, {'deleted': deleted})
+        return self._send(404, {'error': 'Not found'})
+
+def serve""",
+        "add loopback-only DELETE routes and conflict response",
+    ),
+])
+
+patch_source_file("tests/test_local_api.py", [
+    (
+        """    def req(self,path,body=None):
+        data=None if body is None else json.dumps(body).encode()
+        req=urllib.request.Request(self.base+path,data=data,headers={'Content-Type':'application/json'})
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())""",
+        """    def req(self,path,body=None):
+        data=None if body is None else json.dumps(body).encode()
+        req=urllib.request.Request(self.base+path,data=data,headers={'Content-Type':'application/json'})
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())
+    def delete(self,path):
+        req=urllib.request.Request(self.base+path,method='DELETE')
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())""",
+        "add DELETE helper to local API tests",
+    ),
+    (
+        """self.assertEqual(response.headers.get('Access-Control-Allow-Methods'),'GET, POST, OPTIONS')""",
+        """self.assertEqual(response.headers.get('Access-Control-Allow-Methods'),'GET, POST, DELETE, OPTIONS')""",
+        "expect explicit local DELETE preflight permission",
+    ),
+    (
+        """    def test_profile_roundtrip(self):
+        self.req('/api/profile',{'profile':{'name':'Test'}}); self.assertEqual(self.req('/api/profile')['profile']['name'],'Test')""",
+        """    def test_storage_status_and_legacy_migration_are_idempotent(self):
+        initial = self.req('/api/storage/status')
+        self.assertFalse(initial['profile_present'])
+        self.assertEqual(initial['journal_count'], 0)
+        legacy = {
+            'profile': {'name': 'Legacy', 'birthDate': '1990-01-01'},
+            'journal': [
+                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
+            ],
+        }
+        migrated = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(migrated['status'], 'migrated')
+        self.assertTrue(migrated['profile_imported'])
+        self.assertEqual(migrated['journal_imported'], 2)
+        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Legacy')
+        entries = self.req('/api/journal')['entries']
+        self.assertEqual([x['payload']['legacy_id'] for x in entries], ['old-2', 'old-1'])
+        again = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(again['status'], 'already_migrated')
+        self.assertEqual(len(self.req('/api/journal')['entries']), 2)
+        self.assertTrue(self.req('/api/storage/status')['legacy_browser_migration_complete'])
+
+    def test_legacy_migration_conflict_does_not_overwrite_existing_data(self):
+        self.req('/api/profile', {'profile': {'name': 'Existing'}})
+        body = {'profile': {'name': 'Legacy'}, 'journal': []}
+        request = urllib.request.Request(self.base + '/api/migrate-browser-data', data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 409)
+        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Existing')
+
+    def test_legacy_migration_rejects_invalid_dates_without_writing(self):
+        body = {'profile': {'name': 'Legacy'}, 'journal': [{'id':'x','date':'bad','category':'career','note':'n','createdAt':'2026-12-20T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_delete_profile_and_journal_routes(self):
+        self.req('/api/profile', {'profile': {'name': 'Delete me'}})
+        entry_id = self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'Delete me'}})['id']
+        self.assertTrue(self.delete('/api/journal/' + str(entry_id))['deleted'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+        self.assertTrue(self.delete('/api/profile')['deleted'])
+        self.assertIsNone(self.req('/api/profile')['profile'])
+
+    def test_profile_roundtrip(self):
+        self.req('/api/profile',{'profile':{'name':'Test'}}); self.assertEqual(self.req('/api/profile')['profile']['name'],'Test')""",
+        "test safe legacy migration, conflict, validation, status and delete APIs",
+    ),
+])
