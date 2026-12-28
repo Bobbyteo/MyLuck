@@ -19,7 +19,7 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - [Historical checkpoint / detailed research log](CHECKPOINT-TRANSFER-2026-12-24.md)
 - [PR #5 — research-only Tong Shu prototype (merged to research branch)](https://github.com/Bobbyteo/MyLuck/pull/5)
 - [PR #28 — local SQLite migration API foundation (merged)](https://github.com/Bobbyteo/MyLuck/pull/28)
-- [PR #30 — SQLite UI migration (draft; Windows CI pending)](https://github.com/Bobbyteo/MyLuck/pull/30)
+- [PR #31 — SQLite UI migration (draft; Windows CI pending)](https://github.com/Bobbyteo/MyLuck/pull/31)
 - [Repository Actions](https://github.com/Bobbyteo/MyLuck/actions)
 
 ## Current release scope
@@ -38,7 +38,7 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - PR #17 (hourly diagnostic UI) was merged into `main` as part of the verified #208 build; issue #15 is closed.
 - PR #27 was closed without merge as redundant; birth-time accuracy/birthplace disclosure already exists on `main` via PR #20 and issue #14 is closed.
 - PR #28 was squash-merged to `main` as `a8026817ed223540e44cf3541ee52db47ce05eb0`; main Build #274 passed the complete Windows pipeline.
-- PR #30 is the active draft production-code PR. It adds the one-time UI migration and switches profile/journal/backup operations to SQLite. Keep it draft until its latest fail-fast Windows run passes and review is complete.
+- PR #30 was closed as superseded because its branch had an add/add mergeability problem; no code was merged from it. PR #31 is the single active draft production-code PR, based on current main, adding the one-time UI migration and switching profile/journal/backup operations to SQLite. Keep it draft until its latest fail-fast Windows run passes and review is complete.
 - Check live GitHub state before relying on any branch head or PR status.
 
 ## Checkpoint maintenance
@@ -86,3 +86,10 @@ Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861
 - Main Build #276: run ID 52346888368 on 38f6e7308301e9fd9bf6bbf023c46ed755186b31; same 320/284 and 25/6 test totals; packaging/install smoke passed. Artifact #18071077962 SHA-256 f0f171f9f9dbe4a2f03ac6f1618950afbd001bc20fefe2045f1ea1fcf18a13f8, expires 2027-01-11.
 - PR #30 latest head: 7220a0217aded004ed663dec34c8eccce5970333. Its new migration startup/conflict/recovery tests are included in the latest Windows run, currently in progress. Earlier PR run #281 passed the full 320/284 and 25/6 test totals and packaging/install smoke before these extra flow tests were added.
 - The backend SQLite API is therefore locked as complete; the UI migration and manual Windows data acceptance remain open.
+
+
+## PR branch consolidation — 2026-12-29
+
+- Closed PR #30 without merging; it had a branch-base conflict because the migration script/test files had already been added to main before its branch synchronized.
+- PR #31 is the clean replacement based on main HEAD 38f6e7308301e9fd9bf6bbf023c46ed755186b31. It contains the same SQLite UI migration, raw browser recovery export, and expanded startup/conflict/read-back/API-outage tests.
+- PR #31 head 28dbba5cf240e399af70e573e8f38dea0369212b; Windows workflow run ID 52348578737 is in progress. Do not merge until it completes successfully.
