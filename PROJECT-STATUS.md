@@ -335,7 +335,7 @@ Main push workflow run #216 on commit `204b8694de189593cab7cdfee26a00b7e1b098f3`
 ### Current repository baseline
 - `main` HEAD: `4a0e51a714e95f8c6a69ea8252489949e8e433c5`. This is documentation-only after verified Build #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3`; no production app code changed on main after that build.
 - Checkpoint branch contains the corrected Tong Shu scan ledger, Phase 1 forecast policy draft and expanded BaZi validation source/licensing notes.
-- PR #28 is the only active production-code PR: [local SQLite migration API foundation](https://github.com/Bobbyteo/MyLuck/pull/28). It is backend-only, not merged, and current Windows runs #226/#227 (commit `11e8e01fd0fdeaecdd2dc5b6274592c872e7ba92`) are pending. Do not merge until the latest fail-fast run passes.
+- PR #28 is the only active production-code PR: [local SQLite migration API foundation](https://github.com/Bobbyteo/MyLuck/pull/28). It is backend-only, not merged, and current Windows run IDs `52344922640` and `52344929671` (commit `11e8e01fd0fdeaecdd2dc5b6274592c872e7ba92`) are pending. Do not merge until the latest fail-fast run passes.
 
 ### New verified research corrections
 - NDL PID `2574123` is fascicle [5] of the 1741 `欽定協紀辨方書36卷`, not a standalone catalogued Volume 9 item. Its scan mirror reports 111 PDF pages. The exact Volume 9 page mapping remains unverified; prior 105-page and frames 35–39 references are provisional. See `TONGSHU-TRANSCRIPTION-LEDGER.md` and issue #8.
