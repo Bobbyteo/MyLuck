@@ -484,3 +484,10 @@ The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 ke
 - Secondary Siku Quanshu chapter text confirms the chapter labels 卷十《宜忌》 and 卷十一《用事》 and helps frame the research questions only. It is not a substitute for the selected 1741 Wuyingdian image witness; no rules were imported.
 - Next: inspect PID 2574124's IIIF canvases, identify the printed title leaves and record NDL frame indices separately from printed folios; then begin Volume 10/11 page-level extraction and independent verification.
 - No application code or production data changed; no PR merged; no hourly signals/recommendations enabled. Research remains on this branch.
+
+
+### T01 row-甲 linked-card review extension — 28 December 2026
+
+- Opened individual evidence cards for 五不遇時, 福星貴人, 喜神, 天乙貴人 and 日祿 in addition to the earlier 天官貴人 and 路空 reviews.
+- The five additional marks are visible but were not read with sufficient certainty from the linked crops; all remain untranscribed. The 路空 mark also remains unresolved.
+- The only candidate retained is 天官貴人 = 酉, still provisional and awaiting an independent second reader. No T01 row is considered transcribed or approved.
