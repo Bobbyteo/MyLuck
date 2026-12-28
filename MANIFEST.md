@@ -17,7 +17,8 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - [Latest Windows-first handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29-WINDOWS-FOCUS.md)
 - [Earlier handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29.md)
 - [Historical checkpoint / detailed research log](CHECKPOINT-TRANSFER-2026-12-24.md)
-- [Open PR #5](https://github.com/Bobbyteo/MyLuck/pull/5)
+- [PR #5 — research-only Tong Shu prototype (merged to research branch)](https://github.com/Bobbyteo/MyLuck/pull/5)
+- [PR #28 — local SQLite migration API foundation (open; CI pending)](https://github.com/Bobbyteo/MyLuck/pull/28)
 - [Repository Actions](https://github.com/Bobbyteo/MyLuck/actions)
 
 ## Current release scope
@@ -31,8 +32,11 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 ## Branch and PR policy
 - `main` is the production/release baseline.
 - Research branches and PRs remain isolated unless explicitly approved for merge.
-- PR #5 is open against `research/zi-hour-selector-date-convention`, from `feature/tongshu-rule-import-and-zi-tests`; its added tests have not yet been executed.
+- PR #5 was squash-merged into `research/zi-hour-selector-date-convention` as `54a1e8983a710fbc7f39de5ccc4e090a2a1d3beb`; it remains research-only and no production selector values were added.
 - PR #4 was merged into the research branch, not the production `main` branch.
+- PR #17 (hourly diagnostic UI) was merged into `main` as part of the verified #208 build; issue #15 is closed.
+- PR #27 was closed without merge as redundant; birth-time accuracy/birthplace disclosure already exists on `main` via PR #20 and issue #14 is closed.
+- PR #28 is open against `main` and adds only backend migration/status/delete API groundwork; do not merge until its latest fail-fast Windows run passes.
 - Check live GitHub state before relying on any branch head or PR status.
 
 ## Checkpoint maintenance
@@ -60,3 +64,15 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [Windows local data consolidation and migration plan](WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md)
 
 - [BaZi validation coverage matrix](BAZI-VALIDATION-COVERAGE-MATRIX.md)
+
+
+## Verified baseline and current work — 2026-12-29
+
+- Production `main` HEAD: `4a0e51a714e95f8c6a69ea8252489949e8e433c5` (documentation-only commit after the verified build commit).
+- Latest verified main Windows build: run #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3`; 313 application tests/284 subtests and 25 repository tests/6 subtests passed; frontend, compile, EXE, installer and install/launch/uninstall checks passed. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd`, expires 2027-01-11. No app code has changed on main since this run; the later main commit is docs only.
+- [BaZi validation baseline](BAZI-VALIDATION-BASELINE.md) now records HKO Gan-Zhi/shichen and solar-term references plus the Swiss Ephemeris AGPL/Professional licensing gate.
+- [Tong Shu transcription ledger](TONGSHU-TRANSCRIPTION-LEDGER.md) corrects the NDL source identity: PID 2574123 is fascicle [5], 111-page mirror, and its exact Volume 9 page mapping remains unverified. No cell values are approved.
+- [Forecast signal policy](PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md) remains a draft; all category and overall scores stay disabled.
+- [PR #28](https://github.com/Bobbyteo/MyLuck/pull/28) is the only active production-code PR currently under review. It is backend-only and not yet accepted; UI migration, read-back verification, backup/restore and manual Windows acceptance remain outstanding.
+
+Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861d5159669a7f0`.
