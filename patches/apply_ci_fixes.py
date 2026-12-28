@@ -4025,7 +4025,7 @@ print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider r
 # only and must never be presented as an auspiciousness verdict.
 patch_source_file("app.js", [
     (
-        """function loadDailyDiagnostic(){""",
+        """async function loadDailyDiagnostic(){""",
         """function formatHourlyDiagnostic(report){
   const rows=(report.hourly_descriptors||[]).map(x=>{
     const pillar=x.day_pillar||{};
@@ -4066,7 +4066,7 @@ patch_source_file("tests/test_frontend_backup.js", [
 const hourlyEnd = app.indexOf("function loadDailyDiagnostic", hourlyStart);
 assert.ok(hourlyStart >= 0 && hourlyEnd > hourlyStart, "hourly formatter must exist");
 const hourlySandbox = { escapeHtml: value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])) };
-vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
+vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
 const sampleHours = Array.from({length:24}, (_, hour) => ({
   hour: String(hour).padStart(2,"0")+":00", hour_branch: hour===23 || hour===0 ? "子" : "丑",
   effective_bazi_date: hour===23 ? "2026-12-24" : "2026-12-23",
