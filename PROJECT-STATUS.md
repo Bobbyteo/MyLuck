@@ -252,3 +252,8 @@ Merged [PR #16](https://github.com/Bobbyteo/MyLuck/pull/16) as `9fc8bfceb6ce3ed2
 [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) addresses the hourly diagnostic UI field mismatch. It now renders all 24 civil-clock descriptors and 12 traditional double-hour periods with effective BaZi dates and explicitly non-judgemental branch-opposition wording. The first PR run failed because the patch removed the async modifier from the daily loader and the Node test newline was over-escaped; both were corrected. The latest run #164 has passed patch application, frontend syntax and the Python test suite and is progressing through EXE/installer validation. Do not merge until the complete run succeeds.
 
 Local data architecture remains P0: the migration plan is recorded in [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md); no migration code has been implemented yet.
+
+
+## Hourly diagnostic UI correction merged — 2026-12-29
+
+Merged [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The Home-screen daily diagnostic now uses the actual API response fields, displays all 24 civil-clock hour descriptors and all 12 traditional double-hour periods, shows each segment's effective BaZi date, and explicitly says branch opposition is a descriptive calendar relationship rather than an auspicious/inauspicious judgement. The synthetic Node renderer test passed. PR workflow run #164 passed 306 application tests/284 subtests, 25 research tests/6 subtests, and all EXE/installer/install/uninstall checks. Main push verification is pending.
