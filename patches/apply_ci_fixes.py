@@ -2124,10 +2124,10 @@ patch_source_file("tests/test_local_api.py", [
     (
         "if __name__=='__main__': unittest.main()",
         "    def test_backup_restore_api_is_idempotent(self):\n"
-        "        self.req('/api/profile', {'profile': {'name': 'Backup'}})\n"
+        "        self.req('/api/profile', {'profile': {'displayName': 'Backup'}})\n"
         "        self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'saved'}})\n"
         "        backup = self.req('/api/backup', {})\n"
-        "        self.req('/api/profile', {'profile': {'name': 'Different'}})\n"
+        "        self.req('/api/profile', {'profile': {'displayName': 'Different'}})\n"
         "        self.req('/api/restore', backup)\n"
         "        self.req('/api/restore', backup)\n"
         "        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Backup')\n"
