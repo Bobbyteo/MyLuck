@@ -149,3 +149,10 @@ PR #13 merged as `19c3d64d385ed6a728037457694383eb6648fe9c`. Fixes: 23:00 hourly
 PR run #140 and main push run #141 both passed **306 tests, 284 subtests and 5 research-helper tests**, plus frontend syntax, compile, PyInstaller EXE smoke, installer build and install/launch/uninstall checks. Main artifact #18068246806 SHA-256 `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32` expires 2027-01-11. The production solar-term provider remains estimated/provisional; the wider guard does not make it authoritative.
 
 New work items: issues #14 (birth-time accuracy/birthplace inputs) and #15 (hourly UI field mapping); PR #16 ports the research-only Tong Shu rule prototype onto a clean mainline branch so its tests can run in Windows CI. No historical selector values or production integration are included.
+
+
+## Additional parallel work completed — 2026-12-29
+
+- Drafted the Phase 1 signal/aggregation policy and Tong Shu source transcription ledger; both are checkpoint documentation only and do not approve calculations or scores.
+- Research-only PR #5 passed Windows workflow #132 and was merged into the research base branch only, not main.
+- PR #17 targets the verified Home-screen hourly descriptor mapping defect. Run #155 caught a syntax error in the first implementation; patch matcher and newline handling have been corrected in the latest branch head, awaiting a fresh Windows run.
