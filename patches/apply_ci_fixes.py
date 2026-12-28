@@ -4236,3 +4236,16 @@ from zoneinfo import ZoneInfo""",
         "fallback to report timezone for charts without local_birth_time",
     ),
 ])
+
+
+# Unknown is the safe default: never silently label an unreviewed birth time exact.
+patch_source_file("index.html", [
+    (
+        """<label for="timeAccuracy">Birth-time accuracy</label><select id="timeAccuracy" name="timeAccuracy"><option value="exact">Exact</option><option value="approx15">Approximate (±15–30 min)</option><option value="approx2">Estimated (±1–2 hours)</option><option value="unknown">Unknown</option></select>""",
+        """<label for="timeAccuracy">Birth-time accuracy</label><select id="timeAccuracy" name="timeAccuracy"><option value="unknown">Unknown</option><option value="exact">Exact</option><option value="approx15">Approximate (±15–30 min)</option><option value="approx2">Estimated (±1–2 hours)</option></select>""",
+        "make unknown the safe default birth-time accuracy selection",
+    ),
+])
+accuracy_ui_test = root / "tests" / "test_bazi_time_accuracy_ui.py"
+accuracy_ui_test.write_text('''"""The UI must not silently assume an exact birth time."""\nfrom pathlib import Path\nimport unittest\n\n\nclass BirthTimeAccuracyUiTests(unittest.TestCase):\n    def test_unknown_is_the_default_accuracy_option(self):\n        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")\n        start = html.index('<select id="timeAccuracy"')\n        end = html.index("</select>", start)\n        options = html[start:end]\n        self.assertLess(options.index('value="unknown"'), options.index('value="exact"'))\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
+print("Set unknown as the default birth-time accuracy and added a UI regression test.")
