@@ -475,3 +475,12 @@ The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 ke
 - Reconfirmed adjacent Volume 9 headings 時神隨月將者, 四大吉時, 時神隨月將及日干支者, 貴登天門時. Heading inventory only; no body transcription or algorithm derived.
 - The user's approved Option A remains fixed: T01/T02 selector keys use bazi_effective_date with Zi 23:00–01:00 continuous. No production hourly signals enabled.
 - No app code or production data changed; no PR merged.
+
+
+### Parallel research continuation — 28 December 2026 (later session)
+
+- Reopened the revised linked evidence card for T01 row 甲 / 天官貴人: the glyph remains visually consistent with 酉, but is still a provisional first-reader candidate only; no accepted transcription. Reopened row 甲 / 路空: the mark is uncertain/multi-part and was not transcribed. The remaining five row-甲 cells also remain untranscribed.
+- Located the adjacent NDL 1741 fascicle record [6], PID 2574124, with IIIF manifest https://dl.ndl.go.jp/api/iiif/2574124/manifest.json and PDM metadata. It is the next scan candidate for locating printed Volume 10 《宜忌》 and Volume 11 《用事》, but its printed juan contents and folio boundaries have **not** been visually confirmed. Do not equate fascicle [6] with printed 卷六 or assume which juan it contains.
+- Secondary Siku Quanshu chapter text confirms the chapter labels 卷十《宜忌》 and 卷十一《用事》 and helps frame the research questions only. It is not a substitute for the selected 1741 Wuyingdian image witness; no rules were imported.
+- Next: inspect PID 2574124's IIIF canvases, identify the printed title leaves and record NDL frame indices separately from printed folios; then begin Volume 10/11 page-level extraction and independent verification.
+- No application code or production data changed; no PR merged; no hourly signals/recommendations enabled. Research remains on this branch.
