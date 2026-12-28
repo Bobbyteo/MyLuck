@@ -163,3 +163,58 @@ Use the Commons page's own page navigation or MediaWiki API to request page-imag
 If Commons thumbnail access remains blocked, retrieve the original PDF through an alternate IIIF/PDF client or use the CADAL scan only to locate likely chapter structure, never as a replacement for primary-witness transcription.
 
 No primary Volume 10 boundary has been established in this pass. No new text values, rules, fixtures or production signals are approved.
+
+
+## Volume 10 structure and precedence analysis — secondary witness review (28 Dec 2026)
+
+### Important new finding: explicit global application rules
+
+Reviewed the full Wikisource transcription of the Siku Quanshu Volume 10 chapter, headed 欽定協紀辨方書卷十 宜忌. This remains a secondary witness, not the 1741 NDL image witness. It provides concrete examples to guide primary-page inspection.
+
+The chapter opening states that auspicious/inauspicious meanings depend on the nature and strength of the spirits and their interactions; an encountered inauspicious spirit should not automatically override every auspicious indicator regardless of strength.
+
+The opening section 表例附 contains global 鋪註條例 (annotation/application conventions). These must be extracted before coding individual spirit rules. Examples visible in the secondary text include:
+- When auspicious influence is sufficient to overcome inauspicious influence, record 宜 and omit 忌, subject to named exceptions such as 德猶忌之事.
+- When auspicious and inauspicious influences balance, record neither 宜 nor 忌, again subject to named exceptions.
+- For specified high-virtue days, omit certain prohibitions unless a higher-priority exception applies.
+- Some activity-specific prohibitions suppress the corresponding positive annotation; the text gives day/branch examples.
+- Where an activity appears under both positive and negative classes, the global annotation rules determine the final label. This cannot be implemented by simply unioning positive and negative lists.
+
+The transcription also presents a 宜忌等第表 and many individual spirit entries. Primary image review should capture the exact grades and stated exceptions, not just activity names.
+
+### Example of conditional combination
+
+The secondary witness entry for 天恩 says it supports a set of benevolent/governmental activities by itself, while certain activities become additionally suitable when combined with 驛馬/天馬, or with construction-related auspicious spirits. This indicates explicitly conjunctive rules rather than simple membership in one spirit's YI list.
+
+This example is a locator/hypothesis for primary-source checking only. Do not implement until the matching 1741 NDL page is visually transcribed and independently verified.
+
+### Suggested source-backed data model (research design only; no production rule values)
+
+Represent each extracted rule with:
+- source_witness_id, NDL_PID, physical_item, printed_juan, printed_folio, scan_page_or_canvas
+- source_section (global annotation convention / spirit interpretation / activity selector / grade table)
+- activity_id and normalized activity term, preserving exact Chinese source wording
+- spirit_id(s), relation (single / conjunction / alternative / exclusion / exception)
+- polarity or outcome (宜 / 忌 / neither / conditional / review)
+- precedence/grade reference and exception condition
+- temporal applicability (year/month/day/hour; stems/branches; seasonal qualifiers)
+- exact quotation/transcription, transcription status, reviewer identities, confidence and evidence-image references
+- witness status (primary 1741 NDL / secondary Siku / alternate CADAL)
+
+Keep exact source wording separate from normalized app activity categories. Do not collapse neither into absence of data; it is a distinct explicit annotation outcome in the text's global conventions. Preserve CONFLICT_REVIEW for unresolved source conflicts and do not force a YI/JI decision.
+
+### New structural locator
+
+The Wikisource Volume 10 page is accessible and contains the opening sections, including 宜忌等第表, 鋪註條例, 表例附, then individual spirit entries:
+https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷10
+
+The visible first entries include 天德/月德/天德合/月德合, 月空, 天恩, 天赦, 母倉, 天願, 月恩/四相/時德, etc. This list can be used as a chapter-navigation checklist when inspecting the 1741 pages. It is not an approved production transcription.
+
+### Evidence boundary and next action
+
+This analysis improves the Volume 10 extraction plan but does not resolve the NDL scan boundary. PID 2574123 PDF pages 105–111 remain uninspected. Next:
+1. Retrieve and inspect those final pages, or inspect the CADAL combined Vol.9–10 witness for its title leaf as a secondary page locator.
+2. Locate the exact 1741 NDL Volume 10 title leaf in PID 2574123 or an adjacent item.
+3. Transcribe the Volume 10 global annotation rules and grade table first, then individual entries.
+4. Compare all extracted content against an independent second reader and the secondary witness.
+No production values, test fixtures, scoring, or recommendations are approved by this analysis.
