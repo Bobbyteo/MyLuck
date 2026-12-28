@@ -101,3 +101,28 @@ CI run #129 passed all Windows build/install smoke steps. This validates the dev
 Validation: PR #20 run #201 and PR #26 run #210 each passed 313 app tests/284 subtests, 25 repository tests/6 subtests, frontend checks, EXE/installer build and install/launch/uninstall smoke tests. Main run #216 is pending final verification.
 
 Remaining P0 work is unchanged: unify localStorage/SQLite and implement loss-safe migration; replace or validate the provisional solar-term provider; complete rights-cleared Tong Shu source transcription and production selector rules; then perform clean Windows manual acceptance.
+
+
+## Verified status correction — 2026-12-29
+
+The earlier notes above are historical snapshots and several items have since been resolved or updated:
+
+- Main run #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3` **passed**: 313 application tests/284 subtests, 25 repository tests/6 subtests, frontend checks, compile, frozen EXE, installer and install/launch/uninstall. Main HEAD `4a0e51a714e95f8c6a69ea8252489949e8e433c5` is documentation-only after that build.
+- Birth-time accuracy/birthplace disclosure is now implemented on main via PR #20, with Unknown as the safe default; PR run #201 passed. Issue #14 is closed. Do not continue the older PR #27 follow-up; it was closed as redundant.
+- Hourly diagnostic UI remediation is merged and verified in main Build #208; issue #15 is closed. It is a presentation fix only and does not add historical Tong Shu auspicious-hour rules.
+- Fail-fast test execution is merged via PR #26 and verified by main run #216.
+- PR #28 is the active backend-only storage migration foundation: transaction/idempotence, conflict refusal if SQLite already contains data, migration status and profile/journal deletion endpoints. Latest PR run #269 is in progress on commit `5e5f5c4d10626a64042eb6c1d907730c5c99d8bf`. It is not merged; UI migration/read-back verification and single-store CRUD remain outstanding.
+- The Tong Shu scan ledger now records that NDL PID `2574123` is fascicle [5] (111-page mirror) and that its exact Volume 9 page mapping remains unverified. Do not treat earlier 105-page / frames 35–39 notes as confirmed.
+- HKO's official Gan-Zhi reference confirms Zi hour 23:00–01:00 and the hour-stem mapping; it does not override the user's fixed 23:00 effective-day rule.
+- Astrodienst's Swiss Ephemeris 3 dual-license requirements and the separate `pyswisseph` AGPL-3.0 binding terms remain an explicit legal/architecture gate before any bundling or distribution. The test dependency uninstall is not a license clearance.
+
+### Current release gates
+
+1. Complete PR #28 CI and merge only after all fail-fast tests and Windows packaging checks pass.
+2. Implement UI migration with backup, conflict handling, read-back verification, no automatic localStorage deletion and one authoritative SQLite store.
+3. Complete multi-year BaZi day/Jie validation, second ephemeris comparison, timezone/DST and solar-time handling; settle the ephemeris/binding license.
+4. Complete rights-cleared Volume 9/10/11 transcription, exact scan page mapping, independent second-reader review and selector fixtures. Keep hourly activity recommendations disabled.
+5. Approve no forecast scores or category weights until the draft signal policy's evidence gates are met.
+6. Complete the Windows manual acceptance plan on a clean Windows account.
+
+Do not publish an overall completion percentage or ETA while these release gates remain open. Build success is not product acceptance.
