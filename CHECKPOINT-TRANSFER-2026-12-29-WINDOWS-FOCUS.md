@@ -140,3 +140,12 @@ Other blockers: the production BaZi provider is the low-order Meeus-style implem
 PR #13 is the first targeted calculation correction: fix the 23:00 descriptor's stale day-branch input, widen the provisional Jie guard to 30 minutes with tests against published HKO times, and replace the self-referential 2022 Swiss test expectation with an HKO fixed timestamp. Earlier push run #139 failed on a patch-script syntax error; that was corrected. Latest PR run #140 has passed source extraction, patch application and frontend checks and is still progressing. Do not merge until full Windows CI passes.
 
 PR #11 is merged after successful run #123. Temporary source-snapshot PRs #6 and #12 are closed after artifact retrieval. No application source changes from the audit have been merged.
+
+
+## PR #13 merged and main build passed — 2026-12-29
+
+PR #13 merged as `19c3d64d385ed6a728037457694383eb6648fe9c`. Fixes: 23:00 hourly branch-opposition descriptor now uses the hour's effective Day Branch; provisional Jie manual-review guard increased to 30 minutes; HKO 2026 all-12-Jie ±15-minute guard tests added; optional Swiss 2022 Li Chun regression now pins the date/time to HKO's published minute.
+
+PR run #140 and main push run #141 both passed **306 tests, 284 subtests and 5 research-helper tests**, plus frontend syntax, compile, PyInstaller EXE smoke, installer build and install/launch/uninstall checks. Main artifact #18068246806 SHA-256 `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32` expires 2027-01-11. The production solar-term provider remains estimated/provisional; the wider guard does not make it authoritative.
+
+New work items: issues #14 (birth-time accuracy/birthplace inputs) and #15 (hourly UI field mapping); PR #16 ports the research-only Tong Shu rule prototype onto a clean mainline branch so its tests can run in Windows CI. No historical selector values or production integration are included.
