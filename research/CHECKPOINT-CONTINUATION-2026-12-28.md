@@ -318,3 +318,39 @@ Search results reconfirm official NDL IIIF manifest URL pattern and NDL's docume
 - NDL item [7] reader: https://lab.ndl.go.jp/dl/book/2574125?page=13
 
 No primary Volume 10 title leaf/page boundary has been confirmed in this pass. No production rule values, test fixtures, scores or recommendations are approved.
+
+
+## Calculation development started — source-neutral rule engine prototype
+
+A separate development branch `feature/tongshu-rule-engine-prototype` was created from the research branch. This keeps the prototype isolated from main and avoids changing the app's production path.
+
+Added:
+- `research/prototypes/tongshu_rule_engine_prototype.py`
+- `research/prototypes/test_tongshu_rule_engine_prototype.py`
+- `research/prototypes/README.md`
+
+The prototype establishes executable mechanics without inventing historical rules:
+- only enabled + independently verified clauses can execute;
+- exact required and forbidden signal conditions;
+- explicit precedence priority;
+- equal-priority disagreement => `CONFLICT_REVIEW`;
+- explicit `NEITHER` outcome remains distinct from `UNCLASSIFIED`;
+- missing admissible match => `UNCLASSIFIED`;
+- enabled rules require a source locator and verified status.
+
+Eight synthetic software tests cover no-match, provisional-rule blocking, NEITHER preservation, explicit priority, equal-priority conflict, forbidden-signal blocking, unverified activation rejection and missing-source-locator rejection. These are software-mechanics tests only, not historical Tong Shu fixtures. They must be run in the repository's supported Python/test environment before the prototype can be considered validated.
+
+No historical spirit values, activity mappings, date selectors, Volume 10 precedence values or Volume 11 activity rules were inserted. The module is not wired into the app. It is not a production calculation engine.
+
+### Parallel workstream status
+1. Rule engine mechanics: initial research prototype committed to isolated feature branch.
+2. Volume 10/11 source acquisition: primary page-boundary blocker remains; secondary-witness inventory is a locator only.
+3. Volume 9 source transcription: T01/T02 cell values remain provisional/unverified; no source values promoted.
+4. Existing app integration: not attempted until source records, independent review and repository test harness are reconciled.
+
+### Next development tasks
+- Run the eight tests in the repo's supported environment and fix any issues.
+- Add schema/JSON import-export validation and provenance requirements.
+- Add deterministic test vectors for civil date vs BaZi effective date and the approved Zi-hour selector key, without adding historical selector values.
+- Inspect existing app architecture and determine a minimal integration seam; keep all prototype code isolated until a reviewed integration PR.
+- Continue obtaining the 1741 Volume 10/11 scan pages and independent transcription.
