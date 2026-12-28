@@ -109,3 +109,14 @@ The daily diagnostic returns null category scores and a null overall score when 
 ## Status
 
 The source-level audit is now possible and has identified concrete, testable blockers. The previous assumption that persistence was merely an unresolved design question is superseded: the current UI and backend demonstrably use separate stores. No app source changes have been merged as a result of this audit. PR #13 contains the first targeted calculation fix/test improvements and is awaiting CI.
+
+
+## PR #13 remediation outcome — 2026-12-29
+
+PR #13 merged into main as `19c3d64d385ed6a728037457694383eb6648fe9c`. The 23:00 branch-opposition descriptor now uses the effective BaZi Day Branch. The estimated Jie manual-review guard is 30 minutes, with tests at ±15 minutes from all 12 published HKO 2026 Jie timestamps. The optional Swiss adapter's 2022 Li Chun regression is pinned to HKO Almanac's published 4 February 04:51 HKT (3 February 20:51 UTC).
+
+Windows PR run #140 and main push run #141 passed 306 tests, 284 subtests and 5 research-helper tests, plus EXE/installer/install/launch/uninstall checks. Main development artifact #18068246806 SHA-256 `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32` expires 2027-01-11.
+
+These changes improve conservative boundary handling and remove a stale branch descriptor; the default Meeus-style solar-term provider remains provisional and is not independently certified as an authoritative ephemeris.
+
+New follow-ups: issue #14 covers birth-time accuracy and birthplace metadata; issue #15 covers the hourly UI field mismatch; PR #16 is validating the Tong Shu research prototype in the Windows CI repository-level test suite.
