@@ -1,4 +1,5 @@
 name: Windows desktop build
+# Frontend regression coverage is run from the extracted app directory.
 
 "on":
   workflow_dispatch:
