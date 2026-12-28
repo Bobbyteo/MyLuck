@@ -3929,3 +3929,93 @@ for required in (
         raise SystemExit(f"Tong Shu date-context regression guard failed: missing {required!r}")
 
 print("Verified separate Tong Shu selector-date and BaZi effective-date contexts.")
+
+
+
+# The hourly branch-opposition descriptor must use the Day Branch belonging
+# to that hour's effective BaZi day. At 23:00 the effective day has advanced;
+# using the selected civil day's noon branch produces a stale descriptor.
+patch_source_file("engine/forecast.py", [
+    (
+        '        descriptor = assess_hour(day_branch, t)\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\n        # must be derived from that effective day\'s Day Pillar, not noon\'s.\n        hour_day_pillar = day_pillar(selected_date, t)\n',
+        '        # Resolve the effective BaZi day before calculating any\n        # day-branch-dependent hourly descriptor.\n        hour_day_pillar = day_pillar(selected_date, t)\n        descriptor = assess_hour(hour_day_pillar.branch, t)\n',
+        "use each hour's effective BaZi day branch for branch-opposition descriptor",
+    ),
+])
+
+patch_source_file("tests/test_forecast_pillars.py", [
+    (
+        '    def test_zi_start_day_boundary_is_exposed(self):\n',
+        '    def test_23_hour_branch_descriptor_uses_next_effective_day(self):\n        selected = date(2026, 1, 8)  # 壬午; next effective day is 癸未.\n        result = build_daily_diagnostic(selected)\n        selected_23 = result["hourly_descriptors"][23]\n        previous_23 = result["traditional_double_hours"][0]["clock_hours"][0]\n        self.assertEqual(selected_23["day_pillar"]["branch"], "未")\n        self.assertFalse(selected_23["opposes_day_branch"])\n        self.assertEqual(previous_23["day_pillar"]["branch"], "午")\n        self.assertTrue(previous_23["opposes_day_branch"])\n\n    def test_zi_start_day_boundary_is_exposed(self):\n',
+        "regress stale day-branch opposition descriptor across Zi rollover",
+    ),
+])
+print("Applied effective-day branch descriptor correction and Zi rollover regression.")
+
+
+# Widen the manual-review guard to cover both the sampled ephemeris residual
+# (up to about 13m54s in 2026) and a 15-minute birth-time offset from the true
+# published HKO boundary. A 20-minute guard did not cover their sum.
+patch_source_file("engine/solar_terms.py", [
+    (
+        """boundary_guard_minutes: int = 20""",
+        """boundary_guard_minutes: int = 30""",
+        "widen estimated solar-term review guard to cover model residual plus 15-minute offset",
+    ),
+])
+patch_source_file("engine/bazi_chart.py", [
+    (
+        """boundary_guard_minutes: int = 20""",
+        """boundary_guard_minutes: int = 30""",
+        "align chart review guard with conservative 30-minute resolver guard",
+    ),
+])
+patch_source_file("tests/test_hko_2026_jie_times.py", [
+    (
+        """self.assertEqual(chart["solar_term_context"]["boundary_guard_minutes"], 20)""",
+        """self.assertEqual(chart["solar_term_context"]["boundary_guard_minutes"], 30)""",
+        "expect 30-minute chart guard",
+    ),
+    (
+        """self.assertEqual(result["boundary_guard_minutes"], 20)""",
+        """self.assertEqual(result["boundary_guard_minutes"], 30)""",
+        "expect 30-minute resolver guard",
+    ),
+    (
+        """if __name__ == "__main__":""",
+        """    def test_guard_covers_15_minutes_around_all_published_hko_jie_times(self):
+        for longitude, expected, name in HKO_2026_JIE_TIMES:
+            for offset in (-15, 15):
+                with self.subTest(jie=name, offset_minutes=offset):
+                    birth = expected + timedelta(minutes=offset)
+                    result = resolve_bazi_context(
+                        birth, zone_name="Asia/Hong_Kong", boundary_guard_minutes=30
+                    )
+                    self.assertTrue(result["requires_manual_verification"])
+
+if __name__ == "__main__":""",
+        "test published HKO boundaries with both 15-minute sides",
+    ),
+])
+
+# Pin the 2022 Swiss Ephemeris Li Chun regression to the published HKO date
+# and minute, rather than deriving the expected date from the actual result.
+patch_source_file("tests/test_solar_terms_swiss.py", [
+    (
+        """from datetime import timezone""",
+        """from datetime import datetime, timezone""",
+        "import datetime for fixed HKO reference instant",
+    ),
+    (
+        """        actual = solar_term_instant(2022, 315.0)
+        expected = actual.replace(hour=20, minute=50, second=46, microsecond=0)
+        self.assertLess(abs((actual - expected).total_seconds()), 3.0)""",
+        """        actual = solar_term_instant(2022, 315.0)
+        # HKO Almanac 2022: 4 February 04:51 HKT = 3 February 20:51 UTC.
+        # HKO publishes minute precision, so allow a 30-second rounding window.
+        expected = datetime(2022, 2, 3, 20, 51, tzinfo=timezone.utc)
+        self.assertLessEqual(abs((actual - expected).total_seconds()), 30.0)""",
+        "pin Swiss Ephemeris Li Chun test to independent HKO date/time",
+    ),
+])
+print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider reference test.")
