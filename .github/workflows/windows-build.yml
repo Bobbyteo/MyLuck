@@ -70,7 +70,9 @@ jobs:
         run: |
           $env:PYTHONPATH = '.;..'
           python -m pytest -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pytest -q ..\\tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Remove optional Swiss Ephemeris test dependency before packaging
         working-directory: my-luck-forecast-v0.8.2
