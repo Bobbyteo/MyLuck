@@ -62,3 +62,18 @@ Verified build flow:
 Important architecture implication: the Windows build is currently assembled from a baseline ZIP plus a large build-time patch script, rather than from a directly maintained application source tree at the repository root. This is verified from the workflow and patch script; it is a maintainability/reproducibility risk to review, not proof that the current build is broken. Do not modify the original Checkpoint 42 archive casually. The architecture audit should determine whether to keep this mechanism temporarily or migrate to a normal version-controlled source tree while preserving reproducible builds and the original archive.
 
 No application source or code was changed during this audit. Only project documentation/checkpoint files were updated.
+
+
+## Concurrent work tracking — GitHub issue backlog opened 2026-12-29
+
+Independent workstreams are now tracked separately:
+- [#7 BaZi independent validation](https://github.com/Bobbyteo/MyLuck/issues/7): day-pillar/Jie/Li Chun/timezone/solar-time validation and ephemeris licensing.
+- [#8 Tong Shu source transcription and validation](https://github.com/Bobbyteo/MyLuck/issues/8): primary scan collation, rights, transcription, second-reader review and selector fixtures.
+- [#9 Windows persistence and manual acceptance](https://github.com/Bobbyteo/MyLuck/issues/9): localStorage versus SQLite authority, local API/privacy, backup/restore and clean-Windows acceptance.
+- [#10 Forecast signal and aggregation policy](https://github.com/Bobbyteo/MyLuck/issues/10): five-category mapping, evidence provenance, conflict/missing-data semantics and disabled scoring gate.
+
+## Artifact integrity cross-check
+
+Downloaded the existing Build #98 development artifact and verified its ZIP SHA-256 locally against GitHub Actions metadata:
+`4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`.
+The archive contains only the standalone executable and Inno Setup installer; it does not contain the source tree. The temporary PR #6 source-snapshot workflow has not produced a run/artifact yet, so the actual source-level audit is still blocked on obtaining that snapshot.
