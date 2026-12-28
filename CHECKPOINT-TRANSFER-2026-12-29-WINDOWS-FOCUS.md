@@ -165,3 +165,8 @@ PR #16 merged as `9fc8bfceb6ce3ed237305d8410d14f6447b69a2c`. Research-only evalu
 PR #18 is the hourly diagnostic UI correction: render all 24 civil-clock rows and all 12 traditional double-hour periods using actual API fields, show effective BaZi date and explicitly label branch opposition as descriptive only. Initial CI failed due an async modifier and test newline escaping; the latest run #164 passed patch application, frontend syntax and Python tests and is progressing through packaging. Do not merge until complete.
 
 P0 data architecture: [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md) documents the proposed loss-safe localStorage-to-SQLite migration; no migration code yet.
+
+
+## Hourly diagnostic UI correction merged — 2026-12-29
+
+PR #18 merged as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The daily diagnostic now renders all 24 civil-clock descriptors and 12 traditional double-hour periods with correct API fields and effective BaZi dates; branch opposition is explicitly descriptive, not a favourable/unfavourable judgement. Synthetic Node renderer test passed; PR CI passed 306 app tests/284 subtests and 25 research tests/6 subtests plus complete EXE/installer/install/uninstall validation. Main push run is pending.
