@@ -66,3 +66,31 @@ No newer successful Windows production validation was established in this checkp
 
 ## Handoff rule
 Before ending a development chat, update this file and the dated checkpoint with exact GitHub branch/commit, work completed, current work, next steps, blockers and validation evidence. Verify the commit after writing.
+
+
+## Windows-first focus reconfirmed — 2026-12-29
+
+The user has reconfirmed that the installable Windows Phase 1 application is the sole active delivery priority. iOS development is on hold until the Windows application is functionally complete and accepted. Phase 1 remains BaZi + Tong Shu only; Zi Wei Dou Shu and other Phase 2/3 systems are excluded.
+
+### Fresh GitHub verification
+- Production branch: `main`; latest observed head at this checkpoint: `efca510e555ee9621626a6192d43152e2d67c604` (research documentation clarification only).
+- Windows Build #98: run [51594034583](https://github.com/Bobbyteo/MyLuck/actions/runs/51594034583), tested merge commit `3e610056de0b928215240863c4acb7b78d0d74f8`.
+- Re-fetched workflow job and logs: job completed successfully; 304 application tests and 260 subtests passed; 5 research-helper tests passed; executable build/frozen smoke test, Inno Setup installer build, install/launch smoke test and uninstall all passed.
+- Development artifact ID `17770453372`, SHA-256 `4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`, expiry 2027-01-07. This is a development artifact and does not establish functional or methodology release readiness.
+- PR #5 remains open on research branches. Its head `a985f9040f0f8f435835fd116dff86da3b9196aa` has no associated `pull_request` workflow run. It is research-only and is not a Windows product integration; leave it parked while Windows release work is prioritised.
+
+### Release blockers that remain
+1. No real, rights-cleared Tong Shu activity/hour dataset has been imported. Primary-source transcription, rights clearance, independent review and reference fixtures remain outstanding; no historical hourly signals are enabled.
+2. BaZi validation remains provisional: broader independent day-pillar and solar-term checks, timezone/DST and birthplace handling, solar-time convention, and ephemeris redistribution/licensing still require closure.
+3. Forecast signals and consolidated scoring must remain fail-closed until the selected BaZi/Tong Shu rules and aggregation policy are validated and approved.
+4. Windows manual acceptance remains outstanding: clean-machine install and first run, profile creation/editing, daily/hourly forecast usability, persistence across restarts, backup/restore, coverage-limit handling and user-data/uninstall behaviour. CI packaging tests are not a substitute.
+5. The current production source tree and its actual runtime integration points still need a focused architecture audit before implementation estimates can be recalculated.
+
+### Immediate Windows-only work sequence
+1. Audit the current production tree, Windows build workflow and actual user-facing app paths.
+2. Convert the open methodology/licensing and product gaps into a dependency-ordered release backlog; distinguish features that can be completed safely from those blocked by missing verified data.
+3. Implement and test the highest-priority Windows product gaps without enabling unsupported Tong Shu signals or changing the fixed 23:00 Zi-hour convention.
+4. Run fresh Windows CI, then perform documented clean-machine manual acceptance.
+5. Only after Windows Phase 1 is functionally complete and accepted, resume iOS Phase 1.
+
+No overall completion percentage or remaining-time estimate is asserted in this checkpoint; both must be recalculated after the production-tree audit.
