@@ -104,3 +104,14 @@ PR #28 now contains the first implementation of the backend migration foundation
 **Not yet implemented:** the UI does not call these endpoints. The app still reads/writes profile and journal through localStorage, so the two stores remain separate until the follow-up UI migration is implemented and accepted. The backend response currently provides migration status and counts; a canonical payload checksum is not yet exposed, so the UI must perform exact read-back comparison before marking migration complete.
 
 Do not treat the backend PR as completing the storage workstream. Preserve browser data, add a clear conflict/recovery path, verify every migrated field and entry order, and only then switch UI CRUD to SQLite. Do not delete legacy localStorage in the first migration release.
+
+
+## Backend milestone merged; UI migration in progress — 2026-12-29
+
+- PR #28 was squash-merged to main as a8026817ed223540e44cf3541ee52db47ce05eb0.
+- Main Windows Build #274 passed: 320 application tests/284 subtests, 25 repository tests/6 subtests, frontend regression, Python compile, frozen EXE, installer and install/launch/uninstall. Artifact #18070054186 SHA-256 6582be4703d351449389221274ca0b72c2adc7e12d0e4fe690c5ab7eb7324da5, expires 2027-01-11.
+- PR #30 is the draft UI migration follow-up. It applies the SQLite UI adapter, one-time migration, exact read-back check, conflict choice, read-only recovery, SQLite profile/journal CRUD and backup/restore. It also keeps legacy browser data untouched and exports a raw recovery copy if legacy JSON cannot be validated.
+- PR #30's latest frontend syntax and migration mapping tests pass after correcting the VM cross-realm assertion. Full Windows Python tests and packaging/install smoke are still in progress; do not merge until the latest PR run completes successfully.
+- The UI migration does not delete legacy localStorage. If SQLite and browser data both exist, the user is asked which store to use; the other copy remains untouched and can be exported. If migration/read-back fails or the API is unavailable, editing is disabled and browser data remains read-only.
+
+**Remaining after PR #30:** clean-install and upgrade testing on a Windows account with existing WebView2 localStorage, conflict-path validation, backup/restore testing, and verification that all profile/journal consumers now use SQLite. Only then can the storage workstream be considered complete.
