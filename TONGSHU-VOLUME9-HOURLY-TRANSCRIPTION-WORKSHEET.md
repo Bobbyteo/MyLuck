@@ -299,3 +299,32 @@ The frame-37 right-leaf T02 continuation headings remain visibly readable as the
 #### Selector-date convention status
 
 The user-approved Option A in the dated decision section above is now the implementation rule: T01/T02 day-stem/day-branch keys use bazi_effective_date. Earlier worksheet statements that the basis is unresolved are historical notes and are superseded by that decision. No production hourly signals are enabled because the mapping cells remain unverified.
+
+
+### Follow-up visual pass — T01 row 甲 and T02 gutter inspection — 28 December 2026
+
+#### T01 row 甲: full-row lane review
+
+Re-opened the original 3000 × 2813 NDL frame R0000036, not only the linked crop card, and inspected the full horizontal band for row key 甲 across all seven selector lanes. The row band is provisionally y=1208–1308 px; selector lane boundaries remain x=[1565,1685,1805,1925,2045,2165,2285,2405,2525]. The row-key lane is x=2405–2525; the 天官貴人 lane is x=1925–2045.
+
+Only the 天官貴人 cell is promoted as a provisional candidate in this pass:
+
+- cell_id: V9-T01-R01-C04
+- row key: 甲
+- selector: 天官貴人
+- candidate glyph: 酉
+- source cell: PID 2574123, frame R0000036, x=1925–2045, y=1208–1308
+- glyph confidence: high on the enlarged original scan
+- assignment/verification: provisional; independent second reader required
+
+The other six cells in this row were visually inspected as a group, but are deliberately left untranscribed in this pass. Several marks are visually light or need character-shape comparison against other occurrences; no character has been inferred from a formula or from a secondary OCR witness. This is an intentional confidence gate, not a claim that the row is blank.
+
+#### T02 frame 37 gutter pair: visual alignment check
+
+Re-opened original frame R0000037 around the two gutter-side columns labelled 勾陳 and 司命. The two vertical selector columns and their printed entries are visible on the opposite leaf of the same spread. However, the day-branch row-key lane lies on the far right-hand leaf; the binding shadow and leaf curvature prevent a sufficiently clear continuous horizontal rule/baseline from proving the mapping of each gutter entry to each day-branch row. The glyphs may be legible individually, but the row assignment is not yet secure. Accordingly, the existing 24 linked cards remain provisional and no cell values are transcribed or accepted from these columns.
+
+#### Parallel source interpretation track
+
+The neighbouring Volume 9 selector families on frame 37 remain inventoried by heading only: 時神隨月將者, 四大吉時, 時神隨月將及日干支者, 貴登天門時. They require their own table-boundary and input-key analysis before transcription. In particular, do not merge 月將-based tables or 貴登天門時 into the T01/T02 day-stem/day-branch lookup schema without source evidence.
+
+No new T01/T02 cell mapping is approved by this follow-up pass beyond the single provisional candidate above. No hourly production signal, recommendation or score is enabled.
