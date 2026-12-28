@@ -4196,9 +4196,12 @@ patch_source_file("tests/test_workbench.py", [
                               tarot_reading, fengshui_annual_report, bazi_analysis_report)""",
         "import report builder for accuracy tests",
     ),
-    (
-        """if __name__ == "__main__":""",
-        """    def test_unknown_birth_time_discloses_unestablished_hour_pillar(self):
+])
+test_path = root / "tests/test_workbench.py"
+test_source = test_path.read_text(encoding="utf-8")
+if "def test_unknown_birth_time_discloses_unestablished_hour_pillar" not in test_source:
+    test_source += """
+    def test_unknown_birth_time_discloses_unestablished_hour_pillar(self):
         report = bazi_analysis_report("1990-01-01T04:00:00+08:00",
             timezone_name="Asia/Singapore", birth_time_accuracy="unknown")
         self.assertEqual(report["birth_time_assessment"]["classification"], "unknown")
@@ -4217,8 +4220,5 @@ patch_source_file("tests/test_workbench.py", [
         self.assertEqual(assessment["uncertainty_minutes_each_side"], 15)
         self.assertIn("interval_start", assessment)
         self.assertIn("interval_end", assessment)
-
-if __name__ == "__main__":""",
-        "test unknown, exact and approximate birth-time accuracy",
-    ),
-])
+"""
+    test_path.write_text(test_source, encoding="utf-8")
