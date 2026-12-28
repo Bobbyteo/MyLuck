@@ -248,3 +248,20 @@ The NLC OCR candidate's six-column T01 table still does not account for the visi
 ### Frame-37 gutter linkage wording correction — 28 December 2026
 
 The 司命／勾陳 candidate columns and the 日支 key lane are all present in the same NDL image, frame R0000037, on opposite leaves of the same photographed spread. The linkage is therefore **same-frame, cross-leaf/cross-gutter**, not cross-frame. The row-key association remains provisional until the horizontal row baselines/rules are checked across the binding shadow. The latest 286-card evidence package has been regenerated with this wording and status; SHA-256: bdc233bcc15fe5ffc6fcc1394bbfb1df00648614ad8f6e304b0c606749348ade. This supersedes the earlier ZIP hashes noted in the prior update. No cell values have been transcribed or approved.
+
+
+### User-approved Zi-hour selector-date convention — 28 December 2026
+
+**Implementation decision (supersedes earlier “unresolved” status):** the user has explicitly approved Option A. For MyLuck Phase 1, all Volume 9 hourly selector tables whose input is the day stem or day branch (including V9-T01 and V9-T02) use the **BaZi effective date** as the selector-date key.
+
+- Zi is one continuous interval: 23:00–01:00.
+- The BaZi effective date changes at 23:00.
+- 23:00–23:59 on civil date D and 00:00–00:59 on civil date D+1 use the same effective BaZi date D+1, and therefore the same day-stem/day-branch selector key.
+- Keep `civil_almanac_date` and `bazi_effective_date` as separate fields. The former remains the date for civil-date almanac facts; the latter is the date key for BaZi and the approved V9 hourly-selector lookup.
+- Do not split Zi into early/late subperiods, and do not roll the BaZi effective date at midnight.
+
+**Evidence-status distinction:** this is the user's approved MyLuck application convention. It is not a claim that the 1741 source has been proven to state this exact modern field mapping. Historical source collation remains useful for documenting the source's original framework, but it is no longer an implementation blocker for choosing the selector key.
+
+**Required tests:** cover 22:59, 23:00, 23:59, 00:00, 00:59 and 01:00 across a civil-date boundary; assert that 23:00–00:59 share the same effective date and T01/T02 key, while the next double-hour begins at 01:00. Test civil almanac date separately so it is not overwritten by the effective date.
+
+**Production gate unchanged:** no T01/T02 selector mapping values have been transcribed and independently verified yet. Therefore this decision does not enable hourly recommendations, signals or scores. Those remain disabled until transcription, second-reader verification, rule derivation and fixtures are complete.
