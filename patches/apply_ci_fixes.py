@@ -4198,8 +4198,8 @@ patch_source_file("app.js", [
         "render reported birth-time accuracy and reliability warnings",
     ),
     (
-        """  const auditHtml=""",
-        """  const auditHtml=accuracyHtml+""",
+        """const auditHtml=""",
+        """const auditHtml=accuracyHtml+""",
         "include birth-time uncertainty section in report display",
     ),
     (
