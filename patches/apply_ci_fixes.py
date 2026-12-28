@@ -4092,3 +4092,160 @@ console.log("Browser backup and hourly diagnostic rendering tests passed.");""",
         "add synthetic UI tests for actual API field mapping and Zi-hour effective date",
     ),
 ])
+
+
+# Carry the user's stated birth-time accuracy into the report. The entered time
+# remains the calculation input, but uncertain inputs must not be presented as
+# equally reliable day/hour pillars. Birthplace is recorded, never geocoded or
+# used to silently infer a timezone or longitude.
+patch_source_file("engine/bazi_report.py", [
+    (
+        """                               include_luck_pillars: bool = True) -> dict[str, Any]:""",
+        """                               include_luck_pillars: bool = True,
+                               time_accuracy: str = "unknown",
+                               birth_place: str | None = None) -> dict[str, Any]:""",
+        "accept birth-time accuracy and reported birthplace metadata",
+    ),
+    (
+        """    if birth_instant.tzinfo is None or birth_instant.utcoffset() is None:
+        raise ValueError("birth_instant must be timezone-aware")
+    pillars = chart.get("pillars", chart)""",
+        """    if birth_instant.tzinfo is None or birth_instant.utcoffset() is None:
+        raise ValueError("birth_instant must be timezone-aware")
+    allowed_accuracy = {"exact", "approx15", "approx2", "unknown"}
+    if not isinstance(time_accuracy, str) or time_accuracy not in allowed_accuracy:
+        raise ValueError("time_accuracy must be exact, approx15, approx2 or unknown")
+    if birth_place is not None and (not isinstance(birth_place, str) or len(birth_place) > 300):
+        raise ValueError("birth_place must be text no longer than 300 characters")
+    pillars = chart.get("pillars", chart)
+    local_birth = datetime.fromisoformat(chart["local_birth_time"])
+    minute_of_day = local_birth.hour * 60 + local_birth.minute
+    hour_boundaries = (60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140, 1260, 1380)
+    nearest_hour_boundary = min(min(abs(minute_of_day - boundary), 1440 - abs(minute_of_day - boundary)) for boundary in hour_boundaries)
+    zi_boundary_distance = min(abs(minute_of_day - 1380), 1440 - abs(minute_of_day - 1380))
+    time_warnings = []
+    day_reliability = "HIGH"
+    hour_reliability = "HIGH"
+    if time_accuracy == "approx15":
+        day_reliability = "QUALIFIED" if zi_boundary_distance <= 30 else "HIGH"
+        hour_reliability = "QUALIFIED" if nearest_hour_boundary <= 30 else "HIGH"
+        if zi_boundary_distance <= 30:
+            time_warnings.append("The stated ±15–30 minute uncertainty may cross the fixed 23:00 BaZi day boundary; the Day Pillar may change.")
+        if nearest_hour_boundary <= 30:
+            time_warnings.append("The stated ±15–30 minute uncertainty may cross a two-hour branch boundary; the Hour Pillar may change.")
+    elif time_accuracy == "approx2":
+        hour_reliability = "LOW"
+        time_warnings.append("With an estimated ±1–2 hour birth time, the Hour Pillar is not reliable and should be treated as provisional.")
+        if zi_boundary_distance <= 120:
+            day_reliability = "LOW"
+            time_warnings.append("The estimate is within two hours of the 23:00 Zi rollover; the Day Pillar may also change.")
+    elif time_accuracy == "unknown":
+        day_reliability = "UNRELIABLE"
+        hour_reliability = "UNRELIABLE"
+        time_warnings.append("Birth-time accuracy is unknown. The displayed Day and Hour Pillars are based only on the entered time and must not be treated as confirmed.")
+    time_accuracy_context = {
+        "reported_accuracy": time_accuracy,
+        "reported_birth_place": birth_place or "",
+        "timezone_used": chart.get("timezone"),
+        "time_basis": "civil local time; birthplace is recorded but is not used to infer historical timezone or longitude",
+        "day_pillar_reliability": day_reliability,
+        "hour_pillar_reliability": hour_reliability,
+        "warnings": time_warnings,
+    }""",
+        "derive conservative Day/Hour Pillar reliability from reported birth-time uncertainty",
+    ),
+    (
+        """        "source_chart_status": chart.get("calculation_status", "INPUT_CHART_STATUS_NOT_SUPPLIED"),""",
+        """        "time_accuracy_context": time_accuracy_context,
+        "source_chart_status": chart.get("calculation_status", "INPUT_CHART_STATUS_NOT_SUPPLIED"),""",
+        "include birth-time accuracy context in the structured report",
+    ),
+])
+
+patch_source_file("engine/workbench.py", [
+    (
+        """                         include_luck_pillars: bool = True) -> dict:""",
+        """                         include_luck_pillars: bool = True,
+                         time_accuracy: str = "unknown",
+                         birth_place: str | None = None) -> dict:""",
+        "accept birth-time accuracy and birthplace in workbench API",
+    ),
+    (
+        """        timezone_name=timezone_name, gender_convention=gender_convention,
+        include_luck_pillars=include_luck_pillars)""",
+        """        timezone_name=timezone_name, gender_convention=gender_convention,
+        include_luck_pillars=include_luck_pillars,
+        time_accuracy=time_accuracy, birth_place=birth_place)""",
+        "forward birth-time accuracy and birthplace to report assembly",
+    ),
+])
+
+patch_source_file("engine/local_api.py", [
+    (
+        """return self._send(200, bazi_analysis_report(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees'), gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))""",
+        """return self._send(200, bazi_analysis_report(data['birth_datetime'], timezone_name=data.get('timezone','Asia/Singapore'), solar_time_mode=data.get('solar_time_mode','civil'), longitude_degrees=data.get('longitude_degrees'), gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True), time_accuracy=data.get('time_accuracy','unknown'), birth_place=data.get('birth_place')))""",
+        "pass birth-time accuracy and birthplace metadata through local API",
+    ),
+])
+
+patch_source_file("app.js", [
+    (
+        """  const audit=r.convention_audit||{};""",
+        """  const accuracy=r.time_accuracy_context||{};
+  const accuracyLabels={exact:'Exact',approx15:'Approximate (±15–30 minutes)',approx2:'Estimated (±1–2 hours)',unknown:'Unknown'};
+  const accuracyHtml='<h3>Birth-time accuracy and assumptions</h3><p>Reported accuracy: '+escapeHtml(accuracyLabels[accuracy.reported_accuracy]||'Unknown')+'. Day Pillar reliability: '+escapeHtml(accuracy.day_pillar_reliability||'Not supplied')+'. Hour Pillar reliability: '+escapeHtml(accuracy.hour_pillar_reliability||'Not supplied')+'.</p><p>Birthplace recorded: '+escapeHtml(accuracy.reported_birth_place||'Not supplied')+'. Timezone used: '+escapeHtml(accuracy.timezone_used||'Not supplied')+'.</p><p class="muted">'+escapeHtml(accuracy.time_basis||'Birthplace/timezone relationship not supplied.')+'</p>'+(accuracy.warnings||[]).map(w=>'<p class="caution">'+escapeHtml(w)+'</p>').join('');
+  const audit=r.convention_audit||{};""",
+        "render reported birth-time accuracy and reliability warnings",
+    ),
+    (
+        """const auditHtml=""",
+        """const auditHtml=accuracyHtml+""",
+        "include birth-time uncertainty section in report display",
+    ),
+    (
+        """if(!profile?.birthDate||!profile?.birthTime){feedback.textContent='Please save your date and time of birth in the Birth Profile first.';return;}""",
+        """if(!profile?.birthDate||!profile?.birthTime){feedback.textContent='Please enter your best-known birth time. If it is uncertain, select the matching accuracy level; the report will qualify affected pillars.';return;}""",
+        "explain that an entered best estimate is required even when accuracy is unknown",
+    ),
+    (
+        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true})""",
+        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true,time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||''})""",
+        "send saved time accuracy and birthplace as report metadata",
+    ),
+])
+
+accuracy_test = root / "tests" / "test_bazi_time_accuracy.py"
+accuracy_test.write_text('''"""Birth-time uncertainty must be visible in the BaZi report."""\nimport unittest\nfrom engine.workbench import bazi_analysis_report\n\n\nclass BirthTimeAccuracyTests(unittest.TestCase):\n    def build(self, clock, accuracy, place="Kuala Lumpur, Malaysia"):\n        return bazi_analysis_report(\n            "1990-06-15T" + clock + ":00+08:00",\n            timezone_name="Asia/Singapore",\n            include_luck_pillars=False,\n            time_accuracy=accuracy,\n            birth_place=place,\n        )\n\n    def test_exact_time_is_reported_without_uncertainty_warning(self):\n        context = self.build("12:00", "exact")["time_accuracy_context"]\n        self.assertEqual(context["reported_accuracy"], "exact")\n        self.assertEqual(context["day_pillar_reliability"], "HIGH")\n        self.assertEqual(context["hour_pillar_reliability"], "HIGH")\n        self.assertEqual(context["warnings"], [])\n\n    def test_approximate_time_near_zi_rollover_qualifies_day_and_hour(self):\n        context = self.build("22:45", "approx15")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "QUALIFIED")\n        self.assertEqual(context["hour_pillar_reliability"], "QUALIFIED")\n        self.assertTrue(any("23:00" in warning for warning in context["warnings"]))\n\n    def test_one_to_two_hour_estimate_marks_hour_uncertain(self):\n        context = self.build("22:00", "approx2")["time_accuracy_context"]\n        self.assertEqual(context["hour_pillar_reliability"], "LOW")\n        self.assertEqual(context["day_pillar_reliability"], "LOW")\n\n    def test_unknown_time_marks_day_and_hour_unreliable(self):\n        context = self.build("12:00", "unknown")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "UNRELIABLE")\n        self.assertEqual(context["hour_pillar_reliability"], "UNRELIABLE")\n\n    def test_birthplace_is_recorded_but_not_used_to_infer_timezone(self):\n        context = self.build("12:00", "exact", "Kuala Lumpur, Malaysia")["time_accuracy_context"]\n        self.assertEqual(context["reported_birth_place"], "Kuala Lumpur, Malaysia")\n        self.assertEqual(context["timezone_used"], "Asia/Singapore")\n        self.assertIn("not used to infer", context["time_basis"])\n\n    def test_invalid_accuracy_is_rejected(self):\n        with self.assertRaises(ValueError):\n            self.build("12:00", "roughly")\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
+print("Added BaZi birth-time accuracy regression tests.")
+
+
+# Preserve compatibility with callers that assemble a report from a chart
+# fixture without the optional local_birth_time metadata.
+patch_source_file("engine/bazi_report.py", [
+    (
+        """from datetime import datetime""",
+        """from datetime import datetime
+from zoneinfo import ZoneInfo""",
+        "import ZoneInfo for chart fixtures without local time metadata",
+    ),
+    (
+        """    local_birth = datetime.fromisoformat(chart["local_birth_time"])""",
+        """    local_birth = (datetime.fromisoformat(chart["local_birth_time"])
+                   if chart.get("local_birth_time")
+                   else birth_instant.astimezone(ZoneInfo(timezone_name)))""",
+        "fallback to report timezone for charts without local_birth_time",
+    ),
+])
+
+
+# Unknown is the safe default: never silently label an unreviewed birth time exact.
+patch_source_file("index.html", [
+    (
+        """<label for="timeAccuracy">Birth-time accuracy</label><select id="timeAccuracy" name="timeAccuracy"><option value="exact">Exact</option><option value="approx15">Approximate (±15–30 min)</option><option value="approx2">Estimated (±1–2 hours)</option><option value="unknown">Unknown</option></select>""",
+        """<label for="timeAccuracy">Birth-time accuracy</label><select id="timeAccuracy" name="timeAccuracy"><option value="unknown">Unknown</option><option value="exact">Exact</option><option value="approx15">Approximate (±15–30 min)</option><option value="approx2">Estimated (±1–2 hours)</option></select>""",
+        "make unknown the safe default birth-time accuracy selection",
+    ),
+])
+accuracy_ui_test = root / "tests" / "test_bazi_time_accuracy_ui.py"
+accuracy_ui_test.write_text('''"""The UI must not silently assume an exact birth time."""\nfrom pathlib import Path\nimport unittest\n\n\nclass BirthTimeAccuracyUiTests(unittest.TestCase):\n    def test_unknown_is_the_default_accuracy_option(self):\n        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")\n        start = html.index('<select id="timeAccuracy"')\n        end = html.index("</select>", start)\n        options = html[start:end]\n        self.assertLess(options.index('value="unknown"'), options.index('value="exact"'))\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
+print("Set unknown as the default birth-time accuracy and added a UI regression test.")
