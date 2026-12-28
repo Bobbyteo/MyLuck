@@ -214,3 +214,19 @@ Other audit notes: scoring correctly remains disabled; local API and UI bind to 
 - Temporary source snapshot PRs #6 and #12 are closed; no temporary source artifact upload step was merged to main.
 
 No app source change has been merged as a result of the audit. See the source audit report for the complete findings and prioritised remediation plan.
+
+
+## PR #13 merged; main Windows build revalidated — 2026-12-29
+
+Merged [PR #13](https://github.com/Bobbyteo/MyLuck/pull/13) as `19c3d64d385ed6a728037457694383eb6648fe9c`. It fixes the 23:00 branch-opposition descriptor to use that hour's effective BaZi Day Branch, increases the provisional Jie manual-review guard to 30 minutes, adds tests at ±15 minutes from all 12 published HKO 2026 Jie times, and pins the optional Swiss adapter's 2022 Li Chun test to the HKO published timestamp.
+
+- PR workflow run #140: **306 tests, 284 subtests, 5 research-helper tests passed**; frontend syntax, Python compilation, frozen EXE smoke test, Inno Setup installer build and install/launch/uninstall smoke test all passed.
+- Main push workflow run #141 on the merged commit: same **306 tests, 284 subtests, 5 research-helper tests passed** and all build/install steps passed.
+- Main development artifact #18068246806 SHA-256: `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32`, expires 2027-01-11.
+
+The solar-term provider remains the low-order Meeus-style estimated provider; a 30-minute review guard is a conservative warning, not an authoritative ephemeris or a release-quality accuracy sign-off.
+
+### New parallel work items
+- [Issue #14: integrate birth-time accuracy and birthplace context](https://github.com/Bobbyteo/MyLuck/issues/14).
+- [Issue #15: correct hourly diagnostic UI mapping and effective-day display](https://github.com/Bobbyteo/MyLuck/issues/15).
+- [PR #16: port research-only Tong Shu prototype to a clean mainline branch and validate it in Windows CI](https://github.com/Bobbyteo/MyLuck/pull/16). It is in progress; it does not activate historical rules or production recommendations.
