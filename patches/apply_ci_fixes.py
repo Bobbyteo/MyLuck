@@ -4256,11 +4256,11 @@ print("Set unknown as the default birth-time accuracy and added a UI regression 
 patch_source_file("engine/workbench.py", [
     (
         """def bazi_analysis_report(""",
-        """def assess_birth_time_accuracy(birth_datetime: str, *, timezone_name: str,
+        """def assess_time_accuracy(birth_datetime: str, *, timezone_name: str,
                                 accuracy: str) -> dict:
     from datetime import timedelta
     if accuracy not in {"exact", "approx15", "approx2", "unknown"}:
-        raise ValueError("birth_time_accuracy must be exact, approx15, approx2 or unknown")
+        raise ValueError("time_accuracy must be exact, approx15, approx2 or unknown")
     if accuracy == "exact":
         return {"classification": accuracy, "status": "USER_REPORTED_EXACT",
                 "uncertainty_minutes_each_side": 0, "unstable_pillars": [],
@@ -4304,8 +4304,8 @@ def bazi_analysis_report(""",
     (
         """    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
     return report""",
-        """    report["birth_time_assessment"] = assess_birth_time_accuracy(
-        birth_datetime, timezone_name=timezone_name, accuracy=birth_time_accuracy)
+        """    report["birth_time_assessment"] = assess_time_accuracy(
+        birth_datetime, timezone_name=timezone_name, accuracy=time_accuracy)
     report["birthplace_context"] = {
         "birth_place_text": birth_place, "residence_text": residence,
         "timezone_source": "user_selected_timezone", "coordinates_resolved": False,
@@ -4321,29 +4321,18 @@ def bazi_analysis_report(""",
     ),
 ])
 
-workbench_path = root / "engine/workbench.py"
-workbench_source = workbench_path.read_text(encoding="utf-8")
-if 'birth_time_accuracy: str = "unknown"' not in workbench_source:
-    old_signature_fragment = "include_luck_pillars: bool = True"
-    new_signature_fragment = 'include_luck_pillars: bool = True, birth_time_accuracy: str = "unknown", birth_place: str | None = None, residence: str | None = None'
-    if old_signature_fragment not in workbench_source:
-        raise SystemExit("Could not find the existing BaZi report parameter list.")
-    workbench_source = workbench_source.replace(old_signature_fragment, new_signature_fragment, 1)
-    workbench_path.write_text(workbench_source, encoding="utf-8")
-api_path = root / "engine/local_api.py"
-api_source = api_path.read_text(encoding="utf-8")
-old_api_fragment = "include_luck_pillars=data.get('include_luck_pillars',True)))"
-new_api_fragment = "include_luck_pillars=data.get('include_luck_pillars',True), birth_time_accuracy=data.get('birth_time_accuracy','unknown'), birth_place=data.get('birth_place'), residence=data.get('residence')))"
-if old_api_fragment not in api_source and new_api_fragment not in api_source:
-    raise SystemExit("Could not find the existing BaZi report API call.")
-if old_api_fragment in api_source:
-    api_source = api_source.replace(old_api_fragment, new_api_fragment, 1)
-    api_path.write_text(api_source, encoding="utf-8")
-patch_source_file("app.js", [
+patch_source_file("engine/workbench.py", [
     (
-        """gender_convention:choice==='none'?null:choice,include_luck_pillars:true})""",
-        """gender_convention:choice==='none'?null:choice,include_luck_pillars:true,birth_time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||null,residence:profile.residence||null})""",
-        "send saved accuracy and birthplace/residence text to API",
+        "birth_place: str | None = None",
+        "birth_place: str | None = None, residence: str | None = None",
+        "forward reported residence without location inference",
+    ),
+])
+patch_source_file("engine/local_api.py", [
+    (
+        "birth_place=data.get('birth_place')))",
+        "birth_place=data.get('birth_place'), residence=data.get('residence')))",
+        "forward reported residence through the local API",
     ),
 ])
 patch_source_file("tests/test_workbench.py", [
@@ -4361,19 +4350,19 @@ if "def test_unknown_birth_time_discloses_unestablished_hour_pillar" not in test
     test_source += """
     def test_unknown_birth_time_discloses_unestablished_hour_pillar(self):
         report = bazi_analysis_report("1990-01-01T04:00:00+08:00",
-            timezone_name="Asia/Singapore", birth_time_accuracy="unknown")
+            timezone_name="Asia/Singapore", time_accuracy="unknown")
         self.assertEqual(report["birth_time_assessment"]["classification"], "unknown")
         self.assertIn("hour", report["birth_time_assessment"]["unstable_pillars"])
         self.assertIn("not established", report["important_notice"].lower())
 
     def test_exact_birth_time_is_only_user_reported(self):
         report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", birth_time_accuracy="exact")
+            timezone_name="Asia/Singapore", time_accuracy="exact")
         self.assertEqual(report["birth_time_assessment"]["status"], "USER_REPORTED_EXACT")
 
     def test_approximate_birth_time_compares_interval_endpoints(self):
         report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", birth_time_accuracy="approx15")
+            timezone_name="Asia/Singapore", time_accuracy="approx15")
         assessment = report["birth_time_assessment"]
         self.assertEqual(assessment["uncertainty_minutes_each_side"], 15)
         self.assertIn("interval_start", assessment)
@@ -4385,12 +4374,12 @@ if "def test_approximate_two_hour_window_is_checked" not in test_source:
     test_source += """
     def test_approximate_two_hour_window_is_checked(self):
         report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", birth_time_accuracy="approx2")
+            timezone_name="Asia/Singapore", time_accuracy="approx2")
         self.assertEqual(report["birth_time_assessment"]["uncertainty_minutes_each_side"], 120)
 
     def test_birthplace_and_residence_are_retained_without_geocoding(self):
         report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", birth_time_accuracy="exact",
+            timezone_name="Asia/Singapore", time_accuracy="exact",
             birth_place="Singapore", residence="Singapore")
         context = report["birthplace_context"]
         self.assertEqual(context["birth_place_text"], "Singapore")
