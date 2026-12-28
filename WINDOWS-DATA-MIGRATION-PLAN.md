@@ -87,3 +87,20 @@ On a clean Windows user account, verify the data directory, WebView2 runtime pro
 4. Set explicit per-user data directory and WebView2 profile handling.
 5. Add migration/restart/uninstall manual acceptance.
 6. Remove obsolete UI localStorage write paths only after successful migration tests.
+
+
+## Backend foundation status — 2026-12-29 (PR #28, not merged)
+
+PR #28 now contains the first implementation of the backend migration foundation, pending completion of Windows CI and merge:
+
+- One-time SQLite migration marker and transactional migration method.
+- Full-payload validation before writing, including allowed profile fields, canonical dates, unique legacy IDs, required note/timestamp fields and timezone-aware timestamps.
+- Conflict refusal (HTTP 409) if SQLite already has profile or journal rows; no overwrite.
+- Idempotent retry response after a successful migration.
+- /api/storage/status plus DELETE /api/profile and DELETE /api/journal/{id}.
+- Legacy journal IDs retained in each SQLite payload; migration insertion order is designed to preserve the browser's oldest-first stored list while SQLite returns newest-first by descending row ID.
+- Latest Windows PR run #269 (run ID 52345185503, commit 5e5f5c4d10626a64042eb6c1d907730c5c99d8bf) has passed automated tests, dependency preparation and Python compilation; EXE/installer/install smoke steps are still running.
+
+**Not yet implemented:** the UI does not call these endpoints. The app still reads/writes profile and journal through localStorage, so the two stores remain separate until the follow-up UI migration is implemented and accepted. The backend response currently provides migration status and counts; a canonical payload checksum is not yet exposed, so the UI must perform exact read-back comparison before marking migration complete.
+
+Do not treat the backend PR as completing the storage workstream. Preserve browser data, add a clear conflict/recovery path, verify every migrated field and entry order, and only then switch UI CRUD to SQLite. Do not delete legacy localStorage in the first migration release.
