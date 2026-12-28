@@ -4410,7 +4410,7 @@ patch_source_file("engine/storage.py", [
     (
         """class LocalStore:""",
         """class StorageConflictError(RuntimeError):
-    """Legacy browser data cannot be imported over existing SQLite records."""
+    pass
 
 
 class LocalStore:""",
