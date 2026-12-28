@@ -155,3 +155,15 @@ The initial PR #20 test run exposed five old report-fixture failures because the
 The fail-fast CI correction is now verified on main. Workflow run #216 on commit `204b8694de189593cab7cdfee26a00b7e1b098f3` passed 313 application tests/284 subtests and 25 repository tests/6 subtests, plus frontend checks, compile, frozen executable, installer and install/launch/uninstall. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd`.
 
 PR #28 is implementing the backend foundation for safe localStorage-to-SQLite migration: transactional/idempotent migration, conflict refusal if SQLite is populated, status and delete endpoints. It is under Windows CI and is not yet merged or connected to the UI.
+
+
+## Audit corrections and latest evidence — 2026-12-29
+
+- The default-branch fail-fast run #216 is complete and successful (not pending): 313 application tests/284 subtests and 25 repository tests/6 subtests passed; frontend syntax/regression, Python compile, frozen EXE, installer and install/launch/uninstall all passed. It ran on `204b8694de189593cab7cdfee26a00b7e1b098f3`. Current main HEAD `4a0e51a714e95f8c6a69ea8252489949e8e433c5` is documentation-only after that build.
+- PR #27 is closed unmerged. Its new tests expected fields that do not exist in the production report; the required birth-time accuracy and birthplace/timezone disclosure is already on main from PR #20, verified by run #201. Do not retry PR #27.
+- PR #28 is the current backend-only storage migration foundation. Its latest Windows workflow is run ID `52345185503` (PR run #269), commit `5e5f5c4d10626a64042eb6c1d907730c5c99d8bf`; CI is in progress. It is not merged and does not yet switch the UI from localStorage to SQLite.
+- The NDL source ledger was corrected: PID `2574123` is fascicle [5] of the 1741 `欽定協紀辨方書36卷`, mirrored as a 111-page scan; it is not itself a standalone catalogued Volume 9 item. The exact Volume 9 page mapping remains to be verified. See `TONGSHU-TRANSCRIPTION-LEDGER.md`.
+- HKO reference material supports the 60-cycle, 23:00–01:00 Zi-hour clock mapping and hour-stem table. It does not settle every BaZi school's effective-day rollover; MyLuck keeps the user's fixed 23:00 rule and tests.
+- Astrodienst's current Swiss Ephemeris 3 license is dual AGPL/Professional; the project must decide before bundling/distribution. This remains a release gate, not a completed license clearance.
+
+The main unresolved product blockers remain: SQLite UI integration/read-back verification, BaZi multi-year/second-ephemeris/timezone validation, rights-cleared and independently checked Tong Shu Volumes 9–11, forecast methodology approval, and manual Windows acceptance.
