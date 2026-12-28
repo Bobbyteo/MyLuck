@@ -4684,14 +4684,12 @@ import sqlite3""",
 ])
 
 
-# Add migration tests as a separate class at module scope. The original
-# profile-roundtrip fixture has changed over time, so avoid brittle replacement.
+# Add migration regression methods to the existing API test class rather than
+# subclassing it (which would execute every inherited test twice).
 local_api_tests = root / "tests" / "test_local_api.py"
 local_api_test_source = local_api_tests.read_text(encoding="utf-8")
-if "class LocalStorageMigrationTests(LocalApiTests)" not in local_api_test_source:
-    local_api_test_source += '''
-
-class LocalStorageMigrationTests(LocalApiTests):
+if "def test_storage_status_and_legacy_migration_are_idempotent" not in local_api_test_source:
+    migration_tests = """
     def test_storage_status_and_legacy_migration_are_idempotent(self):
         initial = self.req('/api/storage/status')
         self.assertFalse(initial['profile_present'])
@@ -4700,8 +4698,8 @@ class LocalStorageMigrationTests(LocalApiTests):
             'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01',
                         'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
             'journal': [
-                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
                 {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
             ],
         }
         migrated = self.req('/api/migrate-browser-data', legacy)
@@ -4736,6 +4734,30 @@ class LocalStorageMigrationTests(LocalApiTests):
         self.assertIsNone(self.req('/api/profile')['profile'])
         self.assertEqual(self.req('/api/journal')['entries'], [])
 
+    def test_legacy_migration_rejects_duplicate_ids_without_writing(self):
+        body = {'profile': {'birthDate': '1990-01-01'}, 'journal': [
+            {'id':'dup','date':'2026-12-20','category':'career','note':'one','createdAt':'2026-12-20T10:00:00+08:00'},
+            {'id':'dup','date':'2026-12-21','category':'career','note':'two','createdAt':'2026-12-21T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_legacy_migration_rejects_unsupported_profile_fields(self):
+        body = {'profile': {'birthDate':'1990-01-01','unexpected':'value'}, 'journal': []}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_legacy_migration_rejects_timezone_naive_timestamps(self):
+        body = {'profile': None, 'journal': [
+            {'id':'naive','date':'2026-12-20','category':'career','note':'entry','createdAt':'2026-12-20T10:00:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
     def test_delete_profile_and_journal_routes(self):
         self.req('/api/profile', {'profile': {'displayName': 'Delete me', 'birthDate': '1990-01-01'}})
         entry_id = self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'Delete me'}})['id']
@@ -4743,5 +4765,11 @@ class LocalStorageMigrationTests(LocalApiTests):
         self.assertEqual(self.req('/api/journal')['entries'], [])
         self.assertTrue(self.delete('/api/profile')['deleted'])
         self.assertIsNone(self.req('/api/profile')['profile'])
-'''
+"""
+    marker = "if __name__=='__main__':"
+    if marker not in local_api_test_source:
+        marker = 'if __name__ == "__main__":'
+    if marker not in local_api_test_source:
+        raise SystemExit("Local API test module footer not found.")
+    local_api_test_source = local_api_test_source.replace(marker, migration_tests + "\n" + marker, 1)
     local_api_tests.write_text(local_api_test_source, encoding="utf-8")
