@@ -170,3 +170,14 @@ P0 data architecture: [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PL
 ## Hourly diagnostic UI correction merged — 2026-12-29
 
 PR #18 merged as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The daily diagnostic now renders all 24 civil-clock descriptors and 12 traditional double-hour periods with correct API fields and effective BaZi dates; branch opposition is explicitly descriptive, not a favourable/unfavourable judgement. Synthetic Node renderer test passed; PR CI passed 306 app tests/284 subtests and 25 research tests/6 subtests plus complete EXE/installer/install/uninstall validation. Main push run is pending.
+
+
+## Latest verified changes and active CI — 2026-12-29
+
+Main commit #141 (`19c3d64d385ed6a728037457694383eb6648fe9c`) passed 306 tests + 284 subtests + 5 research-helper tests and all Windows packaging/install smoke steps. Dev artifact #18068246806 SHA-256 `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32`. Current main advanced to `977f4634bb0ff9cdcdca2808cfd6d11e5be0953f` with a local data migration plan doc.
+
+The hourly UI renderer is present on main in commit `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. Main run #174 failed only in the frontend VM test harness because its extracted snippet included the next function's `async ` prefix. PR #25 fixes the test boundary; run #196 passed patch application and frontend syntax and is running Python tests. Duplicate PRs #17/#21/#23 are closed.
+
+PR #22 carries birth-time accuracy and location assumptions into BaZi reports. It compares approximate-time interval endpoints, flags unknown Hour Pillar as unestablished, and does not geocode or infer solar time. The initial CI was blocked by the same test harness bug; branch commit `a3810541586ec4f4b19cd75eb73db030b609e00d` fixes the test boundary. Run #198 is progressing; do not merge until complete Windows CI passes.
+
+Research-only Tong Shu PR #5 passed workflow #132 and merged into the research base branch only (merge `54a1e8983a710fbc7f39de5ccc4e090a2a1d3beb`). Draft forecast signal policy, Tong Shu transcription ledger and Windows local-data migration plan are indexed in the manifest. No production Tong Shu selector values are approved; all scores remain disabled.
