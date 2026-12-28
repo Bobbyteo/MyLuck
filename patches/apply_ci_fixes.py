@@ -4302,14 +4302,6 @@ def bazi_analysis_report(""",
         "insert birth-time interval assessment helper before the report builder",
     ),
     (
-        """include_luck_pillars: bool = True) -> dict:""",
-        """include_luck_pillars: bool = True,
-                         birth_time_accuracy: str = "unknown",
-                         birth_place: str | None = None,
-                         residence: str | None = None) -> dict:""",
-        "add accuracy and location context parameters",
-    ),
-    (
         """    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
     return report""",
         """    report["birth_time_assessment"] = assess_birth_time_accuracy(
@@ -4328,6 +4320,22 @@ def bazi_analysis_report(""",
         "attach accuracy and location qualification to user-facing notice",
     ),
 ])
+
+workbench_path = root / "engine/workbench.py"
+workbench_source = workbench_path.read_text(encoding="utf-8")
+if 'birth_time_accuracy: str = "unknown"' not in workbench_source:
+    signature_pattern = r"include_luck_pillars: bool = True\)\s*-> dict:"
+    signature_replacement = (
+        'include_luck_pillars: bool = True,\\n'
+        '                         birth_time_accuracy: str = "unknown",\\n'
+        '                         birth_place: str | None = None,\\n'
+        '                         residence: str | None = None) -> dict:'
+    )
+    workbench_source, signature_count = re.subn(
+        signature_pattern, signature_replacement, workbench_source, count=1)
+    if signature_count != 1:
+        raise SystemExit("Could not extend BaZi report signature with birth-time metadata.")
+    workbench_path.write_text(workbench_source, encoding="utf-8")
 patch_source_file("engine/local_api.py", [
     (
         """gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))""",
