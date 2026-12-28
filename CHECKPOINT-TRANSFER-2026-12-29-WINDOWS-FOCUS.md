@@ -208,3 +208,10 @@ PR #26 merged as `204b8694de189593cab7cdfee26a00b7e1b098f3`: each pytest suite n
 Earlier main run #174 failed because the hourly renderer test included the async loader prefix; PR #20 corrected the test extraction. The first PR #20 run's five fixture failures were masked by the old workflow; the later run #201 logs were inspected and both suites passed. Fail-fast is now merged.
 
 Remaining P0: localStorage/SQLite split-brain migration, provisional low-order solar-term provider, and incomplete production Tong Shu data/rules.
+
+
+## Default-branch fail-fast CI verified; storage API foundation in progress — 2026-12-29
+
+Main run #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3` passed with fail-fast enabled: 313 app tests/284 subtests, 25 repo tests/6 subtests, frontend checks, Python compile, frozen EXE, installer and install/launch/uninstall. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd` expires 2027-01-11.
+
+PR #28 adds backend-only transactional/idempotent legacy browser-data migration, conflict refusal if SQLite is already populated, storage status and profile/journal DELETE endpoints. Windows CI is running. UI still uses localStorage; full API integration and read-back verification remain the next storage work.
