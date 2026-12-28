@@ -4444,7 +4444,7 @@ patch_source_file("engine/local_api.py", [
         """            if path == '/api/profile':
                 if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
         """            if path == '/api/migrate-browser-data':
-                result = self.server.store.migrate_browser_data(data.get('profile'), data.get('journal', []))
+                result = self.store.migrate_browser_data(data.get('profile'), data.get('journal', []))
                 return self._send(200, result)
             if path == '/api/profile':
                 if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
@@ -4465,14 +4465,14 @@ def serve""",
             return self._send(403, {'error': 'Local requests only'})
         path = urlparse(self.path).path
         if path == '/api/profile':
-            deleted = self.server.store.clear_profile()
+            deleted = self.store.clear_profile()
             return self._send(200, {'deleted': deleted})
         prefix = '/api/journal/'
         if path.startswith(prefix):
             raw_id = path[len(prefix):]
             if not raw_id.isdigit():
                 return self._send(404, {'error': 'Not found'})
-            deleted = self.server.store.delete_journal(int(raw_id))
+            deleted = self.store.delete_journal(int(raw_id))
             return self._send(200, {'deleted': deleted})
         return self._send(404, {'error': 'Not found'})
 
