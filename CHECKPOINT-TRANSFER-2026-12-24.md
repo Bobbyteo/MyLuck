@@ -422,3 +422,14 @@ Reloaded and re-inspected the original 3000 × 2813 NDL PID 2574123 frames 36–
 All crop row boundaries remain provisional evenly spaced divisions, not verified printed horizontal rules. Frame-37 司命／勾陳 key association is cross-frame and unconfirmed. The crop ZIP and CSV remain in the current research runtime and are not committed to GitHub. No selector values have been transcribed, inferred, or approved; independent second-reader review remains pending. No app code, production data, or selector algorithms changed. Historical Volume 9 selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
 
 Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
+
+
+### T01/T02 linked-cell evidence update — 28 December 2026
+
+Generated a revised 286-card linked cell-evidence package from NDL PID 2574123 frames 36–37. Each card pairs selector heading, candidate body cell and row-key crop; a CSV index records source-pixel coordinates. Breakdown: T01 70; T02 frame 36 96; T02 frame 37 right-page 96; frame-37 gutter-side 司命／勾陳 24. The package is currently in the research runtime and is not committed to GitHub.
+
+A frame-36 T02 coordinate error in the earlier 46-strip row-context package was found and corrected: the 日支 key lane is x=1308–1428, immediately to the right of 日建; the eight selector lanes occupy x=466–1308. The previous crop set placed the key crop one lane too far right. Use the revised 286-card package for cell-level review, not the earlier T02 frame-36 row-context key crops. Frame-37 gutter-side 司命／勾陳 key linkage remains cross-frame and unconfirmed.
+
+A separate NLC OCR candidate table lists six T01 selector columns and omits the visibly printed NDL 天官貴人 column. It is structurally incomplete and cannot be aligned one-to-one with the NDL T01 layout; do not import its values. No selector mapping values have been approved or added to production. No application code or production data changed, no selector algorithm or fixture was created, and no PR was merged. Historical Volume 9 selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
+
+Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
