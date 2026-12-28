@@ -77,3 +77,10 @@ Independent workstreams are now tracked separately:
 Downloaded the existing Build #98 development artifact and verified its ZIP SHA-256 locally against GitHub Actions metadata:
 `4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`.
 The archive contains only the standalone executable and Inno Setup installer; it does not contain the source tree. The temporary PR #6 source-snapshot workflow has not produced a run/artifact yet, so the actual source-level audit is still blocked on obtaining that snapshot.
+
+
+### CI trigger finding — 2026-12-29
+
+The existing Windows workflow declares only `workflow_dispatch` and path-filtered `push` triggers; it has no `pull_request` trigger. Therefore opening draft PR #6 does not itself start this workflow. The commit also has no associated push run in the connector's run lookup. The source-snapshot artifact step is present on PR #6's branch, but the artifact has not been produced. This is a CI workflow capability gap, not a build failure.
+
+A safe permanent fix should be reviewed separately: add a pull-request validation trigger for relevant source/workflow changes, while keeping bulky source snapshots opt-in or short-retention rather than uploading them on every PR. Do not merge the temporary PR #6 merely to obtain the artifact.
