@@ -94,3 +94,20 @@ The user has reconfirmed that the installable Windows Phase 1 application is the
 5. Only after Windows Phase 1 is functionally complete and accepted, resume iOS Phase 1.
 
 No overall completion percentage or remaining-time estimate is asserted in this checkpoint; both must be recalculated after the production-tree audit.
+
+
+
+## Windows build architecture audit — 2026-12-29
+
+Inspected `.github/workflows/windows-build.yml` and the opening section of `patches/apply_ci_fixes.py`.
+
+Verified build flow:
+1. GitHub Actions checks out the repository.
+2. It extracts `my-luck-forecast-checkpoint-42.zip` into `my-luck-forecast-v0.8.2/`.
+3. It applies `patches/apply_ci_fixes.py` to the extracted application source.
+4. It runs frontend checks, the application test suite and repository research tests.
+5. It packages the extracted app with PyInstaller, builds the Inno Setup installer, then install/launch-smoke-tests/uninstalls it.
+
+Important architecture implication: the Windows build is currently assembled from a baseline ZIP plus a large build-time patch script, rather than from a directly maintained application source tree at the repository root. This is verified from the workflow and patch script; it is a maintainability/reproducibility risk to review, not proof that the current build is broken. Do not modify the original Checkpoint 42 archive casually. The architecture audit should determine whether to keep this mechanism temporarily or migrate to a normal version-controlled source tree while preserving reproducible builds and the original archive.
+
+No application source or code was changed during this audit. Only project documentation/checkpoint files were updated.
