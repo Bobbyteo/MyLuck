@@ -53,6 +53,13 @@ jobs:
           node --check service-worker.js
           node tests/test_frontend_backup.js
 
+      - name: Run frontend regression tests
+        shell: pwsh
+        run: |
+          Push-Location my-luck-forecast-v0.8.2
+          node ..\\tests\\test_frontend_backup.js
+          Pop-Location
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
