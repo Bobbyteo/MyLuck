@@ -4289,55 +4289,8 @@ if "residence=data.get('residence')" not in api_source:
     if count != 1:
         raise SystemExit("Could not safely forward residence through the existing BaZi API call.")
     api_path.write_text(api_source, encoding="utf-8")
-patch_source_file("tests/test_workbench.py", [
-    (
-        """from engine.workbench import (system_status, daily_report, iching_reading,
-                              tarot_reading, fengshui_annual_report)""",
-        """from engine.workbench import (system_status, daily_report, iching_reading,
-                              tarot_reading, fengshui_annual_report, bazi_analysis_report)""",
-        "import report builder for accuracy tests",
-    ),
-])
-test_path = root / "tests/test_workbench.py"
-test_source = test_path.read_text(encoding="utf-8")
-if "def test_unknown_birth_time_discloses_unestablished_hour_pillar" not in test_source:
-    test_source += """
-    def test_unknown_birth_time_discloses_unestablished_hour_pillar(self):
-        report = bazi_analysis_report("1990-01-01T04:00:00+08:00",
-            timezone_name="Asia/Singapore", time_accuracy="unknown")
-        self.assertEqual(report["birth_time_assessment"]["classification"], "unknown")
-        self.assertIn("hour", report["birth_time_assessment"]["unstable_pillars"])
-        self.assertIn("not established", report["important_notice"].lower())
 
-    def test_exact_birth_time_is_only_user_reported(self):
-        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", time_accuracy="exact")
-        self.assertEqual(report["birth_time_assessment"]["status"], "USER_REPORTED_EXACT")
-
-    def test_approximate_birth_time_compares_interval_endpoints(self):
-        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", time_accuracy="approx15")
-        assessment = report["birth_time_assessment"]
-        self.assertEqual(assessment["uncertainty_minutes_each_side"], 15)
-        self.assertIn("interval_start", assessment)
-        self.assertIn("interval_end", assessment)
-"""
-    test_path.write_text(test_source, encoding="utf-8")
-
-if "def test_approximate_two_hour_window_is_checked" not in test_source:
-    test_source += """
-    def test_approximate_two_hour_window_is_checked(self):
-        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", time_accuracy="approx2")
-        self.assertEqual(report["birth_time_assessment"]["uncertainty_minutes_each_side"], 120)
-
-    def test_birthplace_and_residence_are_retained_without_geocoding(self):
-        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
-            timezone_name="Asia/Singapore", time_accuracy="exact",
-            birth_place="Singapore", residence="Singapore")
-        context = report["birthplace_context"]
-        self.assertEqual(context["birth_place_text"], "Singapore")
-        self.assertEqual(context["residence_text"], "Singapore")
-        self.assertFalse(context["coordinates_resolved"])
-"""
-    test_path.write_text(test_source, encoding="utf-8")
+# Keep the additional accuracy cases in a dedicated module-level test class.
+# Appending indented methods after test_workbench.py's __main__ guard caused
+# pytest collection to fail with an IndentationError.
+(root / "tests" / "test_bazi_birth_time_assessment.py").write_text('''"""Birth-time uncertainty and location assumptions are disclosed."""\nimport unittest\nfrom engine.workbench import bazi_analysis_report\n\n\nclass BirthTimeAssessmentTests(unittest.TestCase):\n    def build(self, clock, accuracy, birth_place="Singapore", residence="Singapore"):\n        return bazi_analysis_report(\n            "1990-01-01T" + clock + ":00+08:00",\n            timezone_name="Asia/Singapore",\n            time_accuracy=accuracy,\n            birth_place=birth_place,\n            residence=residence,\n        )\n\n    def test_unknown_time_marks_hour_pillar_unestablished(self):\n        report = self.build("04:00", "unknown")\n        assessment = report["birth_time_assessment"]\n        self.assertEqual(assessment["classification"], "unknown")\n        self.assertIn("hour", assessment["unstable_pillars"])\n        self.assertIn("not established", report["important_notice"].lower())\n\n    def test_exact_time_is_labelled_user_reported_not_verified(self):\n        report = self.build("12:00", "exact")\n        self.assertEqual(report["birth_time_assessment"]["status"], "USER_REPORTED_EXACT")\n\n    def test_approximate_fifteen_minute_interval_is_compared(self):\n        report = self.build("12:00", "approx15")\n        assessment = report["birth_time_assessment"]\n        self.assertEqual(assessment["uncertainty_minutes_each_side"], 15)\n        self.assertIn("interval_start", assessment)\n        self.assertIn("interval_end", assessment)\n        self.assertIn("not exhaustively checked", assessment["notice"])\n\n    def test_approximate_two_hour_interval_is_compared(self):\n        report = self.build("12:00", "approx2")\n        assessment = report["birth_time_assessment"]\n        self.assertEqual(assessment["uncertainty_minutes_each_side"], 120)\n        self.assertIn("interval_start", assessment)\n        self.assertIn("interval_end", assessment)\n\n    def test_birthplace_and_residence_are_context_only(self):\n        report = self.build("12:00", "exact", "Singapore", "Johor Bahru, Malaysia")\n        context = report["birthplace_context"]\n        self.assertEqual(context["birth_place_text"], "Singapore")\n        self.assertEqual(context["residence_text"], "Johor Bahru, Malaysia")\n        self.assertFalse(context["coordinates_resolved"])\n        self.assertEqual(context["timezone_source"], "user_selected_timezone")\n\n    def test_invalid_accuracy_is_rejected(self):\n        with self.assertRaises(ValueError):\n            self.build("12:00", "roughly")\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")\n
