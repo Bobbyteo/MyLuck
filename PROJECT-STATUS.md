@@ -175,3 +175,10 @@ Added [WINDOWS-PHASE1-RELEASE-BACKLOG.md](WINDOWS-PHASE1-RELEASE-BACKLOG.md), or
 Fetched the exact prototype files from PR #5 and ran the eight import/date tests in an isolated Python 3 runtime assembled from those files: **8/8 passed**. This is reviewer-run isolated test evidence, not a GitHub Actions run and not a run inside the full Windows application environment. PR #5 remains open and research-only; it is not merged into `main` and does not contain historical selector values or production app wiring.
 
 Review notes recorded on PR #5: strengthen tests for malformed input types and boundary cases; strengthen provenance/rights validation because a non-empty source locator does not prove edition identity, independent transcription review, commercial redistribution rights or historical selector semantics. The date helper uses the supplied local wall-clock datetime; timezone conversion and birthplace/history remain upstream responsibilities.
+
+
+## Swiss Ephemeris licensing review — 2026-12-29
+
+The official Astrodienst licensing page says Swiss Ephemeris users must select AGPL or the Professional License before distribution; the AGPL route requires the whole project to be AGPL or compatible, while the listed Professional License is CHF 700 for six years. The current `pyswisseph` repository LICENSE.txt is AGPL-3.0. This creates a real distribution gate: do not assume the core Swiss Ephemeris dual license automatically covers the third-party Python binding's own terms. Confirm the exact package/version and actual app usage, obtain rights-holder/qualified legal clarification, and verify the packaged app's fallback because the current workflow uninstalls pyswisseph before packaging. No license choice or purchase has been made.
+
+Sources: https://www.astro.com/swisseph/swephinfo_e.htm ; https://github.com/astrorigin/pyswisseph/blob/master/LICENSE.txt
