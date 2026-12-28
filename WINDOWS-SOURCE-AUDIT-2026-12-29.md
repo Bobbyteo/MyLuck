@@ -132,3 +132,19 @@ New follow-ups: issue #14 covers birth-time accuracy and birthplace metadata; is
 ## Hourly UI remediation outcome — 2026-12-29
 
 PR #18 merged as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The daily diagnostic now renders all 24 civil-clock descriptors and all 12 traditional double-hour periods from the correct API fields, including effective BaZi dates. Branch opposition is explicitly described as a calendar relationship only. The synthetic Node renderer test and full Windows PR CI passed 306 app tests/284 subtests, 25 research tests/6 subtests and EXE/installer/install/uninstall checks. Main push verification is pending.
+
+
+## Additional remediations and CI reliability — 2026-12-29
+
+### Birth-time accuracy and birthplace context — merged PR #20
+The earlier finding that birth-time metadata was not used is now partly resolved. PR #20 merged as `9baa8e3a42aa709b522351680136b04d8ee19f66`. The UI sends the profile's accuracy level and reported birthplace to the report. The report labels Day/Hour Pillar reliability for Exact, ±15–30 minutes, ±1–2 hours and Unknown; flags possible Day Pillar changes near the fixed 23:00 rollover; records the birthplace but explicitly does not infer timezone/longitude; and the UI defaults to Unknown. The calculation still uses the entered best estimate, and historical timezone/coordinate resolution remains manual/unimplemented.
+
+### Hourly diagnostic renderer — merged PR #18
+The earlier hourly UI field mismatch is resolved by PR #18 (`40b8ef4796b1deb2dc1c690f57e78cc5f4971055`). The UI now renders 24 civil-clock descriptors and 12 traditional double-hour periods with effective BaZi dates, with branch opposition described only as a structural relationship.
+
+### CI false-green defect — merged PR #26
+The Windows workflow previously ran two pytest commands in one PowerShell step without checking the first command's exit code. A successful second suite could mask a failure in the first. PR #26 merged as `204b8694de189593cab7cdfee26a00b7e1b098f3` and now exits immediately after either non-zero pytest result. The fail-fast branch run #210 passed 313 app tests/284 subtests and 25 repository tests/6 subtests, plus EXE/installer/install/uninstall. Main push run #216 is pending final verification.
+
+The initial PR #20 test run exposed five old report-fixture failures because the new context assumed `local_birth_time` always existed. A timezone-based fallback was added; the subsequent PR run #201 logs confirmed both test suites passed. The previous main run #174's Node test failure was also corrected by excluding the async loader declaration from the formatter VM test slice.
+
+**Still unresolved:** LocalStorage/SQLite split-brain persistence and migration, provisional low-order solar-term provider, and incomplete production Tong Shu source/rules. These remain blockers for Phase 1 release acceptance.
