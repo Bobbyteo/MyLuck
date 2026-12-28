@@ -58,3 +58,5 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [Tong Shu primary-source transcription ledger](TONGSHU-TRANSCRIPTION-LEDGER.md)
 
 - [Windows local data consolidation and migration plan](WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md)
+
+- [BaZi validation coverage matrix](BAZI-VALIDATION-COVERAGE-MATRIX.md)
