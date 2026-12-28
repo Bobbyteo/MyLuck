@@ -466,3 +466,12 @@ The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 ke
 - Re-inspected frame 37 in parallel: T03/T04 headings and their location beside T02 continuation are reconfirmed; no T03/T04 body entries transcribed. The frame-37 T02 gutter-side 勾陳／司命 row association remains provisional pending continuous baseline/rule confirmation across the binding shadow.
 - User-approved selector-date convention is Option A: T01/T02 use the BaZi effective date. Historical notes saying “unresolved” are superseded by the dated decision, but must remain identifiable as prior status rather than silently rewritten.
 - No application code, production dataset, or forecast logic changed. No hourly recommendation/signal enabled. No PR merged.
+
+
+### Follow-up source-image review — 28 December 2026
+
+- Re-opened the original 3000 × 2813 NDL frame R0000036 and visually reviewed the full T01 row 甲 across all seven selector lanes. The only cell recorded as a provisional candidate is 甲／天官貴人 = 酉 (frame R0000036, x=1925–2045, y=1208–1308). The remaining six row cells were inspected but not transcribed because their glyphs/assignments need more comparison; do not infer values.
+- Re-opened frame R0000037 around gutter-side 勾陳／司命. Their entries are visible, but the day-branch key lane is on the far leaf and the binding shadow/leaf curvature prevents reliable horizontal row association. All 24 gutter cards remain provisional; no mapping values accepted.
+- Reconfirmed adjacent Volume 9 headings 時神隨月將者, 四大吉時, 時神隨月將及日干支者, 貴登天門時. Heading inventory only; no body transcription or algorithm derived.
+- The user's approved Option A remains fixed: T01/T02 selector keys use bazi_effective_date with Zi 23:00–01:00 continuous. No production hourly signals enabled.
+- No app code or production data changed; no PR merged.
