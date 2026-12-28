@@ -37,7 +37,7 @@ assert.equal(sandbox.verifyMigrationReadback(legacy, { profile: legacy.profile, 
 
 const backup = sandbox.legacyToSqliteBackup(legacy);
 assert.equal(backup.format, "my-luck-forecast-backup-v1");
-assert.deepEqual(backup.journal.map(x => x.payload.legacy_id), ["newer", "older"]);
+assert.equal(JSON.stringify(backup.journal.map(x => x.payload.legacy_id)), JSON.stringify(["newer", "older"]));
 assert.equal(backup.journal[0].created_at, "2026-12-21T10:00:00+08:00");
 
 const mismatch = mapped.map(x => ({ ...x }));
