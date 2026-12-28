@@ -35,6 +35,7 @@ jobs:
 
       # Temporary audit branch only: preserve the exact patched source tree for independent review.
       - name: Upload patched Windows source snapshot for audit
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: my-luck-forecast-windows-source-audit
