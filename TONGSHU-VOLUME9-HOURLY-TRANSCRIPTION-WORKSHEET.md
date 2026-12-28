@@ -345,3 +345,8 @@ The Siku Quanshu transcription is useful only as a parallel chapter-structure wi
 Next source step: obtain and visually inspect PID 2574124's IIIF canvases; record (a) NDL canvas/frame index, (b) printed juan title and printed folio, (c) opening/ending boundary, and (d) any intervening juan. Only after this mapping is confirmed should page-level Volume 10/11 extraction begin.
 
 No new mapping values are approved. No production hourly signal or daily activity recommendation is enabled.
+
+
+#### T01 row 甲: individual linked-card review, selector lanes 2/3/5/6/7
+
+The individual row-甲 evidence cards for 五不遇時, 福星貴人, 喜神, 天乙貴人 and 日祿 were opened after the prior full-row pass. Their printed marks are visible, but this review did not establish a sufficiently certain diplomatic reading for any of these five cells. Some appear multi-stroke or visually similar at this crop scale; no glyph was promoted and no value inferred. The row-甲 路空 crop was also previously inspected and remains unresolved. Thus, among the seven row-甲 lanes, only 天官貴人 = 酉 remains a provisional candidate; the other six are explicitly untranscribed. This is not an approved row transcription.
