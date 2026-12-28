@@ -4567,3 +4567,100 @@ patch_source_file("engine/local_api.py", [
         "use the configured request-handler store for migration and delete routes",
     ),
 ])
+
+
+# Tighten the migration adapter to match the browser's version-1 backup
+# contract: strict profile fields, canonical dates, unique IDs and timestamps.
+patch_source_file("engine/storage.py", [
+    (
+        """import json
+import sqlite3""",
+        """import json
+import re
+import sqlite3""",
+        "use strict regex validation for legacy time and date fields",
+    ),
+    (
+        """        if profile is not None and not isinstance(profile, dict):
+            raise ValueError("legacy profile must be an object or null")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):""",
+        """        if profile is not None:
+            if not isinstance(profile, dict):
+                raise ValueError("legacy profile must be an object or null")
+            allowed_profile = {"displayName", "birthDate", "birthTime", "timeAccuracy", "birthPlace", "residence", "gender"}
+            for key, value in profile.items():
+                if key not in allowed_profile or not isinstance(value, str) or len(value) > 300:
+                    raise ValueError("legacy profile contains an unsupported or invalid field")
+            birth_date = profile.get("birthDate")
+            if not isinstance(birth_date, str):
+                raise ValueError("legacy profile birthDate is required")
+            try:
+                if date.fromisoformat(birth_date).isoformat() != birth_date:
+                    raise ValueError("legacy profile birthDate must use YYYY-MM-DD")
+            except ValueError as exc:
+                raise ValueError("legacy profile birthDate is invalid") from exc
+            birth_time = profile.get("birthTime", "")
+            if birth_time and not re.fullmatch(r"(?:[01]\\\\d|2[0-3]):[0-5]\\\\d", birth_time):
+                raise ValueError("legacy profile birthTime is invalid")
+            accuracy = profile.get("timeAccuracy", "")
+            if accuracy and accuracy not in {"exact", "approx15", "approx2", "unknown"}:
+                raise ValueError("legacy profile timeAccuracy is invalid")
+            gender = profile.get("gender", "")
+            if gender and gender not in {"unspecified", "male", "female"}:
+                raise ValueError("legacy profile gender is invalid")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):""",
+        "validate the full legacy profile schema before migration",
+    ),
+    (
+        """        prepared = []
+        for index, item in enumerate(journal):""",
+        """        prepared = []
+        seen_legacy_ids = set()
+        for index, item in enumerate(journal):""",
+        "track legacy journal IDs to reject duplicates",
+    ),
+    (
+        """            category = item.get("category")
+            note = item.get("note", "")
+            created_at = item.get("createdAt")""",
+        """            category = item.get("category") or "General"
+            note = item.get("note")
+            created_at = item.get("createdAt")""",
+        "apply browser backup defaults while requiring the note and timestamp",
+    ),
+    (
+        """            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128:
+                raise ValueError(f"legacy journal item {index} has an invalid id")
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                date.fromisoformat(entry_date)
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or len(note) > 10000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if created_at is None:
+                created_at = datetime.now(timezone.utc).isoformat()
+            if not isinstance(created_at, str):""",
+        """            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128 or legacy_id in seen_legacy_ids:
+                raise ValueError(f"legacy journal item {index} has a missing, invalid or duplicate id")
+            seen_legacy_ids.add(legacy_id)
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                if date.fromisoformat(entry_date).isoformat() != entry_date:
+                    raise ValueError("non-canonical date")
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or not note.strip() or len(note) > 2000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if not isinstance(created_at, str):""",
+        "validate unique IDs, canonical dates, categories, note bounds and required timestamps",
+    ),
+])
