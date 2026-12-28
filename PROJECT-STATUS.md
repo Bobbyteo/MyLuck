@@ -363,3 +363,11 @@ No defensible overall completion percentage or delivery ETA is recorded while so
 - After PR #30, clean Windows upgrade testing with existing WebView2 localStorage, conflict recovery, backup/restore and manual acceptance remain required.
 
 Current active code work: PR #30. Current independent research blockers remain BaZi multi-year/second-ephemeris/timezone validation, Tong Shu Volumes 9–11 rights-cleared transcription and second-reader review, and approval of forecast signal methodology. No defensible overall completion percentage or ETA is recorded.
+
+
+## Active PR consolidation — 2026-12-29
+
+- PR #30 is closed without merge. Its complete Windows run #283 passed, but the branch was based before two inactive source/test files were added to main, resulting in an add/add mergeability issue.
+- PR #31 is the single active draft replacement, based on current main. It carries the same SQLite UI migration and adds tests for successful migration, conflict selection, exact read-back mismatch and API outage recovery.
+- PR #31 head: 28dbba5cf240e399af70e573e8f38dea0369212b. Windows run ID 52348578737 is in progress; frontend syntax and patch application have passed, with full Python tests and packaging pending.
+- Main Build #276 on 38f6e7308301e9fd9bf6bbf023c46ed755186b31 passed: 320 application tests/284 subtests, 25 repository tests/6 subtests, EXE/installer and install/launch/uninstall. Artifact #18071077962 SHA-256 f0f171f9f9dbe4a2f03ac6f1618950afbd001bc20fefe2045f1ea1fcf18a13f8, expires 2027-01-11.
