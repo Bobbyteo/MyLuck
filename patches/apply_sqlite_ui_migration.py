@@ -95,9 +95,25 @@ async function initializeLocalData() {
     const hasDb=Boolean(status.profile_present||status.journal_count>0);
     const hasLegacy=Boolean(legacy&&(legacy.profile!==null||legacy.journal.length>0));
     if(status.legacy_browser_migration_complete){
-      storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
-      showStorageNotice('Profile and journal now use local SQLite. The original browser copy has been left untouched as a recovery copy.',
-        legacy&&!legacyError?[{label:'Export original browser copy',run:downloadLegacyBackup}]:[]);
+      const verified=!legacyError&&(!hasLegacy||verifyMigrationReadback(legacy,db));
+      if(!verified&&(hasLegacy||legacyError)){
+        const useSqlite=window.confirm('The migration marker exists, but the browser copy could not be verified against SQLite. Nothing will be overwritten. Select OK to use SQLite and preserve the browser copy; select Cancel to keep browser data read-only.');
+        if(useSqlite){
+          storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
+          showStorageNotice('SQLite selected after a migration verification mismatch. The original browser copy remains untouched.',
+            [{label:'Export original browser/recovery copy',run:downloadLegacyBackup}]);
+        }else{
+          storageMode='legacy-readonly';
+          const fallback=legacy||{profile:readJson(PROFILE_KEY,null),journal:safeJournalEntries(readJson(JOURNAL_KEY,[]))};
+          activeProfile=fallback.profile;activeJournal=fallback.journal.map(x=>({...x,dbId:null}));
+          showStorageNotice('Browser data is read-only recovery data because it does not match the completed SQLite migration. Neither copy was changed.',
+            [{label:'Export browser/recovery copy',run:downloadLegacyBackup},{label:'Export SQLite copy',run:downloadSqliteBackup}]);
+        }
+      }else{
+        storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
+        showStorageNotice('Profile and journal now use local SQLite. The original browser copy has been left untouched as a recovery copy.',
+          [{label:'Export original browser copy',run:downloadLegacyBackup}]);
+      }
     }else if(legacyError){throw legacyError;}
     else if(!hasLegacy){
       if(!hasDb)await localApi('/api/migrate-browser-data',{method:'POST',body:{profile:null,journal:[]}});
