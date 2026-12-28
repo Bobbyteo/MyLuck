@@ -1,4 +1,5 @@
 name: Windows desktop build
+# BaZi report uncertainty tests run in the standard Windows pytest suite.
 
 "on":
   workflow_dispatch:
