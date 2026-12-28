@@ -282,3 +282,19 @@ Merged [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) as `40b8ef4796b1deb2
 - `PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md` — draft only; no scoring approval.
 - `TONGSHU-TRANSCRIPTION-LEDGER.md` — NDL source-frame and second-reader/rights ledger; no cell values approved.
 - `WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md` — proposed SQLite single-store migration; no migration code implemented.
+
+
+## Main build #208 — full success after hourly UI test fix
+
+- Main commit: `e137ebae8024d7be51a827d76a5f050781ebe06b` (PR #25 merged).
+- Windows workflow run #208 completed successfully end-to-end.
+- Automated suites: 306 tests + 284 subtests; 25 research-helper tests + 6 subtests.
+- Frontend syntax and browser backup/hourly rendering regression tests passed.
+- Python compilation, PyInstaller EXE build, frozen executable smoke test, Inno Setup installer build, install/launch smoke test and uninstall all passed.
+- Development artifact #18070251104, SHA-256 `516310c0f3b01904a2c41f162c3d410c2fa88137d22be35a0c35ae85c59a9d16`, expires 2027-01-11. This is a development artifact, not a signed/release-approved installer.
+- Issue #15 (hourly diagnostic UI field mapping) is closed as completed. Its scope is UI presentation only; no historical Tong Shu auspicious-hour rules were added.
+
+## Birth-time accuracy follow-up
+
+- PR #27 is the refreshed branch against the latest main. It carries the stored time accuracy into BaZi reports, compares both endpoints for approximate intervals, flags unknown Hour Pillar as unestablished, retains birthplace/residence as plain text without geocoding, and includes exact/approx15/approx2/unknown/location tests.
+- PR #27 Windows workflow run #213 is in progress. Earlier base PR #22 was closed as superseded; do not merge until #27's latest complete Windows CI run succeeds.
