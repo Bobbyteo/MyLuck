@@ -126,3 +126,11 @@ The earlier notes above are historical snapshots and several items have since be
 6. Complete the Windows manual acceptance plan on a clean Windows account.
 
 Do not publish an overall completion percentage or ETA while these release gates remain open. Build success is not product acceptance.
+
+
+## Storage follow-up update — 2026-12-29
+
+- PR #28 has been merged to main as a8026817ed223540e44cf3541ee52db47ce05eb0; main Build #274 passed the complete Windows pipeline and installer smoke tests. Artifact #18070054186 SHA-256 6582be4703d351449389221274ca0b72c2adc7e12d0e4fe690c5ab7eb7324da5.
+- PR #30 is now the active draft UI migration PR. It applies the SQLite UI adapter and tests for data mapping/read-back. The first run exposed test harness issues (existing backup test helper scope and cross-realm array comparison); those have been corrected. Frontend syntax and migration mapping tests pass; the full Windows run is still pending.
+- The UI change leaves legacy browser storage intact, asks before choosing between conflicting stores, and uses read-only recovery if migration cannot be verified. Do not merge until the latest full PR run passes.
+- After merge, clean Windows upgrade tests using existing WebView2 data, conflict recovery and backup/restore remain required.
