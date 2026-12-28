@@ -56,3 +56,5 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 
 - [Phase 1 forecast signal and aggregation policy (draft)](PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md)
 - [Tong Shu primary-source transcription ledger](TONGSHU-TRANSCRIPTION-LEDGER.md)
+
+- [Windows local data consolidation and migration plan](WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md)
