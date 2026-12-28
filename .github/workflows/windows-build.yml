@@ -40,6 +40,16 @@ jobs:
         shell: pwsh
         run: python patches/apply_ci_fixes.py
 
+      # Temporary audit branch only: preserve the exact patched source tree for independent review.
+      - name: Upload patched Windows source snapshot for audit
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-luck-forecast-windows-source-audit
+          path: my-luck-forecast-v0.8.2/
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Set up Node.js for frontend validation
         uses: actions/setup-node@v4
         with:
