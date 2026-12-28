@@ -182,3 +182,10 @@ Review notes recorded on PR #5: strengthen tests for malformed input types and b
 The official Astrodienst licensing page says Swiss Ephemeris users must select AGPL or the Professional License before distribution; the AGPL route requires the whole project to be AGPL or compatible, while the listed Professional License is CHF 700 for six years. The current `pyswisseph` repository LICENSE.txt is AGPL-3.0. This creates a real distribution gate: do not assume the core Swiss Ephemeris dual license automatically covers the third-party Python binding's own terms. Confirm the exact package/version and actual app usage, obtain rights-holder/qualified legal clarification, and verify the packaged app's fallback because the current workflow uninstalls pyswisseph before packaging. No license choice or purchase has been made.
 
 Sources: https://www.astro.com/swisseph/swephinfo_e.htm ; https://github.com/astrorigin/pyswisseph/blob/master/LICENSE.txt
+
+
+## Pull-request CI repair and Tong Shu evaluator tests — 2026-12-29
+
+Opened [PR #11](https://github.com/Bobbyteo/MyLuck/pull/11) to add a `pull_request` trigger using the same path filters as the existing `push` trigger. This is a CI configuration change only; it leaves existing permissions and build steps unchanged. A Windows workflow run was observed for PR #11 (run ID 52336277978); at the time of this update, source extraction, patch application, Node setup/frontend syntax checks and build-tool installation had passed, while the full Python test suite was still running. Do not merge until the complete workflow succeeds and the diff is reviewed.
+
+Expanded research-only PR #5 with `test_tongshu_rule_engine.py`, covering fail-closed missing matches, provisional/disabled rule gating, priority, conflict review, duplicate IDs, required/forbidden signals, NEITHER and source-locator validation. These new tests are not yet executed; PR #5 remains unmerged and no historical almanac data or production wiring has been added.
