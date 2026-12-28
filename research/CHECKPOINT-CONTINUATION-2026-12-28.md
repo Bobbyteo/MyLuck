@@ -63,3 +63,28 @@ Volume 10 《宜忌》 is **not yet located or verified**. Do not infer that it 
 - NDL PID 2574123 Commons file record (next candidate for Volume 10 location): https://commons.wikimedia.org/wiki/File:NDL2574123_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(5).pdf
 
 No Volume 10 rule extraction has begun. No new Tong Shu values or production signals are approved.
+
+
+## Further source-structure analysis — 28 December 2026
+
+### Corrected scan-location interpretation
+
+PID 2574123 is already the verified NDL scan used for printed Volume 9 《立成》 (frames 35–39 inspected earlier). Its Commons record identifies the scan as NDL DOI `10.11501/2574123`, item [5], 1741 edition, 111-page PDF, 9,883 × 9,268 pixel original. This is not a new scan candidate for Volume 10; it is the existing Volume 9 witness. Its final PDF pages have not yet been visually inspected, so a possible Volume 10 continuation/boundary there remains unverified.
+
+PID 2574124, item [6], is confirmed by its PDF page-2 title leaf as printed Volume 11 《用事》. The gap in verified printed-volume coverage is specifically Volume 10 《宜忌》. Do not assume that item [5] contains Volume 10 at its end, and do not infer volume sequence from physical item numbers. Inspect the end of PID 2574123 and adjacent item scans to determine where Volume 10 is physically located.
+
+### Volume 10 and Volume 11 structural witness (secondary transcription only)
+
+The accessible Siku Quanshu transcription provides useful chapter-opening structure, but is not the selected 1741 NDL image witness and must not supply production values:
+
+- Volume 10 《宜忌》 opening states that older almanac 宜忌 often failed to match the meanings of the spirits and treated any encountered 凶煞 as an absolute prohibition regardless of relative strength. Its stated editorial approach is to compare and collate the spirits' dispositions and relative force, so that avoidance/selection reflects their interaction. This indicates that Volume 10 extraction must preserve conditions, relative strength, combinations and exceptions rather than flattening each spirit into a universal YI/JI list.
+- Volume 11 《用事》 opening explains the complementary organisation: for almanac annotation, activities are the organising sequence and spirits are supporting factors; for selecting auspicious dates, spirits are the index and activities are the organising key. It then describes combining 67 imperial-use activities, 37 public-use activities and 60 Tong Shu activities, arranging 宜忌 beneath each activity.
+- This supports a two-layer research model: (a) spirit-level interpretation/precedence from Volume 10; (b) activity-indexed selector rules from Volume 11. The Volume 11 title leaf and opening contents were visually verified in the 1741 NDL PID 2574124 scan; the detailed structural statements above are only cross-witness research notes pending comparison with the NDL pages.
+
+Secondary witness URLs:
+- Volume 10 chapter: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llro8ce5n3
+- Volume 11 chapter: https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrr4rdde7
+
+### Current evidence boundary
+
+No Volume 10 primary title leaf or folio boundary has yet been inspected. No Volume 10 or Volume 11 rule values have been transcribed from the NDL images. The secondary text is an outline aid only; do not convert it into app rules or test fixtures. Keep the existing source-verification, rights and second-reader gates.
