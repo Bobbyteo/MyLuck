@@ -168,3 +168,10 @@ Added [WINDOWS-PHASE1-RELEASE-BACKLOG.md](WINDOWS-PHASE1-RELEASE-BACKLOG.md), or
 - The selected Tong Shu Volume 9/10/11 method family remains unapproved for production; no selector cell values are approved and hourly signals remain disabled.
 - No application code changed in this update. The new work is release planning and checkpoint documentation only.
 - Overall Phase 1 percentage and remaining time remain unestimated until the exact source tree and user-facing feature inventory can be audited.
+
+
+## Research PR #5 isolated test review — 2026-12-29
+
+Fetched the exact prototype files from PR #5 and ran the eight import/date tests in an isolated Python 3 runtime assembled from those files: **8/8 passed**. This is reviewer-run isolated test evidence, not a GitHub Actions run and not a run inside the full Windows application environment. PR #5 remains open and research-only; it is not merged into `main` and does not contain historical selector values or production app wiring.
+
+Review notes recorded on PR #5: strengthen tests for malformed input types and boundary cases; strengthen provenance/rights validation because a non-empty source locator does not prove edition identity, independent transcription review, commercial redistribution rights or historical selector semantics. The date helper uses the supplied local wall-clock datetime; timezone conversion and birthplace/history remain upstream responsibilities.
