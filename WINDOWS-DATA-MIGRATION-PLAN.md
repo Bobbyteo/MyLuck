@@ -1,0 +1,89 @@
+# Windows Phase 1 Local Data Migration Plan
+
+Status: proposed implementation plan, not yet implemented.
+Decision direction: SQLite becomes the single authoritative local store for profile and journal. WebView2 localStorage remains for non-sensitive UI preferences only. No cloud sync or remote account is introduced.
+
+## Why
+
+The exact source audit confirmed that the UI currently writes profile/journal to browser localStorage while the Python runtime separately creates SQLite and exposes profile/journal/backup APIs. The UI does not call those APIs, and the two backup formats differ. Keeping both as authoritative creates split-brain data and makes the backend backup tests irrelevant to actual UI records.
+
+SQLite is already implemented locally with transactional restore, input bounds and profile/journal tests. Using it as the sole store avoids relying on the embedded browser's implicit profile location for important user data.
+
+## Target architecture
+
+- **Authoritative profile:** SQLite `profile` table through `GET/POST /api/profile`.
+- **Authoritative journal:** SQLite `journal` table through `GET/POST/DELETE /api/journal`.
+- **Backup/restore:** one versioned JSON format through `POST /api/backup` and `POST /api/restore`.
+- **Data directory:** explicit per-user location under `%LOCALAPPDATA%\My Luck Forecast\Data` (or the equivalent user-local application-data directory), outside the install folder.
+- **WebView2 storage:** browser storage is not the source of truth for profile/journal. Configure a deliberate WebView2 user-data directory for cache/preferences if supported by the selected pywebview version; do not assume its implicit default path.
+- **Uninstall:** remove program files only; preserve user data by default. Clearly tell users where data remains and provide an in-app export/delete-all-data action.
+
+## Legacy migration (must be loss-safe and idempotent)
+
+The legacy UI keys are:
+- `myLuckForecast.profile.v1`
+- `myLuckForecast.journal.v1`
+
+The legacy browser backup format is `{app, backupVersion: 1, profile, journal}`. The SQLite API format is currently `{format: "my-luck-forecast-backup-v1", profile, journal:[{created_at,entry_type,payload}]}`.
+
+Implement a dedicated `POST /api/migrate-browser-data` operation rather than using ordinary restore. It must:
+1. Validate the complete legacy profile and every journal entry before writing anything.
+2. Run in a single SQLite transaction.
+3. Record a migration marker/version in SQLite so retries cannot duplicate entries.
+4. Preserve legacy journal IDs inside each entry payload as `legacy_id`; preserve created timestamps, date, category and note.
+5. Avoid overwriting existing non-empty SQLite records. If both stores contain data, return a conflict state and require an explicit merge/backup path rather than silently replacing either.
+6. Return a deterministic count and checksum/summary for the migrated profile/journal.
+7. Leave legacy localStorage untouched until the UI reads back and verifies the SQLite records.
+8. Only after successful read-back, write a localStorage migration marker. Do not immediately delete legacy data in the first migration release.
+
+If migration fails, the UI must continue to display the legacy data in read-only recovery mode and provide a backup export; it must never show an empty profile as though migration succeeded.
+
+## API/UI work required
+
+- Add DELETE support for a journal entry ID; current backend supports list/add but not delete.
+- Convert SQLite journal records into the UI's stable shape `{id,date,category,note,createdAt}`.
+- Make profile load, save and clear asynchronous API operations.
+- Make journal load, add and delete asynchronous API operations.
+- Use backend backup/restore endpoints for UI export/import. Continue accepting legacy `backupVersion: 1` files through a one-time converter; all new exports use the SQLite versioned format.
+- Show a clear error state if the local API is unavailable; do not silently fall back to a second writable store.
+- Keep profile/journal operations local and loopback-only.
+
+## Data validation and safety
+
+- Enforce schema versioning and bounded payload sizes.
+- Validate profile birth date/time, timeAccuracy, gender and text lengths server-side.
+- Validate journal date, category, note length, timestamp and IDs.
+- Reject malformed backup before opening a destructive transaction.
+- Make restore atomic; preserve the existing database if any row fails.
+- Do not log birth details, journal content or backup payloads.
+- Use parameterised SQLite statements and WAL/busy timeout if concurrency needs it.
+- Add a clear "Export my data" and "Delete all local data" user action. Deletion must require confirmation and should report exactly what was deleted.
+
+## Required automated tests
+
+1. New install with empty DB and no legacy localStorage.
+2. One legacy profile and multiple journal entries migrate exactly once.
+3. Repeated migration request is idempotent.
+4. Interrupted/invalid migration writes nothing and leaves legacy data intact.
+5. Existing SQLite records plus legacy browser records return a conflict; neither side is overwritten.
+6. Read-after-write profile/journal roundtrip through the actual HTTP API.
+7. Delete one journal entry and verify the others remain.
+8. Export from the UI, restore through the API and verify exact profile/journal values.
+9. Import legacy browser backup and verify conversion to the new SQLite format.
+10. Restart app and verify persistence.
+11. Upgrade from an older installation with legacy browser data.
+12. Uninstall/reinstall preserves SQLite data by default; explicit in-app delete removes it.
+13. Offline/API-unavailable state never writes to localStorage as a second store.
+
+## Manual Windows acceptance
+
+On a clean Windows user account, verify the data directory, WebView2 runtime profile, restart persistence, upgrade migration, backup/restore, uninstall/reinstall retention and explicit data deletion. Record the actual filesystem paths and installer SHA-256. Do not infer WebView2 data paths from assumptions.
+
+## Implementation sequence
+
+1. Add server-side migration, deletion and API tests.
+2. Add UI API adapter and one-time migration flow with read-back verification.
+3. Convert UI backup/restore to the single SQLite schema while retaining legacy import.
+4. Set explicit per-user data directory and WebView2 profile handling.
+5. Add migration/restart/uninstall manual acceptance.
+6. Remove obsolete UI localStorage write paths only after successful migration tests.
