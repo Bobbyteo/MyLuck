@@ -49,3 +49,5 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [Windows Phase 1 manual acceptance test plan](WINDOWS-MANUAL-ACCEPTANCE.md)
 
 - [Windows Phase 1 dependency-ordered release backlog](WINDOWS-PHASE1-RELEASE-BACKLOG.md)
+
+- [Verified Windows source-level audit](WINDOWS-SOURCE-AUDIT-2026-12-29.md)
