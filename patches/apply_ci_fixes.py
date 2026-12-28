@@ -4217,3 +4217,22 @@ patch_source_file("app.js", [
 accuracy_test = root / "tests" / "test_bazi_time_accuracy.py"
 accuracy_test.write_text('''"""Birth-time uncertainty must be visible in the BaZi report."""\nimport unittest\nfrom engine.workbench import bazi_analysis_report\n\n\nclass BirthTimeAccuracyTests(unittest.TestCase):\n    def build(self, clock, accuracy, place="Kuala Lumpur, Malaysia"):\n        return bazi_analysis_report(\n            "1990-06-15T" + clock + ":00+08:00",\n            timezone_name="Asia/Singapore",\n            include_luck_pillars=False,\n            time_accuracy=accuracy,\n            birth_place=place,\n        )\n\n    def test_exact_time_is_reported_without_uncertainty_warning(self):\n        context = self.build("12:00", "exact")["time_accuracy_context"]\n        self.assertEqual(context["reported_accuracy"], "exact")\n        self.assertEqual(context["day_pillar_reliability"], "HIGH")\n        self.assertEqual(context["hour_pillar_reliability"], "HIGH")\n        self.assertEqual(context["warnings"], [])\n\n    def test_approximate_time_near_zi_rollover_qualifies_day_and_hour(self):\n        context = self.build("22:45", "approx15")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "QUALIFIED")\n        self.assertEqual(context["hour_pillar_reliability"], "QUALIFIED")\n        self.assertTrue(any("23:00" in warning for warning in context["warnings"]))\n\n    def test_one_to_two_hour_estimate_marks_hour_uncertain(self):\n        context = self.build("22:00", "approx2")["time_accuracy_context"]\n        self.assertEqual(context["hour_pillar_reliability"], "LOW")\n        self.assertEqual(context["day_pillar_reliability"], "LOW")\n\n    def test_unknown_time_marks_day_and_hour_unreliable(self):\n        context = self.build("12:00", "unknown")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "UNRELIABLE")\n        self.assertEqual(context["hour_pillar_reliability"], "UNRELIABLE")\n\n    def test_birthplace_is_recorded_but_not_used_to_infer_timezone(self):\n        context = self.build("12:00", "exact", "Kuala Lumpur, Malaysia")["time_accuracy_context"]\n        self.assertEqual(context["reported_birth_place"], "Kuala Lumpur, Malaysia")\n        self.assertEqual(context["timezone_used"], "Asia/Singapore")\n        self.assertIn("not used to infer", context["time_basis"])\n\n    def test_invalid_accuracy_is_rejected(self):\n        with self.assertRaises(ValueError):\n            self.build("12:00", "roughly")\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
 print("Added BaZi birth-time accuracy regression tests.")
+
+
+# Preserve compatibility with callers that assemble a report from a chart
+# fixture without the optional local_birth_time metadata.
+patch_source_file("engine/bazi_report.py", [
+    (
+        """from datetime import datetime""",
+        """from datetime import datetime
+from zoneinfo import ZoneInfo""",
+        "import ZoneInfo for chart fixtures without local time metadata",
+    ),
+    (
+        """    local_birth = datetime.fromisoformat(chart["local_birth_time"])""",
+        """    local_birth = (datetime.fromisoformat(chart["local_birth_time"])
+                   if chart.get("local_birth_time")
+                   else birth_instant.astimezone(ZoneInfo(timezone_name)))""",
+        "fallback to report timezone for charts without local_birth_time",
+    ),
+])
