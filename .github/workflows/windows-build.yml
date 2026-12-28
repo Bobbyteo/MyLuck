@@ -2,6 +2,13 @@ name: Windows desktop build
 
 "on":
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'my-luck-forecast-checkpoint-42.zip'
+      - 'patches/**'
+      - 'research/**'
+      - 'tests/**'
+      - '.github/workflows/windows-build.yml'
   push:
     paths:
       - 'my-luck-forecast-checkpoint-42.zip'
@@ -64,6 +71,7 @@ jobs:
           $env:PYTHONPATH = '.;..'
           python -m pytest -q
           python -m pytest -q ..\\tests
+          if (Test-Path '..\\research\\prototypes') { python -m pytest -q ..\\research\\prototypes }
 
       - name: Remove optional Swiss Ephemeris test dependency before packaging
         working-directory: my-luck-forecast-v0.8.2
