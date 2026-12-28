@@ -127,3 +127,8 @@ New follow-ups: issue #14 covers birth-time accuracy and birthplace metadata; is
 - PR #16 merged as `9fc8bfceb6ce3ed237305d8410d14f6447b69a2c`: research-only Tong Shu evaluator/importer/date helper and 25 tests/6 subtests. PR run #150 and main run #156 passed the 306 application tests/284 subtests, prototype suite, and full Windows build/install smoke pipeline. No historical selector values or production integration.
 - PR #18 is correcting the daily diagnostic UI renderer to use the actual API fields, display all 24 clock-hour rows and all 12 traditional periods, and make the effective BaZi date visible. Initial CI failure was fixed; latest run #164 has passed patch application, Node syntax and Python tests and is progressing through packaging.
 - The P0 storage migration plan is in [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md). No storage migration source code has yet been merged.
+
+
+## Hourly UI remediation outcome — 2026-12-29
+
+PR #18 merged as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The daily diagnostic now renders all 24 civil-clock descriptors and all 12 traditional double-hour periods from the correct API fields, including effective BaZi dates. Branch opposition is explicitly described as a calendar relationship only. The synthetic Node renderer test and full Windows PR CI passed 306 app tests/284 subtests, 25 research tests/6 subtests and EXE/installer/install/uninstall checks. Main push verification is pending.
