@@ -120,3 +120,10 @@ Windows PR run #140 and main push run #141 passed 306 tests, 284 subtests and 5 
 These changes improve conservative boundary handling and remove a stale branch descriptor; the default Meeus-style solar-term provider remains provisional and is not independently certified as an authoritative ephemeris.
 
 New follow-ups: issue #14 covers birth-time accuracy and birthplace metadata; issue #15 covers the hourly UI field mismatch; PR #16 is validating the Tong Shu research prototype in the Windows CI repository-level test suite.
+
+
+## Follow-up status — 2026-12-29
+
+- PR #16 merged as `9fc8bfceb6ce3ed237305d8410d14f6447b69a2c`: research-only Tong Shu evaluator/importer/date helper and 25 tests/6 subtests. PR run #150 and main run #156 passed the 306 application tests/284 subtests, prototype suite, and full Windows build/install smoke pipeline. No historical selector values or production integration.
+- PR #18 is correcting the daily diagnostic UI renderer to use the actual API fields, display all 24 clock-hour rows and all 12 traditional periods, and make the effective BaZi date visible. Initial CI failure was fixed; latest run #164 has passed patch application, Node syntax and Python tests and is progressing through packaging.
+- The P0 storage migration plan is in [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md). No storage migration source code has yet been merged.
