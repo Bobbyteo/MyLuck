@@ -1,0 +1,72 @@
+# Windows Phase 1 Release Backlog — Dependency-Ordered
+
+Status date: 2026-12-29
+Scope: Windows installable Phase 1 only (BaZi + Tong Shu). iOS remains paused.
+This is a planning and audit artifact; listed work is not claimed complete.
+
+## Release gates (must all pass)
+
+1. **Reproducible source and build**
+   - Establish the exact source tree used by the Windows build and a durable, reviewable source-of-truth layout.
+   - Keep Checkpoint 42 archive immutable while migrating or extracting source, if migration is chosen.
+   - Make CI run on pull requests affecting app source, tests, patches or build workflow.
+   - Produce a clean, versioned Windows installer from a reviewed commit; record SHA-256 and build run.
+2. **BaZi calculation validation**
+   - Confirm the fixed 23:00–01:00 Zi convention end-to-end: effective day changes at 23:00; 23:00–00:59 is one effective BaZi day; 01:00 begins the next earthly-branch hour.
+   - Independently validate day-pillar fixtures across a broad multi-year sample, Li Chun/year rollover and all month-changing Jie boundaries.
+   - Validate exact solar-term instants against a second independent ephemeris/reference, timezone conversions and boundary behaviour.
+   - Validate birthplace coordinates, IANA timezone history/DST and the declared civil/local-mean/apparent-solar-time convention.
+   - Resolve Swiss Ephemeris redistribution/licensing and verify the packaged runtime's actual provider/fallback. The current workflow installs pyswisseph for tests and uninstalls it before packaging; do not assume the executable includes it.
+3. **Tong Shu source and rules validation**
+   - Collate the selected Qing Xie Ji Volume 9/10/11 source family against primary scans and record exact frame/page references.
+   - Complete a diplomatic transcription with a second independent reader; resolve ambiguous rows/columns before encoding.
+   - Document the source edition, rights and explicit commercial redistribution permission for every bundled data asset.
+   - Verify the distinction between Tong Shu civil date and BaZi effective date. The research helper's approved Option A is an application convention, not proof of historical Volume 9 practice.
+   - Implement only selectors supported by approved transcription and independent fixtures. Keep unknown, missing, out-of-coverage and unreviewed rules UNCLASSIFIED.
+   - Keep hourly recommendations disabled until the hourly source, date convention, selector definitions and precedence are independently verified.
+4. **Forecast policy and UI**
+   - Approve category-to-source mapping for career/work, wealth, relationships/social, health/energy (non-medical), and travel/important activities.
+   - Keep BaZi and Tong Shu results separately visible and explainable; distinguish evidence quality from favourable/unfavourable interpretation.
+   - Define conflicts, missing data, coverage limits and source precedence before any combined assessment.
+   - Do not publish probabilities or numeric luck scores without a validated, documented basis. Keep unsupported signals fail-closed.
+5. **Windows product and data acceptance**
+   - Resolve browser localStorage versus SQLite LocalStore authority; eliminate split-brain and stale-data risks.
+   - Verify profile/history persistence, schema migration, backup/restore, malformed import rejection and uninstall data-retention disclosure.
+   - Verify local API binds only to loopback, offline operation and privacy/network behaviour.
+   - Execute the manual acceptance plan on a clean Windows environment, including first install, first run, profile workflow, Zi-hour fixtures, Tong Shu unavailable states, restart, backup/restore, upgrade and uninstall.
+   - Record environment, installer hash, actual results, screenshots/logs where appropriate, defects and retest evidence.
+
+## Dependency order and parallel work
+
+| Work package | Can proceed now? | Depends on | Exit evidence |
+|---|---|---|---|
+| A. Build/source architecture | Yes | Repository source access | Exact patched source snapshot; reviewed source-of-truth decision; reproducible CI |
+| B. BaZi external validation | Yes | Rights-cleared reference material | Versioned fixtures, provenance, second-review record, passing tests |
+| C. Tong Shu primary-source transcription | Yes | Scan access and rights review | Diplomatic transcription, scan references, rights record, independent sign-off |
+| D. Persistence/runtime audit | Partly | Exact application source snapshot | Authoritative storage design, API/data-flow map, tests |
+| E. Forecast aggregation policy | Partly | Approved BaZi/Tong Shu rule inventory | Signed-off policy and fail-closed test cases |
+| F. Windows manual acceptance | Prepare now; execute later | Release-candidate installer and test machine | Completed acceptance record with defects closed |
+
+A, B and C can proceed in parallel. D can prepare its test matrix now but requires the actual source tree for a reliable implementation audit. E can define policy boundaries now but must not invent missing source signals. F is prepared in `WINDOWS-MANUAL-ACCEPTANCE.md`; execution is gated on a reviewable installer.
+
+## Verified findings from the current audit
+
+- `.github/workflows/windows-build.yml` extracts `my-luck-forecast-checkpoint-42.zip`, applies `patches/apply_ci_fixes.py`, runs tests, packages with PyInstaller, builds an Inno Setup installer, then performs install/launch-self-test/uninstall checks.
+- The workflow currently declares `workflow_dispatch` and path-filtered `push`, but no `pull_request` trigger. PR changes therefore do not automatically run this Windows workflow.
+- The workflow installs `pyswisseph` before tests and uninstalls it before packaging. The packaged runtime provider and fallback need explicit audit; licensing remains open.
+- Build #98 previously passed its automated test/build/install smoke checks, but that historical development artifact is not a release acceptance.
+- The patch script contains the fixed Zi-hour implementation and boundary regression fixtures. These are regression checks, not independent proof of all traditional or astronomical conventions.
+- The BaZi baseline records independent HKO samples, including 13 daily 2025 day-pillar entries, 2025 Jie-date/time comparisons and 2026 Jie-time comparisons. This is useful but remains limited in year coverage and independent ephemeris diversity.
+- Tong Shu Volume 9/10/11 remains a research candidate. No selector cell values are approved for production, and hourly signals remain disabled.
+
+## Immediate next actions
+
+1. Obtain the exact post-patch source tree from a workflow run or another reviewable repository snapshot. PR #6 is a temporary draft attempt; its source artifact has not been produced because the current workflow does not run on PR events. Do not merge PR #6 as a workaround.
+2. Audit the exact app runtime for BaZi provider selection, persistence data flow, local API binding, backup/restore and user-visible unsupported states.
+3. Expand and independently review BaZi fixtures without deriving expected values from the production engine.
+4. Continue primary scan transcription and rights clearance for Tong Shu; do not import third-party OCR or unlicensed tables.
+5. Once the above evidence exists, implement the highest-priority safe Windows product fixes, run a fresh CI build, then execute clean-machine acceptance.
+
+## Progress reporting rule
+
+Do not assign an overall percentage or delivery date until the exact app source tree and feature inventory have been audited. Report verified completed work, in-progress work, blockers and estimates separately. A passing CI package job is one completed engineering gate, not a proxy for total Phase 1 completion.
