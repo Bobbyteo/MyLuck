@@ -84,3 +84,23 @@ The archive contains only the standalone executable and Inno Setup installer; it
 The existing Windows workflow declares only `workflow_dispatch` and path-filtered `push` triggers; it has no `pull_request` trigger. Therefore opening draft PR #6 does not itself start this workflow. The commit also has no associated push run in the connector's run lookup. The source-snapshot artifact step is present on PR #6's branch, but the artifact has not been produced. This is a CI workflow capability gap, not a build failure.
 
 A safe permanent fix should be reviewed separately: add a pull-request validation trigger for relevant source/workflow changes, while keeping bulky source snapshots opt-in or short-retention rather than uploading them on every PR. Do not merge the temporary PR #6 merely to obtain the artifact.
+
+
+## Dependency-ordered release backlog added — 2026-12-29
+
+Created [WINDOWS-PHASE1-RELEASE-BACKLOG.md](WINDOWS-PHASE1-RELEASE-BACKLOG.md) with five release gates and six dependency-linked work packages. Source/build architecture, independent BaZi validation and Tong Shu source transcription can proceed in parallel. Persistence/runtime audit requires the exact patched source tree; forecast aggregation must remain constrained by verified rules; clean Windows manual acceptance requires a reviewable installer.
+
+### Additional audit observations
+- Windows workflow: extracts Checkpoint 42 ZIP, applies `patches/apply_ci_fixes.py`, tests and packages the resulting tree. This is a verified maintainability/reproducibility concern, not proof of a broken build.
+- `pyswisseph` is installed for testing then removed before packaging. Verify the shipped ephemeris provider/fallback and licensing; do not assume Swiss Ephemeris is included in the executable.
+- Workflow triggers are `workflow_dispatch` and path-filtered `push`; there is no `pull_request` trigger. PR #6 therefore has not produced the requested source snapshot artifact. PR #6 remains temporary and must not be merged just to obtain a snapshot.
+- The patch script includes HKO 2025 daily day-pillar and Jie fixtures, HKO 2026 all-12 Jie timestamp checks, and a DST standard-meridian correction/test. This is useful regression coverage, but multi-year independent day-pillar sampling, a second ephemeris and timezone/birthplace coverage remain open.
+- No application source was changed. This checkpoint update and backlog are documentation-only.
+
+### Next execution sequence
+1. Obtain exact post-patch app source from a workflow artifact or another reviewable snapshot.
+2. Audit the real runtime paths for ephemeris, localStorage/SQLite authority, local API binding, backup/restore and unsupported Tong Shu states.
+3. Expand independent BaZi fixture coverage and continue Tong Shu primary scan transcription/rights review in parallel.
+4. Implement only fixes supported by evidence, then run a fresh Windows build and clean-machine acceptance.
+
+Do not publish an overall completion percentage or time estimate until the exact source tree and actual Phase 1 feature inventory have been audited.
