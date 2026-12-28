@@ -4222,3 +4222,21 @@ if "def test_unknown_birth_time_discloses_unestablished_hour_pillar" not in test
         self.assertIn("interval_end", assessment)
 """
     test_path.write_text(test_source, encoding="utf-8")
+
+if "def test_approximate_two_hour_window_is_checked" not in test_source:
+    test_source += """
+    def test_approximate_two_hour_window_is_checked(self):
+        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
+            timezone_name="Asia/Singapore", birth_time_accuracy="approx2")
+        self.assertEqual(report["birth_time_assessment"]["uncertainty_minutes_each_side"], 120)
+
+    def test_birthplace_and_residence_are_retained_without_geocoding(self):
+        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
+            timezone_name="Asia/Singapore", birth_time_accuracy="exact",
+            birth_place="Singapore", residence="Singapore")
+        context = report["birthplace_context"]
+        self.assertEqual(context["birth_place_text"], "Singapore")
+        self.assertEqual(context["residence_text"], "Singapore")
+        self.assertFalse(context["coordinates_resolved"])
+"""
+    test_path.write_text(test_source, encoding="utf-8")
