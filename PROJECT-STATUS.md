@@ -151,3 +151,20 @@ The archive contains only the standalone executable and Inno Setup installer; it
 The existing Windows workflow declares only `workflow_dispatch` and path-filtered `push` triggers; it has no `pull_request` trigger. Therefore opening draft PR #6 does not itself start this workflow. The commit also has no associated push run in the connector's run lookup. The source-snapshot artifact step is present on PR #6's branch, but the artifact has not been produced. This is a CI workflow capability gap, not a build failure.
 
 A safe permanent fix should be reviewed separately: add a pull-request validation trigger for relevant source/workflow changes, while keeping bulky source snapshots opt-in or short-retention rather than uploading them on every PR. Do not merge the temporary PR #6 merely to obtain the artifact.
+
+
+## Windows Phase 1 release backlog and source audit — 2026-12-29
+
+Added [WINDOWS-PHASE1-RELEASE-BACKLOG.md](WINDOWS-PHASE1-RELEASE-BACKLOG.md), ordering the release gates and parallel work packages for source/build reproducibility, BaZi validation, Tong Shu primary-source work, forecast policy, persistence and Windows acceptance.
+
+### Additional verified implementation/build findings
+- The Windows workflow extracts the immutable Checkpoint 42 archive into a working app directory, applies the repository patch script, runs tests, then packages the extracted tree. The exact app source is therefore not directly reviewable as a normal source directory in the default repository tree.
+- The workflow installs `pyswisseph` for the test stage and uninstalls it before PyInstaller packaging. This is not yet proof of a runtime defect, but the packaged ephemeris provider/fallback and licensing must be explicitly verified.
+- The workflow has `workflow_dispatch` and path-filtered `push` triggers, but no `pull_request` trigger. PRs do not automatically run this Windows workflow.
+- The patch script adds HKO 2025 day-pillar and Jie fixtures, HKO 2026 Jie timestamp checks, and DST-safe standard-meridian logic. These strengthen regression coverage but do not replace broad independent validation or a second ephemeris.
+
+### Current evidence limits
+- Source snapshot PR #6 remains draft/open and has not produced its source artifact. No source-level persistence/runtime audit is claimed complete.
+- The selected Tong Shu Volume 9/10/11 method family remains unapproved for production; no selector cell values are approved and hourly signals remain disabled.
+- No application code changed in this update. The new work is release planning and checkpoint documentation only.
+- Overall Phase 1 percentage and remaining time remain unestimated until the exact source tree and user-facing feature inventory can be audited.
