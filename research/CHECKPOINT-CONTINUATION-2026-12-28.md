@@ -218,3 +218,45 @@ This analysis improves the Volume 10 extraction plan but does not resolve the ND
 3. Transcribe the Volume 10 global annotation rules and grade table first, then individual entries.
 4. Compare all extracted content against an independent second reader and the secondary witness.
 No production values, test fixtures, scoring, or recommendations are approved by this analysis.
+
+
+## Parallel source-catalogue investigation — new adjacent-item lead (28 Dec 2026)
+
+### New NDL item [7] candidate: PID 2574125
+
+A search of the NDL next-generation digital library located the official item [7] reader:
+- Reader URL: https://lab.ndl.go.jp/dl/book/2574125?page=13
+- Catalogue label: 欽定協紀辨方書36卷 [7]
+- Publisher: 内府刊朱墨套印
+- Publication: 1741
+- This is a separate adjacent physical item from PID 2574123 [5] and PID 2574124 [6].
+
+An independent CiNii catalogue record for a related 1741 edition describes the bound volumes as 卷8–9 and 卷10–11, among other combined groupings. This is useful evidence that printed juan boundaries do not necessarily align one-to-one with physical fascicles, but the CiNii holding is a separate catalogue record and must not be treated as a definitive mapping of NDL items [5]–[7].
+
+Sources:
+- NDL reader [7]: https://lab.ndl.go.jp/dl/book/2574125?page=13
+- CiNii record: https://ci.nii.ac.jp/ncid/BA53512208
+- NDL Commons scan [5] metadata: https://commons.wikimedia.org/wiki/File:NDL2574123_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(5).pdf
+
+### Page-retrieval result
+
+The Commons file page for PID 2574123 confirms:
+- 111 PDF pages;
+- 1741 NDL source identity, DOI 10.11501/2574123;
+- original scan 9,883 × 9,268 px;
+- Commons viewer exposes a page selector.
+
+The attempt to open the direct original PDF and a page-105 thumbnail through the web viewer failed. Therefore pages 105–111 remain uninspected. Do not claim Volume 10 is in PID 2574123 based on page count or sequence alone.
+
+The NDL next-generation reader page for PID 2574125 is discoverable, but the web text extractor returns no readable lines. It is a promising visual inspection route for the next adjacent item; no printed juan/page identification has yet been made from it.
+
+### Parallel research workstreams
+
+1. Volume 10 primary scan location: inspect NDL PID 2574125 [7] through the next-generation reader, then compare adjacent item title leaves. In parallel, retry the Commons page selector or a direct PDF client for PID 2574123 pages 105–111.
+2. Volume 10 structural checklist: use the secondary Wikisource/Siku text to prepare a heading checklist only; do not transcribe its rules as 1741 values.
+3. Volume 9 table evidence: continue the T01/T02 linked-cell verification; retain the provisional-only status and do not guess unreadable cells.
+4. Implementation safety: preserve the approved effective-date selector rule and the separate civil almanac date. No production signals or scoring enabled.
+
+### Current limitation
+
+This pass produced a new catalogue/reader lead but no new primary-page visual confirmation, no new transcription, and no application-code changes.
