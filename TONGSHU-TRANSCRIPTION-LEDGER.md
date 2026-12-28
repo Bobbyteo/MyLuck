@@ -2,15 +2,15 @@
 
 **Status:** Research ledger only. No historical selector values in this document are approved for production use.
 
-## Primary-source candidate
+## Primary-source candidate and catalogue cross-check
 
-- Collection: National Diet Library (NDL) digital collection.
-- PID: `2574123`.
-- Title/catalogue label: `欽定協紀辨方書卷九` / `立成`.
-- Extent: 105 digital pages/frames in the currently reviewed item.
-- Working high-resolution source frames: 35–39 (3000 × 2813).
-- Printed folio numbering: not yet confidently legible; use NDL frame identifiers until independently confirmed.
-- Source identity is recorded for research. Rights/permission for reproduction, OCR reuse, transcription, distribution and commercial use remain to be checked separately.
+- Work: `欽定協紀辨方書36卷`, compiled under imperial order by 清允祿等奉敕撰; publisher recorded as `内府刊朱墨套印`; publication date 乾隆6 / 1741.
+- NDL master bibliographic record: PID `2609626`, call number `さ-88`, extent 15 fascicles. [NDL master record](https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664).
+- NDL digital part PID `2574123` is catalogued as fascicle `[5]`, not as a standalone record titled “Volume 9”. The Commons mirror of that exact NDL item describes a 111-page PDF (9,883 × 9,268 pixels), DOI `10.11501/2574123`. [NDL item mirror and scan metadata](https://commons.wikimedia.org/wiki/File:NDL2574123_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(5).pdf).
+- Independent bibliographic breakdown: CiNii records Volume 9 as `立成`, Volume 10 as `宜忌`, and Volume 11 as `用事`. [CiNii bibliographic record](https://ci.nii.ac.jp/ncid/BA81953529).
+- **Correction to earlier working note:** the 105-page extent and direct PID-to-Volume-9 label were not adequately supported. The verified mirror for PID 2574123 reports 111 PDF pages and fascicle [5]. The exact mapping of the Volume 9 opening/closing pages within that fascicle still requires visual confirmation against the scan. Do not cite PID 2574123 alone as proof that every frame in it belongs to Volume 9.
+- Earlier working image references to frames 35–39 (previously noted as 3000 × 2813) remain provisional and must be reconciled to the NDL IIIF canvas/frame identifiers and the PDF page sequence before transcription.
+- NDL catalogue records for this work describe online access; the master record identifies the 1741 edition. The NDL rights metadata and the Commons public-domain scan assessment are useful evidence, but they do **not** replace a jurisdiction-specific review of redistribution, commercial bundling, OCR reuse, or any modern transcription/data source. Do not package scans or OCR until that review is recorded.
 
 ## Known structural observations (not transcribed values)
 
