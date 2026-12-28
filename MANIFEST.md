@@ -14,7 +14,8 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 
 ## Current navigation
 - [Project status](PROJECT-STATUS.md)
-- [Latest handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29.md)
+- [Latest Windows-first handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29-WINDOWS-FOCUS.md)
+- [Earlier handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29.md)
 - [Historical checkpoint / detailed research log](CHECKPOINT-TRANSFER-2026-12-24.md)
 - [Open PR #5](https://github.com/Bobbyteo/MyLuck/pull/5)
 - [Repository Actions](https://github.com/Bobbyteo/MyLuck/actions)
