@@ -215,3 +215,35 @@ Remaining P0: localStorage/SQLite split-brain migration, provisional low-order s
 Main run #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3` passed with fail-fast enabled: 313 app tests/284 subtests, 25 repo tests/6 subtests, frontend checks, Python compile, frozen EXE, installer and install/launch/uninstall. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd` expires 2027-01-11.
 
 PR #28 adds backend-only transactional/idempotent legacy browser-data migration, conflict refusal if SQLite is already populated, storage status and profile/journal DELETE endpoints. Windows CI is running. UI still uses localStorage; full API integration and read-back verification remain the next storage work.
+
+
+## Locked completion record and current remaining work — 2026-12-29
+
+### Locked as completed (do not repeat or describe as pending)
+- Windows Build #98 established the first complete EXE/installer pipeline and passed install/launch/uninstall smoke tests.
+- Main Build #208 passed end-to-end after the hourly diagnostic UI field-mapping fix. Its frontend regression test verifies all 24 civil-clock rows and the 12 double-hours, including the continuous Zi-hour effective-date display. Issue #15 is closed.
+- Main Build #216 passed with fail-fast CI: 313 application tests/284 subtests and 25 repository tests/6 subtests, frontend checks, Python compilation, frozen EXE, Inno Setup installer, and install/launch/uninstall. Artifact #18070935275 SHA-256 `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd`, expires 2027-01-11. This is a development artifact, not a signed or release-approved installer.
+- PR #20 merged birth-time accuracy/birthplace disclosure and safe Unknown default; PR run #201 passed. Issue #14 is closed. PR #27 was closed without merge because it redundantly targeted the already-implemented report and its new tests expected fields not present in the production report. Do not retry PR #27.
+- PR #26 merged fail-fast handling; main run #216 verified it.
+- Research-only PR #5 was merged to `research/zi-hour-selector-date-convention`, not main. It adds only guarded prototypes/tests, not historical Tong Shu values or production wiring.
+- The forecast signal policy and manual acceptance plan are written. They remain drafts/plans, not product acceptance.
+
+### Current repository baseline
+- `main` HEAD: `4a0e51a714e95f8c6a69ea8252489949e8e433c5`. This is documentation-only after verified Build #216 on `204b8694de189593cab7cdfee26a00b7e1b098f3`; no production app code changed on main after that build.
+- Checkpoint branch contains the corrected Tong Shu scan ledger, Phase 1 forecast policy draft and expanded BaZi validation source/licensing notes.
+- PR #28 is the only active production-code PR: [local SQLite migration API foundation](https://github.com/Bobbyteo/MyLuck/pull/28). It is backend-only, not merged, and current Windows runs #226/#227 (commit `11e8e01fd0fdeaecdd2dc5b6274592c872e7ba92`) are pending. Do not merge until the latest fail-fast run passes.
+
+### New verified research corrections
+- NDL PID `2574123` is fascicle [5] of the 1741 `欽定協紀辨方書36卷`, not a standalone catalogued Volume 9 item. Its scan mirror reports 111 PDF pages. The exact Volume 9 page mapping remains unverified; prior 105-page and frames 35–39 references are provisional. See `TONGSHU-TRANSCRIPTION-LEDGER.md` and issue #8.
+- CiNii's bibliographic record identifies Volume 9 as `立成`, Volume 10 as `宜忌`, and Volume 11 as `用事`. No selector cell values are approved and no hourly recommendations are enabled.
+- HKO's Gan-Zhi reference supports the 60-cycle structure, Zi 23:00–01:00 clock mapping and day-stem/hour-stem table. It does not settle all schools' day-rollover interpretations; MyLuck continues to apply the user's fixed 23:00 effective-day rollover.
+- Astrodienst's current Swiss Ephemeris 3 terms require a pre-distribution choice between AGPL and a signed Professional License. This is an explicit release gate if the product uses/bundles Swiss Ephemeris; do not assume the test-only uninstall step resolves production licensing.
+
+### Remaining P0/P1 work
+1. **Storage:** wait for PR #28's latest fail-fast Windows tests. If it passes, merge the backend-only migration foundation; then implement a separate UI migration flow with explicit conflict handling, backup, one-time migration, read-back verification and unified SQLite CRUD. Do not delete browser data automatically.
+2. **BaZi validation:** expand beyond 78 sparse HKO Day Pillar observations; verify more years, all month-boundary Jies, historical timezone/DST and birthplace handling; compare against a second independent ephemeris; resolve Swiss Ephemeris licensing or choose another provider.
+3. **Tong Shu:** verify exact NDL frame/page mapping for Volumes 9–11, complete rights review, diplomatic cell transcription and second-reader adjudication. Keep selectors disabled until deterministic fixtures pass.
+4. **Forecast method:** policy remains draft; no category/overall score, weighting, probability or activity recommendation is approved.
+5. **Windows release acceptance:** perform clean-machine/manual install, profile, history, backup/restore, offline, privacy, accessibility and uninstall checks using `WINDOWS-MANUAL-ACCEPTANCE.md`.
+
+No defensible overall completion percentage or delivery ETA is recorded while source mapping, licensing, storage UI integration and manual acceptance remain open. Build success is not product release acceptance.
