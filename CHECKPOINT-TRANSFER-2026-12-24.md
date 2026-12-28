@@ -458,3 +458,11 @@ The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 ke
 - Parallel visual inspection reconfirmed the original NDL frame 36 T01/T02 spread and frame 37 T02 continuation plus adjacent T03/T04 material. The frame-37 gutter-side 司命／勾陳 columns remain provisional for row-key alignment; no mapping values were accepted.
 - No application code or production data changed. No PR was merged. This work is on branch `research/zi-hour-selector-date-convention` pending review; main remains unchanged.
 - Latest known main base before this branch: `efca510e555ee9621626a6192d43152e2d67c604`.
+
+
+### Additional research progress — 28 December 2026
+
+- Inspected the corrected linked-cell card for T01 row 甲 / selector 天官貴人. Candidate glyph is 酉 (high visual glyph confidence); row/cell assignment remains provisional and independent verification is pending. This is one candidate only; no production value accepted. The neighbouring 甲／日祿 crop was not transcribed due to glyph uncertainty.
+- Re-inspected frame 37 in parallel: T03/T04 headings and their location beside T02 continuation are reconfirmed; no T03/T04 body entries transcribed. The frame-37 T02 gutter-side 勾陳／司命 row association remains provisional pending continuous baseline/rule confirmation across the binding shadow.
+- User-approved selector-date convention is Option A: T01/T02 use the BaZi effective date. Historical notes saying “unresolved” are superseded by the dated decision, but must remain identifiable as prior status rather than silently rewritten.
+- No application code, production dataset, or forecast logic changed. No hourly recommendation/signal enabled. No PR merged.
