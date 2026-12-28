@@ -4533,7 +4533,7 @@ patch_source_file("tests/test_local_api.py", [
         self.assertFalse(initial['profile_present'])
         self.assertEqual(initial['journal_count'], 0)
         legacy = {
-            'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'},
+            'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01', 'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
             'journal': [
                 {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
                 {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
@@ -4625,7 +4625,7 @@ import sqlite3""",
             except ValueError as exc:
                 raise ValueError("legacy profile birthDate is invalid") from exc
             birth_time = profile.get("birthTime", "")
-            if birth_time and not re.fullmatch(r"(?:[01]\\\\d|2[0-3]):[0-5]\\\\d", birth_time):
+            if birth_time and not re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", birth_time):
                 raise ValueError("legacy profile birthTime is invalid")
             accuracy = profile.get("timeAccuracy", "")
             if accuracy and accuracy not in {"exact", "approx15", "approx2", "unknown"}:
