@@ -230,3 +230,8 @@ The solar-term provider remains the low-order Meeus-style estimated provider; a 
 - [Issue #14: integrate birth-time accuracy and birthplace context](https://github.com/Bobbyteo/MyLuck/issues/14).
 - [Issue #15: correct hourly diagnostic UI mapping and effective-day display](https://github.com/Bobbyteo/MyLuck/issues/15).
 - [PR #16: port research-only Tong Shu prototype to a clean mainline branch and validate it in Windows CI](https://github.com/Bobbyteo/MyLuck/pull/16). It is in progress; it does not activate historical rules or production recommendations.
+
+
+## Local data architecture remediation plan — 2026-12-29
+
+Created [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md). Proposed direction: SQLite as the single authoritative local profile/journal store, with one-time loss-safe/idempotent migration from the current browser localStorage keys, one backup format, explicit per-user data path, and clear uninstall retention. This is a plan only; no storage source code has been changed yet. The migration must not overwrite either store when both contain data and must leave legacy browser records intact until SQLite read-back verification succeeds.
