@@ -18,7 +18,8 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - [Earlier handoff checkpoint](CHECKPOINT-TRANSFER-2026-12-29.md)
 - [Historical checkpoint / detailed research log](CHECKPOINT-TRANSFER-2026-12-24.md)
 - [PR #5 — research-only Tong Shu prototype (merged to research branch)](https://github.com/Bobbyteo/MyLuck/pull/5)
-- [PR #28 — local SQLite migration API foundation (open; CI pending)](https://github.com/Bobbyteo/MyLuck/pull/28)
+- [PR #28 — local SQLite migration API foundation (merged)](https://github.com/Bobbyteo/MyLuck/pull/28)
+- [PR #30 — SQLite UI migration (draft; Windows CI pending)](https://github.com/Bobbyteo/MyLuck/pull/30)
 - [Repository Actions](https://github.com/Bobbyteo/MyLuck/actions)
 
 ## Current release scope
@@ -36,7 +37,8 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - PR #4 was merged into the research branch, not the production `main` branch.
 - PR #17 (hourly diagnostic UI) was merged into `main` as part of the verified #208 build; issue #15 is closed.
 - PR #27 was closed without merge as redundant; birth-time accuracy/birthplace disclosure already exists on `main` via PR #20 and issue #14 is closed.
-- PR #28 is open against `main` and adds only backend migration/status/delete API groundwork; do not merge until its latest fail-fast Windows run passes.
+- PR #28 was squash-merged to `main` as `a8026817ed223540e44cf3541ee52db47ce05eb0`; main Build #274 passed the complete Windows pipeline.
+- PR #30 is the active draft production-code PR. It adds the one-time UI migration and switches profile/journal/backup operations to SQLite. Keep it draft until its latest fail-fast Windows run passes and review is complete.
 - Check live GitHub state before relying on any branch head or PR status.
 
 ## Checkpoint maintenance
@@ -75,3 +77,12 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [PR #28](https://github.com/Bobbyteo/MyLuck/pull/28) is the only active production-code PR currently under review. It is backend-only and not yet accepted; UI migration, read-back verification, backup/restore and manual Windows acceptance remain outstanding.
 
 Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861d5159669a7f0`.
+
+
+## Latest Windows baseline — 2026-12-29
+
+- Current production main HEAD: 38f6e7308301e9fd9bf6bbf023c46ed755186b31. The two SQLite UI migration source/test files are present but not activated in the main workflow yet; PR #30 carries the workflow step and updated versions.
+- Main Build #274 after PR #28 merge: run ID 52346146177 on a8026817ed223540e44cf3541ee52db47ce05eb0; 320 application tests/284 subtests and 25 repository tests/6 subtests passed; EXE, installer and install/launch/uninstall passed. Artifact #18070054186 SHA-256 6582be4703d351449389221274ca0b72c2adc7e12d0e4fe690c5ab7eb7324da5, expires 2027-01-11.
+- Main Build #276: run ID 52346888368 on 38f6e7308301e9fd9bf6bbf023c46ed755186b31; same 320/284 and 25/6 test totals; packaging/install smoke passed. Artifact #18071077962 SHA-256 f0f171f9f9dbe4a2f03ac6f1618950afbd001bc20fefe2045f1ea1fcf18a13f8, expires 2027-01-11.
+- PR #30 latest head: 7220a0217aded004ed663dec34c8eccce5970333. Its new migration startup/conflict/recovery tests are included in the latest Windows run, currently in progress. Earlier PR run #281 passed the full 320/284 and 25/6 test totals and packaging/install smoke before these extra flow tests were added.
+- The backend SQLite API is therefore locked as complete; the UI migration and manual Windows data acceptance remain open.
