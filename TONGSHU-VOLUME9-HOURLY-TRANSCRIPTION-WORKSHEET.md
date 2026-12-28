@@ -265,3 +265,37 @@ The 司命／勾陳 candidate columns and the 日支 key lane are all present in
 **Required tests:** cover 22:59, 23:00, 23:59, 00:00, 00:59 and 01:00 across a civil-date boundary; assert that 23:00–00:59 share the same effective date and T01/T02 key, while the next double-hour begins at 01:00. Test civil almanac date separately so it is not overwritten by the effective date.
 
 **Production gate unchanged:** no T01/T02 selector mapping values have been transcribed and independently verified yet. Therefore this decision does not enable hourly recommendations, signals or scores. Those remain disabled until transcription, second-reader verification, rule derivation and fixtures are complete.
+
+
+### First T01 body-cell visual candidate and parallel T03/T04 page review — 28 December 2026
+
+#### T01 candidate V9-T01-R01-C04
+
+The latest corrected linked-cell evidence package was used to inspect the original NDL frame 36 crop for row key 甲 and selector heading 天官貴人. The body glyph is visually readable as **酉** in the linked crop. Record this only as a **provisional candidate reading**, not as an approved diplomatic transcription:
+
+| Field | Candidate record |
+|---|---|
+| cell_id | V9-T01-R01-C04 |
+| table_id | V9-T01 |
+| ndl_pid / frame | 2574123 / R0000036 |
+| row_header | 甲 |
+| column_header | 天官貴人 |
+| candidate cell_text | 酉 |
+| source-pixel body crop | x=1925–2045, y=1208–1308 (linked evidence card also contains heading and row-key crops) |
+| confidence | Visual glyph: high; final cell assignment: provisional pending rule/baseline and independent review |
+| verification_status | pending |
+| transcriber / verifier | First-pass visual inspection / independent second reader not yet assigned |
+
+This is the first individual body-cell candidate recorded in this pass. It must not be used as a production value or to infer the rest of the column. The neighbouring 甲／日祿 crop was also inspected but its glyph was not promoted because the reading was not sufficiently certain. The evidence package remains a navigation aid; the original NDL image is the controlling witness.
+
+#### Parallel T03/T04 review on frame 37
+
+The original frame 37 full spread was re-inspected. It visibly contains the T02 continuation on the right leaf and, on the left leaf, the adjacent selector families 時神隨月將者, 四大吉時, 時神隨月將及日干支者, and 貴登天門時. Their presence and relative page location are reconfirmed, but their body entries have not been transcribed. Keep these families separate; do not treat the specialist selector headings as interchangeable with T01/T02 or with a general hour-quality label. A later pass should first identify each table's complete header, input family, rules and boundary before making cell crops.
+
+#### T02 frame-37 alignment status
+
+The frame-37 right-leaf T02 continuation headings remain visibly readable as the eight previously inventoried time gods. The gutter-side 勾陳 and 司命 columns are on the opposite leaf of the same photographed spread. Their row-key association is still not confirmed by an unambiguous continuous rule/baseline across the binding shadow; keep their 24 linked cards provisional and do not accept their values. This is same-frame, cross-leaf/cross-gutter linkage, not cross-frame linkage.
+
+#### Selector-date convention status
+
+The user-approved Option A in the dated decision section above is now the implementation rule: T01/T02 day-stem/day-branch keys use bazi_effective_date. Earlier worksheet statements that the basis is unresolved are historical notes and are superseded by that decision. No production hourly signals are enabled because the mapping cells remain unverified.
