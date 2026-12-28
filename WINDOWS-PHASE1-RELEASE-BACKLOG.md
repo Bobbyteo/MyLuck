@@ -79,3 +79,14 @@ The official Swiss Ephemeris licensing page states that developers must choose A
 The `pyswisseph` repository's published `LICENSE.txt` is AGPL-3.0: https://github.com/astrorigin/pyswisseph/blob/master/LICENSE.txt. Do not assume that the core Swiss Ephemeris dual-license terms automatically resolve the separate Python binding's licensing. Confirm the exact package/version and obtain written clarification from the relevant rights holder or qualified counsel before bundling or distributing it.
 
 Current build workflow installs `pyswisseph` for tests, then uninstalls it before packaging. First establish whether any production BaZi code imports or relies on it, what fallback is used in the frozen app, and whether that fallback meets the accuracy requirements. No license choice or purchase has been made.
+
+
+## Source-level audit results added — 2026-12-29
+
+See [WINDOWS-SOURCE-AUDIT-2026-12-29.md](WINDOWS-SOURCE-AUDIT-2026-12-29.md) for the full exact-source findings. The source artifact was retrieved from successful Windows workflow run #129; artifact #18066238484, SHA-256 `6d5eacd3dcf93483f687d9f5011a7773e298a207373ec9c9cc1b13b03fa01676`.
+
+The audit confirms a P0 split-brain storage issue: UI profile/journal/backup are localStorage-based; SQLite is separately initialised and its profile/journal/backup APIs are not called by the UI. Backup schemas differ. The first implementation priority should be a single SQLite source of truth, explicit per-user storage path, verified localStorage migration and one shared backup format.
+
+Additional P0: current production BaZi uses the low-order Meeus-style solar-term provider; the optional Swiss adapter is not the default and pyswisseph is removed before packaging. The sampled 2026 HKO Jie residual reaches about 13m53s. PR #13 proposes a 30-minute conservative review guard, tests against published HKO boundaries and a Zi-hour branch descriptor correction; it remains pending full CI. Birth-time accuracy/place metadata is collected but not sent into the calculation request. Production Tong Shu is limited to Day Officers/basic branch descriptors; no activity/hour rules are integrated.
+
+CI run #129 passed all Windows build/install smoke steps. This validates the development build pipeline, not product acceptance. Overall completion percentage remains withheld until these P0 workstreams and the actual Phase 1 acceptance are closed.
