@@ -4330,13 +4330,15 @@ if 'birth_time_accuracy: str = "unknown"' not in workbench_source:
         raise SystemExit("Could not find the existing BaZi report parameter list.")
     workbench_source = workbench_source.replace(old_signature_fragment, new_signature_fragment, 1)
     workbench_path.write_text(workbench_source, encoding="utf-8")
-patch_source_file("engine/local_api.py", [
-    (
-        """gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))""",
-        """gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True), birth_time_accuracy=data.get('birth_time_accuracy','unknown'), birth_place=data.get('birth_place'), residence=data.get('residence')))""",
-        "pass birth-time accuracy and profile location text to report",
-    ),
-])
+api_path = root / "engine/local_api.py"
+api_source = api_path.read_text(encoding="utf-8")
+old_api_fragment = "include_luck_pillars=data.get('include_luck_pillars',True)))"
+new_api_fragment = "include_luck_pillars=data.get('include_luck_pillars',True), birth_time_accuracy=data.get('birth_time_accuracy','unknown'), birth_place=data.get('birth_place'), residence=data.get('residence')))"
+if old_api_fragment not in api_source and new_api_fragment not in api_source:
+    raise SystemExit("Could not find the existing BaZi report API call.")
+if old_api_fragment in api_source:
+    api_source = api_source.replace(old_api_fragment, new_api_fragment, 1)
+    api_path.write_text(api_source, encoding="utf-8")
 patch_source_file("app.js", [
     (
         """gender_convention:choice==='none'?null:choice,include_luck_pillars:true})""",
