@@ -4025,7 +4025,7 @@ print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider r
 # only and must never be presented as an auspiciousness verdict.
 patch_source_file("app.js", [
     (
-        """async async function loadDailyDiagnostic(){""",
+        """async function loadDailyDiagnostic(){""",
         """function formatHourlyDiagnostic(report){
   const rows=(report.hourly_descriptors||[]).map(x=>{
     const pillar=x.day_pillar||{};
