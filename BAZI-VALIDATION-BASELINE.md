@@ -243,3 +243,36 @@ Generated tests compare the engine's twelve solar-term instants against HKO with
 
 Primary source: HKO Almanac 2023, monthly solar-term panels and introduction (which specifies UTC+8 and astronomical data from HM Nautical Almanac Office and US Naval Observatory):
 https://www.weather.gov.hk/en/gts/astron2023/files/HKO_almanac_2023.pdf
+
+
+## Additional authoritative reference and licensing notes — 29 December 2026
+
+### HKO Gan-Zhi and shichen convention reference
+
+The Hong Kong Observatory's educational reference explains the 60-pair Gan-Zhi cycle, lists the 12 shichen against modern civil time, and gives the hour-stem mapping by day stem. It explicitly lists Zi hour as 23:00–01:00 and the following intervals as consecutive two-hour periods.
+
+- HKO, *Heavenly Stems and Earthly Branches*: https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm
+
+This is a strong independent reference for the 60-cycle structure, the 12 double-hour clock mapping, and the day-stem-to-hour-stem table. It does **not**, by itself, settle every BaZi school's effective-day rollover interpretation at 23:00; MyLuck continues to follow the user's fixed convention, with the dedicated boundary fixtures covering 22:59, 23:00, 23:59, 00:00, 00:59 and 01:00.
+
+### HKO solar-term astronomical provenance
+
+HKO's *Date and Time of the 24 Solar Terms* page publishes the event date/time in Hong Kong Time (UTC+8) and states that its astronomical information is based on data provided by the HM Nautical Almanac Office (UK) and the United States Naval Observatory.
+
+- HKO, *Date and Time of the 24 Solar Terms*: https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm
+- HKO, *The 24 Solar Terms* (15-degree solar-longitude framework and major/minor term structure): https://www.hko.gov.hk/en/gts/time/24solarterms.htm
+
+These sources support the HKO event-time fixtures already recorded above. They do not remove the need to test MyLuck's own time-scale conversion, timezone conversion, ephemeris model and near-boundary behaviour.
+
+### Swiss Ephemeris redistribution decision is a release gate
+
+Astrodienst's current Swiss Ephemeris 3 documentation states that developers must choose between the GNU AGPL and the Swiss Ephemeris Professional License **before distributing software containing it** or activating a public service using it. The AGPL route imposes copyleft obligations on the whole project or a compatible license; the professional route requires a signed license contract.
+
+- Astrodienst, Swiss Ephemeris 3 licensing information: https://www.astro.com/swisseph/swephinfo_g.htm
+- Astrodienst, Swiss Ephemeris 3 documentation, section 1.1: https://www.astro.com/swisseph/swisseph3.pdf
+
+Do not bundle or redistribute Swiss Ephemeris until the project owner has made and documented the licensing choice. If the Windows product is intended to remain under a non-AGPL license, the professional-license route or a different ephemeris implementation must be evaluated before release. A test-only optional dependency being uninstalled before packaging is not, by itself, proof that the production calculation path has no licensing dependency.
+
+## Current validation caution
+
+The HKO sources strengthen the external reference basis for Gan-Zhi structure, shichen mapping and solar-term timestamps. They do not expand the existing 78 daily Day Pillar observations, do not independently certify the production solar-term provider across historical years, and do not replace the pending second-ephemeris comparison or timezone/birthplace validation.
