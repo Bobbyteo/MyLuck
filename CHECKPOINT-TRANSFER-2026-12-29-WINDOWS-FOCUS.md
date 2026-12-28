@@ -1,0 +1,47 @@
+# MyLuck — Windows Phase 1 Continuation Checkpoint
+
+Checkpoint date: 2026-12-29
+Repository: https://github.com/Bobbyteo/MyLuck
+Checkpoint branch: `checkpoint/handoff-2026-12-29`
+Purpose: continue Windows Phase 1 delivery without relying on chat history.
+
+## User's active instruction
+Complete the installable Windows application first. Keep iOS development on hold until the Windows Phase 1 application is functionally complete and accepted. Do not divert effort into iOS now.
+
+## Locked product scope
+- Phase 1: BaZi + Tong Shu only.
+- User-facing categories: career/work, wealth/financial opportunities, relationships/social interactions, health/energy (non-medical), travel/important activities.
+- Show individual system outputs, combined assessment, explanations and calculation confidence separately.
+- Fixed Zi hour: one continuous 23:00–01:00 interval; effective BaZi day changes at 23:00. Both 23:00–23:59 and 00:00–00:59 use the same effective BaZi day.
+- Keep Tong Shu civil almanac date separate from BaZi effective date. Historical Volume 9 selector-date basis remains unresolved despite the approved application convention in the research helper.
+- Do not activate unverified Tong Shu values, hourly recommendations or unsupported forecast scores.
+- Zi Wei Dou Shu remains Phase 3. Other Phase 2/3 systems are out of scope.
+
+## Verified repository and build state
+- Latest observed `main` head: `efca510e555ee9621626a6192d43152e2d67c604`; its change is a research-document clarification, not a new application-code change.
+- Windows Build #98: https://github.com/Bobbyteo/MyLuck/actions/runs/51594034583
+- Build #98 tested merge commit: `3e610056de0b928215240863c4acb7b78d0d74f8`.
+- GitHub workflow job and logs were re-fetched. Confirmed: 304 application tests passed, 260 subtests passed, 5 research-helper tests passed, frontend syntax and Python compilation passed, standalone executable and frozen smoke test passed, Inno Setup installer built, install/launch smoke test/uninstall passed.
+- Artifact: `my-luck-forecast-windows-dev`, ID `17770453372`, SHA-256 `4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`, expires 2027-01-07.
+- This proves the historical development build/package pipeline worked. It is not a release candidate or evidence that the forecasts/data are complete or correct.
+- PR #5 remains open, research-only, based on research branches. Head `a985f9040f0f8f435835fd116dff86da3b9196aa`; no associated `pull_request` workflow run was returned. It does not wire into the Windows app. Park it while Windows release work is prioritised; do not merge it into `main` as product code.
+
+## Main blockers to Windows Phase 1 acceptance
+1. Tong Shu: no real licensed/rights-cleared activity or hour ruleset is imported. Primary-source transcription, provenance/rights clearance, independent second-reader review and named reference fixtures remain outstanding. No production hourly signal is enabled.
+2. BaZi: wider independent validation remains incomplete, including day-pillar fixtures, solar-term boundary accuracy, timezone/DST and historical birthplace handling, solar-time convention and ephemeris licensing.
+3. Forecast: signals and overall scores remain fail-closed until the methodology, source data and aggregation policy are verified and approved.
+4. Product acceptance: CI has tested install/build/launch/uninstall, but manual clean-Windows acceptance is outstanding for first run, profile creation/editing, daily/hourly results, local persistence across restarts, backup/restore, out-of-coverage handling, and data retention/uninstall behaviour.
+5. Architecture: current production source/runtime integration points need a focused audit before accurate work estimates or implementation changes.
+
+## Immediate next work
+1. Audit the current production source tree, Windows packaging workflow and actual user-facing app paths.
+2. Turn release blockers into a dependency-ordered Windows backlog, separating implementation tasks from methodology/licensing dependencies.
+3. Complete safe Windows product work without fabricating missing Tong Shu content or changing the fixed Zi-hour rule.
+4. Run fresh Windows CI and documented manual clean-machine acceptance.
+5. Resume iOS only after Windows Phase 1 is complete and accepted.
+
+## Progress reporting
+Do not reuse old percentages. Recalculate Phase 1 completion and remaining time after the production-tree audit. Distinguish verified completion, estimates and blockers.
+
+## Source-of-truth rule
+Keep code, manifests, status and handoff notes in GitHub. At each meaningful milestone update `MANIFEST.md`, `PROJECT-STATUS.md` and a dated checkpoint. Do not claim code was changed or saved when only documentation was updated. Verify every commit and file after writing.
