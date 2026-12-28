@@ -4063,7 +4063,7 @@ patch_source_file("tests/test_frontend_backup.js", [
     (
         """console.log("Browser backup validation and restore tests passed.");""",
         """const hourlyStart = app.indexOf("function formatHourlyDiagnostic");
-const hourlyEnd = app.indexOf("function loadDailyDiagnostic", hourlyStart);
+const hourlyEnd = app.indexOf("async function loadDailyDiagnostic", hourlyStart);
 assert.ok(hourlyStart >= 0 && hourlyEnd > hourlyStart, "hourly formatter must exist");
 const hourlySandbox = { escapeHtml: value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])) };
 vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
