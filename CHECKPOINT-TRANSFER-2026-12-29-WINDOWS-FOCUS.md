@@ -247,3 +247,15 @@ PR #28 adds backend-only transactional/idempotent legacy browser-data migration,
 5. **Windows release acceptance:** perform clean-machine/manual install, profile, history, backup/restore, offline, privacy, accessibility and uninstall checks using `WINDOWS-MANUAL-ACCEPTANCE.md`.
 
 No defensible overall completion percentage or delivery ETA is recorded while source mapping, licensing, storage UI integration and manual acceptance remain open. Build success is not product release acceptance.
+
+
+## Storage milestone correction — 2026-12-29
+
+- PR #28 is now merged to main as a8026817ed223540e44cf3541ee52db47ce05eb0. This locks the backend-only SQLite migration API milestone.
+- Main Windows Build #274 passed end-to-end on that merge: 320 application tests/284 subtests, 25 repository tests/6 subtests, frontend regression, Python compilation, frozen EXE, installer and install/launch/uninstall. Artifact #18070054186 SHA-256 6582be4703d351449389221274ca0b72c2adc7e12d0e4fe690c5ab7eb7324da5, expires 2027-01-11.
+- The storage workstream is **not complete**. The UI still requires the follow-up migration patch to stop using localStorage for profile/journal writes.
+- Draft PR #30 is now the active production-code PR. It adds one-time browser-to-SQLite migration, exact read-back verification, conflict selection, read-only recovery, SQLite profile/journal CRUD and backup/restore. It never automatically deletes legacy localStorage; invalid legacy JSON can be exported as a raw recovery file.
+- PR #30's frontend syntax and migration mapping tests now pass. Its full Windows test suite and installer smoke run are pending. Do not merge until the latest run passes.
+- After PR #30, clean Windows upgrade testing with existing WebView2 localStorage, conflict recovery, backup/restore and manual acceptance remain required.
+
+Current active code work: PR #30. Current independent research blockers remain BaZi multi-year/second-ephemeris/timezone validation, Tong Shu Volumes 9–11 rights-cleared transcription and second-reader review, and approval of forecast signal methodology. No defensible overall completion percentage or ETA is recorded.
