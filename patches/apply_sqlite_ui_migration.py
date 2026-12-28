@@ -80,6 +80,7 @@ function setStorageModeUI() {
   if($('clearProfile'))$('clearProfile').disabled=readOnly;
   document.querySelectorAll('.delete-entry').forEach(x=>x.disabled=readOnly);
   if($('exportBackup'))$('exportBackup').disabled=storageMode==='initializing';
+  if($('importBackup'))$('importBackup').disabled=storageMode==='initializing';
 }
 async function readSqliteAndRender() {
   const d=await readSqliteStore();activeProfile=d.profile;activeJournal=d.journal;
@@ -133,8 +134,16 @@ function downloadJsonFile(payload,name) {
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function downloadLegacyBackup() {
-  const v=readLegacyData();downloadJsonFile({app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:v.profile,journal:v.journal},
-    'my-luck-forecast-browser-backup-'+localDate+'.json');
+  let payload, name='my-luck-forecast-browser-backup-'+localDate+'.json';
+  try {
+    const v=readLegacyData();
+    payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:v.profile,journal:v.journal};
+  } catch(error) {
+    payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),
+      recoveryOnly:true,warning:error.message,legacyRaw:{profile:localStorage.getItem(PROFILE_KEY),journal:localStorage.getItem(JOURNAL_KEY)}};
+    name='my-luck-forecast-browser-recovery-'+localDate+'.json';
+  }
+  downloadJsonFile(payload,name);
 }
 async function downloadSqliteBackup() {
   downloadJsonFile(await localApi('/api/backup'),'my-luck-forecast-backup-'+localDate+'.json');
@@ -177,6 +186,7 @@ app=replace_regex(app,clear_pattern,clear_new,"clear profile in SQLite")
 
 journal_pattern=r"function safeJournalEntries\(value\)\{[^\n]*\}\nfunction sortJournalEntries\(entries\)\{[^\n]*\}\nfunction getJournal\(\)\{[^\n]*\}\nfunction renderJournal\(\)\{[^\n]*\}"
 journal_new="""function safeJournalEntries(value){return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];}
+function sortJournalEntries(entries){return [...entries].sort((a,b)=>{const ta=Date.parse(a?.createdAt??'');const tb=Date.parse(b?.createdAt??'');return (Number.isFinite(tb)?tb:0)-(Number.isFinite(ta)?ta:0);});}
 function getJournal(){return activeJournal;}
 function renderJournal(){
   const entries=sortJournalEntries(getJournal());
