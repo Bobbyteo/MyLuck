@@ -164,5 +164,27 @@ async function runMigrationScenario({ legacyData, initialStatus, initialDb, conf
   assert.equal(outage.state.storageMode, "legacy-readonly");
   assert.equal(outage.state.activeProfile.displayName, "Test");
   assert.equal(outage.localStorageWrites.length, 0);
+  const completedRows = [
+    { id: 2, created_at: legacyData.journal[1].createdAt, entry_type: "reflection", payload: { legacy_id: "newer", date: "2026-12-21", category: "Wealth", note: "Newer entry" } },
+    { id: 1, created_at: legacyData.journal[0].createdAt, entry_type: "reflection", payload: { legacy_id: "older", date: "2026-12-20", category: "Career", note: "Older entry" } }
+  ];
+  const completedVerified = await runMigrationScenario({
+    legacyData,
+    initialStatus: { legacy_browser_migration_complete: true, profile_present: true, journal_count: 2 },
+    initialDb: { profile: legacyData.profile, rows: completedRows }
+  });
+  assert.equal(completedVerified.state.storageMode, "sqlite");
+  assert.equal(completedVerified.calls.some(x => x.path === "/api/migrate-browser-data"), false);
+
+  const completedMismatch = await runMigrationScenario({
+    legacyData,
+    initialStatus: { legacy_browser_migration_complete: true, profile_present: true, journal_count: 2 },
+    initialDb: { profile: legacyData.profile, rows: completedRows.map((x, i) => i === 0 ? { ...x, payload: { ...x.payload, note: "different data" } } : x) },
+    confirmValue: false
+  });
+  assert.equal(completedMismatch.state.storageMode, "legacy-readonly");
+  assert.equal(completedMismatch.state.activeProfile.displayName, "Test");
+  assert.equal(completedMismatch.calls.some(x => x.path === "/api/migrate-browser-data"), false);
+  assert.equal(completedMismatch.localStorageWrites.length, 0);
   console.log("SQLite migration startup, conflict and recovery flow tests passed.");
 })().catch(error => { console.error(error); process.exitCode = 1; });
