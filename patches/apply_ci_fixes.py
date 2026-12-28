@@ -4383,9 +4383,9 @@ patch_source_file("engine/storage.py", [
                     "INSERT INTO profile(id,payload,updated_at) VALUES(1,?,?)",
                     (profile_json, stamp),
                 )
-            # Browser localStorage stores newest-first; SQLite lists newest-first
-            # by descending row ID, so insert oldest-first.
-            for created_at, payload_json in reversed(prepared):
+            # Browser localStorage appends entries oldest-first; SQLite lists
+            # newest-first by descending row ID, so preserve the original order.
+            for created_at, payload_json in prepared:
                 db.execute(
                     "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
                     (created_at, "reflection", payload_json),
