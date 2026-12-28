@@ -126,3 +126,40 @@ The Volume 10 opening argument in the secondary transcription emphasises that �
 - Volume 10 primary 1741 title leaf and page boundary remain unverified.
 - CADAL scan is a separate witness; do not conflate its pages or text with the NDL witness.
 - No new rule values, test fixtures or production signals are approved.
+
+
+## Further scan investigation — 28 December 2026
+
+### Confirmed source metadata and page-count facts
+
+Re-opened the Wikimedia Commons file record for NDL PID 2574123:
+- DOI: `10.11501/2574123`
+- 1741 乾隆6, 内府刊朱墨套印
+- NDL physical item [5]
+- 111-page PDF; original scan dimensions 9,883 × 9,268 px
+- Commons file record explicitly identifies National Diet Library as source.
+- The PDF page count and dimensions are now re-confirmed from the file record. They do not establish the printed-juan contents of the final pages.
+
+The Commons file page exposes a page navigation control and a direct original-PDF link. However, this research pass did not successfully retrieve or visually inspect PDF pages 105–111. Therefore the presence/absence of printed Volume 10 in the final portion of PID 2574123 remains unverified. Do not state that Volume 10 is contained in this item until its title leaf or text is actually inspected.
+
+### Cross-scan relationship caution
+
+PID 2574124 (physical item [6]) begins with a visually verified printed Volume 11 title leaf. This alone does not prove that Volume 10 is at the end of PID 2574123; there may be a separate item, missing leaves, or another binding arrangement. Keep the physical item sequence and printed juan sequence as separate fields in the concordance.
+
+### Newly confirmed Commons category listing
+
+The Commons category lists the NDL items [3]–[11] as PID 2574121–2574129, and separately lists CADAL06056510 as the alternate witness titled 卷九~卷十. This corroborates catalogue identity and the alternate-witness lead, but does not resolve the 1741 NDL Volume 10 page boundary.
+
+### Next retrieval attempt
+
+Use the Commons page's own page navigation or MediaWiki API to request page-image thumbnail URLs for pages 105–111, then visually inspect each image. Record:
+- NDL PID
+- NDL physical item label
+- Commons PDF page number (1-based)
+- IIIF canvas index if independently obtained
+- printed juan title
+- printed folio/leaf marks
+
+If Commons thumbnail access remains blocked, retrieve the original PDF through an alternate IIIF/PDF client or use the CADAL scan only to locate likely chapter structure, never as a replacement for primary-witness transcription.
+
+No primary Volume 10 boundary has been established in this pass. No new text values, rules, fixtures or production signals are approved.
