@@ -354,3 +354,42 @@ No historical spirit values, activity mappings, date selectors, Volume 10 preced
 - Add deterministic test vectors for civil date vs BaZi effective date and the approved Zi-hour selector key, without adding historical selector values.
 - Inspect existing app architecture and determine a minimal integration seam; keep all prototype code isolated until a reviewed integration PR.
 - Continue obtaining the 1741 Volume 10/11 scan pages and independent transcription.
+
+
+## Prototype development and merge status — 28 December 2026
+
+### PR #4 merged into research branch
+
+The source-neutral evaluator prototype was reviewed and merged into `research/zi-hour-selector-date-convention` via PR #4:
+- PR: https://github.com/Bobbyteo/MyLuck/pull/4
+- Merge commit: `1075ed0a49a7eb85dc5c9ce9ba914078362156d6`
+- Scope: evaluator skeleton, README and eight synthetic mechanics tests.
+- Local test run: `python -m unittest -v test_tongshu_rule_engine_prototype.py` — 8 passed.
+- This is research-only; it does not add historical rules or wire the evaluator into production.
+
+### New parallel branch: import validation and Zi-hour date tests
+
+Branch: `feature/tongshu-rule-import-and-zi-tests`
+
+Added:
+- `research/prototypes/tongshu_rule_import.py`: strict JSON import, known-field enforcement, required identifiers, enum validation, duplicate-ID checks, signal list validation, and activation provenance guard.
+- `research/prototypes/tongshu_date_convention.py`: helper implementing the fixed 23:00 effective BaZi date rollover and approved Volume 9 selector-date Option A.
+- `research/prototypes/test_tongshu_import_and_date.py`: synthetic tests for JSON shape, unknown fields, duplicate IDs, enabled-unverified records and 22:59 / 23:00 / 23:59 / 00:00 / 00:59 / 01:00 boundary behaviour, shared Zi selector date and civil/effective date separation.
+- `research/prototypes/IMPORT-AND-DATE-TESTS.md`: scope and limitations.
+
+The new files were fetched back from GitHub to verify that they exist on the branch. Their tests have not yet been executed in the current repository runtime; do not claim these new tests pass until run.
+
+### Safety and integration boundaries
+
+- These helpers are research prototypes, not integrated application modules.
+- No historical Volume 9 selector values or Volume 10/11 activity rules are included.
+- Date helper uses naive local civil datetime inputs; timezone conversion and birthplace/time-zone history remain upstream responsibilities and must be resolved before production use.
+- Caller must preserve civil almanac date separately; helper only returns effective BaZi date.
+- No production score or auspicious recommendation is enabled.
+
+### Immediate next tasks
+
+1. Run the import/date tests in the repository's supported Python environment and resolve failures.
+2. Inspect existing app architecture before any integration; keep research helpers isolated until a dedicated integration review.
+3. Continue Volume 10 primary-page acquisition and Volume 9 T01/T02 independent transcription.
+4. Keep PR #4 merge limited to the research branch; do not merge research/prototype branches into main as a release change.
