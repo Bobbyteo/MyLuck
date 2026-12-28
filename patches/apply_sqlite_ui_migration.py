@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import hashlib
 
 root = Path("my-luck-forecast-v0.8.2")
 app_path = root / "app.js"
@@ -237,3 +238,19 @@ html=replace_once(html,'<p id="profileSummary">No birth profile saved yet.</p>',
   '<p id="profileSummary">No birth profile saved yet.</p><div id="storageMigrationNotice" class="notice" hidden></div>',
   "add storage migration notice")
 html_path.write_text(html,encoding="utf-8")
+
+sw_path=root/"service-worker.js"
+sw=sw_path.read_text(encoding="utf-8")
+asset_digest=hashlib.sha256(
+    app_path.read_bytes()+html_path.read_bytes()+(root/"styles.css").read_bytes()
+).hexdigest()[:12]
+sw, count = re.subn(
+    r"const CACHE = ['\"]my-luck-forecast-[^'\"]+['\"];",
+    "const CACHE = 'my-luck-forecast-" + asset_digest + "';",
+    sw,
+    count=1,
+)
+if count != 1:
+    raise SystemExit("Could not safely version the service-worker cache key.")
+sw_path.write_text(sw,encoding="utf-8")
+
