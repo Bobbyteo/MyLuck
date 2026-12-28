@@ -129,3 +129,18 @@ The user instructed that all independent tasks should proceed concurrently. Wind
 - The Windows CI workflow was inspected. No application code has been changed in this parallel workstream yet; the current changes are release planning/checkpoint documentation and a temporary audit-only workflow branch.
 - Do not merge PR #6; it is a temporary draft to obtain source snapshot evidence. Close it after review or if CI cannot produce the artifact.
 - Do not merge PR #5 into `main`; it has no production app wiring or historical selector values.
+
+
+## Concurrent work tracking — GitHub issue backlog opened 2026-12-29
+
+Independent workstreams are now tracked separately:
+- [#7 BaZi independent validation](https://github.com/Bobbyteo/MyLuck/issues/7): day-pillar/Jie/Li Chun/timezone/solar-time validation and ephemeris licensing.
+- [#8 Tong Shu source transcription and validation](https://github.com/Bobbyteo/MyLuck/issues/8): primary scan collation, rights, transcription, second-reader review and selector fixtures.
+- [#9 Windows persistence and manual acceptance](https://github.com/Bobbyteo/MyLuck/issues/9): localStorage versus SQLite authority, local API/privacy, backup/restore and clean-Windows acceptance.
+- [#10 Forecast signal and aggregation policy](https://github.com/Bobbyteo/MyLuck/issues/10): five-category mapping, evidence provenance, conflict/missing-data semantics and disabled scoring gate.
+
+## Artifact integrity cross-check
+
+Downloaded the existing Build #98 development artifact and verified its ZIP SHA-256 locally against GitHub Actions metadata:
+`4b50d10d2557c9cb89d1bd4986ee1e2e06506933e7741942259c56942c7db647`.
+The archive contains only the standalone executable and Inno Setup installer; it does not contain the source tree. The temporary PR #6 source-snapshot workflow has not produced a run/artifact yet, so the actual source-level audit is still blocked on obtaining that snapshot.
