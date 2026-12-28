@@ -4207,12 +4207,21 @@ patch_source_file("app.js", [
         """if(!profile?.birthDate||!profile?.birthTime){feedback.textContent='Please enter your best-known birth time. If it is uncertain, select the matching accuracy level; the report will qualify affected pillars.';return;}""",
         "explain that an entered best estimate is required even when accuracy is unknown",
     ),
-    (
-        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true,time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||''})""",
-        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true,time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||'',residence:profile.residence||''})""",
-        "send saved time accuracy and birthplace as report metadata",
-    ),
 ])
+# Append residence to the existing profile request regardless of its spacing
+# or which earlier compatibility patch supplied the time-accuracy fields.
+app_path = root / "app.js"
+app_source = app_path.read_text(encoding="utf-8")
+if "residence:profile.residence" not in app_source:
+    app_source, count = re.subn(
+        r"(body\s*:\s*JSON\.stringify\(\{[^}]*birth_datetime\s*:\s*birthDatetime[^}]*)(\}\))",
+        lambda m: m.group(1) + ",residence:profile.residence||''" + m.group(2),
+        app_source, count=1,
+    )
+    if count != 1:
+        raise SystemExit("Could not safely append residence to the existing BaZi profile request.")
+    app_path.write_text(app_source, encoding="utf-8")
+
 
 accuracy_test = root / "tests" / "test_bazi_time_accuracy.py"
 accuracy_test.write_text('''"""Birth-time uncertainty must be visible in the BaZi report."""\nimport unittest\nfrom engine.workbench import bazi_analysis_report\n\n\nclass BirthTimeAccuracyTests(unittest.TestCase):\n    def build(self, clock, accuracy, place="Kuala Lumpur, Malaysia"):\n        return bazi_analysis_report(\n            "1990-06-15T" + clock + ":00+08:00",\n            timezone_name="Asia/Singapore",\n            include_luck_pillars=False,\n            time_accuracy=accuracy,\n            birth_place=place,\n        )\n\n    def test_exact_time_is_reported_without_uncertainty_warning(self):\n        context = self.build("12:00", "exact")["time_accuracy_context"]\n        self.assertEqual(context["reported_accuracy"], "exact")\n        self.assertEqual(context["day_pillar_reliability"], "HIGH")\n        self.assertEqual(context["hour_pillar_reliability"], "HIGH")\n        self.assertEqual(context["warnings"], [])\n\n    def test_approximate_time_near_zi_rollover_qualifies_day_and_hour(self):\n        context = self.build("22:45", "approx15")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "QUALIFIED")\n        self.assertEqual(context["hour_pillar_reliability"], "QUALIFIED")\n        self.assertTrue(any("23:00" in warning for warning in context["warnings"]))\n\n    def test_one_to_two_hour_estimate_marks_hour_uncertain(self):\n        context = self.build("22:00", "approx2")["time_accuracy_context"]\n        self.assertEqual(context["hour_pillar_reliability"], "LOW")\n        self.assertEqual(context["day_pillar_reliability"], "LOW")\n\n    def test_unknown_time_marks_day_and_hour_unreliable(self):\n        context = self.build("12:00", "unknown")["time_accuracy_context"]\n        self.assertEqual(context["day_pillar_reliability"], "UNRELIABLE")\n        self.assertEqual(context["hour_pillar_reliability"], "UNRELIABLE")\n\n    def test_birthplace_is_recorded_but_not_used_to_infer_timezone(self):\n        context = self.build("12:00", "exact", "Kuala Lumpur, Malaysia")["time_accuracy_context"]\n        self.assertEqual(context["reported_birth_place"], "Kuala Lumpur, Malaysia")\n        self.assertEqual(context["timezone_used"], "Asia/Singapore")\n        self.assertIn("not used to infer", context["time_basis"])\n\n    def test_invalid_accuracy_is_rejected(self):\n        with self.assertRaises(ValueError):\n            self.build("12:00", "roughly")\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
@@ -4253,88 +4262,33 @@ print("Set unknown as the default birth-time accuracy and added a UI regression 
 
 # Report the recorded birth-time accuracy and compare approximate-time
 # interval endpoints. The entered civil time remains the calculation anchor.
-patch_source_file("engine/workbench.py", [
-    (
-        """def bazi_analysis_report(""",
-        """def assess_time_accuracy(birth_datetime: str, *, timezone_name: str,
-                                accuracy: str) -> dict:
-    from datetime import timedelta
-    if accuracy not in {"exact", "approx15", "approx2", "unknown"}:
-        raise ValueError("time_accuracy must be exact, approx15, approx2 or unknown")
-    if accuracy == "exact":
-        return {"classification": accuracy, "status": "USER_REPORTED_EXACT",
-                "uncertainty_minutes_each_side": 0, "unstable_pillars": [],
-                "boundary_sensitive": False,
-                "notice": "User-reported exact time; not independently verified.",
-                "timezone_assumption": timezone_name}
-    if accuracy == "unknown":
-        return {"classification": accuracy, "status": "TIME_UNKNOWN",
-                "uncertainty_minutes_each_side": None, "unstable_pillars": ["hour"],
-                "boundary_sensitive": True,
-                "notice": "Birth time is unknown. The calculated Hour Pillar is not established and must not be interpreted as reliable.",
-                "timezone_assumption": timezone_name}
-    minutes = 15 if accuracy == "approx15" else 120
-    instant = datetime.fromisoformat(birth_datetime.replace("Z", "+00:00"))
-    if instant.tzinfo is None or instant.utcoffset() is None:
-        raise ValueError("birth_datetime must include a UTC offset")
-    start, end = instant - timedelta(minutes=minutes), instant + timedelta(minutes=minutes)
-    left = calculate_four_pillars(start, timezone_name=timezone_name)
-    right = calculate_four_pillars(end, timezone_name=timezone_name)
-    unstable = []
-    for key in ("year", "month", "day", "hour"):
-        lp = left.get("pillars", {}).get(key, {}).get("chinese")
-        rp = right.get("pillars", {}).get(key, {}).get("chinese")
-        if lp != rp:
-            unstable.append(key)
-    boundary_sensitive = bool(unstable or
-        left.get("solar_term_context", {}).get("requires_manual_verification") or
-        right.get("solar_term_context", {}).get("requires_manual_verification"))
-    return {"classification": accuracy, "status": "INTERVAL_ENDPOINTS_COMPARED",
-            "uncertainty_minutes_each_side": minutes, "unstable_pillars": unstable,
-            "boundary_sensitive": boundary_sensitive,
-            "notice": ("Pillars change between interval endpoints; affected pillars are not stable."
-                       if unstable else "No pillar change was detected at the interval endpoints; intermediate instants are not exhaustively checked."),
-            "timezone_assumption": timezone_name,
-            "interval_start": start.isoformat(), "interval_end": end.isoformat()}
+# Extend the already-patched workbench signature without assuming the
+# pre-metadata parameter list is still present.
+workbench_path = root / "engine/workbench.py"
+workbench_source = workbench_path.read_text(encoding="utf-8")
+if "residence: str | None = None" not in workbench_source:
+    workbench_source, count = re.subn(
+        r"(def bazi_analysis_report\([\s\S]*?birth_place:\s*str\s*\|\s*None\s*=\s*None)(\s*\))",
+        r"\1, residence: str | None = None\2",
+        workbench_source, count=1,
+    )
+    if count != 1:
+        raise SystemExit("Could not safely extend the existing BaZi workbench signature with residence.")
+    workbench_path.write_text(workbench_source, encoding="utf-8")
 
-
-def bazi_analysis_report(""",
-        "insert birth-time interval assessment helper before the report builder",
-    ),
-    (
-        """    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
-    return report""",
-        """    report["birth_time_assessment"] = assess_time_accuracy(
-        birth_datetime, timezone_name=timezone_name, accuracy=time_accuracy)
-    report["birthplace_context"] = {
-        "birth_place_text": birth_place, "residence_text": residence,
-        "timezone_source": "user_selected_timezone", "coordinates_resolved": False,
-        "solar_time_mode": solar_time_mode,
-        "notice": "Birthplace/residence text is retained for context only. No coordinates or historical timezone are inferred; civil time remains the default."
-    }
-    report["important_notice"] = (report.get("important_notice", "") + " " +
-        report["birth_time_assessment"]["notice"] + " " +
-        report["birthplace_context"]["notice"]).strip()
-    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
-    return report""",
-        "attach accuracy and location qualification to user-facing notice",
-    ),
-])
-
-patch_source_file("engine/workbench.py", [
-    (
-        "birth_place: str | None = None",
-        "birth_place: str | None = None, residence: str | None = None",
-        "forward reported residence without location inference",
-    ),
-])
-patch_source_file("engine/local_api.py", [
-    (
-        "birth_place=data.get('birth_place')))",
-        "birth_place=data.get('birth_place'), residence=data.get('residence')))",
-        "forward reported residence through the local API",
-    ),
-])
+# Forward residence through the existing local API call, preserving the
+# existing time_accuracy and birth_place parameters.
+api_path = root / "engine/local_api.py"
+api_source = api_path.read_text(encoding="utf-8")
+if "residence=data.get('residence')" not in api_source:
+    api_source, count = re.subn(
+        r"(bazi_analysis_report\(data\[['\"]birth_datetime['\"]\][^\n]*?birth_place=data\.get\(['\"]birth_place['\"]\))\)",
+        r"\1, residence=data.get('residence'))",
+        api_source, count=1,
+    )
+    if count != 1:
+        raise SystemExit("Could not safely forward residence through the existing BaZi API call.")
+    api_path.write_text(api_source, encoding="utf-8")
 patch_source_file("tests/test_workbench.py", [
     (
         """from engine.workbench import (system_status, daily_report, iching_reading,
