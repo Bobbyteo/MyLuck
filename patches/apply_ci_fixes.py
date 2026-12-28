@@ -2015,28 +2015,24 @@ class StorageTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_legacy_migration_rejects_duplicate_ids_without_writing(self):
-        body = {'profile': {'birthDate': '1990-01-01'}, 'journal': [
+        profile = {'birthDate': '1990-01-01'}
+        journal = [
             {'id':'dup','date':'2026-12-20','category':'career','note':'one','createdAt':'2026-12-20T10:00:00+08:00'},
-            {'id':'dup','date':'2026-12-21','category':'career','note':'two','createdAt':'2026-12-21T10:00:00+08:00'}]}
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            self.req('/api/migrate-browser-data', body)
-        self.assertEqual(ctx.exception.code, 400)
-        self.assertIsNone(self.req('/api/profile')['profile'])
-        self.assertEqual(self.req('/api/journal')['entries'], [])
+            {'id':'dup','date':'2026-12-21','category':'career','note':'two','createdAt':'2026-12-21T10:00:00+08:00'}]
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data(profile, journal)
+        self.assertIsNone(self.store.load_profile())
+        self.assertEqual(self.store.list_journal(), [])
 
     def test_legacy_migration_rejects_unsupported_profile_fields(self):
-        body = {'profile': {'birthDate':'1990-01-01','secret':'unexpected'}, 'journal': []}
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            self.req('/api/migrate-browser-data', body)
-        self.assertEqual(ctx.exception.code, 400)
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data({'birthDate':'1990-01-01','secret':'unexpected'}, [])
 
     def test_legacy_migration_rejects_timezone_naive_timestamps(self):
-        body = {'profile': None, 'journal': [
-            {'id':'naive','date':'2026-12-20','category':'career','note':'entry','createdAt':'2026-12-20T10:00:00'}]}
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            self.req('/api/migrate-browser-data', body)
-        self.assertEqual(ctx.exception.code, 400)
-        self.assertEqual(self.req('/api/journal')['entries'], [])
+        journal = [{'id':'naive','date':'2026-12-20','category':'career','note':'entry','createdAt':'2026-12-20T10:00:00'}]
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data(None, journal)
+        self.assertEqual(self.store.list_journal(), [])
 
     def test_profile_roundtrip(self):
         self.store.save_profile({"birth_date": "1990-01-01", "city": "Singapore"})
@@ -4521,9 +4517,62 @@ patch_source_file("tests/test_local_api.py", [
         "add DELETE helper to local API tests",
     ),
     (
-        """self.assertEqual(response.headers.get('Access-Control-Allow-Methods'),'GET, POST, OPTIONS')""",
-        """self.assertEqual(response.headers.get('Access-Control-Allow-Methods'),'GET, POST, DELETE, OPTIONS')""",
+        """'GET, POST, OPTIONS'""",
+        """'GET, POST, DELETE, OPTIONS'""",
         "expect explicit local DELETE preflight permission",
+    ),
+    (
+        """if __name__=='__main__': unittest.main()""",
+        """    def test_storage_status_and_legacy_migration_are_idempotent(self):
+        initial = self.req('/api/storage/status')
+        self.assertFalse(initial['profile_present'])
+        self.assertEqual(initial['journal_count'], 0)
+        legacy = {
+            'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01', 'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
+            'journal': [
+                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
+            ],
+        }
+        migrated = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(migrated['status'], 'migrated')
+        self.assertTrue(migrated['profile_imported'])
+        self.assertEqual(migrated['journal_imported'], 2)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Legacy')
+        entries = self.req('/api/journal')['entries']
+        self.assertEqual([x['payload']['legacy_id'] for x in entries], ['old-2', 'old-1'])
+        again = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(again['status'], 'already_migrated')
+        self.assertEqual(len(self.req('/api/journal')['entries']), 2)
+        self.assertTrue(self.req('/api/storage/status')['legacy_browser_migration_complete'])
+
+    def test_legacy_migration_conflict_does_not_overwrite_existing_data(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Existing', 'birthDate': '1990-01-01'}})
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'}, 'journal': []}
+        request = urllib.request.Request(self.base + '/api/migrate-browser-data', data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 409)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Existing')
+
+    def test_legacy_migration_rejects_invalid_dates_without_writing(self):
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'}, 'journal': [{'id':'x','date':'bad','category':'career','note':'n','createdAt':'2026-12-20T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_delete_profile_and_journal_routes(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Delete me', 'birthDate': '1990-01-01'}})
+        entry_id = self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'Delete me'}})['id']
+        self.assertTrue(self.delete('/api/journal/' + str(entry_id))['deleted'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+        self.assertTrue(self.delete('/api/profile')['deleted'])
+        self.assertIsNone(self.req('/api/profile')['profile'])
+
+if __name__=='__main__': unittest.main()""",
+        "add local migration/status/conflict/delete API integration tests",
     ),
 ])
 
