@@ -3937,16 +3937,16 @@ print("Verified separate Tong Shu selector-date and BaZi effective-date contexts
 # using the selected civil day's noon branch produces a stale descriptor.
 patch_source_file("engine/forecast.py", [
     (
-        '        descriptor = assess_hour(day_branch, t)\\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\\n        # must be derived from that effective day\\'s Day Pillar, not noon\\'s.\\n        hour_day_pillar = day_pillar(selected_date, t)\\n',
-        '        # Resolve the effective BaZi day before calculating any\\n        # day-branch-dependent hourly descriptor.\\n        hour_day_pillar = day_pillar(selected_date, t)\\n        descriptor = assess_hour(hour_day_pillar.branch, t)\\n',
+        '        descriptor = assess_hour(day_branch, t)\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\n        # must be derived from that effective day\\'s Day Pillar, not noon\\'s.\n        hour_day_pillar = day_pillar(selected_date, t)\n',
+        '        # Resolve the effective BaZi day before calculating any\n        # day-branch-dependent hourly descriptor.\n        hour_day_pillar = day_pillar(selected_date, t)\n        descriptor = assess_hour(hour_day_pillar.branch, t)\n',
         "use each hour's effective BaZi day branch for branch-opposition descriptor",
     ),
 ])
 
 patch_source_file("tests/test_forecast_pillars.py", [
     (
-        '    def test_zi_start_day_boundary_is_exposed(self):\\n',
-        '    def test_23_hour_branch_descriptor_uses_next_effective_day(self):\\n        selected = date(2026, 1, 8)  # 壬午; next effective day is 癸未.\\n        result = build_daily_diagnostic(selected)\\n        selected_23 = result["hourly_descriptors"][23]\\n        previous_23 = result["traditional_double_hours"][0]["clock_hours"][0]\\n        self.assertEqual(selected_23["day_pillar"]["branch"], "未")\\n        self.assertFalse(selected_23["opposes_day_branch"])\\n        self.assertEqual(previous_23["day_pillar"]["branch"], "午")\\n        self.assertTrue(previous_23["opposes_day_branch"])\\n\\n    def test_zi_start_day_boundary_is_exposed(self):\\n',
+        '    def test_zi_start_day_boundary_is_exposed(self):\n',
+        '    def test_23_hour_branch_descriptor_uses_next_effective_day(self):\n        selected = date(2026, 1, 8)  # 壬午; next effective day is 癸未.\n        result = build_daily_diagnostic(selected)\n        selected_23 = result["hourly_descriptors"][23]\n        previous_23 = result["traditional_double_hours"][0]["clock_hours"][0]\n        self.assertEqual(selected_23["day_pillar"]["branch"], "未")\n        self.assertFalse(selected_23["opposes_day_branch"])\n        self.assertEqual(previous_23["day_pillar"]["branch"], "午")\n        self.assertTrue(previous_23["opposes_day_branch"])\n\n    def test_zi_start_day_boundary_is_exposed(self):\n',
         "regress stale day-branch opposition descriptor across Zi rollover",
     ),
 ])
