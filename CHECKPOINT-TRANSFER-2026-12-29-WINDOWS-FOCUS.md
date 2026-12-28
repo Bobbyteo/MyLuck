@@ -104,3 +104,10 @@ Created [WINDOWS-PHASE1-RELEASE-BACKLOG.md](WINDOWS-PHASE1-RELEASE-BACKLOG.md) w
 4. Implement only fixes supported by evidence, then run a fresh Windows build and clean-machine acceptance.
 
 Do not publish an overall completion percentage or time estimate until the exact source tree and actual Phase 1 feature inventory have been audited.
+
+
+## PR #5 isolated test execution and review — 2026-12-29
+
+Fetched the exact PR #5 prototype files (rule engine, JSON importer, date helper and test module) and ran the eight tests in an isolated Python 3 runtime assembled from those files. Result: **8/8 passed**. This is an isolated reviewer run only, not GitHub Actions CI and not execution inside the full Windows app runtime. A review comment was added to PR #5 documenting the evidence and remaining limitations.
+
+PR #5 remains open/research-only. No production integration or merge is approved. Review follow-ups: add malformed-input/boundary tests and strengthen provenance/rights evidence. The current `source_locator` field alone cannot establish source edition, second-reader transcription approval, commercial redistribution rights or selector-date correctness. The date helper expects the caller to supply the intended local wall-clock datetime; timezone conversion and historical birthplace handling remain upstream.
