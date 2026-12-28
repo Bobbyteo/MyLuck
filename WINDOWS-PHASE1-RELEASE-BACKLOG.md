@@ -70,3 +70,12 @@ A, B and C can proceed in parallel. D can prepare its test matrix now but requir
 ## Progress reporting rule
 
 Do not assign an overall percentage or delivery date until the exact app source tree and feature inventory have been audited. Report verified completed work, in-progress work, blockers and estimates separately. A passing CI package job is one completed engineering gate, not a proxy for total Phase 1 completion.
+
+
+## Ephemeris licensing gate — checked 2026-12-29
+
+The official Swiss Ephemeris licensing page states that developers must choose AGPL or the Swiss Ephemeris Professional License before distributing software that contains Swiss Ephemeris. The AGPL path requires the whole software project to be AGPL or compatible; the professional license is listed at CHF 700 for six years. Source: https://www.astro.com/swisseph/swephinfo_e.htm
+
+The `pyswisseph` repository's published `LICENSE.txt` is AGPL-3.0: https://github.com/astrorigin/pyswisseph/blob/master/LICENSE.txt. Do not assume that the core Swiss Ephemeris dual-license terms automatically resolve the separate Python binding's licensing. Confirm the exact package/version and obtain written clarification from the relevant rights holder or qualified counsel before bundling or distributing it.
+
+Current build workflow installs `pyswisseph` for tests, then uninstalls it before packaging. First establish whether any production BaZi code imports or relies on it, what fallback is used in the frozen app, and whether that fallback meets the accuracy requirements. No license choice or purchase has been made.
