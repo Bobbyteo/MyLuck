@@ -25,3 +25,6 @@ This module is a source-neutral execution skeleton for later Volume 10/11 rules.
 4. Map exact source activity terms to separately reviewed app activity IDs.
 5. Create source-backed fixtures and compare against independent manual cases.
 6. Only then review whether any rule can be enabled for production.
+
+
+CI note: the research base branch now runs this directory's prototype tests on pull requests, separately from the main application test suite. These tests validate prototype behaviour only and do not approve any historical almanac values or production integration.
