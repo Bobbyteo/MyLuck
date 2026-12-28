@@ -4019,3 +4019,76 @@ patch_source_file("tests/test_solar_terms_swiss.py", [
     ),
 ])
 print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider reference test.")
+
+
+# Render actual hourly diagnostic API fields; branch opposition is descriptive
+# only and must never be presented as an auspiciousness verdict.
+patch_source_file("app.js", [
+    (
+        """async function loadDailyDiagnostic(){""",
+        """function formatHourlyDiagnostic(report){
+  const rows=(report.hourly_descriptors||[]).map(x=>{
+    const pillar=x.day_pillar||{};
+    const relation=x.opposes_day_branch===true?'Opposes the effective day branch':x.opposes_day_branch===false?'Does not oppose the effective day branch':'Branch relation unavailable';
+    return '<li><strong>'+escapeHtml(x.hour||'Time unavailable')+'</strong> · '+escapeHtml(x.hour_branch||'Branch unavailable')+'时 · effective BaZi date '+escapeHtml(x.effective_bazi_date||'—')+' · day pillar '+escapeHtml(pillar.chinese||'—')+' · '+escapeHtml(relation)+'</li>';
+  }).join('');
+  const periods=(report.traditional_double_hours||[]).map(x=>{
+    const hours=(x.clock_hours||[]).map(h=>escapeHtml(h.civil_date||'—')+' '+escapeHtml(h.hour||'—')+' ('+escapeHtml(h.effective_bazi_date||'—')+')').join(' + ');
+    return '<li><strong>'+escapeHtml(x.branch||'—')+'时 '+escapeHtml(x.period||'')+'</strong> · '+hours+'</li>';
+  }).join('');
+  return '<h3>24 civil-clock hour descriptors</h3><ul>'+(rows||'<li>No hourly descriptors supplied.</li>')+'</ul><p class="muted">Branch opposition is a calendar relationship only; it is not an auspicious or inauspicious-hour verdict.</p><h3>12 traditional double-hours</h3><ul>'+(periods||'<li>No double-hour grouping supplied.</li>')+'</ul><p class="muted">The 子 hour is one continuous 23:00–01:00 interval. The 23:00 segment belongs to the next effective BaZi date; 00:00 belongs to the selected effective date when its report date is selected.</p>';
+}
+async function loadDailyDiagnostic(){""",
+        "add field-correct hourly diagnostic formatter with effective-day context",
+    ),
+])
+
+app_path = root / "app.js"
+app_source = app_path.read_text(encoding="utf-8")
+pattern = r"    const hours=\(report\.hourly_descriptors\|\|\[\]\)\.slice\(0,12\).*?\n    panel\.innerHTML=.*?;\n"
+replacement = (
+    "    panel.innerHTML='<strong>Calendar diagnostic · '+escapeHtml(report.date||$('forecastDate').value)"
+    "+'</strong><p>Day pillar: '+escapeHtml(pillar.stem||'—')+' '+escapeHtml(pillar.branch||'—')"
+    "+'</p><p>Solar-term context: '+escapeHtml(facts.solar_context_status||'Not specified')"
+    "+'</p><p>'+escapeHtml(report.notice||'Diagnostic only; no personalised fortune score generated.')"
+    "+'</p>'+formatHourlyDiagnostic(report);\n"
+)
+app_source, count = re.subn(pattern, lambda _: replacement, app_source, count=1, flags=re.DOTALL)
+if count != 1:
+    raise SystemExit("Could not safely replace the old hourly diagnostic renderer.")
+app_path.write_text(app_source, encoding="utf-8")
+print("Applied full hourly diagnostic rendering.")
+
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        """console.log("Browser backup validation and restore tests passed.");""",
+        """const hourlyStart = app.indexOf("function formatHourlyDiagnostic");
+const hourlyEnd = app.indexOf("function loadDailyDiagnostic", hourlyStart);
+assert.ok(hourlyStart >= 0 && hourlyEnd > hourlyStart, "hourly formatter must exist");
+const hourlySandbox = { escapeHtml: value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])) };
+vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
+const sampleHours = Array.from({length:24}, (_, hour) => ({
+  hour: String(hour).padStart(2,"0")+":00", hour_branch: hour===23 || hour===0 ? "子" : "丑",
+  effective_bazi_date: hour===23 ? "2026-12-24" : "2026-12-23",
+  day_pillar: {chinese: hour===23 ? "癸未" : "壬午"},
+  opposes_day_branch: hour===23 ? false : hour===0 ? true : null
+}));
+const hourlyHtml = hourlySandbox.formatHourlyDiagnostic({
+  hourly_descriptors: sampleHours,
+  traditional_double_hours: [{branch:"子",period:"23:00–01:00",clock_hours:[
+    {civil_date:"2026-12-23",hour:"23:00",effective_bazi_date:"2026-12-24"},
+    {civil_date:"2026-12-24",hour:"00:00",effective_bazi_date:"2026-12-24"}
+  ]}]
+});
+assert.match(hourlyHtml, /24 civil-clock hour descriptors/);
+assert.match(hourlyHtml, /23:00/);
+assert.match(hourlyHtml, /00:00/);
+assert.match(hourlyHtml, /2026-12-24/);
+assert.match(hourlyHtml, /Opposes the effective day branch/);
+assert.match(hourlyHtml, /not an auspicious or inauspicious-hour verdict/);
+assert.match(hourlyHtml, /12 traditional double-hours/);
+assert.doesNotMatch(hourlyHtml, /<script>/);
+console.log("Browser backup and hourly diagnostic rendering tests passed.");""",
+        "add synthetic UI tests for actual API field mapping and Zi-hour effective date",
+    ),
+])
