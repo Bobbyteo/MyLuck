@@ -2130,7 +2130,7 @@ patch_source_file("tests/test_local_api.py", [
         "        self.req('/api/profile', {'profile': {'displayName': 'Different'}})\n"
         "        self.req('/api/restore', backup)\n"
         "        self.req('/api/restore', backup)\n"
-        "        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Backup')\n"
+        "        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Backup')\n"
         "        self.assertEqual(len(self.req('/api/journal')['entries']), 1)\n"
         "\n"
         "    def test_restore_accepts_bounded_payload_larger_than_normal_api_limit(self):\n"
