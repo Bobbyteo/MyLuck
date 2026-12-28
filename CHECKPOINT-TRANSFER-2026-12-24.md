@@ -442,3 +442,8 @@ A second inspection found that the first linked-card draft omitted the leftmost 
 The 286-card linked evidence ZIP has been regenerated with corrected coordinates. SHA-256: 83714ba86463f501785d9e617688b3190e8a2bfb2b7d2c5ac44ab298060fd9be. Breakdown: T01 70; T02 frame 36 96; T02 frame 37 right page 96; frame-37 gutter-side 司命／勾陳 24. This is a runtime-only research aid, not a GitHub artifact or approved transcription. Frame-37 gutter row-key association remains unconfirmed. The separate NLC OCR candidate omits the visible NDL 天官貴人 T01 column and must not be used as a complete transcription candidate. No selector values, algorithms or production data were approved or changed. No app code changed; no PR was merged. Historical selector-date basis at Zi remains unresolved.
 
 Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
+
+
+### Frame-37 gutter linkage clarification — 28 December 2026
+
+The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 key lane are all in the same NDL frame R0000037, on opposite leaves of one photographed spread. Describe this as same-frame, cross-leaf/cross-gutter, not cross-frame. The row-key association remains provisional pending verification of row baselines/rules across the binding shadow. Latest regenerated 286-card ZIP SHA-256: bdc233bcc15fe5ffc6fcc1394bbfb1df00648614ad8f6e304b0c606749348ade; this supersedes earlier package hashes. No selector cell values were accepted.
