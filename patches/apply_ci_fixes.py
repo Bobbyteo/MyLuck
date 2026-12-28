@@ -4325,12 +4325,7 @@ workbench_path = root / "engine/workbench.py"
 workbench_source = workbench_path.read_text(encoding="utf-8")
 if 'birth_time_accuracy: str = "unknown"' not in workbench_source:
     signature_pattern = r"include_luck_pillars: bool = True\)\s*-> dict:"
-    signature_replacement = (
-        'include_luck_pillars: bool = True,\\n'
-        '                         birth_time_accuracy: str = "unknown",\\n'
-        '                         birth_place: str | None = None,\\n'
-        '                         residence: str | None = None) -> dict:'
-    )
+    signature_replacement = 'include_luck_pillars: bool = True, birth_time_accuracy: str = "unknown", birth_place: str | None = None, residence: str | None = None) -> dict:'
     workbench_source, signature_count = re.subn(
         signature_pattern, signature_replacement, workbench_source, count=1)
     if signature_count != 1:
