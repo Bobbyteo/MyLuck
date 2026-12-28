@@ -115,3 +115,26 @@ Do not treat the backend PR as completing the storage workstream. Preserve brows
 - The UI migration does not delete legacy localStorage. If SQLite and browser data both exist, the user is asked which store to use; the other copy remains untouched and can be exported. If migration/read-back fails or the API is unavailable, editing is disabled and browser data remains read-only.
 
 **Remaining after PR #30:** clean-install and upgrade testing on a Windows account with existing WebView2 localStorage, conflict-path validation, backup/restore testing, and verification that all profile/journal consumers now use SQLite. Only then can the storage workstream be considered complete.
+
+
+## Source-level UI integration map and remaining manual checks
+
+The current source snapshot used to target the UI migration was downloaded from GitHub Actions artifact 18066238484 (run #129), SHA-256 6d5eacd3dcf93483f687d9f5011a7773e298a207373ec9c9cc1b13b03fa01676. The snapshot confirms that the packaged desktop runtime imports ApiHandler from engine.local_api and creates LocalStore in DesktopRuntime, so the SQLite API is the same loopback service used by the Windows executable.
+
+The UI patch replaces the legacy profile loader/status, journal reader/renderer, profile save/clear, journal add/delete, backup export/import and startup sequence. It also redirects the BaZi report and supporting-calculation profile consumers to the in-memory SQLite-backed profile. Legacy localStorage keys are read only for one-time migration/recovery; they are not removed.
+
+Automated coverage now includes:
+- mapping SQLite journal rows to the UI shape, including legacy IDs and numeric database IDs;
+- newest-first ordering and exact profile/journal read-back comparison;
+- successful one-time migration;
+- simultaneous SQLite/browser data conflict with a read-only legacy choice;
+- read-back mismatch and local API outage fallback;
+- assertion that migration startup does not write to or delete localStorage.
+
+Still required on an actual Windows user profile:
+- migrate a real existing WebView2 profile and journal and verify the displayed values;
+- start the app again and confirm the migration is not repeated;
+- create, edit, delete and restart with profile/journal data;
+- test both choices when SQLite and browser storage both contain data;
+- export and restore both SQLite backups and legacy browser backups;
+- verify that no profile/journal writes remain in localStorage and that no legacy data is deleted automatically.
