@@ -298,3 +298,17 @@ Merged [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) as `40b8ef4796b1deb2
 
 - PR #27 is the refreshed branch against the latest main. It carries the stored time accuracy into BaZi reports, compares both endpoints for approximate intervals, flags unknown Hour Pillar as unestablished, retains birthplace/residence as plain text without geocoding, and includes exact/approx15/approx2/unknown/location tests.
 - PR #27 Windows workflow run #213 is in progress. Earlier base PR #22 was closed as superseded; do not merge until #27's latest complete Windows CI run succeeds.
+
+
+## BaZi birth-time context and CI fail-fast merged — 2026-12-29
+
+Merged [PR #20](https://github.com/Bobbyteo/MyLuck/pull/20) as `9baa8e3a42aa709b522351680136b04d8ee19f66`. The profile's birth-time accuracy and reported birthplace now flow through the local API into the BaZi report. Day/Hour Pillar reliability is qualified for exact, ±15–30 minute, ±1–2 hour and unknown inputs; the report flags possible 23:00 Zi rollover uncertainty and explicitly states that birthplace is recorded but not used to infer historical timezone/longitude. The selector now defaults to **Unknown**, not Exact. PR run #201 passed **313 application tests/284 subtests and 25 repository tests/6 subtests**, plus frontend, EXE, installer and install/uninstall checks.
+
+Merged [PR #26](https://github.com/Bobbyteo/MyLuck/pull/26) as `204b8694de189593cab7cdfee26a00b7e1b098f3`. The Windows workflow now checks `$LASTEXITCODE` immediately after each Python test suite, so a failure in the application suite cannot be masked by a later successful repository-level suite. Branch push run #210 passed **313 application tests/284 subtests and 25 repository tests/6 subtests**, plus full packaging/install checks. Main push run #216 is the final default-branch verification and is in progress.
+
+The earlier main run #174 failed in the hourly-renderer test harness; the test extraction boundary was corrected in PR #20. The earlier PR #20 run that reported success while five tests failed was not accepted as evidence; the subsequent run #201 logs were inspected and confirmed both suites passed. CI is now fail-fast.
+
+### Remaining P0
+- LocalStorage/SQLite split-brain persistence and loss-safe migration remain unresolved; see [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md).
+- Production solar-term provider remains low-order/provisional; 30-minute guard is conservative only.
+- Production Tong Shu remains Day Officers/basic descriptors only; source transcription, rights and verified selector data remain outstanding.
