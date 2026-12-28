@@ -4058,3 +4058,37 @@ if count != 1:
     raise SystemExit("Could not safely replace the old hourly diagnostic renderer.")
 app_path.write_text(app_source, encoding="utf-8")
 print("Applied full hourly diagnostic rendering.")
+
+patch_source_file("tests/test_frontend_backup.js", [
+    (
+        """console.log("Browser backup validation and restore tests passed.");""",
+        """const hourlyStart = app.indexOf("function formatHourlyDiagnostic");
+const hourlyEnd = app.indexOf("function loadDailyDiagnostic", hourlyStart);
+assert.ok(hourlyStart >= 0 && hourlyEnd > hourlyStart, "hourly formatter must exist");
+const hourlySandbox = { escapeHtml: value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])) };
+vm.runInNewContext(app.slice(hourlyStart, hourlyEnd) + "\\\\nthis.formatHourlyDiagnostic = formatHourlyDiagnostic;", hourlySandbox);
+const sampleHours = Array.from({length:24}, (_, hour) => ({
+  hour: String(hour).padStart(2,"0")+":00", hour_branch: hour===23 || hour===0 ? "子" : "丑",
+  effective_bazi_date: hour===23 ? "2026-12-24" : "2026-12-23",
+  day_pillar: {chinese: hour===23 ? "癸未" : "壬午"},
+  opposes_day_branch: hour===23 ? false : hour===0 ? true : null
+}));
+const hourlyHtml = hourlySandbox.formatHourlyDiagnostic({
+  hourly_descriptors: sampleHours,
+  traditional_double_hours: [{branch:"子",period:"23:00–01:00",clock_hours:[
+    {civil_date:"2026-12-23",hour:"23:00",effective_bazi_date:"2026-12-24"},
+    {civil_date:"2026-12-24",hour:"00:00",effective_bazi_date:"2026-12-24"}
+  ]}]
+});
+assert.match(hourlyHtml, /24 civil-clock hour descriptors/);
+assert.match(hourlyHtml, /23:00/);
+assert.match(hourlyHtml, /00:00/);
+assert.match(hourlyHtml, /2026-12-24/);
+assert.match(hourlyHtml, /Opposes the effective day branch/);
+assert.match(hourlyHtml, /not an auspicious or inauspicious-hour verdict/);
+assert.match(hourlyHtml, /12 traditional double-hours/);
+assert.doesNotMatch(hourlyHtml, /<script>/);
+console.log("Browser backup and hourly diagnostic rendering tests passed.");""",
+        "add synthetic UI tests for actual API field mapping and Zi-hour effective date",
+    ),
+])
