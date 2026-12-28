@@ -189,3 +189,28 @@ Sources: https://www.astro.com/swisseph/swephinfo_e.htm ; https://github.com/ast
 Opened [PR #11](https://github.com/Bobbyteo/MyLuck/pull/11) to add a `pull_request` trigger using the same path filters as the existing `push` trigger. This is a CI configuration change only; it leaves existing permissions and build steps unchanged. A Windows workflow run was observed for PR #11 (run ID 52336277978); at the time of this update, source extraction, patch application, Node setup/frontend syntax checks and build-tool installation had passed, while the full Python test suite was still running. Do not merge until the complete workflow succeeds and the diff is reviewed.
 
 Expanded research-only PR #5 with `test_tongshu_rule_engine.py`, covering fail-closed missing matches, provisional/disabled rule gating, priority, conflict review, duplicate IDs, required/forbidden signals, NEITHER and source-locator validation. These new tests are not yet executed; PR #5 remains unmerged and no historical almanac data or production wiring has been added.
+
+
+## Exact Windows source tree obtained and audited — 2026-12-29
+
+The temporary audit PR #12 produced the exact post-extraction/post-patch source artifact. It was downloaded and SHA-256 verified; see [WINDOWS-SOURCE-AUDIT-2026-12-29.md](WINDOWS-SOURCE-AUDIT-2026-12-29.md) for provenance, findings and remediation order.
+
+### Source artifact and validation evidence
+- Workflow run #129 succeeded end-to-end, including source extraction, patch application, frontend syntax, all Python tests, compilation, PyInstaller EXE smoke test, Inno Setup build, and install/launch/uninstall smoke test.
+- Source artifact #18066238484 SHA-256: `6d5eacd3dcf93483f687d9f5011a7773e298a207373ec9c9cc1b13b03fa01676`; expires 2026-12-31. The temporary PR #12 is now closed after retrieval.
+- Independent local audit checks: 301 Python tests passed with 260 subtests (the repository-level installer-config test was excluded because the source-only artifact omits `.github/workflows`); Node syntax checks and frontend backup tests passed. The full Windows CI run included the repository workflow file and passed all 304 tests and 260 subtests.
+
+### Confirmed P0 product blockers
+1. **Split-brain persistence:** UI profile/journal/backup use browser localStorage; backend separately creates SQLite and exposes profile/journal/backup APIs, but the UI does not call them. Their backup formats differ. SQLite backup tests therefore do not cover records created in the UI. Make SQLite the single local source of truth, connect the UI, configure a deliberate per-user WebView2 storage path, and migrate existing localStorage records safely.
+2. **BaZi timing:** production uses low-order Meeus-style solar-term calculations, not the optional Swiss adapter. The largest sampled 2026 HKO Jie residual is ~13m53s; the 20-minute guard tests use the model's own boundary rather than HKO's published timestamp. PR #13 proposes a 30-minute guard, HKO-boundary ±15-minute tests, a fixed 2022 HKO timestamp and a 23:00 branch-descriptor correction. PR #13 remains under CI; no fix is merged yet.
+3. **Birth-time metadata:** UI collects time accuracy, birthplace and residence, but the BaZi request omits them. The calculation uses manually entered IANA timezone and defaults to civil time; approximate/unknown birth-time uncertainty is not reflected in the report.
+4. **Tong Shu coverage:** production uses only 12 Day Officers and branch descriptors. No activity 宜忌, daily stars, 28 mansions or verified auspicious-hour data are integrated; research ruleset is not connected to the production daily path.
+
+Other audit notes: scoring correctly remains disabled; local API and UI bind to loopback; uninstall/data retention and WebView2 profile location need explicit acceptance; the home diagnostic UI reads the wrong hourly field name and displays generic status text instead of the branch descriptor.
+
+### Active follow-up
+- PR #13: [correct Zi rollover branch descriptor, widen conservative Jie review guard, and pin HKO reference test](https://github.com/Bobbyteo/MyLuck/pull/13). One earlier push run failed due a patch-script syntax error; that was corrected. The latest run #140 has passed source extraction, patch application and frontend checks and is progressing through build-tool installation/tests. Do not merge until the latest complete run succeeds.
+- PR #11 has been merged after Windows CI run #123 passed; PR CI now runs automatically for relevant changes.
+- Temporary source snapshot PRs #6 and #12 are closed; no temporary source artifact upload step was merged to main.
+
+No app source change has been merged as a result of the audit. See the source audit report for the complete findings and prioritised remediation plan.
