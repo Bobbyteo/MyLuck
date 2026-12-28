@@ -61,9 +61,8 @@ Never overwrite historical checkpoint notes; append dated updates or create a ne
 - [Phase 1 forecast signal and aggregation policy (draft)](PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md)
 - [Tong Shu primary-source transcription ledger](TONGSHU-TRANSCRIPTION-LEDGER.md)
 
-- [Windows local data consolidation and migration plan](WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md)
-
 - [BaZi validation coverage matrix](BAZI-VALIDATION-COVERAGE-MATRIX.md)
+- [BaZi validation baseline and source/licensing notes](BAZI-VALIDATION-BASELINE.md)
 
 
 ## Verified baseline and current work — 2026-12-29
