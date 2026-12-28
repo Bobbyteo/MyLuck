@@ -4045,13 +4045,13 @@ function loadDailyDiagnostic(){""",
 
 app_path = root / "app.js"
 app_source = app_path.read_text(encoding="utf-8")
-pattern = r"    const hours=.*?\n    panel\.innerHTML=.*?;\n"
+pattern = r"    const hours=\(report\.hourly_descriptors\|\|\[\]\)\.slice\(0,12\).*?\n    panel\.innerHTML=.*?;\n"
 replacement = (
     "    panel.innerHTML='<strong>Calendar diagnostic · '+escapeHtml(report.date||$('forecastDate').value)"
     "+'</strong><p>Day pillar: '+escapeHtml(pillar.stem||'—')+' '+escapeHtml(pillar.branch||'—')"
     "+'</p><p>Solar-term context: '+escapeHtml(facts.solar_context_status||'Not specified')"
     "+'</p><p>'+escapeHtml(report.notice||'Diagnostic only; no personalised fortune score generated.')"
-    "+'</p>'+formatHourlyDiagnostic(report);\\n"
+    "+'</p>'+formatHourlyDiagnostic(report);\n"
 )
 app_source, count = re.subn(pattern, lambda _: replacement, app_source, count=1, flags=re.DOTALL)
 if count != 1:
