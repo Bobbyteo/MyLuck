@@ -156,3 +156,12 @@ New work items: issues #14 (birth-time accuracy/birthplace inputs) and #15 (hour
 - Drafted the Phase 1 signal/aggregation policy and Tong Shu source transcription ledger; both are checkpoint documentation only and do not approve calculations or scores.
 - Research-only PR #5 passed Windows workflow #132 and was merged into the research base branch only, not main.
 - PR #17 targets the verified Home-screen hourly descriptor mapping defect. Run #155 caught a syntax error in the first implementation; patch matcher and newline handling have been corrected in the latest branch head, awaiting a fresh Windows run.
+
+
+## Tong Shu research prototype merged; hourly UI fix in progress — 2026-12-29
+
+PR #16 merged as `9fc8bfceb6ce3ed237305d8410d14f6447b69a2c`. Research-only evaluator/importer/date helper is now in `research/prototypes`; tests are run from repository-level `tests`. PR run #150 passed 306 app tests/284 subtests plus 25 prototype tests/6 subtests and the full Windows package/install pipeline. Main push run #156 passed the same suites and build/install checks. Artifact #18068237120 SHA-256 `2ea934e38264b87fe5274ee825d137f62a0ddeecdfdde7f1a355541bca55bc51`. Original PR #5 is closed as superseded. No historic selector values or production wiring were added.
+
+PR #18 is the hourly diagnostic UI correction: render all 24 civil-clock rows and all 12 traditional double-hour periods using actual API fields, show effective BaZi date and explicitly label branch opposition as descriptive only. Initial CI failed due an async modifier and test newline escaping; the latest run #164 passed patch application, frontend syntax and Python tests and is progressing through packaging. Do not merge until complete.
+
+P0 data architecture: [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md) documents the proposed loss-safe localStorage-to-SQLite migration; no migration code yet.
