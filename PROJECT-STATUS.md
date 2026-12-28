@@ -235,3 +235,11 @@ The solar-term provider remains the low-order Meeus-style estimated provider; a 
 ## Local data architecture remediation plan — 2026-12-29
 
 Created [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md). Proposed direction: SQLite as the single authoritative local profile/journal store, with one-time loss-safe/idempotent migration from the current browser localStorage keys, one backup format, explicit per-user data path, and clear uninstall retention. This is a plan only; no storage source code has been changed yet. The migration must not overwrite either store when both contain data and must leave legacy browser records intact until SQLite read-back verification succeeds.
+
+
+## Parallel methodology and source work — 2026-12-29
+
+- Added [PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md](PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md), a non-approved draft defining the five category taxonomy, source/provenance requirements, missing/conflict behaviour and the conditions that must be met before any combined assessment can be enabled. It explicitly preserves null scores and does not approve any signal or weighting.
+- Added [TONGSHU-TRANSCRIPTION-LEDGER.md](TONGSHU-TRANSCRIPTION-LEDGER.md) with NDL PID/frame identifiers, the missing `天官貴人` OCR-column issue, cell-level transcription schema, second-reader and rights gates. It contains no historical selector values and keeps production hourly recommendations disabled.
+- Research-only PR #5 has passed Windows workflow run #132 and has been squash-merged into the research base branch `research/zi-hour-selector-date-convention` (merge commit `54a1e8983a710fbc7f39de5ccc4e090a2a1d3beb`). It remains isolated from `main`; no real almanac values or production integration were added.
+- PR #17 addresses the hourly diagnostic UI field mapping. Its first run #155 failed: the regex matcher was too broad and the patch emitted a literal backslash-n into JavaScript, removing the formatter before the test. Both defects were corrected in the latest branch commit `5b6be206dbfed56839460c5b8283d551f50f63c7`; the new Windows push workflow is running. Do not merge until the corrected source passes syntax, frontend regression, full test suite and installer checks.
