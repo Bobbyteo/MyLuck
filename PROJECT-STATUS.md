@@ -257,3 +257,28 @@ Local data architecture remains P0: the migration plan is recorded in [WINDOWS-D
 ## Hourly diagnostic UI correction merged — 2026-12-29
 
 Merged [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) as `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`. The Home-screen daily diagnostic now uses the actual API response fields, displays all 24 civil-clock hour descriptors and all 12 traditional double-hour periods, shows each segment's effective BaZi date, and explicitly says branch opposition is a descriptive calendar relationship rather than an auspicious/inauspicious judgement. The synthetic Node renderer test passed. PR workflow run #164 passed 306 application tests/284 subtests, 25 research tests/6 subtests, and all EXE/installer/install/uninstall checks. Main push verification is pending.
+
+
+## Main-branch build and latest UI/BaZi work — 2026-12-29
+
+### Main build verification
+- Main commit `19c3d64d385ed6a728037457694383eb6648fe9c` (PR #13 merge) passed Windows workflow run #141: 306 tests, 284 subtests, 5 research-helper tests, frontend syntax, Python compilation, frozen EXE smoke test, Inno Setup installer build and install/launch/uninstall smoke test. Development artifact #18068246806 SHA-256 `31b56d7f759242946aefcae1141bb678769f4704c57060c18f7afca17a54ae32`, expires 2027-01-11. This is a dev build, not release acceptance.
+- Main has since advanced to `977f4634bb0ff9cdcdca2808cfd6d11e5be0953f` with the local-data migration plan documentation.
+
+### Hourly diagnostic UI correction
+- The renderer was added to main in commit `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`: all 24 civil-clock descriptors and 12 traditional double-hour groupings, correct API fields, effective BaZi dates and explicit non-judgemental branch-opposition wording.
+- Main push run #174 exposed a frontend test harness extraction-boundary bug: the VM slice included the `async ` prefix from the next function and raised `ReferenceError: async is not defined`. The UI renderer itself passed Node syntax check; the failing test harness is tracked in [PR #25](https://github.com/Bobbyteo/MyLuck/pull/25), changing the terminator to the full `async function` declaration. PR #25 Windows workflow run #196 is progressing through the Python suite after source patch and frontend syntax passed.
+- Duplicate UI PRs #17, #21 and #23 were closed to avoid duplicate renderer patches. The main code is already present; PR #25 is only the test harness correction.
+
+### Birth-time accuracy report
+- [PR #22](https://github.com/Bobbyteo/MyLuck/pull/22) adds the profile's `exact/approx15/approx2/unknown` accuracy classification to BaZi reports, compares both endpoints for approximate intervals, flags unknown Hour Pillar as not established, and preserves birthplace/residence text without geocoding or inferred timezone/coordinates. Civil time remains default.
+- First run failed because the pre-existing hourly test harness bug blocked the suite. Latest branch commit `a3810541586ec4f4b19cd75eb73db030b609e00d` includes the same harness boundary correction. Windows run #198 is now progressing through build-tool installation; full tests and installer steps remain pending.
+- Earlier PR #19 was closed as superseded by #22.
+
+### Research-only Tong Shu prototype
+- PR #5 passed Windows workflow #132 and was squash-merged into `research/zi-hour-selector-date-convention` as `54a1e8983a710fbc7f39de5ccc4e090a2a1d3beb`. It remains isolated from main; no historical selector values or production wiring were added.
+
+### Documentation added
+- `PHASE1-FORECAST-SIGNAL-POLICY-DRAFT.md` — draft only; no scoring approval.
+- `TONGSHU-TRANSCRIPTION-LEDGER.md` — NDL source-frame and second-reader/rights ledger; no cell values approved.
+- `WINDOWS-LOCAL-DATA-MIGRATION-PLAN.md` — proposed SQLite single-store migration; no migration code implemented.
