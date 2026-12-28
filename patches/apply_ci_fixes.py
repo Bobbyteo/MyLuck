@@ -4019,3 +4019,135 @@ patch_source_file("tests/test_solar_terms_swiss.py", [
     ),
 ])
 print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider reference test.")
+
+
+# Carry the user's recorded birth-time accuracy into the BaZi report. For
+# approximate times, compare both interval endpoints; never infer coordinates
+# or silently switch from civil time to a solar-time convention.
+patch_source_file("engine/workbench.py", [
+    (
+        """def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",
+                         solar_time_mode: str = "civil",
+                         longitude_degrees: float | None = None,
+                         gender_convention: str | None = None,
+                         include_luck_pillars: bool = True) -> dict:""",
+        """def assess_birth_time_accuracy(birth_datetime: str, *, timezone_name: str,
+                                accuracy: str) -> dict:
+    from datetime import timedelta
+    if accuracy not in {"exact", "approx15", "approx2", "unknown"}:
+        raise ValueError("birth_time_accuracy must be exact, approx15, approx2 or unknown")
+    if accuracy == "exact":
+        return {"classification": accuracy, "status": "USER_REPORTED_EXACT",
+                "uncertainty_minutes_each_side": 0, "unstable_pillars": [],
+                "boundary_sensitive": False,
+                "notice": "The user classified this time as exact; this is not independent verification.",
+                "timezone_assumption": timezone_name}
+    if accuracy == "unknown":
+        return {"classification": accuracy, "status": "TIME_UNKNOWN",
+                "uncertainty_minutes_each_side": None, "unstable_pillars": ["hour"],
+                "boundary_sensitive": True,
+                "notice": "Birth time is unknown. The displayed clock-time chart cannot establish a reliable Hour Pillar; do not infer birth-time precision from it.",
+                "timezone_assumption": timezone_name}
+    minutes = 15 if accuracy == "approx15" else 120
+    instant = datetime.fromisoformat(birth_datetime.replace("Z", "+00:00"))
+    if instant.tzinfo is None or instant.utcoffset() is None:
+        raise ValueError("birth_datetime must include a UTC offset")
+    start, end = instant - timedelta(minutes=minutes), instant + timedelta(minutes=minutes)
+    left = calculate_four_pillars(start, timezone_name=timezone_name)
+    right = calculate_four_pillars(end, timezone_name=timezone_name)
+    unstable = []
+    for key in ("year", "month", "day", "hour"):
+        lp = left.get("pillars", {}).get(key, {}).get("chinese")
+        rp = right.get("pillars", {}).get(key, {}).get("chinese")
+        if lp != rp:
+            unstable.append(key)
+    boundary_sensitive = bool(unstable or
+        left.get("solar_term_context", {}).get("requires_manual_verification") or
+        right.get("solar_term_context", {}).get("requires_manual_verification"))
+    return {"classification": accuracy, "status": "INTERVAL_ENDPOINTS_COMPARED",
+            "uncertainty_minutes_each_side": minutes, "unstable_pillars": unstable,
+            "boundary_sensitive": boundary_sensitive,
+            "notice": ("Pillars change between the tested interval endpoints; affected pillars are not stable."
+                       if unstable else "No pillar change was detected at the interval endpoints. This does not prove every instant within the interval is equivalent."),
+            "timezone_assumption": timezone_name,
+            "interval_start": start.isoformat(), "interval_end": end.isoformat()}
+
+
+def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",
+                         solar_time_mode: str = "civil",
+                         longitude_degrees: float | None = None,
+                         gender_convention: str | None = None,
+                         include_luck_pillars: bool = True,
+                         birth_time_accuracy: str = "unknown") -> dict:""",
+        "add birth-time accuracy endpoint assessment",
+    ),
+    (
+        """    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
+    return report""",
+        """    report["birth_time_assessment"] = assess_birth_time_accuracy(
+        birth_datetime, timezone_name=timezone_name, accuracy=birth_time_accuracy)
+    report["birthplace_context"] = {
+        "timezone_source": "user_selected_timezone",
+        "coordinates_resolved": False,
+        "solar_time_mode": solar_time_mode,
+        "notice": "Birthplace text is not geocoded. The selected timezone is a user assumption; no longitude or historical timezone is inferred."
+    }
+    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
+    return report""",
+        "attach accuracy and transparent birthplace/timezone assumptions",
+    ),
+])
+patch_source_file("engine/local_api.py", [
+    (
+        """gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True)))""",
+        """gender_convention=data.get('gender_convention'), include_luck_pillars=data.get('include_luck_pillars',True), birth_time_accuracy=data.get('birth_time_accuracy','unknown')))""",
+        "pass recorded birth-time accuracy to workbench",
+    ),
+])
+patch_source_file("app.js", [
+    (
+        """  const audit=r.convention_audit||{};""",
+        """  const audit=r.convention_audit||{}, timeAssessment=r.birth_time_assessment||{};
+  const timeHtml='<h3>Birth-time accuracy and location assumptions</h3><p>Recorded accuracy: '+escapeHtml(timeAssessment.classification||'unknown')+'. '+escapeHtml(timeAssessment.notice||'Birth-time accuracy was not supplied.')+'</p><p class="muted">Timezone assumption: '+escapeHtml(timeAssessment.timezone_assumption||'user-selected timezone')+'. Birthplace coordinates and historical timezone are not inferred; civil time remains the default.</p>';
+  """,
+        "prepare clear birth-time uncertainty and timezone disclosure",
+    ),
+    (
+        """const auditHtml=timeHtml+`<h3>Day-boundary and timing audit</h3>""",
+        """const auditHtml=timeHtml+`<h3>Day-boundary and timing audit</h3>""",
+        "show birth-time qualification before the timing audit",
+    ),
+    (
+        """gender_convention:choice==='none'?null:choice,include_luck_pillars:true})""",
+        """gender_convention:choice==='none'?null:choice,include_luck_pillars:true,birth_time_accuracy:profile.timeAccuracy||'unknown'})""",
+        "send profile birth-time accuracy to API",
+    ),
+])
+patch_source_file("tests/test_workbench.py", [
+    (
+        """if __name__ == "__main__":""",
+        """    def test_birth_time_accuracy_unknown_flags_hour_as_unestablished(self):
+        report = bazi_analysis_report("1990-01-01T04:00:00+08:00",
+            timezone_name="Asia/Singapore", birth_time_accuracy="unknown")
+        assessment = report["birth_time_assessment"]
+        self.assertEqual(assessment["classification"], "unknown")
+        self.assertIn("hour", assessment["unstable_pillars"])
+        self.assertTrue(assessment["boundary_sensitive"])
+
+    def test_exact_birth_time_is_labelled_user_reported_not_independently_verified(self):
+        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
+            timezone_name="Asia/Singapore", birth_time_accuracy="exact")
+        self.assertEqual(report["birth_time_assessment"]["status"], "USER_REPORTED_EXACT")
+
+    def test_approximate_birth_time_compares_both_interval_endpoints(self):
+        report = bazi_analysis_report("1990-01-01T12:00:00+08:00",
+            timezone_name="Asia/Singapore", birth_time_accuracy="approx15")
+        assessment = report["birth_time_assessment"]
+        self.assertEqual(assessment["uncertainty_minutes_each_side"], 15)
+        self.assertIn("interval_start", assessment)
+        self.assertIn("interval_end", assessment)
+
+if __name__ == "__main__":""",
+        "test exact, approximate and unknown birth-time classifications",
+    ),
+])
