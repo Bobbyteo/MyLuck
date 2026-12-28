@@ -4557,3 +4557,13 @@ patch_source_file("tests/test_local_api.py", [
         "test safe legacy migration, conflict, validation, status and delete APIs",
     ),
 ])
+
+
+# The store is attached to the request-handler class, not the HTTPServer object.
+patch_source_file("engine/local_api.py", [
+    (
+        """self.server.store""",
+        """self.store""",
+        "use the configured request-handler store for migration and delete routes",
+    ),
+])
