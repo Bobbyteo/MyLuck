@@ -34,3 +34,32 @@ Official references:
 ## Phase 1 release boundary
 
 Phase 1 remains BaZi + Tong Shu only. Windows installable release first; iOS follows after Windows Phase 1 is usable. Zi Wei Dou Shu remains Phase 3. Existing Windows CI #98 is a successful development build, not final release acceptance. No PR merge is authorised by this note.
+
+
+## New primary-scan visual verification — 28 December 2026 (continued)
+
+### NDL PID 2574124: Volume 11 confirmed
+
+The Wikimedia Commons page viewer successfully exposed the PDF page images for the Commons copy of NDL PID 2574124. This is the same scan identified by DOI `10.11501/2574124`, and the Commons metadata reports the 1741 Wuyingdian edition, catalogue item [6], 101 PDF pages and 9,860 × 9,225 pixel original.
+
+Visual inspection:
+- PDF page 1: bound blue cover; no printed juan title.
+- **PDF page 2: title leaf visibly reads `欽定協紀辨方書卷十一` and `用事`. This confirms that PID 2574124 contains printed Volume 11 《用事》.**
+- PDF page 3: opening body spread; the running marginal label visibly includes `卷十一 用事目錄`, and the contents list begins. This corroborates the page-2 title leaf.
+- PDF page numbers are Commons/PDF viewer indices, not NDL IIIF canvas indices and not printed folios. The printed folio on the title leaf is not established by this inspection.
+
+The NDL catalogue's item label [6] is therefore not to be interpreted as printed 卷六. It contains printed 卷十一. The Commons scan is a route to inspect the same NDL source; use NDL PID and DOI as source identity, and record Commons PDF page separately.
+
+### Volume 10 status
+
+Volume 10 《宜忌》 is **not yet located or verified**. Do not infer that it is in PID 2574124 merely because Volume 11 is there. The immediately preceding NDL PID 2574123 (item [5]) has a Commons PDF copy listed as 111 pages, but its final pages/title leaves have not yet been inspected for the Volume 10 ending/opening boundary. Next inspect the final pages of PID 2574123 and adjacent scans as necessary to locate the printed 卷十 title leaf.
+
+### Source links and visual evidence
+
+- NDL PID 2574124 record: https://ndlsearch.ndl.go.jp/books/R100000039-I2574124
+- Commons PDF page viewer: https://commons.wikimedia.org/wiki/File:NDL2574124_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(6).pdf
+- PDF page 2 preview (title leaf): https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/NDL2574124_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%286%29.pdf/page2-960px-NDL2574124_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%286%29.pdf.jpg
+- PDF page 3 preview (opening contents): https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/NDL2574124_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%286%29.pdf/page3-960px-NDL2574124_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.%286%29.pdf.jpg
+- NDL PID 2574123 Commons file record (next candidate for Volume 10 location): https://commons.wikimedia.org/wiki/File:NDL2574123_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(5).pdf
+
+No Volume 10 rule extraction has begun. No new Tong Shu values or production signals are approved.
