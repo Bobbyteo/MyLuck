@@ -4255,11 +4255,7 @@ print("Set unknown as the default birth-time accuracy and added a UI regression 
 # interval endpoints. The entered civil time remains the calculation anchor.
 patch_source_file("engine/workbench.py", [
     (
-        """def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",
-                         solar_time_mode: str = "civil",
-                         longitude_degrees: float | None = None,
-                         gender_convention: str | None = None,
-                         include_luck_pillars: bool = True) -> dict:""",
+        """def bazi_analysis_report(""",
         """def assess_birth_time_accuracy(birth_datetime: str, *, timezone_name: str,
                                 accuracy: str) -> dict:
     from datetime import timedelta
@@ -4302,15 +4298,16 @@ patch_source_file("engine/workbench.py", [
             "interval_start": start.isoformat(), "interval_end": end.isoformat()}
 
 
-def bazi_analysis_report(birth_datetime: str, *, timezone_name: str = "Asia/Singapore",
-                         solar_time_mode: str = "civil",
-                         longitude_degrees: float | None = None,
-                         gender_convention: str | None = None,
-                         include_luck_pillars: bool = True,
+def bazi_analysis_report(""",
+        "insert birth-time interval assessment helper before the report builder",
+    ),
+    (
+        """include_luck_pillars: bool = True) -> dict:""",
+        """include_luck_pillars: bool = True,
                          birth_time_accuracy: str = "unknown",
                          birth_place: str | None = None,
                          residence: str | None = None) -> dict:""",
-        "add birth-time accuracy, interval checks and explicit location assumptions",
+        "add accuracy and location context parameters",
     ),
     (
         """    report["report_type"] = "provisional_structured_bazi_analysis_not_validated_fortune_reading"
