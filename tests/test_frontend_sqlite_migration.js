@@ -104,6 +104,8 @@ async function runMigrationScenario({ legacyData, initialStatus, initialDb, conf
     "\n  }" +
     "\n  throw new Error('unexpected API path ' + path);" +
     "\n};" +
+    "\nshowStorageNotice = (message, actions) => notices.push({ message, actions: actions || [] });" +
+    "\nsetStorageModeUI = () => {};" +
     "\nthis.initializeLocalData = initializeLocalData;" +
     "\nthis.readState = () => ({ storageMode, activeProfile, activeJournal });";
   vm.runInNewContext(setup, flowSandbox);
