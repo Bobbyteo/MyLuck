@@ -45,3 +45,5 @@ At every meaningful milestone, record:
 6. updated progress estimate, clearly labelled as estimate where not measured.
 
 Never overwrite historical checkpoint notes; append dated updates or create a new dated checkpoint.
+
+- [Windows Phase 1 manual acceptance test plan](WINDOWS-MANUAL-ACCEPTANCE.md)
