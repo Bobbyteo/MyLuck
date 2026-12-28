@@ -2,6 +2,17 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
+const crypto = require("node:crypto");
+const serviceWorker = fs.readFileSync("service-worker.js", "utf8");
+const indexHtml = fs.readFileSync("index.html");
+const styles = fs.readFileSync("styles.css");
+const expectedCacheDigest = crypto.createHash("sha256")
+  .update(Buffer.concat([fs.readFileSync("app.js"), indexHtml, styles]))
+  .digest("hex").slice(0, 12);
+assert.ok(serviceWorker.includes("const CACHE = 'my-luck-forecast-" + expectedCacheDigest + "';"),
+  "service-worker cache key must track the current app assets");
+
+
 const app = fs.readFileSync("app.js", "utf8");
 const start = app.indexOf("function sortJournalEntries");
 const end = app.indexOf("function readLegacyJson", start);
