@@ -413,3 +413,12 @@ The high-resolution T01/T02 continuation generated and visually inspected an exp
 T01's seven physical selector lanes and ten 日干 row-key anchors remain provisionally aligned. Some entries contain paired branch characters, and crop boundaries still need refinement. T02 frame 36 needs a better 日支 key-lane boundary; frame 37 has a more complex spread transition, with 司命 / 勾陳 near the binding and the remaining continuation headings on the facing page. The initial T02 frame-37 lane model is not accepted as a continuous grid. No T01/T02 mapping value has been transcribed, inferred or approved; independent second-reader review is pending.
 
 Worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md. This is research documentation only; no app code, production data, selector algorithm or production signal changed. No PR was merged. Historical Volume 9 selector-date basis at Zi remains unresolved.
+
+
+### T01/T02 row-context crop pass — 28 December 2026
+
+Reloaded and re-inspected the original 3000 × 2813 NDL PID 2574123 frames 36–37. Generated a 46-strip row-context crop set: 10 T01 stem-key rows; 12 T02 frame-36 branch-key rows; 12 T02 frame-37 right-page continuation rows; and 12 T02 frame-37 gutter-side 司命／勾陳 rows. Each strip pairs the heading band with its working row band; a CSV index records source-pixel coordinates. Sample strips were checked against the original full-spread images. The full-width strips supersede the earlier narrow exploratory cell crops for reading/navigation.
+
+All crop row boundaries remain provisional evenly spaced divisions, not verified printed horizontal rules. Frame-37 司命／勾陳 key association is cross-frame and unconfirmed. The crop ZIP and CSV remain in the current research runtime and are not committed to GitHub. No selector values have been transcribed, inferred, or approved; independent second-reader review remains pending. No app code, production data, or selector algorithms changed. Historical Volume 9 selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
+
+Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
