@@ -433,3 +433,12 @@ A frame-36 T02 coordinate error in the earlier 46-strip row-context package was 
 A separate NLC OCR candidate table lists six T01 selector columns and omits the visibly printed NDL 天官貴人 column. It is structurally incomplete and cannot be aligned one-to-one with the NDL T01 layout; do not import its values. No selector mapping values have been approved or added to production. No application code or production data changed, no selector algorithm or fixture was created, and no PR was merged. Historical Volume 9 selector-date basis at Zi remains unresolved; hourly production signals remain disabled.
 
 Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
+
+
+### T02 frame-36 linked-card coordinate correction — 28 December 2026
+
+A second inspection found that the first linked-card draft omitted the leftmost T02 frame-36 selector lane. Correct source-pixel layout: eight selector lanes x=346–1308 (boundaries 346, 466, 586, 707, 828, 948, 1068, 1188, 1308), followed by the 日支 key lane x=1308–1428. The first selector is 明堂; the eighth is 日建. The prior linked-card draft starting at x=466 omitted 明堂 and shifted the headings; it is superseded.
+
+The 286-card linked evidence ZIP has been regenerated with corrected coordinates. SHA-256: 83714ba86463f501785d9e617688b3190e8a2bfb2b7d2c5ac44ab298060fd9be. Breakdown: T01 70; T02 frame 36 96; T02 frame 37 right page 96; frame-37 gutter-side 司命／勾陳 24. This is a runtime-only research aid, not a GitHub artifact or approved transcription. Frame-37 gutter row-key association remains unconfirmed. The separate NLC OCR candidate omits the visible NDL 天官貴人 T01 column and must not be used as a complete transcription candidate. No selector values, algorithms or production data were approved or changed. No app code changed; no PR was merged. Historical selector-date basis at Zi remains unresolved.
+
+Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-HOURLY-TRANSCRIPTION-WORKSHEET.md
