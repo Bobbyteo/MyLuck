@@ -9,7 +9,7 @@
 - NDL digital part PID `2574123` is catalogued as fascicle `[5]`, not as a standalone record titled “Volume 9”. The Commons mirror of that exact NDL item describes a 111-page PDF (9,883 × 9,268 pixels), DOI `10.11501/2574123`. [NDL item mirror and scan metadata](https://commons.wikimedia.org/wiki/File:NDL2574123_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(5).pdf).
 - Independent bibliographic breakdown: CiNii records Volume 9 as `立成`, Volume 10 as `宜忌`, and Volume 11 as `用事`. [CiNii bibliographic record](https://ci.nii.ac.jp/ncid/BA81953529).
 - **Correction to earlier working note:** the 105-page extent and direct PID-to-Volume-9 label were not adequately supported. The verified mirror for PID 2574123 reports 111 PDF pages and fascicle [5]. The exact mapping of the Volume 9 opening/closing pages within that fascicle still requires visual confirmation against the scan. Do not cite PID 2574123 alone as proof that every frame in it belongs to Volume 9.
-- Earlier working image references to frames 35–39 (previously noted as 3000 × 2813) remain provisional and must be reconciled to the NDL IIIF canvas/frame identifiers and the PDF page sequence before transcription.
+- Earlier working image references to frames 35–39 (previously noted as 3000 × 2813) remain provisional and must be reconciled to the NDL IIIF canvas/frame identifiers and the PDF page sequence before transcription. Until that reconciliation is complete, do not call these confirmed NDL frame numbers or assume the PDF and IIIF page indices are identical.
 - NDL catalogue records for this work describe online access; the master record identifies the 1741 edition. The NDL rights metadata and the Commons public-domain scan assessment are useful evidence, but they do **not** replace a jurisdiction-specific review of redistribution, commercial bundling, OCR reuse, or any modern transcription/data source. Do not package scans or OCR until that review is recorded.
 
 ## Known structural observations (not transcribed values)
@@ -23,7 +23,7 @@
 
 ## Per-frame work ledger
 
-| NDL frame | Image/scan verified | Heading transcription | Table structure | Cell transcription | Second reader | Rights status | Production approval |
+| Candidate PDF/IIIF page (provisional) | Image/scan verified | Heading transcription | Table structure | Cell transcription | Second reader | Rights status | Production approval |
 |---|---|---|---|---|---|---|---|
 | 35 | Pending re-check | Pending | Pending | Not started | Pending | Pending | Not approved |
 | 36 | Pending re-check | Pending | Pending | Not started | Pending | Pending | Not approved |
