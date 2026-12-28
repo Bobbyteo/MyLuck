@@ -447,3 +447,14 @@ Updated worksheet: https://github.com/Bobbyteo/MyLuck/blob/main/TONGSHU-VOLUME9-
 ### Frame-37 gutter linkage clarification — 28 December 2026
 
 The T02 frame-37 gutter-side 司命／勾陳 candidate columns and the 日支 key lane are all in the same NDL frame R0000037, on opposite leaves of one photographed spread. Describe this as same-frame, cross-leaf/cross-gutter, not cross-frame. The row-key association remains provisional pending verification of row baselines/rules across the binding shadow. Latest regenerated 286-card ZIP SHA-256: bdc233bcc15fe5ffc6fcc1394bbfb1df00648614ad8f6e304b0c606749348ade; this supersedes earlier package hashes. No selector cell values were accepted.
+
+
+## 28 December 2026 — Zi-hour selector-date decision and parallel research continuation
+
+- User explicitly approved Option A: Volume 9 day-stem/day-branch hourly selectors use the BaZi effective date.
+- Fixed convention: Zi is continuous 23:00–01:00; effective date changes at 23:00; 23:00–23:59 and 00:00–00:59 share one effective date and selector key.
+- Preserve separate `civil_almanac_date` and `bazi_effective_date` fields. This is a MyLuck application decision, not a claim that the historical 1741 text has been proven to prescribe this modern mapping.
+- The prior worksheet statements that selector-date basis is “unresolved” are superseded by the new dated decision section. No selector cell values have been approved; hourly production recommendations/signals remain disabled pending transcription and independent review.
+- Parallel visual inspection reconfirmed the original NDL frame 36 T01/T02 spread and frame 37 T02 continuation plus adjacent T03/T04 material. The frame-37 gutter-side 司命／勾陳 columns remain provisional for row-key alignment; no mapping values were accepted.
+- No application code or production data changed. No PR was merged. This work is on branch `research/zi-hour-selector-date-convention` pending review; main remains unchanged.
+- Latest known main base before this branch: `efca510e555ee9621626a6192d43152e2d67c604`.
