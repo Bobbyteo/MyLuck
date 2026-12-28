@@ -111,3 +111,21 @@ Verified build flow:
 Important architecture implication: the Windows build is currently assembled from a baseline ZIP plus a large build-time patch script, rather than from a directly maintained application source tree at the repository root. This is verified from the workflow and patch script; it is a maintainability/reproducibility risk to review, not proof that the current build is broken. Do not modify the original Checkpoint 42 archive casually. The architecture audit should determine whether to keep this mechanism temporarily or migrate to a normal version-controlled source tree while preserving reproducible builds and the original archive.
 
 No application source or code was changed during this audit. Only project documentation/checkpoint files were updated.
+
+
+## Parallel Windows release workstreams — 2026-12-29
+
+The user instructed that all independent tasks should proceed concurrently. Windows Phase 1 remains the sole active product target; iOS is paused.
+
+### Workstreams being advanced in parallel
+1. **Build/source architecture:** existing workflow extracts Checkpoint 42 ZIP, applies a patch script, tests and packages. A temporary draft PR #6 adds a short-lived artifact containing the exact patched source tree for review. The PR commit exists, but no workflow run has been returned for its head commit; the source artifact is therefore not yet available. Do not claim source audit completed.
+2. **BaZi validation:** the validation baseline documents 78 independent HKO day-pillar observations across sampled dates in 2022, 2023, 2024, 2025 and 2027, plus 2023/2024 Jie-time work. This is partial/sparse validation, not continuous-year proof. Timezone/DST, solar-time convention, second ephemeris and ephemeris licensing remain open.
+3. **Tong Shu source/data:** the selected Qing Xie Ji Volume 9/10/11 family remains a research candidate pending primary scan collation, rights clearance, exact transcription, second-reader verification and selector fixtures. No historical hourly values are production-enabled. PR #5 remains research-only and its tests are not yet executed in the repository runtime.
+4. **Windows manual QA:** added `WINDOWS-MANUAL-ACCEPTANCE.md` with installer, profile, Zi-hour, forecast fail-closed, local data, backup/restore, offline/local API, display and uninstall tests. Execution requires a clean Windows environment and a release-candidate installer.
+5. **Persistence architecture:** release plan records browser UI profile/history in localStorage while a separate SQLite LocalStore is also exposed via API. Confirm authoritative store and eliminate split-brain risk before release.
+
+### Evidence and constraints
+- Build #98 proves the development executable/installer build, install/launch smoke test and uninstall path worked in GitHub Actions. It is not product acceptance.
+- The Windows CI workflow was inspected. No application code has been changed in this parallel workstream yet; the current changes are release planning/checkpoint documentation and a temporary audit-only workflow branch.
+- Do not merge PR #6; it is a temporary draft to obtain source snapshot evidence. Close it after review or if CI cannot produce the artifact.
+- Do not merge PR #5 into `main`; it has no production app wiring or historical selector values.
