@@ -2014,6 +2014,26 @@ class StorageTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_legacy_migration_rejects_duplicate_ids_without_writing(self):
+        profile = {'birthDate': '1990-01-01'}
+        journal = [
+            {'id':'dup','date':'2026-12-20','category':'career','note':'one','createdAt':'2026-12-20T10:00:00+08:00'},
+            {'id':'dup','date':'2026-12-21','category':'career','note':'two','createdAt':'2026-12-21T10:00:00+08:00'}]
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data(profile, journal)
+        self.assertIsNone(self.store.load_profile())
+        self.assertEqual(self.store.list_journal(), [])
+
+    def test_legacy_migration_rejects_unsupported_profile_fields(self):
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data({'birthDate':'1990-01-01','secret':'unexpected'}, [])
+
+    def test_legacy_migration_rejects_timezone_naive_timestamps(self):
+        journal = [{'id':'naive','date':'2026-12-20','category':'career','note':'entry','createdAt':'2026-12-20T10:00:00'}]
+        with self.assertRaises(ValueError):
+            self.store.migrate_browser_data(None, journal)
+        self.assertEqual(self.store.list_journal(), [])
+
     def test_profile_roundtrip(self):
         self.store.save_profile({"birth_date": "1990-01-01", "city": "Singapore"})
         self.assertEqual(self.store.load_profile()["city"], "Singapore")
@@ -2104,13 +2124,13 @@ patch_source_file("tests/test_local_api.py", [
     (
         "if __name__=='__main__': unittest.main()",
         "    def test_backup_restore_api_is_idempotent(self):\n"
-        "        self.req('/api/profile', {'profile': {'name': 'Backup'}})\n"
+        "        self.req('/api/profile', {'profile': {'displayName': 'Backup'}})\n"
         "        self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'saved'}})\n"
         "        backup = self.req('/api/backup', {})\n"
-        "        self.req('/api/profile', {'profile': {'name': 'Different'}})\n"
+        "        self.req('/api/profile', {'profile': {'displayName': 'Different'}})\n"
         "        self.req('/api/restore', backup)\n"
         "        self.req('/api/restore', backup)\n"
-        "        self.assertEqual(self.req('/api/profile')['profile']['name'], 'Backup')\n"
+        "        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Backup')\n"
         "        self.assertEqual(len(self.req('/api/journal')['entries']), 1)\n"
         "\n"
         "    def test_restore_accepts_bounded_payload_larger_than_normal_api_limit(self):\n"
@@ -4249,3 +4269,507 @@ patch_source_file("index.html", [
 accuracy_ui_test = root / "tests" / "test_bazi_time_accuracy_ui.py"
 accuracy_ui_test.write_text('''"""The UI must not silently assume an exact birth time."""\nfrom pathlib import Path\nimport unittest\n\n\nclass BirthTimeAccuracyUiTests(unittest.TestCase):\n    def test_unknown_is_the_default_accuracy_option(self):\n        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")\n        start = html.index('<select id="timeAccuracy"')\n        end = html.index("</select>", start)\n        options = html[start:end]\n        self.assertLess(options.index('value="unknown"'), options.index('value="exact"'))\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
 print("Set unknown as the default birth-time accuracy and added a UI regression test.")
+
+
+# Backend groundwork for a loss-safe migration from legacy browser localStorage
+# to one authoritative local SQLite store. This does not switch the UI yet.
+patch_source_file("engine/storage.py", [
+    (
+        """from datetime import datetime, timezone""",
+        """from datetime import date, datetime, timezone""",
+        "import date validation for legacy browser journal entries",
+    ),
+    (
+        """            CREATE TABLE IF NOT EXISTS journal (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                entry_type TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            """,
+        """            CREATE TABLE IF NOT EXISTS journal (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                entry_type TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS migrations (
+                migration_key TEXT PRIMARY KEY,
+                completed_at TEXT NOT NULL,
+                profile_imported INTEGER NOT NULL,
+                journal_imported INTEGER NOT NULL
+            );
+            """,
+        "add idempotent local browser-data migration marker table",
+    ),
+    (
+        """    def export_json(self) -> dict:""",
+        """    def clear_profile(self) -> bool:
+        with self._db() as db:
+            cur = db.execute("DELETE FROM profile WHERE id=1")
+            return cur.rowcount > 0
+
+    def delete_journal(self, entry_id: int) -> bool:
+        if isinstance(entry_id, bool) or not isinstance(entry_id, int) or entry_id < 1:
+            raise ValueError("journal entry ID must be a positive integer")
+        with self._db() as db:
+            cur = db.execute("DELETE FROM journal WHERE id=?", (entry_id,))
+            return cur.rowcount > 0
+
+    def storage_status(self) -> dict:
+        with self._db() as db:
+            has_profile = db.execute("SELECT 1 FROM profile WHERE id=1").fetchone() is not None
+            journal_count = int(db.execute("SELECT COUNT(*) FROM journal").fetchone()[0])
+            migration = db.execute(
+                "SELECT profile_imported,journal_imported FROM migrations WHERE migration_key=?",
+                ("browser-localstorage-v1",),
+            ).fetchone()
+        return {
+            "profile_present": has_profile,
+            "journal_count": journal_count,
+            "legacy_browser_migration_complete": migration is not None,
+        }
+
+    def migrate_browser_data(self, profile, journal) -> dict:
+        migration_key = "browser-localstorage-v1"
+        if profile is not None and not isinstance(profile, dict):
+            raise ValueError("legacy profile must be an object or null")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):
+            raise ValueError("legacy journal must be a list")
+        if len(journal) > MAX_BACKUP_ENTRIES:
+            raise ValueError(f"legacy journal exceeds {MAX_BACKUP_ENTRIES} entries")
+
+        prepared = []
+        for index, item in enumerate(journal):
+            if not isinstance(item, dict):
+                raise ValueError(f"legacy journal item {index} must be an object")
+            legacy_id = item.get("id")
+            entry_date = item.get("date")
+            category = item.get("category")
+            note = item.get("note", "")
+            created_at = item.get("createdAt")
+            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128:
+                raise ValueError(f"legacy journal item {index} has an invalid id")
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                date.fromisoformat(entry_date)
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or len(note) > 10000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if created_at is None:
+                created_at = datetime.now(timezone.utc).isoformat()
+            if not isinstance(created_at, str):
+                raise ValueError(f"legacy journal item {index} has an invalid createdAt")
+            try:
+                parsed = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid createdAt") from exc
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
+                raise ValueError(f"legacy journal item {index} createdAt must include a timezone")
+            payload = {
+                "legacy_id": legacy_id,
+                "date": entry_date,
+                "category": category.strip(),
+                "note": note,
+            }
+            prepared.append((created_at, _json_text(payload, f"legacy journal item {index}")))
+
+        stamp = datetime.now(timezone.utc).isoformat()
+        with self._db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            migration = db.execute(
+                "SELECT profile_imported,journal_imported FROM migrations WHERE migration_key=?",
+                (migration_key,),
+            ).fetchone()
+            if migration is not None:
+                return {
+                    "status": "already_migrated",
+                    "profile_imported": bool(migration["profile_imported"]),
+                    "journal_imported": int(migration["journal_imported"]),
+                }
+            has_profile = db.execute("SELECT 1 FROM profile WHERE id=1").fetchone() is not None
+            journal_count = int(db.execute("SELECT COUNT(*) FROM journal").fetchone()[0])
+            if has_profile or journal_count:
+                raise StorageConflictError(
+                    "SQLite already contains profile or journal data; automatic legacy migration stopped without changing either store"
+                )
+            if profile_json is not None:
+                db.execute(
+                    "INSERT INTO profile(id,payload,updated_at) VALUES(1,?,?)",
+                    (profile_json, stamp),
+                )
+            # Browser localStorage appends entries oldest-first; SQLite lists
+            # newest-first by descending row ID, so preserve the original order.
+            for created_at, payload_json in prepared:
+                db.execute(
+                    "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
+                    (created_at, "reflection", payload_json),
+                )
+            db.execute(
+                "INSERT INTO migrations(migration_key,completed_at,profile_imported,journal_imported) VALUES(?,?,?,?)",
+                (migration_key, stamp, int(profile_json is not None), len(prepared)),
+            )
+        return {
+            "status": "migrated",
+            "profile_imported": profile_json is not None,
+            "journal_imported": len(prepared),
+        }
+
+    def export_json(self) -> dict:""",
+        "add safe migration, status, profile clear and journal delete methods",
+    ),
+])
+
+
+patch_source_file("engine/storage.py", [
+    (
+        """class LocalStore:""",
+        """class StorageConflictError(RuntimeError):
+    pass
+
+
+class LocalStore:""",
+        "define explicit non-destructive migration conflict",
+    ),
+])
+
+patch_source_file("engine/local_api.py", [
+    (
+        """from engine.storage import LocalStore""",
+        """from engine.storage import LocalStore, StorageConflictError""",
+        "import local storage migration conflict type",
+    ),
+    (
+        """limit = MAX_BACKUP_BODY if urlparse(self.path).path == '/api/restore' else MAX_BODY""",
+        """limit = MAX_BACKUP_BODY if urlparse(self.path).path in {'/api/restore', '/api/migrate-browser-data'} else MAX_BODY""",
+        "allow bounded legacy migration payload size",
+    ),
+    (
+        """self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')""",
+        """self.send_header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')""",
+        "allow same-origin local profile and journal deletion",
+    ),
+    (
+        """        if path == '/api/profile': return self._send(200,{'profile':self.store.load_profile()})""",
+        """        if path == '/api/storage/status': return self._send(200,self.store.storage_status())
+        if path == '/api/profile': return self._send(200,{'profile':self.store.load_profile()})""",
+        "expose local storage and migration status",
+    ),
+    (
+        """            if path == '/api/profile':
+                if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
+        """            if path == '/api/migrate-browser-data':
+                result = self.store.migrate_browser_data(data.get('profile'), data.get('journal', []))
+                return self._send(200, result)
+            if path == '/api/profile':
+                if not isinstance(data.get('profile'),dict): raise ValueError('profile object required')""",
+        "expose transactional one-time browser data migration endpoint",
+    ),
+    (
+        """        except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
+            return self._send(400,{'error':str(exc)})
+
+def serve""",
+        """        except StorageConflictError as exc:
+            return self._send(409, {'error': str(exc), 'code': 'STORAGE_CONFLICT'})
+        except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
+            return self._send(400,{'error':str(exc)})
+
+    def do_DELETE(self):
+        if not self._request_is_local():
+            return self._send(403, {'error': 'Local requests only'})
+        path = urlparse(self.path).path
+        if path == '/api/profile':
+            deleted = self.store.clear_profile()
+            return self._send(200, {'deleted': deleted})
+        prefix = '/api/journal/'
+        if path.startswith(prefix):
+            raw_id = path[len(prefix):]
+            if not raw_id.isdigit():
+                return self._send(404, {'error': 'Not found'})
+            deleted = self.store.delete_journal(int(raw_id))
+            return self._send(200, {'deleted': deleted})
+        return self._send(404, {'error': 'Not found'})
+
+def serve""",
+        "add loopback-only DELETE routes and conflict response",
+    ),
+])
+
+patch_source_file("tests/test_local_api.py", [
+    (
+        """    def req(self,path,body=None):
+        data=None if body is None else json.dumps(body).encode()
+        req=urllib.request.Request(self.base+path,data=data,headers={'Content-Type':'application/json'})
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())""",
+        """    def req(self,path,body=None):
+        data=None if body is None else json.dumps(body).encode()
+        req=urllib.request.Request(self.base+path,data=data,headers={'Content-Type':'application/json'})
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())
+    def delete(self,path):
+        req=urllib.request.Request(self.base+path,method='DELETE')
+        with urllib.request.urlopen(req) as r: return json.loads(r.read())""",
+        "add DELETE helper to local API tests",
+    ),
+    (
+        """'GET, POST, OPTIONS'""",
+        """'GET, POST, DELETE, OPTIONS'""",
+        "expect explicit local DELETE preflight permission",
+    ),
+    (
+        """if __name__=='__main__': unittest.main()""",
+        """    def test_storage_status_and_legacy_migration_are_idempotent(self):
+        initial = self.req('/api/storage/status')
+        self.assertFalse(initial['profile_present'])
+        self.assertEqual(initial['journal_count'], 0)
+        legacy = {
+            'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01', 'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
+            'journal': [
+                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
+            ],
+        }
+        migrated = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(migrated['status'], 'migrated')
+        self.assertTrue(migrated['profile_imported'])
+        self.assertEqual(migrated['journal_imported'], 2)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Legacy')
+        entries = self.req('/api/journal')['entries']
+        self.assertEqual([x['payload']['legacy_id'] for x in entries], ['old-2', 'old-1'])
+        again = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(again['status'], 'already_migrated')
+        self.assertEqual(len(self.req('/api/journal')['entries']), 2)
+        self.assertTrue(self.req('/api/storage/status')['legacy_browser_migration_complete'])
+
+    def test_legacy_migration_conflict_does_not_overwrite_existing_data(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Existing', 'birthDate': '1990-01-01'}})
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'}, 'journal': []}
+        request = urllib.request.Request(self.base + '/api/migrate-browser-data', data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 409)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Existing')
+
+    def test_legacy_migration_rejects_invalid_dates_without_writing(self):
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'}, 'journal': [{'id':'x','date':'bad','category':'career','note':'n','createdAt':'2026-12-20T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_delete_profile_and_journal_routes(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Delete me', 'birthDate': '1990-01-01'}})
+        entry_id = self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'Delete me'}})['id']
+        self.assertTrue(self.delete('/api/journal/' + str(entry_id))['deleted'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+        self.assertTrue(self.delete('/api/profile')['deleted'])
+        self.assertIsNone(self.req('/api/profile')['profile'])
+
+if __name__=='__main__': unittest.main()""",
+        "add local migration/status/conflict/delete API integration tests",
+    ),
+])
+
+
+# The store is attached to the request-handler class, not the HTTPServer object.
+patch_source_file("engine/local_api.py", [
+    (
+        """self.server.store""",
+        """self.store""",
+        "use the configured request-handler store for migration and delete routes",
+    ),
+])
+
+
+# Tighten the migration adapter to match the browser's version-1 backup
+# contract: strict profile fields, canonical dates, unique IDs and timestamps.
+patch_source_file("engine/storage.py", [
+    (
+        """import json
+import sqlite3""",
+        """import json
+import re
+import sqlite3""",
+        "use strict regex validation for legacy time and date fields",
+    ),
+    (
+        """        if profile is not None and not isinstance(profile, dict):
+            raise ValueError("legacy profile must be an object or null")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):""",
+        """        if profile is not None:
+            if not isinstance(profile, dict):
+                raise ValueError("legacy profile must be an object or null")
+            allowed_profile = {"displayName", "birthDate", "birthTime", "timeAccuracy", "birthPlace", "residence", "gender"}
+            for key, value in profile.items():
+                if key not in allowed_profile or not isinstance(value, str) or len(value) > 300:
+                    raise ValueError("legacy profile contains an unsupported or invalid field")
+            birth_date = profile.get("birthDate")
+            if not isinstance(birth_date, str):
+                raise ValueError("legacy profile birthDate is required")
+            try:
+                if date.fromisoformat(birth_date).isoformat() != birth_date:
+                    raise ValueError("legacy profile birthDate must use YYYY-MM-DD")
+            except ValueError as exc:
+                raise ValueError("legacy profile birthDate is invalid") from exc
+            birth_time = profile.get("birthTime", "")
+            if birth_time and not re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", birth_time):
+                raise ValueError("legacy profile birthTime is invalid")
+            accuracy = profile.get("timeAccuracy", "")
+            if accuracy and accuracy not in {"exact", "approx15", "approx2", "unknown"}:
+                raise ValueError("legacy profile timeAccuracy is invalid")
+            gender = profile.get("gender", "")
+            if gender and gender not in {"unspecified", "male", "female"}:
+                raise ValueError("legacy profile gender is invalid")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):""",
+        "validate the full legacy profile schema before migration",
+    ),
+    (
+        """        prepared = []
+        for index, item in enumerate(journal):""",
+        """        prepared = []
+        seen_legacy_ids = set()
+        for index, item in enumerate(journal):""",
+        "track legacy journal IDs to reject duplicates",
+    ),
+    (
+        """            category = item.get("category")
+            note = item.get("note", "")
+            created_at = item.get("createdAt")""",
+        """            category = item.get("category") or "General"
+            note = item.get("note")
+            created_at = item.get("createdAt")""",
+        "apply browser backup defaults while requiring the note and timestamp",
+    ),
+    (
+        """            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128:
+                raise ValueError(f"legacy journal item {index} has an invalid id")
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                date.fromisoformat(entry_date)
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or len(note) > 10000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if created_at is None:
+                created_at = datetime.now(timezone.utc).isoformat()
+            if not isinstance(created_at, str):""",
+        """            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128 or legacy_id in seen_legacy_ids:
+                raise ValueError(f"legacy journal item {index} has a missing, invalid or duplicate id")
+            seen_legacy_ids.add(legacy_id)
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                if date.fromisoformat(entry_date).isoformat() != entry_date:
+                    raise ValueError("non-canonical date")
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or not note.strip() or len(note) > 2000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if not isinstance(created_at, str):""",
+        "validate unique IDs, canonical dates, categories, note bounds and required timestamps",
+    ),
+])
+
+
+# Add migration regression methods to the existing API test class rather than
+# subclassing it (which would execute every inherited test twice).
+local_api_tests = root / "tests" / "test_local_api.py"
+local_api_test_source = local_api_tests.read_text(encoding="utf-8")
+if "def test_storage_status_and_legacy_migration_are_idempotent" not in local_api_test_source:
+    migration_tests = """
+    def test_storage_status_and_legacy_migration_are_idempotent(self):
+        initial = self.req('/api/storage/status')
+        self.assertFalse(initial['profile_present'])
+        self.assertEqual(initial['journal_count'], 0)
+        legacy = {
+            'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01',
+                        'birthTime': '12:30', 'timeAccuracy': 'exact', 'gender': 'male'},
+            'journal': [
+                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
+                {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
+            ],
+        }
+        migrated = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(migrated['status'], 'migrated')
+        self.assertTrue(migrated['profile_imported'])
+        self.assertEqual(migrated['journal_imported'], 2)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Legacy')
+        entries = self.req('/api/journal')['entries']
+        self.assertEqual({x['payload']['legacy_id'] for x in entries}, {'old-1', 'old-2'})
+        again = self.req('/api/migrate-browser-data', legacy)
+        self.assertEqual(again['status'], 'already_migrated')
+        self.assertEqual(len(self.req('/api/journal')['entries']), 2)
+        self.assertTrue(self.req('/api/storage/status')['legacy_browser_migration_complete'])
+
+    def test_legacy_migration_conflict_does_not_overwrite_existing_data(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Existing', 'birthDate': '1990-01-01'}})
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'}, 'journal': []}
+        request = urllib.request.Request(self.base + '/api/migrate-browser-data',
+            data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 409)
+        self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Existing')
+
+    def test_legacy_migration_rejects_invalid_dates_without_writing(self):
+        body = {'profile': {'displayName': 'Legacy', 'birthDate': '1990-01-01'},
+            'journal': [{'id':'x','date':'bad','category':'career','note':'n',
+                         'createdAt':'2026-12-20T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_legacy_migration_rejects_duplicate_ids_without_writing(self):
+        body = {'profile': {'birthDate': '1990-01-01'}, 'journal': [
+            {'id':'dup','date':'2026-12-20','category':'career','note':'one','createdAt':'2026-12-20T10:00:00+08:00'},
+            {'id':'dup','date':'2026-12-21','category':'career','note':'two','createdAt':'2026-12-21T10:00:00+08:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertIsNone(self.req('/api/profile')['profile'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_legacy_migration_rejects_unsupported_profile_fields(self):
+        body = {'profile': {'birthDate':'1990-01-01','unexpected':'value'}, 'journal': []}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_legacy_migration_rejects_timezone_naive_timestamps(self):
+        body = {'profile': None, 'journal': [
+            {'id':'naive','date':'2026-12-20','category':'career','note':'entry','createdAt':'2026-12-20T10:00:00'}]}
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.req('/api/migrate-browser-data', body)
+        self.assertEqual(ctx.exception.code, 400)
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+
+    def test_delete_profile_and_journal_routes(self):
+        self.req('/api/profile', {'profile': {'displayName': 'Delete me', 'birthDate': '1990-01-01'}})
+        entry_id = self.req('/api/journal', {'entry_type': 'note', 'payload': {'text': 'Delete me'}})['id']
+        self.assertTrue(self.delete('/api/journal/' + str(entry_id))['deleted'])
+        self.assertEqual(self.req('/api/journal')['entries'], [])
+        self.assertTrue(self.delete('/api/profile')['deleted'])
+        self.assertIsNone(self.req('/api/profile')['profile'])
+"""
+    marker = "if __name__=='__main__':"
+    if marker not in local_api_test_source:
+        marker = 'if __name__ == "__main__":'
+    if marker not in local_api_test_source:
+        raise SystemExit("Local API test module footer not found.")
+    local_api_test_source = local_api_test_source.replace(marker, migration_tests + "\n" + marker, 1)
+    local_api_tests.write_text(local_api_test_source, encoding="utf-8")
