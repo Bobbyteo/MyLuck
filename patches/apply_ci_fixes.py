@@ -4249,3 +4249,158 @@ patch_source_file("index.html", [
 accuracy_ui_test = root / "tests" / "test_bazi_time_accuracy_ui.py"
 accuracy_ui_test.write_text('''"""The UI must not silently assume an exact birth time."""\nfrom pathlib import Path\nimport unittest\n\n\nclass BirthTimeAccuracyUiTests(unittest.TestCase):\n    def test_unknown_is_the_default_accuracy_option(self):\n        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")\n        start = html.index('<select id="timeAccuracy"')\n        end = html.index("</select>", start)\n        options = html[start:end]\n        self.assertLess(options.index('value="unknown"'), options.index('value="exact"'))\n\n\nif __name__ == "__main__":\n    unittest.main()\n''', encoding="utf-8")
 print("Set unknown as the default birth-time accuracy and added a UI regression test.")
+
+
+# Backend groundwork for a loss-safe migration from legacy browser localStorage
+# to one authoritative local SQLite store. This does not switch the UI yet.
+patch_source_file("engine/storage.py", [
+    (
+        """from datetime import datetime, timezone""",
+        """from datetime import date, datetime, timezone""",
+        "import date validation for legacy browser journal entries",
+    ),
+    (
+        """            CREATE TABLE IF NOT EXISTS journal (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                entry_type TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            """,
+        """            CREATE TABLE IF NOT EXISTS journal (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                entry_type TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS migrations (
+                migration_key TEXT PRIMARY KEY,
+                completed_at TEXT NOT NULL,
+                profile_imported INTEGER NOT NULL,
+                journal_imported INTEGER NOT NULL
+            );
+            """,
+        "add idempotent local browser-data migration marker table",
+    ),
+    (
+        """    def export_json(self) -> dict:""",
+        """    def clear_profile(self) -> bool:
+        with self._db() as db:
+            cur = db.execute("DELETE FROM profile WHERE id=1")
+            return cur.rowcount > 0
+
+    def delete_journal(self, entry_id: int) -> bool:
+        if isinstance(entry_id, bool) or not isinstance(entry_id, int) or entry_id < 1:
+            raise ValueError("journal entry ID must be a positive integer")
+        with self._db() as db:
+            cur = db.execute("DELETE FROM journal WHERE id=?", (entry_id,))
+            return cur.rowcount > 0
+
+    def storage_status(self) -> dict:
+        with self._db() as db:
+            has_profile = db.execute("SELECT 1 FROM profile WHERE id=1").fetchone() is not None
+            journal_count = int(db.execute("SELECT COUNT(*) FROM journal").fetchone()[0])
+            migration = db.execute(
+                "SELECT profile_imported,journal_imported FROM migrations WHERE migration_key=?",
+                ("browser-localstorage-v1",),
+            ).fetchone()
+        return {
+            "profile_present": has_profile,
+            "journal_count": journal_count,
+            "legacy_browser_migration_complete": migration is not None,
+        }
+
+    def migrate_browser_data(self, profile, journal) -> dict:
+        migration_key = "browser-localstorage-v1"
+        if profile is not None and not isinstance(profile, dict):
+            raise ValueError("legacy profile must be an object or null")
+        profile_json = _json_text(profile, "legacy profile") if profile is not None else None
+        if not isinstance(journal, list):
+            raise ValueError("legacy journal must be a list")
+        if len(journal) > MAX_BACKUP_ENTRIES:
+            raise ValueError(f"legacy journal exceeds {MAX_BACKUP_ENTRIES} entries")
+
+        prepared = []
+        for index, item in enumerate(journal):
+            if not isinstance(item, dict):
+                raise ValueError(f"legacy journal item {index} must be an object")
+            legacy_id = item.get("id")
+            entry_date = item.get("date")
+            category = item.get("category")
+            note = item.get("note", "")
+            created_at = item.get("createdAt")
+            if not isinstance(legacy_id, str) or not legacy_id.strip() or len(legacy_id) > 128:
+                raise ValueError(f"legacy journal item {index} has an invalid id")
+            if not isinstance(entry_date, str):
+                raise ValueError(f"legacy journal item {index} has an invalid date")
+            try:
+                date.fromisoformat(entry_date)
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid date") from exc
+            if not isinstance(category, str) or not category.strip() or len(category) > 80:
+                raise ValueError(f"legacy journal item {index} has an invalid category")
+            if not isinstance(note, str) or len(note) > 10000:
+                raise ValueError(f"legacy journal item {index} has an invalid note")
+            if created_at is None:
+                created_at = datetime.now(timezone.utc).isoformat()
+            if not isinstance(created_at, str):
+                raise ValueError(f"legacy journal item {index} has an invalid createdAt")
+            try:
+                parsed = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(f"legacy journal item {index} has an invalid createdAt") from exc
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
+                raise ValueError(f"legacy journal item {index} createdAt must include a timezone")
+            payload = {
+                "legacy_id": legacy_id,
+                "date": entry_date,
+                "category": category.strip(),
+                "note": note,
+            }
+            prepared.append((created_at, _json_text(payload, f"legacy journal item {index}")))
+
+        stamp = datetime.now(timezone.utc).isoformat()
+        with self._db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            migration = db.execute(
+                "SELECT profile_imported,journal_imported FROM migrations WHERE migration_key=?",
+                (migration_key,),
+            ).fetchone()
+            if migration is not None:
+                return {
+                    "status": "already_migrated",
+                    "profile_imported": bool(migration["profile_imported"]),
+                    "journal_imported": int(migration["journal_imported"]),
+                }
+            has_profile = db.execute("SELECT 1 FROM profile WHERE id=1").fetchone() is not None
+            journal_count = int(db.execute("SELECT COUNT(*) FROM journal").fetchone()[0])
+            if has_profile or journal_count:
+                raise StorageConflictError(
+                    "SQLite already contains profile or journal data; automatic legacy migration stopped without changing either store"
+                )
+            if profile_json is not None:
+                db.execute(
+                    "INSERT INTO profile(id,payload,updated_at) VALUES(1,?,?)",
+                    (profile_json, stamp),
+                )
+            # Browser localStorage stores newest-first; SQLite lists newest-first
+            # by descending row ID, so insert oldest-first.
+            for created_at, payload_json in reversed(prepared):
+                db.execute(
+                    "INSERT INTO journal(created_at,entry_type,payload) VALUES(?,?,?)",
+                    (created_at, "reflection", payload_json),
+                )
+            db.execute(
+                "INSERT INTO migrations(migration_key,completed_at,profile_imported,journal_imported) VALUES(?,?,?,?)",
+                (migration_key, stamp, int(profile_json is not None), len(prepared)),
+            )
+        return {
+            "status": "migrated",
+            "profile_imported": profile_json is not None,
+            "journal_imported": len(prepared),
+        }
+
+    def export_json(self) -> dict:""",
+        "add safe migration, status, profile clear and journal delete methods",
+    ),
+])
