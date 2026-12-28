@@ -1,0 +1,68 @@
+# MyLuck — Project Status
+
+Status date: 2026-12-29
+Repository: https://github.com/Bobbyteo/MyLuck
+Current checkpoint branch: `checkpoint/handoff-2026-12-29`
+
+## Release scope and sequence
+- Phase 1 includes BaZi + Tong Shu only.
+- Windows installable release is the first priority.
+- iOS Phase 1 follows after Windows is usable.
+- Zi Wei Dou Shu is Phase 3, not Phase 1.
+- Do not add Phase 2/3 systems to the current Phase 1 scope.
+
+## Verified project decisions
+- BaZi Zi hour is one continuous 23:00–01:00 interval.
+- BaZi effective date rolls over at 23:00.
+- 23:00–23:59 and 00:00–00:59 belong to the same effective BaZi day.
+- Civil almanac date and BaZi effective date must remain separately represented.
+- Approved Volume 9 selector-date Option A uses BaZi effective date in the research helper; historical Volume 9 selector-date practice remains unproven and unresolved.
+- No unverified historical hourly selector values or production hourly signals may be enabled.
+
+## Current verified GitHub work
+- PR #1: merged (Windows CI test-trigger path filter).
+- PR #2: merged (Tong Shu reference-admission audit).
+- PR #3: merged (Zi-hour grouping and Tong Shu selector-date separation).
+- PR #4: merged into the research branch (source-neutral Tong Shu evaluator prototype; eight synthetic tests reported passing in its PR validation).
+- PR #5: OPEN; adds strict JSON rule import, effective BaZi date helper and synthetic tests. PR description explicitly says its new test file has not yet been executed.
+- PR #5 head SHA: `a985f9040f0f8f435835fd116dff86da3b9196aa`.
+- PR #5 base branch: `research/zi-hour-selector-date-convention`.
+- PR #5 source branch: `feature/tongshu-rule-import-and-zi-tests`.
+
+## Latest verified development build evidence
+Historical checkpoint records Windows Build #98 as successful on 2026-12-25:
+- 304 application tests passed; 260 additional subtests passed.
+- 5 NDL research-helper tests passed.
+- Browser backup/restore tests passed.
+- Executable build and frozen self-test passed.
+- Installer build, install, launch self-test and uninstall passed.
+- Run: https://github.com/Bobbyteo/MyLuck/actions/runs/51594034583
+- Development artifact only; not final release acceptance.
+No newer successful Windows production validation was established in this checkpoint.
+
+## Current research state
+- NDL PID 2574123 was identified as the printed Volume 9 scan.
+- Original frames 35–39 retrieved at 3000 × 2813 px in research workflow #16.
+- T01/T02 headings and layouts have preliminary visual transcription.
+- No T01/T02 selector mapping cell values are approved.
+- T02 frame-37 司命／勾陳 row-key linkage remains provisional across the binding gutter.
+- Independent second-person verification remains outstanding.
+- Siku witness collation remains outstanding.
+- Historical Volume 9 selector-date basis at Zi remains unresolved.
+- All hourly production rules/signals remain disabled.
+- Latest linked evidence package is a research-runtime-only aid, not committed production data; latest noted SHA-256: `bdc233bcc15fe5ffc6fcc1394bbfb1df00648614ad8f6e304b0c606749348ade`.
+
+## Current work
+1. Validate PR #5's importer/date tests in the correct repository runtime.
+2. Review edge cases and confirm no test or helper changes production behaviour.
+3. Inspect current production architecture and map Phase 1 integration points.
+4. Continue Volume 9 source transcription, witness collation and independent review.
+5. Keep Windows CI and final release acceptance separate from research validation.
+
+## Progress and estimates
+- Do not reuse an old percentage as current. Overall Phase 1 completion percentage and time remaining have not been recalculated against the current production tree.
+- Recalculate after inspecting the current source tree, release plan and CI state.
+- Clearly distinguish verified completed work, estimates, blockers and untested work.
+
+## Handoff rule
+Before ending a development chat, update this file and the dated checkpoint with exact GitHub branch/commit, work completed, current work, next steps, blockers and validation evidence. Verify the commit after writing.
