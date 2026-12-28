@@ -3937,7 +3937,7 @@ print("Verified separate Tong Shu selector-date and BaZi effective-date contexts
 # using the selected civil day's noon branch produces a stale descriptor.
 patch_source_file("engine/forecast.py", [
     (
-        '        descriptor = assess_hour(day_branch, t)\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\n        # must be derived from that effective day\\'s Day Pillar, not noon\\'s.\n        hour_day_pillar = day_pillar(selected_date, t)\n',
+        '        descriptor = assess_hour(day_branch, t)\n        # The 23:00 Zi hour begins the next BaZi day, so its hour stem\n        # must be derived from that effective day\'s Day Pillar, not noon\'s.\n        hour_day_pillar = day_pillar(selected_date, t)\n',
         '        # Resolve the effective BaZi day before calculating any\n        # day-branch-dependent hourly descriptor.\n        hour_day_pillar = day_pillar(selected_date, t)\n        descriptor = assess_hour(hour_day_pillar.branch, t)\n',
         "use each hour's effective BaZi day branch for branch-opposition descriptor",
     ),
