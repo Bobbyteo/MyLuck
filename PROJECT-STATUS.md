@@ -312,3 +312,10 @@ The earlier main run #174 failed in the hourly-renderer test harness; the test e
 - LocalStorage/SQLite split-brain persistence and loss-safe migration remain unresolved; see [WINDOWS-DATA-MIGRATION-PLAN.md](WINDOWS-DATA-MIGRATION-PLAN.md).
 - Production solar-term provider remains low-order/provisional; 30-minute guard is conservative only.
 - Production Tong Shu remains Day Officers/basic descriptors only; source transcription, rights and verified selector data remain outstanding.
+
+
+## Default-branch fail-fast build verified; local migration API in progress — 2026-12-29
+
+Main push workflow run #216 on commit `204b8694de189593cab7cdfee26a00b7e1b098f3` completed successfully with fail-fast enabled. Logs confirm **313 application tests/284 subtests and 25 repository tests/6 subtests passed**. Frontend checks, Python compilation, frozen EXE smoke test, Inno Setup installer build, and install/launch/uninstall checks all passed. Main development artifact #18070935275 SHA-256: `a67201c955136bf8a6a19262da1937476fb88c2e546dedb17f82f5bb29d78dbd`, expires 2027-01-11.
+
+[PR #28](https://github.com/Bobbyteo/MyLuck/pull/28) is the first backend step for the P0 local data issue: transactional/idempotent migration from legacy browser profile/journal data, migration status, conflict refusal when SQLite already contains data, and profile/journal DELETE routes. It is in Windows CI; this is backend groundwork only, not yet connected to the UI.
