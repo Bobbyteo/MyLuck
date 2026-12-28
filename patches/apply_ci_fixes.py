@@ -4511,8 +4511,8 @@ patch_source_file("tests/test_local_api.py", [
         legacy = {
             'profile': {'name': 'Legacy', 'birthDate': '1990-01-01'},
             'journal': [
-                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
                 {'id': 'old-2', 'date': '2026-12-21', 'category': 'wealth', 'note': 'second', 'createdAt': '2026-12-21T10:00:00+08:00'},
+                {'id': 'old-1', 'date': '2026-12-20', 'category': 'career', 'note': 'first', 'createdAt': '2026-12-20T10:00:00+08:00'},
             ],
         }
         migrated = self.req('/api/migrate-browser-data', legacy)
