@@ -4019,3 +4019,42 @@ patch_source_file("tests/test_solar_terms_swiss.py", [
     ),
 ])
 print("Applied conservative HKO-backed Jie guard and fixed-date Swiss provider reference test.")
+
+
+# Render actual hourly diagnostic API fields; branch opposition is descriptive
+# only and must never be presented as an auspiciousness verdict.
+patch_source_file("app.js", [
+    (
+        """function loadDailyDiagnostic(){""",
+        """function formatHourlyDiagnostic(report){
+  const rows=(report.hourly_descriptors||[]).map(x=>{
+    const pillar=x.day_pillar||{};
+    const relation=x.opposes_day_branch===true?'Opposes the effective day branch':x.opposes_day_branch===false?'Does not oppose the effective day branch':'Branch relation unavailable';
+    return '<li><strong>'+escapeHtml(x.hour||'Time unavailable')+'</strong> · '+escapeHtml(x.hour_branch||'Branch unavailable')+'时 · effective BaZi date '+escapeHtml(x.effective_bazi_date||'—')+' · day pillar '+escapeHtml(pillar.chinese||'—')+' · '+escapeHtml(relation)+'</li>';
+  }).join('');
+  const periods=(report.traditional_double_hours||[]).map(x=>{
+    const hours=(x.clock_hours||[]).map(h=>escapeHtml(h.civil_date||'—')+' '+escapeHtml(h.hour||'—')+' ('+escapeHtml(h.effective_bazi_date||'—')+')').join(' + ');
+    return '<li><strong>'+escapeHtml(x.branch||'—')+'时 '+escapeHtml(x.period||'')+'</strong> · '+hours+'</li>';
+  }).join('');
+  return '<h3>24 civil-clock hour descriptors</h3><ul>'+(rows||'<li>No hourly descriptors supplied.</li>')+'</ul><p class="muted">Branch opposition is a calendar relationship only; it is not an auspicious or inauspicious-hour verdict.</p><h3>12 traditional double-hours</h3><ul>'+(periods||'<li>No double-hour grouping supplied.</li>')+'</ul><p class="muted">The 子 hour is one continuous 23:00–01:00 interval. The 23:00 segment belongs to the next effective BaZi date; 00:00 belongs to the selected effective date when its report date is selected.</p>';
+}
+function loadDailyDiagnostic(){""",
+        "add field-correct hourly diagnostic formatter with effective-day context",
+    ),
+])
+
+app_path = root / "app.js"
+app_source = app_path.read_text(encoding="utf-8")
+pattern = r"    const hours=.*?\n    panel\.innerHTML=.*?;\n"
+replacement = (
+    "    panel.innerHTML='<strong>Calendar diagnostic · '+escapeHtml(report.date||$('forecastDate').value)"
+    "+'</strong><p>Day pillar: '+escapeHtml(pillar.stem||'—')+' '+escapeHtml(pillar.branch||'—')"
+    "+'</p><p>Solar-term context: '+escapeHtml(facts.solar_context_status||'Not specified')"
+    "+'</p><p>'+escapeHtml(report.notice||'Diagnostic only; no personalised fortune score generated.')"
+    "+'</p>'+formatHourlyDiagnostic(report);\\n"
+)
+app_source, count = re.subn(pattern, lambda _: replacement, app_source, count=1, flags=re.DOTALL)
+if count != 1:
+    raise SystemExit("Could not safely replace the old hourly diagnostic renderer.")
+app_path.write_text(app_source, encoding="utf-8")
+print("Applied full hourly diagnostic rendering.")
