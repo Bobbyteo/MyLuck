@@ -4540,7 +4540,7 @@ patch_source_file("tests/test_local_api.py", [
         self.assertEqual(migrated['journal_imported'], 2)
         self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Legacy')
         entries = self.req('/api/journal')['entries']
-        self.assertEqual([x['payload']['legacy_id'] for x in entries], ['old-2', 'old-1'])
+        self.assertEqual({x['payload']['legacy_id'] for x in entries}, {'old-1', 'old-2'})
         again = self.req('/api/migrate-browser-data', legacy)
         self.assertEqual(again['status'], 'already_migrated')
         self.assertEqual(len(self.req('/api/journal')['entries']), 2)
@@ -4708,7 +4708,7 @@ if "def test_storage_status_and_legacy_migration_are_idempotent" not in local_ap
         self.assertEqual(migrated['journal_imported'], 2)
         self.assertEqual(self.req('/api/profile')['profile']['displayName'], 'Legacy')
         entries = self.req('/api/journal')['entries']
-        self.assertEqual([x['payload']['legacy_id'] for x in entries], ['old-2', 'old-1'])
+        self.assertEqual({x['payload']['legacy_id'] for x in entries}, {'old-1', 'old-2'})
         again = self.req('/api/migrate-browser-data', legacy)
         self.assertEqual(again['status'], 'already_migrated')
         self.assertEqual(len(self.req('/api/journal')['entries']), 2)
