@@ -267,12 +267,12 @@ Merged [PR #18](https://github.com/Bobbyteo/MyLuck/pull/18) as `40b8ef4796b1deb2
 
 ### Hourly diagnostic UI correction
 - The renderer was added to main in commit `40b8ef4796b1deb2dc1c690f57e78cc5f4971055`: all 24 civil-clock descriptors and 12 traditional double-hour groupings, correct API fields, effective BaZi dates and explicit non-judgemental branch-opposition wording.
-- Main push run #174 exposed a frontend test harness extraction-boundary bug: the VM slice included the `async ` prefix from the next function and raised `ReferenceError: async is not defined`. The UI renderer itself passed Node syntax check; the failing test harness is tracked in [PR #25](https://github.com/Bobbyteo/MyLuck/pull/25), changing the terminator to the full `async function` declaration. PR #25 Windows workflow run #196 is progressing through the Python suite after source patch and frontend syntax passed.
+- Main push run #174 exposed a frontend test harness extraction-boundary bug: the VM slice included the `async ` prefix from the next function and raised `ReferenceError: async is not defined`. The UI renderer itself passed Node syntax check; the failing test harness is tracked in [PR #25](https://github.com/Bobbyteo/MyLuck/pull/25), changing the terminator to the full `async function` declaration. PR #25 Windows workflow run #203 is progressing through the Python suite after source patch and frontend syntax passed.
 - Duplicate UI PRs #17, #21 and #23 were closed to avoid duplicate renderer patches. The main code is already present; PR #25 is only the test harness correction.
 
 ### Birth-time accuracy report
 - [PR #22](https://github.com/Bobbyteo/MyLuck/pull/22) adds the profile's `exact/approx15/approx2/unknown` accuracy classification to BaZi reports, compares both endpoints for approximate intervals, flags unknown Hour Pillar as not established, and preserves birthplace/residence text without geocoding or inferred timezone/coordinates. Civil time remains default.
-- First run failed because the pre-existing hourly test harness bug blocked the suite. Latest branch commit `a3810541586ec4f4b19cd75eb73db030b609e00d` includes the same harness boundary correction. Windows run #198 is now progressing through build-tool installation; full tests and installer steps remain pending.
+- First run failed because the pre-existing hourly test harness bug blocked the suite. Latest branch commit `a3810541586ec4f4b19cd75eb73db030b609e00d` includes the same harness boundary correction. Windows run #204 is now progressing through build-tool installation; full tests and installer steps remain pending.
 - Earlier PR #19 was closed as superseded by #22.
 
 ### Research-only Tong Shu prototype
