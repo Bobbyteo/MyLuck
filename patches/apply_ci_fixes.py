@@ -4208,8 +4208,8 @@ patch_source_file("app.js", [
         "explain that an entered best estimate is required even when accuracy is unknown",
     ),
     (
-        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true})""",
         """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true,time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||''})""",
+        """body:JSON.stringify({birth_datetime:birthDatetime,timezone:zone,gender_convention:choice==='none'?null:choice,include_luck_pillars:true,time_accuracy:profile.timeAccuracy||'unknown',birth_place:profile.birthPlace||'',residence:profile.residence||''})""",
         "send saved time accuracy and birthplace as report metadata",
     ),
 ])
