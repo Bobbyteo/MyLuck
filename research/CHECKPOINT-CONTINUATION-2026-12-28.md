@@ -88,3 +88,41 @@ Secondary witness URLs:
 ### Current evidence boundary
 
 No Volume 10 primary title leaf or folio boundary has yet been inspected. No Volume 10 or Volume 11 rule values have been transcribed from the NDL images. The secondary text is an outline aid only; do not convert it into app rules or test fixtures. Keep the existing source-verification, rights and second-reader gates.
+
+
+## New alternate-witness discovery — 28 December 2026
+
+### CADAL / Zhejiang University scan for printed Volumes 9–10
+
+Wikimedia Commons category for 欽定協紀辨方書 exposes a separate CADAL/Zhejiang University scan:
+- `CADAL06056510 欽定協紀辨方書·卷九~卷十.djvu`
+- 231 pages, 957 × 1,359 px, 8.16 MB
+- Commons file page: https://commons.wikimedia.org/wiki/File:CADAL06056510_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8%C2%B7%E5%8D%B7%E4%B9%9D~%E5%8D%B7%E5%8D%81.djvu
+- Source institution recorded by Commons: Zhejiang University / CADAL, identifier 06056510.
+- Commons page describes the content as 四庫全書; this is a distinct witness/edition from the 1741 Wuyingdian NDL scan. It is public-domain-marked on Commons, but its provenance/edition should be independently documented before any textual comparison.
+
+The same Commons category lists a separate adjacent scan:
+- `CADAL06056511 欽定協紀辨方書·卷十一~卷十二.djvu`
+- 112 pages, 957 × 1,359 px, 3.2 MB.
+This provides an independently catalogued alternate witness for Volume 11, but is not the NDL 1741 scan.
+
+The category therefore gives a useful independently organised scan sequence: combined 卷九~卷十, followed by 卷十一~卷十二. This is a lead for locating printed Volume 10 in the primary NDL material, not proof of the NDL fascicle boundaries. No page-level title-leaf inspection or transcription from the CADAL DjVu was completed in this pass.
+
+### Implication for NDL scan search
+
+PID 2574123 is the known NDL item [5] used for printed Volume 9, and PID 2574124 item [6] begins with the verified printed Volume 11 title leaf. Inspect the last pages of PID 2574123 first for a Volume 10 title/continuation. If Volume 10 is absent there, inspect the adjacent physical item(s) and compare title-leaf/folio evidence. Do not infer the missing location from the CADAL witness or from item numbering.
+
+### Secondary text discovery
+
+A separate accessible TaoDial transcription page is explicitly headed `卷十 宜忌` and provides a searchable chapter sequence. This can be used as a locator/checklist when inspecting primary pages, but remains a secondary text witness and must not supply MyLuck production values:
+- https://taodial.com/learn/classics/xie-ji-bian-fang-shu/read/010/
+
+The Volume 10 opening argument in the secondary transcription emphasises that 宜忌 should be judged by spirits' dispositions, relative force and mutual overcoming/interaction, rather than applying every 凶煞 as an absolute prohibition. Treat this as a hypothesis to compare against the 1741 NDL pages, not an extracted rule.
+
+### Evidence boundary
+
+- NDL PID 2574124 Volume 11 title leaf remains visually verified.
+- NDL PID 2574123 is Volume 9 scan; final pages not yet inspected.
+- Volume 10 primary 1741 title leaf and page boundary remain unverified.
+- CADAL scan is a separate witness; do not conflate its pages or text with the NDL witness.
+- No new rule values, test fixtures or production signals are approved.
