@@ -4113,7 +4113,7 @@ patch_source_file("engine/bazi_report.py", [
         """    if birth_instant.tzinfo is None or birth_instant.utcoffset() is None:
         raise ValueError("birth_instant must be timezone-aware")
     allowed_accuracy = {"exact", "approx15", "approx2", "unknown"}
-    if time_accuracy not in allowed_accuracy:
+    if not isinstance(time_accuracy, str) or time_accuracy not in allowed_accuracy:
         raise ValueError("time_accuracy must be exact, approx15, approx2 or unknown")
     if birth_place is not None and (not isinstance(birth_place, str) or len(birth_place) > 300):
         raise ValueError("birth_place must be text no longer than 300 characters")
@@ -4198,8 +4198,8 @@ patch_source_file("app.js", [
         "render reported birth-time accuracy and reliability warnings",
     ),
     (
-        """    const auditHtml=""",
-        """    const auditHtml=accuracyHtml+""",
+        """  const auditHtml=""",
+        """  const auditHtml=accuracyHtml+""",
         "include birth-time uncertainty section in report display",
     ),
     (
