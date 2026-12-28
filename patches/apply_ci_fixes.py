@@ -4038,7 +4038,7 @@ patch_source_file("app.js", [
   }).join('');
   return '<h3>24 civil-clock hour descriptors</h3><ul>'+(rows||'<li>No hourly descriptors supplied.</li>')+'</ul><p class="muted">Branch opposition is a calendar relationship only; it is not an auspicious or inauspicious-hour verdict.</p><h3>12 traditional double-hours</h3><ul>'+(periods||'<li>No double-hour grouping supplied.</li>')+'</ul><p class="muted">The 子 hour is one continuous 23:00–01:00 interval. The 23:00 segment belongs to the next effective BaZi date; 00:00 belongs to the selected effective date when its report date is selected.</p>';
 }
-function loadDailyDiagnostic(){""",
+async function loadDailyDiagnostic(){""",
         "add field-correct hourly diagnostic formatter with effective-day context",
     ),
 ])
