@@ -60,7 +60,7 @@ jobs:
         with:
           name: ephetron-hko-solar-term-and-offline-package-results
           path: |
-            research/ephetron_hko_2025_2026_results.csv
+            research/ephetron_hko_2023_2026_results.csv
             research/de440s-sun-1900-2100.bsp
             dist/EphetronOfflineSmoke.exe
           if-no-files-found: error
