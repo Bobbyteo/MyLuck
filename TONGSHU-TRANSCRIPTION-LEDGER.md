@@ -80,3 +80,20 @@ Sources:
 - NDL master record: https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664
 
 No selector cell values are approved; no production hourly recommendations are enabled.
+
+
+## 30 December 2026 — scan rights metadata located
+
+The dedicated Volume 9 scan file page for NDL PID 2574127 explicitly records:
+- Volume: [9]; Volume Transcription InfoField: 9.
+- Publisher: 内府刊朱墨套印; publication date 1741 (乾隆6).
+- Source DOI: 10.11501/2574127; NDLBibID 000007567664.
+- Original PDF: 105 pages, 10,014 × 9,093 pixels, 273.19 MB.
+- Wikimedia Commons applies PD-Japan and PD-scan (PD-Japan) tags and describes the file as a mechanical scan of a public-domain original.
+
+This is strong evidence that the historical work and the scan are public domain under the source-country rationale used by Commons. It is not a blanket legal opinion for every target distribution jurisdiction. Before bundling any facsimile images in the product, record the applicable jurisdiction/licence review. The app may instead store only a newly transcribed rule dataset with source citations and provenance, subject to the same underlying public-domain assessment.
+
+The Commons file metadata is at:
+https://commons.wikimedia.org/wiki/File:NDL2574127_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B836%E5%8D%B7.(9).pdf
+
+The scan is now identified and its rights metadata is located; internal page/frame mapping and visual collation remain blocked because the full 273 MB PDF and subsequent page thumbnails are not accessible through the current research interface. Do not infer page numbers from the older PID 2574123 crop set.
