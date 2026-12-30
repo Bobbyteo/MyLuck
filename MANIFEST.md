@@ -115,9 +115,10 @@ Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861
 Completion reporting: no overall percentage or ETA is defensible until the above evidence and manual acceptance gates are closed. Build/installer pipeline and SQLite backend API are verified; Windows product release is not yet accepted. iOS remains on hold until Windows Phase 1 is usable.
 
 Active PR: https://github.com/Bobbyteo/MyLuck/pull/31
-Main: 38f6e7308301e9fd9bf6bbf023c46ed755186b31
+Main: 732fe6cce0a6947b5195ace4cf32132541ecf809
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
 
 - [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
 
-- [PR #32 — HKO 2026 daily Day Pillar fixtures (draft; CI pending)](https://github.com/Bobbyteo/MyLuck/pull/32)
+- [PR #32 — HKO 2026 daily Day Pillar fixtures (merged)](https://github.com/Bobbyteo/MyLuck/pull/32)
+- [PR #33 — Ephetron solar-term research spike (draft; CI rerunning)](https://github.com/Bobbyteo/MyLuck/pull/33)
