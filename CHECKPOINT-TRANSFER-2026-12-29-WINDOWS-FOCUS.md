@@ -267,3 +267,27 @@ Current active code work: PR #30. Current independent research blockers remain B
 - PR #31 is the single active draft replacement, based on current main. It carries the same SQLite UI migration and adds tests for successful migration, conflict selection, exact read-back mismatch and API outage recovery.
 - PR #31 head: 28dbba5cf240e399af70e573e8f38dea0369212b. Windows run ID 52348578737 is in progress; frontend syntax and patch application have passed, with full Python tests and packaging pending.
 - Main Build #276 on 38f6e7308301e9fd9bf6bbf023c46ed755186b31 passed: 320 application tests/284 subtests, 25 repository tests/6 subtests, EXE/installer and install/launch/uninstall. Artifact #18071077962 SHA-256 f0f171f9f9dbe4a2f03ac6f1618950afbd001bc20fefe2045f1ea1fcf18a13f8, expires 2027-01-11.
+
+
+## Verified checkpoint update — 2026-12-30
+
+### Locked and verified
+- PR #28 backend SQLite API foundation is merged to main (a8026817ed223540e44cf3541ee52db47ce05eb0).
+- Main Windows Build #276 passed on main 38f6e7308301e9fd9bf6bbf023c46ed755186b31: 320 application tests / 284 subtests; 25 repository tests / 6 subtests; Python compile; frozen EXE smoke; Inno Setup installer; install, launch and uninstall smoke. Artifact #18071077962 SHA-256 f0f171f9f9dbe4a2f03ac6f1618950afbd001bc20fefe2045f1ea1fcf18a13f8, expires 2027-01-11.
+- PR #31 is the only active SQLite UI migration PR. PR #30 was closed without merge; no code from it entered main.
+- PR #31 latest head 06f62494a0067ef8faa22ca6390bebe72e96b8ca, base 38f6e7308301e9fd9bf6bbf023c46ed755186b31, open, draft, mergeable.
+- PR #31 Windows run #52349137254 passed end-to-end: 320 application tests / 284 subtests; 25 repository tests / 6 subtests; migration patch application; frontend syntax; Python compilation; EXE, installer and install/launch/uninstall smoke. Artifact #18073570800 (my-luck-forecast-windows-dev) SHA-256 4f7018ab2baba167a22dcf7504f394401e1e8b2d04c0feb0a0a6cdc1a525c0be, expires 2027-01-11.
+- PR #31 includes one-time browser-to-SQLite migration, conflict selection, exact read-back verification, read-only recovery on mismatch/API outage, SQLite profile/journal CRUD and backup/restore, and service-worker cache versioning based on app asset digest. It preserves legacy localStorage; no automatic deletion.
+
+### Still open — do not call release-ready
+1. PR #31 needs final source/diff review and merge decision. CI passing is necessary but does not prove user data migration is safe in real Windows WebView2 profiles.
+2. Manual Windows acceptance remains: existing-profile upgrade migration, repeated-launch idempotence, SQLite/browser conflict choices, profile/journal create-edit-delete-restart, both backup/restore paths, offline/local API recovery, uninstall/data retention.
+3. BaZi evidence still needs broader independent validation, solar-term boundary fixtures, historical timezone/DST/birthplace checks, independent ephemeris comparison and an explicit production ephemeris licensing decision.
+4. Tong Shu Volumes 9–11 still need exact primary scan page mapping, rights clearance, diplomatic transcription, second-reader review and selector fixtures. No selector cell values are approved; hourly recommendations remain disabled.
+5. Forecast signal/category/weighting/aggregation policy remains unapproved; unsupported scores/recommendations stay disabled.
+
+Completion reporting: no overall percentage or ETA is defensible until the above evidence and manual acceptance gates are closed. Build/installer pipeline and SQLite backend API are verified; Windows product release is not yet accepted. iOS remains on hold until Windows Phase 1 is usable.
+
+Active PR: https://github.com/Bobbyteo/MyLuck/pull/31
+Main: 38f6e7308301e9fd9bf6bbf023c46ed755186b31
+Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
