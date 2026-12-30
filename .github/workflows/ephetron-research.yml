@@ -31,3 +31,10 @@ jobs:
       - name: Compare Ephetron against HKO 2026 Jie timestamps
         shell: pwsh
         run: python research/ephetron_solar_terms_probe.py
+      - name: Upload Ephetron comparison results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ephetron-hko-solar-term-results
+          path: research/ephetron_hko_2025_2026_results.csv
+          if-no-files-found: error
+          retention-days: 30
