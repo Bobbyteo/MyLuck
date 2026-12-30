@@ -294,20 +294,9 @@ desktop_path.write_text(desktop,encoding="utf-8")
 
 runtime_test_path=root/"tests"/"test_desktop_runtime.py"
 runtime_tests=runtime_test_path.read_text(encoding="utf-8")
-old_test = '''    def test_embedded_window_uses_webview_and_edgechromium(self):
-        from unittest.mock import Mock, patch
-        from desktop_entry import open_embedded_window
-
-        fake = Mock()
-        with patch('desktop_entry.importlib.import_module', return_value=fake):
-            self.assertTrue(open_embedded_window('http://127.0.0.1:8766/index.html'))
-        fake.create_window.assert_called_once_with(
-            'My Luck Forecast', 'http://127.0.0.1:8766/index.html',
-            width=1180, height=820, min_size=(760, 600), text_select=True,
-        )
-        fake.start.assert_called_once_with(gui='edgechromium', debug=False)
-'''
-new_test = '''    def test_embedded_window_uses_persistent_app_specific_webview_profile(self):
+test_start=runtime_tests.index("    def test_embedded_window_uses_webview_and_edgechromium(self):")
+test_end=runtime_tests.index("\n\nclass PackagedSelfTestTests",test_start)
+new_methods = '''    def test_embedded_window_uses_persistent_app_specific_webview_profile(self):
         from unittest.mock import Mock, patch
         from desktop_entry import open_embedded_window
 
@@ -325,19 +314,20 @@ new_test = '''    def test_embedded_window_uses_persistent_app_specific_webview_
                 storage_path=str(storage_path.resolve()),
             )
             self.assertTrue(storage_path.is_dir())
-'''
-if old_test not in runtime_tests:
-    raise Error("Embedded WebView test block not found in source patch")
-runtime_tests=runtime_tests.replace(old_test,new_test)
-missing_old="self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))"
-missing_new="self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', Path(tempfile.gettempdir()) / 'mlf-webview-test'))"
-runtime_tests=runtime_tests.replace(missing_old,missing_new)
-old_fail = '''        fake = Mock()
-        fake.start.side_effect = RuntimeError('WebView2 unavailable')
-        with patch('desktop_entry.importlib.import_module', return_value=fake):
-            self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))
-'''
-new_fail = '''        fake = Mock()
+
+    def test_embedded_window_returns_false_when_pywebview_is_missing(self):
+        from unittest.mock import patch
+        from desktop_entry import open_embedded_window
+
+        storage_path = Path(tempfile.gettempdir()) / 'mlf-webview-missing-test'
+        with patch('desktop_entry.importlib.import_module', side_effect=ImportError):
+            self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', storage_path))
+
+    def test_embedded_window_returns_false_when_webview_backend_fails(self):
+        from unittest.mock import Mock, patch
+        from desktop_entry import open_embedded_window
+
+        fake = Mock()
         fake.start.side_effect = RuntimeError('WebView2 unavailable')
         with tempfile.TemporaryDirectory() as temp:
             storage_path = Path(temp) / "webview-profile"
@@ -345,55 +335,5 @@ new_fail = '''        fake = Mock()
                 self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', storage_path))
             self.assertTrue(storage_path.is_dir())
 '''
-if old_fail not in runtime_tests:
-    throw new Error("Backend failure test block not found");
-runtime_tests=runtime_tests.replace(old_fail,new_fail)
+runtime_tests=runtime_tests[:test_start]+new_methods+runtime_tests[test_end:]
 runtime_test_path.write_text(runtime_tests,encoding="utf-8")
-runtime_test_path=root/"tests"/"test_desktop_runtime.py"
-runtime_tests=runtime_test_path.read_text(encoding="utf-8")
-old_test = '''    def test_embedded_window_uses_webview_and_edgechromium(self):
-        from unittest.mock import Mock, patch
-        from desktop_entry import open_embedded_window
-
-        fake = Mock()
-        with patch('desktop_entry.importlib.import_module', return_value=fake):
-            self.assertTrue(open_embedded_window('http://127.0.0.1:8766/index.html'))
-        fake.create_window.assert_called_once_with(
-            'My Luck Forecast', 'http://127.0.0.1:8766/index.html',
-            width=1180, height=820, min_size=(760, 600), text_select=True,
-        )
-        fake.start.assert_called_once_with(gui='edgechromium', debug=False)
-'''
-new_test = '''    def test_embedded_window_uses_persistent_app_specific_webview_profile(self):
-        from unittest.mock import Mock, patch
-        from desktop_entry import open_embedded_window
-
-        fake = Mock()
-        with tempfile.TemporaryDirectory() as temp:
-            storage_path = Path(temp) / "webview-profile"
-            with patch('desktop_entry.importlib.import_module', return_value=fake):
-                self.assertTrue(open_embedded_window('http://127.0.0.1:8766/index.html', storage_path))
-            fake.create_window.assert_called_once_with(
-                'My Luck Forecast', 'http://127.0.0.1:8766/index.html',
-                width=1180, height=820, min_size=(760, 600), text_select=True,
-            )
-            fake.start.assert_called_once_with(
-                gui='edgechromium', debug=False, private_mode=False,
-                storage_path=str(storage_path.resolve()),
-            )
-            self.assertTrue(storage_path.is_dir())
-'''
-if old_test not in runtime_tests:
-    raise Error("Embedded WebView test block not found in patch test file")
-runtime_tests=runtime_tests.replace(old_test,new_test)
-runtime_tests=runtime_tests.replace(
-    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))",
-    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', Path(tempfile.gettempdir()) / 'mlf-webview-test'))"
-)
-runtime_tests=runtime_tests.replace(
-    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))",
-    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', Path(tempfile.gettempdir()) / 'mlf-webview-test'))"
-)
-runtime_test_path.write_text(runtime_tests,encoding="utf-8")
-
-
