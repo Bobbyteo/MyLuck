@@ -77,3 +77,16 @@ Interpretation and limits:
 - No production provider switch is authorised yet.
 
 PR #33: https://github.com/Bobbyteo/MyLuck/pull/33
+
+
+## 30 December 2026 — two-year comparison and offline Windows packaging passed
+
+The latest isolated research workflow (run #52778987444, commit e210bb3c6266bd9503b86e322b0cccab6309a6f9) passed:
+- 15 Jie crossings compared against HKO published HKT times: three exact-time observations in 2025 and all 12 month-changing Jie terms in 2026.
+- Maximum absolute residual: 28.53 seconds (大雪, 2026). HKO times are minute-rounded; this is a strong cross-check, not sub-second ground truth.
+- A Sun-only DE440s subset covering 1899–2101 was generated for 1900–2100 app dates. Size: 8,920,064 bytes. SHA-256: 355f26037306b570bce8d204cae24192eb3bbc35bd22426d2589e274ec8891ad.
+- Explicit-path Ephemeris loading passed after the downloader was replaced with a function that raises, proving the local-kernel path did not invoke the downloader.
+- PyInstaller 6.22.3 built a one-file Windows smoke executable with the kernel bundled; it ran successfully and emitted OFFLINE_EPHEMERON_OK.
+- Artifact #18252677205 (ephemeris CSV, offline kernel and frozen executable) is 37,900,580 bytes and expires 2027-01-29.
+
+This materially reduces the offline packaging concern for a Phase 1 solar-only implementation: the tested Sun-only kernel is about 8.9 MB rather than the full 32.7 MB DE440s. It remains a prototype, not production integration. The actual MyLuck application/installer still needs its own packaging and offline migration tests, pinned provenance, licence notice review and historical/time-scale validation. No production provider switch is authorised.
