@@ -51,3 +51,11 @@ This is not yet an adoption recommendation. The project is relatively new (docum
 - The project owner records a licensing and redistribution decision.
 
 Until these gates pass, the current provider remains provisional and the existing conservative near-boundary review guard remains in force. This candidate assessment does not authorise personalised scoring or an accuracy claim.
+
+
+## 30 December 2026 — Ephetron Windows research spike
+
+Draft PR #33 adds a separate Windows workflow to install Ephetron 0.2.0, download/verify DE440s, solve all 12 2026 Jie crossings and compare signed residuals with HKO's published HKT times:
+https://github.com/Bobbyteo/MyLuck/pull/33
+
+The first run successfully installed the Windows CPython 3.11 wheel, NumPy and truststore, but the probe failed before calculation because the runner did not have the IANA timezone database for ZoneInfo("Asia/Hong_Kong"). The probe was corrected to use HKO's fixed UTC+8 offset (HKT has no daylight-saving transitions); new Windows research and full-build runs are in progress. No Ephetron calculation result is available yet and no production dependency is approved.
