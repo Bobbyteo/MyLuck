@@ -59,3 +59,21 @@ Draft PR #33 adds a separate Windows workflow to install Ephetron 0.2.0, downloa
 https://github.com/Bobbyteo/MyLuck/pull/33
 
 The first run successfully installed the Windows CPython 3.11 wheel, NumPy and truststore, but the probe failed before calculation because the runner did not have the IANA timezone database for ZoneInfo("Asia/Hong_Kong"). The probe was corrected to use HKO's fixed UTC+8 offset (HKT has no daylight-saving transitions); new Windows research and full-build runs are in progress. No Ephetron calculation result is available yet and no production dependency is approved.
+
+
+## 30 December 2026 — first successful Ephetron/HKO comparison
+
+The corrected Windows research workflow passed on commit c19fab114f82bfe92e0b0bdb96d6a970a003667e, run #52777842344. Ephetron 0.2.0 installed from its CPython 3.11 Windows wheel, initialized DE440s and solved all 12 month-changing Jie crossings for 2026.
+
+**Observed maximum absolute residual: 28.53 seconds** against HKO's published minute-resolution HKT timestamps (大雪). All 12 signed residuals are recorded in research/ephetron_hko_2026_results.csv in PR #33. The results are within the ±30-second interval implied by nearest-minute rounding for every one of the 12 HKO values.
+
+The first research attempt failed because the Windows runner lacked IANA tzdata; HKT was changed to a fixed UTC+8 timezone. The next attempt exposed a Windows console code-page failure on the Greek delta character in Ephetron's model report; stdout is now explicitly UTF-8. The successful run includes both corrections.
+
+Interpretation and limits:
+- This is a different calculation implementation using JPL DE440s and a separate HKO published event-time reference. It is a strong cross-check candidate for solar-term instants.
+- HKO times are minute-rounded; these residuals do not establish sub-second accuracy or a universal tolerance.
+- The candidate still needs reproducible pinned-kernel checksum evidence, offline Windows packaging, installer size/licence notice review, and historical-time/ΔT/timezone tests.
+- It does not validate daily day-pillar arithmetic, school-specific BaZi rules or Zi-hour rollover.
+- No production provider switch is authorised yet.
+
+PR #33: https://github.com/Bobbyteo/MyLuck/pull/33
