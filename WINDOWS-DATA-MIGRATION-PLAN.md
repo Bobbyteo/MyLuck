@@ -169,3 +169,10 @@ The patch applied successfully in Windows CI run #52780772356. The full test sui
 Important migration caveat: the system-browser fallback and the embedded WebView2 use different browser profiles. A migration can only see the localStorage belonging to the renderer/profile currently opened. Test embedded and fallback modes separately; do not claim that browser-profile data automatically moves between them. After migration, SQLite is authoritative and the old browser copy is retained only as a recovery source.
 
 Sources: pywebview architecture docs say private mode is on by default and localStorage is deleted at app close; pywebview API docs specify private_mode and storage_path. See https://github.com/r0x0r/pywebview/blob/master/docs/guide/architecture.md and https://pywebview.flowrl.com/api/.
+
+
+## Superseding migration status — 30 December 2026
+
+PR #35 has been merged to main as 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a. It includes the SQLite UI migration and fixes pywebview private-mode data loss by setting private_mode=False and an app-specific persistent WebView2 storage_path at data_dir/webview. The PR's full Windows CI passed 320/284 application tests and 26/18 repository tests, plus EXE, installer and install/launch/uninstall smoke. Artifact #18253442176 SHA-256 a68273a17d14b9e1a0a1e622a1e3f835bcc413976cc394952a0da3eac51af5f0.
+
+This closes the implementation/automated-test milestone, not the manual acceptance gate. The post-merge main Windows run #52781428002 is in progress. Existing WebView2 data migration, persistent localStorage across relaunch, system-browser fallback separation, conflict paths, backup/restore, offline behaviour, and uninstall/data retention still require real Windows user-profile acceptance.
