@@ -12,7 +12,7 @@ The current test source contains 78 individually specified HKO Almanac day-pilla
 | 2023 | 15 | Consecutive sampled dates | Spot/sequence validation |
 | 2024 | 20 | Multiple selected dates | Spot/sequence validation |
 | 2025 | 13 | Feb 1–8 plus selected Aug/Oct/Nov dates | Sparse calendar-year sample |
-| 2026 | 0 | No daily Ganzhi fixture file in current source | Gap |
+| 2026 | 0 merged; 12 proposed in PR #32 | One first-of-month observation per month from HKO monthly calendars; CI/review pending | Partial draft coverage |
 | 2027 | 15 | March 1–15 | Consecutive sample |
 | **Total** | **78** | Across five calendar years | Not exhaustive |
 
@@ -50,3 +50,8 @@ The current evidence supports continued diagnostic testing, not a blanket accura
 See BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md. Ephetron v0.2.0 is a promising Apache-2.0 candidate based on JPL DE440s with explicit time scales and documented independent-code validation. Its Python path downloads a 32 MB kernel on first use; offline Windows operation requires a pinned and bundled kernel or a verified alternative. This is a candidate only, not an approved production dependency.
 
 HKO's 2026 Gregorian-Lunar conversion table gives lunar dates and solar-term dates but does not expose daily Gan-Zhi labels in the retrieved table. The 2026 daily day-pillar fixture gap therefore remains open. Do not synthesize expected labels from MyLuck's own 2000-01-07 = 甲子 anchor and call them independent fixtures.
+
+
+## 30 December 2026 — HKO daily fixture gap partially addressed
+
+The HKO 2026 Almanac's 12 monthly calendar PDFs do show daily Gan-Zhi labels in each daily calendar cell. This was not visible in the separate annual Gregorian-Lunar conversion table. Twelve first-of-month daily labels, one per month, have been added as draft tests in PR #32. They are not counted as merged baseline fixtures until CI passes and the PR is reviewed/merged. The 2026 row therefore remains 0 merged / 12 proposed in the current coverage inventory; additional within-month and boundary sampling is still needed.
