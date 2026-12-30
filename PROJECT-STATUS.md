@@ -395,3 +395,11 @@ Completion reporting: no overall percentage or ETA is defensible until the above
 Active PR: https://github.com/Bobbyteo/MyLuck/pull/31
 Main: 38f6e7308301e9fd9bf6bbf023c46ed755186b31
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
+
+
+## 30 December 2026 — concurrent validation work
+
+- Draft PR #32 adds 12 HKO 2026 daily Day Pillar fixtures, one first-of-month sample per month, transcribed from the official monthly calendar PDFs. CI runs #52776973610 (pull_request) and #52776961926 (push) are in progress; not yet merged or counted as completed.
+- Ephetron v0.2.0 is documented as an Apache-2.0 candidate for independent solar-term cross-checking. No production dependency or provider change is approved; offline kernel bundling and Windows packaging remain to be evaluated.
+- Tong Shu primary-source correction: dedicated NDL Volume 9 scan PID 2574127 is now identified; old exploratory frame/crop references from PID 2574123 remain a separate fascicle [5] witness and must be remapped, not relabelled.
+- The active storage UI migration remains PR #31; its previously verified CI pass is not a substitute for real Windows WebView2 migration acceptance.
