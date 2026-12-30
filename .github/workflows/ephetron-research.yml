@@ -24,6 +24,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Extract the current MyLuck source snapshot
+        shell: pwsh
+        run: Expand-Archive -LiteralPath my-luck-forecast-checkpoint-42.zip -DestinationPath . -Force
+      - name: Apply the current production source patches
+        shell: pwsh
+        run: python patches/apply_ci_fixes.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
