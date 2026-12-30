@@ -473,3 +473,11 @@ Main commit 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a completed Windows Build #52
 - The artifact contains MyLuckForecast.exe and MyLuckForecast-Setup-0.8.8-dev.exe. It is a development build, not release acceptance.
 
 The persistent WebView2 profile patch is therefore verified on main by both the PR run and the post-merge main run. Actual user-profile migration/relaunch/fallback/backup/uninstall acceptance remains outstanding.
+
+
+## HKO 2027 fixture expansion — 30 December 2026
+
+- PR #36 merged to main as a679c8a842a3a32db4dc9003f99b595380f94a20. It adds 3 daily Gan-Zhi observations from the HKO 2027 Almanac: 1 September 癸未, 1 October 癸丑 and 1 December 甲寅.
+- PR #36 Windows CI passed 320 application tests/284 subtests and 27 repository tests/21 subtests, plus EXE/installer and install/launch/uninstall smoke.
+- HKO daily Day Pillar reference inventory is now 93 observations across six years: 2022 15, 2023 15, 2024 20, 2025 13, 2026 12, 2027 18. Still sampled, not full-year certification.
+- Post-merge main Windows run #52782346513 is in progress.
