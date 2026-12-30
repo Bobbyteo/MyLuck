@@ -287,3 +287,28 @@ It is not approved or integrated. The Python package requires Python 3.11+, its 
 The 2026 HKO Gregorian-Lunar conversion table retrieved for this review lists lunar dates and solar-term dates, not daily Gan-Zhi labels. It therefore does not close the missing 2026 daily day-pillar fixture gap. The HKO 2026 Almanac contains a traditional calendar and solar-term information, but a daily Gan-Zhi table suitable for independent transcription has not yet been identified.
 
 No production provider change is authorised. The Meeus-style production provider remains provisional; current Zi-hour convention and near-boundary guard remain unchanged.
+
+
+## 30 December 2026 — HKO 2026 daily Gan-Zhi source and fixture PR
+
+The official HKO 2026 Almanac monthly calendar PDFs show a daily lunar-date cell with the corresponding day Gan-Zhi label. This is separate from the annual Gregorian-Lunar conversion summary, which shows lunar dates and solar-term dates but not daily Gan-Zhi.
+
+Twelve observations (one first-of-month date per month) have been visually transcribed from the HKO monthly calendar cells and added in draft PR #32:
+https://github.com/Bobbyteo/MyLuck/pull/32
+
+| Date | HKO daily label | Source |
+|---|---|---|
+| 2026-01-01 | 乙亥 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal01.pdf |
+| 2026-02-01 | 丙午 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal02.pdf |
+| 2026-03-01 | 甲戌 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal03.pdf |
+| 2026-04-01 | 乙巳 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal04.pdf |
+| 2026-05-01 | 乙亥 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal05.pdf |
+| 2026-06-01 | 丙午 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal06.pdf |
+| 2026-07-01 | 丙子 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal07.pdf |
+| 2026-08-01 | 丁未 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal08.pdf |
+| 2026-09-01 | 戊寅 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal09.pdf |
+| 2026-10-01 | 戊申 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal10.pdf |
+| 2026-11-01 | 己卯 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal11.pdf |
+| 2026-12-01 | 己酉 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf |
+
+The expected values were read from the printed HKO cells, not generated from MyLuck's 2000-01-07 = 甲子 anchor. Tests use local noon to avoid crossing the fixed 23:00 Zi-hour effective-day boundary. The 12 fixtures are pending PR #32 Windows CI and review; they are not yet part of the merged baseline. This remains a sample, not full-year daily coverage or independent second-reader sign-off.
