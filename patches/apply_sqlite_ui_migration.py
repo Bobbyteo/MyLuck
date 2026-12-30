@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import hashlib
 
 root = Path("my-luck-forecast-v0.8.2")
 app_path = root / "app.js"
@@ -80,6 +81,7 @@ function setStorageModeUI() {
   if($('clearProfile'))$('clearProfile').disabled=readOnly;
   document.querySelectorAll('.delete-entry').forEach(x=>x.disabled=readOnly);
   if($('exportBackup'))$('exportBackup').disabled=storageMode==='initializing';
+  if($('importBackup'))$('importBackup').disabled=storageMode==='initializing';
 }
 async function readSqliteAndRender() {
   const d=await readSqliteStore();activeProfile=d.profile;activeJournal=d.journal;
@@ -93,9 +95,25 @@ async function initializeLocalData() {
     const hasDb=Boolean(status.profile_present||status.journal_count>0);
     const hasLegacy=Boolean(legacy&&(legacy.profile!==null||legacy.journal.length>0));
     if(status.legacy_browser_migration_complete){
-      storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
-      showStorageNotice('Profile and journal now use local SQLite. The original browser copy has been left untouched as a recovery copy.',
-        legacy&&!legacyError?[{label:'Export original browser copy',run:downloadLegacyBackup}]:[]);
+      const verified=!legacyError&&(!hasLegacy||verifyMigrationReadback(legacy,db));
+      if(!verified&&(hasLegacy||legacyError)){
+        const useSqlite=window.confirm('The migration marker exists, but the browser copy could not be verified against SQLite. Nothing will be overwritten. Select OK to use SQLite and preserve the browser copy; select Cancel to keep browser data read-only.');
+        if(useSqlite){
+          storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
+          showStorageNotice('SQLite selected after a migration verification mismatch. The original browser copy remains untouched.',
+            [{label:'Export original browser/recovery copy',run:downloadLegacyBackup}]);
+        }else{
+          storageMode='legacy-readonly';
+          const fallback=legacy||{profile:readJson(PROFILE_KEY,null),journal:safeJournalEntries(readJson(JOURNAL_KEY,[]))};
+          activeProfile=fallback.profile;activeJournal=fallback.journal.map(x=>({...x,dbId:null}));
+          showStorageNotice('Browser data is read-only recovery data because it does not match the completed SQLite migration. Neither copy was changed.',
+            [{label:'Export browser/recovery copy',run:downloadLegacyBackup},{label:'Export SQLite copy',run:downloadSqliteBackup}]);
+        }
+      }else{
+        storageMode='sqlite';activeProfile=db.profile;activeJournal=db.journal;
+        showStorageNotice('Profile and journal now use local SQLite. The original browser copy has been left untouched as a recovery copy.',
+          [{label:'Export original browser copy',run:downloadLegacyBackup}]);
+      }
     }else if(legacyError){throw legacyError;}
     else if(!hasLegacy){
       if(!hasDb)await localApi('/api/migrate-browser-data',{method:'POST',body:{profile:null,journal:[]}});
@@ -133,8 +151,16 @@ function downloadJsonFile(payload,name) {
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function downloadLegacyBackup() {
-  const v=readLegacyData();downloadJsonFile({app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:v.profile,journal:v.journal},
-    'my-luck-forecast-browser-backup-'+localDate+'.json');
+  let payload, name='my-luck-forecast-browser-backup-'+localDate+'.json';
+  try {
+    const v=readLegacyData();
+    payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),profile:v.profile,journal:v.journal};
+  } catch(error) {
+    payload={app:'My Luck Forecast',backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),
+      recoveryOnly:true,warning:error.message,legacyRaw:{profile:localStorage.getItem(PROFILE_KEY),journal:localStorage.getItem(JOURNAL_KEY)}};
+    name='my-luck-forecast-browser-recovery-'+localDate+'.json';
+  }
+  downloadJsonFile(payload,name);
 }
 async function downloadSqliteBackup() {
   downloadJsonFile(await localApi('/api/backup'),'my-luck-forecast-backup-'+localDate+'.json');
@@ -177,6 +203,7 @@ app=replace_regex(app,clear_pattern,clear_new,"clear profile in SQLite")
 
 journal_pattern=r"function safeJournalEntries\(value\)\{[^\n]*\}\nfunction sortJournalEntries\(entries\)\{[^\n]*\}\nfunction getJournal\(\)\{[^\n]*\}\nfunction renderJournal\(\)\{[^\n]*\}"
 journal_new="""function safeJournalEntries(value){return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];}
+function sortJournalEntries(entries){return [...entries].sort((a,b)=>{const ta=Date.parse(a?.createdAt??'');const tb=Date.parse(b?.createdAt??'');return (Number.isFinite(tb)?tb:0)-(Number.isFinite(ta)?ta:0);});}
 function getJournal(){return activeJournal;}
 function renderJournal(){
   const entries=sortJournalEntries(getJournal());
@@ -227,3 +254,19 @@ html=replace_once(html,'<p id="profileSummary">No birth profile saved yet.</p>',
   '<p id="profileSummary">No birth profile saved yet.</p><div id="storageMigrationNotice" class="notice" hidden></div>',
   "add storage migration notice")
 html_path.write_text(html,encoding="utf-8")
+
+sw_path=root/"service-worker.js"
+sw=sw_path.read_text(encoding="utf-8")
+asset_digest=hashlib.sha256(
+    app_path.read_bytes()+html_path.read_bytes()+(root/"styles.css").read_bytes()
+).hexdigest()[:12]
+sw, count = re.subn(
+    r"const CACHE = ['\"]my-luck-forecast-[^'\"]+['\"];",
+    "const CACHE = 'my-luck-forecast-" + asset_digest + "';",
+    sw,
+    count=1,
+)
+if count != 1:
+    raise SystemExit("Could not safely version the service-worker cache key.")
+sw_path.write_text(sw,encoding="utf-8")
+
