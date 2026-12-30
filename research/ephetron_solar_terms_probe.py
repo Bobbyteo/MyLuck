@@ -81,6 +81,7 @@ def main() -> None:
     spec = importlib.util.spec_from_file_location("production_solar_terms", production_path)
     production = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
+    sys.modules[spec.name] = production
     spec.loader.exec_module(production)
 
     eph = ephetron.Ephemeris()
