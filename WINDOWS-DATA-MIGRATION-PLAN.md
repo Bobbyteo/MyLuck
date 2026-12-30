@@ -176,3 +176,15 @@ Sources: pywebview architecture docs say private mode is on by default and local
 PR #35 has been merged to main as 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a. It includes the SQLite UI migration and fixes pywebview private-mode data loss by setting private_mode=False and an app-specific persistent WebView2 storage_path at data_dir/webview. The PR's full Windows CI passed 320/284 application tests and 26/18 repository tests, plus EXE, installer and install/launch/uninstall smoke. Artifact #18253442176 SHA-256 a68273a17d14b9e1a0a1e622a1e3f835bcc413976cc394952a0da3eac51af5f0.
 
 This closes the implementation/automated-test milestone, not the manual acceptance gate. The post-merge main Windows run #52781428002 is in progress. Existing WebView2 data migration, persistent localStorage across relaunch, system-browser fallback separation, conflict paths, backup/restore, offline behaviour, and uninstall/data retention still require real Windows user-profile acceptance.
+
+
+## Post-merge main build verified — 30 December 2026
+
+Main commit 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a completed Windows Build #52781428002 successfully after PR #35 merged:
+- 320 application tests / 284 subtests passed.
+- 26 repository tests / 18 subtests passed.
+- Frontend syntax, Python compilation, frozen EXE smoke, Inno Setup installer and install/launch/uninstall smoke all passed.
+- Artifact #18254057461 (my-luck-forecast-windows-dev), SHA-256 427994f698067c6d84b77697d0e547edf4a8d43497d5bd9b02fc745ad332429f, expires 2027-01-13.
+- The artifact contains MyLuckForecast.exe and MyLuckForecast-Setup-0.8.8-dev.exe. It is a development build, not release acceptance.
+
+The persistent WebView2 profile patch is therefore verified on main by both the PR run and the post-merge main run. Actual user-profile migration/relaunch/fallback/backup/uninstall acceptance remains outstanding.
