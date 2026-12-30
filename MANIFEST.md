@@ -117,3 +117,7 @@ Completion reporting: no overall percentage or ETA is defensible until the above
 Active PR: https://github.com/Bobbyteo/MyLuck/pull/31
 Main: 38f6e7308301e9fd9bf6bbf023c46ed755186b31
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
+
+- [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
+
+- [PR #32 — HKO 2026 daily Day Pillar fixtures (draft; CI pending)](https://github.com/Bobbyteo/MyLuck/pull/32)
