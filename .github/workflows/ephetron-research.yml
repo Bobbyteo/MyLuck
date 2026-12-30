@@ -4,6 +4,9 @@ name: Ephetron solar-term research spike
   pull_request:
     paths:
       - 'research/ephetron_solar_terms_probe.py'
+      - 'research/ephetron_offline_kernel_probe.py'
+      - 'research/ephetron_offline_smoke.py'
+      - 'research/ephetron_hko_2025_2026_results.csv'
       - '.github/workflows/ephetron-research.yml'
   push:
     paths:
@@ -17,7 +20,7 @@ permissions:
 jobs:
   compare-hko-2025-2026:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -49,7 +52,10 @@ jobs:
       - name: Upload Ephetron comparison results
         uses: actions/upload-artifact@v4
         with:
-          name: ephetron-hko-solar-term-results
-          path: research/ephetron_hko_2025_2026_results.csv
+          name: ephetron-hko-solar-term-and-offline-package-results
+          path: |
+            research/ephetron_hko_2025_2026_results.csv
+            research/de440s-sun-1900-2100.bsp
+            dist/EphetronOfflineSmoke.exe
           if-no-files-found: error
           retention-days: 30
