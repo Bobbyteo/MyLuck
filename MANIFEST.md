@@ -114,8 +114,8 @@ Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861
 
 Completion reporting: no overall percentage or ETA is defensible until the above evidence and manual acceptance gates are closed. Build/installer pipeline and SQLite backend API are verified; Windows product release is not yet accepted. iOS remains on hold until Windows Phase 1 is usable.
 
-Active PR: https://github.com/Bobbyteo/MyLuck/pull/35
-Main: bd5f5603931bf7399f76605db65a409ad5f7d02c
+No active code PR. Latest merged change: https://github.com/Bobbyteo/MyLuck/pull/35
+Main: 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
 
 - [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
@@ -141,3 +141,27 @@ The patch applied successfully in Windows CI run #52780772356. The full test sui
 Important migration caveat: the system-browser fallback and the embedded WebView2 use different browser profiles. A migration can only see the localStorage belonging to the renderer/profile currently opened. Test embedded and fallback modes separately; do not claim that browser-profile data automatically moves between them. After migration, SQLite is authoritative and the old browser copy is retained only as a recovery source.
 
 Sources: pywebview architecture docs say private mode is on by default and localStorage is deleted at app close; pywebview API docs specify private_mode and storage_path. See https://github.com/r0x0r/pywebview/blob/master/docs/guide/architecture.md and https://pywebview.flowrl.com/api/.
+
+- [PR #34 — Ephetron solar-term validation and offline packaging (merged)](https://github.com/Bobbyteo/MyLuck/pull/34)
+
+
+## Verified main checkpoint — 30 December 2026 (latest)
+
+### Merged and verified
+- PR #28 backend SQLite API merged.
+- PR #32 HKO 2026 day-pillar fixtures merged as 732fe6cce0a6947b5195ace4cf32132541ecf809; 12 new monthly observations; tracked HKO day-pillar sample now 90 observations across 2022–2027.
+- PR #34 Ephetron research workflow merged. Research run #52778987444 passed 15 HKO Jie comparisons across 2025–2026 (maximum absolute residual 28.53 seconds against minute-rounded HKO times), plus a Sun-only DE440s kernel for 1900–2100 (8,920,064 bytes; SHA-256 355f26037306b570bce8d204cae24192eb3bbc35bd22426d2589e274ec8891ad) and a PyInstaller offline Windows smoke executable. Artifact #18252677205, 37,900,580 bytes, expires 2027-01-29. Research only; no production provider change.
+- PR #35 SQLite UI migration merged as 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a. It includes one-time browser-to-SQLite migration, exact read-back verification, conflict/recovery behaviour, SQLite profile/journal/backup operations, and a persistent app-specific WebView2 profile (private_mode=False, storage_path=data_dir/webview).
+- PR #35 Windows run #52780772356 passed 320 application tests / 284 subtests and 26 repository tests / 18 subtests; frontend syntax, Python compilation, frozen EXE, Inno Setup installer, install/launch/uninstall smoke. Artifact #18253442176 SHA-256 a68273a17d14b9e1a0a1e622a1e3f835bcc413976cc394952a0da3eac51af5f0, expires 2027-01-13.
+- PR #30, #31 and #33 were closed without merge; replacement PRs #32, #34 and #35 were merged. PR #33 itself was not merged; two helper files landed directly on main as research-only commits e489e64 and 1d7a8.
+
+### Current main and immediate follow-up
+- Main HEAD: 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a.
+- Post-merge main Windows run #52781428002 is in progress; PR #35's complete Windows run already passed on the exact merged source head before merge.
+- No active code PR is open. The next Windows work is actual user-profile acceptance: embedded WebView2 persistent storage, legacy migration, idempotent relaunch, system-browser fallback profile separation, conflict recovery, SQLite CRUD, backup/restore, offline/API failure and uninstall/data-retention.
+- The app remains **not release-accepted** until manual Windows acceptance and BaZi/Tong Shu evidence gates are complete. iOS remains on hold.
+
+### Remaining research blockers
+1. BaZi: 90 HKO day-pillar reference observations are still sampled, not a full-year/continuous-range certification. Ephetron is a promising independent code implementation, but its 15 Jie comparisons are minute-reference checks and its offline kernel proof is a prototype. Production provider adoption still needs historical ΔT/timezone tests, pinned source/kernel provenance, licence notices and full app installer integration.
+2. Tong Shu: NDL Volume 9 dedicated scan PID 2574127 and its PD-Japan/PD-scan metadata are identified. Internal PDF page/frame mapping remains blocked by access to the 273 MB scan; the old PID 2574123 exploratory crops must not be relabelled. No selector cell values are approved; hourly signals remain disabled.
+3. Forecast policy: the draft policy is still unapproved. No category score, overall score, probability or activity recommendation is enabled.
