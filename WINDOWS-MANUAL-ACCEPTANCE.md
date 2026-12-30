@@ -114,3 +114,13 @@ A test passes only when actual results and evidence are recorded. Release accept
 - S4 Low: cosmetic issues and non-blocking text/layout polish.
 
 Each defect record must include build commit, environment, reproducible steps, expected/actual result, logs/screenshots with personal data redacted, severity and retest result.
+
+
+## H. WebView2 persistent profile and renderer-specific legacy data
+
+1. Confirm the embedded Windows window calls pywebview with private_mode=False.
+2. Confirm storage_path is the stable app-specific directory MLF_DATA_DIR/webview (default under the user's home application-data folder), not the install directory and not the shared pywebview default.
+3. Save a test profile/journal in the embedded window, close the app fully, relaunch, and verify the browser localStorage recovery copy remains present until SQLite migration is completed.
+4. Confirm another pywebview application does not share this app-specific profile directory.
+5. Test the system-browser fallback separately. Its browser profile is not the same as the embedded WebView2 profile; do not assume legacy localStorage transfers between them.
+6. Complete SQLite migration, close and relaunch, then verify the original browser copy remains available for export and SQLite remains authoritative.
