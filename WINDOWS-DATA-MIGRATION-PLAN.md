@@ -138,3 +138,15 @@ Still required on an actual Windows user profile:
 - test both choices when SQLite and browser storage both contain data;
 - export and restore both SQLite backups and legacy browser backups;
 - verify that no profile/journal writes remain in localStorage and that no legacy data is deleted automatically.
+
+
+## Superseding storage status — 30 December 2026
+
+The historical sections above that say PR #28 is pending or PR #30 is active are superseded:
+
+- PR #28 is merged to main as a8026817ed223540e44cf3541ee52db47ce05eb0; the SQLite backend migration API is complete.
+- PR #30 is closed without merge; it was superseded because of a branch-base/add/add conflict.
+- PR #31 is the only active draft UI migration PR: https://github.com/Bobbyteo/MyLuck/pull/31. Latest head 06f62494a0067ef8faa22ca6390bebe72e96b8ca has a successful full Windows CI run #52349137254.
+- CI passed the migration patch, frontend checks, 320 application tests/284 subtests, 25 repository tests/6 subtests, Python compile, EXE/installer build and install/launch/uninstall smoke.
+
+PR #31 still needs final source review and merge decision. Actual Windows WebView2 migration, idempotent relaunch, conflicting-store recovery, profile/journal CRUD persistence, backup/restore, offline behaviour, uninstall and data-retention checks remain manual acceptance gates. The storage workstream is not yet closed.
