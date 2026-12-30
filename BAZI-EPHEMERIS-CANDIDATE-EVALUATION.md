@@ -112,3 +112,23 @@ This materially reduces the offline packaging concern for a Phase 1 solar-only i
 1. BaZi: 90 HKO day-pillar reference observations are still sampled, not a full-year/continuous-range certification. Ephetron is a promising independent code implementation, but its 15 Jie comparisons are minute-reference checks and its offline kernel proof is a prototype. Production provider adoption still needs historical ΔT/timezone tests, pinned source/kernel provenance, licence notices and full app installer integration.
 2. Tong Shu: NDL Volume 9 dedicated scan PID 2574127 and its PD-Japan/PD-scan metadata are identified. Internal PDF page/frame mapping remains blocked by access to the 273 MB scan; the old PID 2574123 exploratory crops must not be relabelled. No selector cell values are approved; hourly signals remain disabled.
 3. Forecast policy: the draft policy is still unapproved. No category score, overall score, probability or activity recommendation is enabled.
+
+
+## 30 December 2026 — direct comparison with current production provider
+
+PR #38 loads the current production Meeus provider from the same source snapshot and compares it side-by-side with Ephetron against the same 39 HKO-published Jie timestamps across 2023–2026 (12 in 2023, 12 in 2024, 3 in 2025, 12 in 2026).
+
+First successful 39-point result (run #52783119529):
+- **Ephetron 0.2.0 / DE440s:** 39/39 observations within 60 seconds of HKO's minute-rounded times; maximum absolute residual 28.53 seconds; mean signed residual −0.97 seconds; median absolute residual 14.44 seconds.
+- **Current production Meeus provider:** maximum absolute residual 833.50 seconds (13 minutes 53.5 seconds); mean signed residual −317.36 seconds (about 5 minutes 17 seconds early); median absolute residual 313.35 seconds; only 3/39 observations within 60 seconds.
+
+The 39-row paired comparison is committed in PR #38 at research/ephetron_hko_2023_2026_results.csv. The first successful run uploaded the older 15-row CSV because the artifact path had not been updated; the workflow path was corrected and a new run is validating the 39-row artifact.
+
+Interpretation:
+- This is a strong reason to prototype Ephetron as the preferred solar-term provider for Phase 1, subject to remaining checks.
+- The existing 20-minute manual-verification guard is still retained. The observed production-provider maximum error is under 14 minutes, but the app must not silently classify births near a Jie boundary as certain.
+- HKO event times are rounded to the nearest minute, so these results do not prove sub-second accuracy.
+- Ephetron uses a different implementation and DE440s kernel, while HKO is a separate published reference; this is a meaningful cross-check but not fully independent observational data.
+- No production provider switch or reduction of the 20-minute guard is authorised until historical dates, ΔT/time scales, timezone conversions, supported date range, source/kernel licensing, pinned checksum, PyInstaller integration into the real app and manual Windows acceptance are complete.
+
+PR #38: https://github.com/Bobbyteo/MyLuck/pull/38
