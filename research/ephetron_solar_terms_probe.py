@@ -5,14 +5,22 @@ The Python package downloads and SHA-256 verifies DE440s on first use.
 """
 from __future__ import annotations
 
+import csv
 import math
 import sys
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 import ephetron
 
 # HKO calendar event times are published in fixed Hong Kong Time (UTC+8).
 HKT = timezone(timedelta(hours=8), name="HKT")
+HKO_2025_JIE = (
+    (315.0, datetime(2025, 2, 3, 22, 10, tzinfo=HKT), "立春"),
+    (15.0, datetime(2025, 4, 4, 20, 49, tzinfo=HKT), "清明"),
+    (135.0, datetime(2025, 8, 7, 13, 52, tzinfo=HKT), "立秋"),
+)
+
 HKO_2026_JIE = (
     (285.0, datetime(2026, 1, 5, 16, 23, tzinfo=HKT), "小寒"),
     (315.0, datetime(2026, 2, 4, 4, 2, tzinfo=HKT), "立春"),
@@ -53,7 +61,8 @@ def main() -> None:
     print("Jie        Ephetron UTC                  HKO HKT                       residual_s")
 
     residuals = []
-    for target, expected_hkt, name in HKO_2026_JIE:
+    result_rows = []
+    for target, expected_hkt, name in (*HKO_2025_JIE, *HKO_2026_JIE):
         center = expected_hkt.astimezone(timezone.utc)
         lo, hi = center - timedelta(days=2), center + timedelta(days=2)
         flo = signed_angle_error(longitude_at(lo), target)
@@ -76,12 +85,19 @@ def main() -> None:
         result_utc = lo + (hi - lo) / 2
         residual = (result_utc - center).total_seconds()
         residuals.append((abs(residual), name))
+        result_rows.append((name, target, result_utc.isoformat(), expected_hkt.isoformat(), round(residual, 2)))
         print(
             f"{name:<4} {result_utc.isoformat():<29} "
             f"{expected_hkt.isoformat():<29} {residual:>+10.2f}"
         )
 
     worst_seconds, worst_name = max(residuals)
+    result_path = Path(__file__).with_name("ephetron_hko_2025_2026_results.csv")
+    with result_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(("jie", "longitude_degrees", "ephetron_utc", "hko_published_hkt", "residual_seconds"))
+        writer.writerows(result_rows)
+    print(f"Wrote comparison table: {result_path}")
     print(f"Maximum absolute HKO residual: {worst_seconds:.2f}s ({worst_name})")
     if worst_seconds > 120:
         raise SystemExit("Ephetron/HKO discrepancy exceeds the 120-second research threshold.")
