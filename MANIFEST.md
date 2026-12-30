@@ -115,7 +115,7 @@ Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861
 Completion reporting: no overall percentage or ETA is defensible until the above evidence and manual acceptance gates are closed. Build/installer pipeline and SQLite backend API are verified; Windows product release is not yet accepted. iOS remains on hold until Windows Phase 1 is usable.
 
 No active code PR. Latest merged change: https://github.com/Bobbyteo/MyLuck/pull/35
-Main: 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a
+Main: a679c8a842a3a32db4dc9003f99b595380f94a20
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
 
 - [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
@@ -177,3 +177,13 @@ Main commit 1a6aa81a1ed8aff8d1530fc658a13ae45605b92a completed Windows Build #52
 - The artifact contains MyLuckForecast.exe and MyLuckForecast-Setup-0.8.8-dev.exe. It is a development build, not release acceptance.
 
 The persistent WebView2 profile patch is therefore verified on main by both the PR run and the post-merge main run. Actual user-profile migration/relaunch/fallback/backup/uninstall acceptance remains outstanding.
+
+- [PR #36 — HKO 2027 Day Pillar sample expansion (merged)](https://github.com/Bobbyteo/MyLuck/pull/36)
+
+
+## HKO 2027 fixture expansion — 30 December 2026
+
+- PR #36 merged to main as a679c8a842a3a32db4dc9003f99b595380f94a20. It adds 3 daily Gan-Zhi observations from the HKO 2027 Almanac: 1 September 癸未, 1 October 癸丑 and 1 December 甲寅.
+- PR #36 Windows CI passed 320 application tests/284 subtests and 27 repository tests/21 subtests, plus EXE/installer and install/launch/uninstall smoke.
+- HKO daily Day Pillar reference inventory is now 93 observations across six years: 2022 15, 2023 15, 2024 20, 2025 13, 2026 12, 2027 18. Still sampled, not full-year certification.
+- Post-merge main Windows run #52782346513 is in progress.
