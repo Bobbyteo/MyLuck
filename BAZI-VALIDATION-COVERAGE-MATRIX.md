@@ -12,9 +12,9 @@ The current test source contains 78 individually specified HKO Almanac day-pilla
 | 2023 | 15 | Consecutive sampled dates | Spot/sequence validation |
 | 2024 | 20 | Multiple selected dates | Spot/sequence validation |
 | 2025 | 13 | Feb 1–8 plus selected Aug/Oct/Nov dates | Sparse calendar-year sample |
-| 2026 | 0 merged; 12 proposed in PR #32 | One first-of-month observation per month from HKO monthly calendars; CI/review pending | Partial draft coverage |
+| 2026 | 12 | One first-of-month observation per month from HKO monthly calendars; merged in PR #32 | Partial calendar-year sample |
 | 2027 | 15 | March 1–15 | Consecutive sample |
-| **Total** | **78** | Across five calendar years | Not exhaustive |
+| **Total** | **90** | Across six calendar years | Not exhaustive |
 
 The fixtures are valuable independent checks of the sexagenary day-cycle arithmetic, but they do not prove every date in those years. The 2025 fixture is sparse outside February, and 2026 daily Ganzhi is currently unrepresented.
 
@@ -54,4 +54,4 @@ HKO's 2026 Gregorian-Lunar conversion table gives lunar dates and solar-term dat
 
 ## 30 December 2026 — HKO daily fixture gap partially addressed
 
-The HKO 2026 Almanac's 12 monthly calendar PDFs do show daily Gan-Zhi labels in each daily calendar cell. This was not visible in the separate annual Gregorian-Lunar conversion table. Twelve first-of-month daily labels, one per month, have been added as draft tests in PR #32. They are not counted as merged baseline fixtures until CI passes and the PR is reviewed/merged. The 2026 row therefore remains 0 merged / 12 proposed in the current coverage inventory; additional within-month and boundary sampling is still needed.
+The HKO 2026 Almanac's 12 monthly calendar PDFs do show daily Gan-Zhi labels in each daily calendar cell. This was not visible in the separate annual Gregorian-Lunar conversion table. Twelve first-of-month daily labels, one per month, were added in PR #32 and merged to main after full Windows CI passed. The 2026 row now contains 12 merged observations; additional within-month, month-transition and Zi-boundary sampling is still needed.
