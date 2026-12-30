@@ -420,3 +420,12 @@ Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its
 - Initial issues were isolated and fixed: missing IANA timezone database on Windows (use fixed UTC+8 HKT) and Windows console encoding (force UTF-8). The Windows CPython 3.11 wheel installed successfully.
 - The separate main Windows build workflow triggered by PR #33 is still running. Keep PR #33 draft until it passes and the research code is reviewed.
 - This is promising cross-check evidence, not production adoption. Offline kernel bundling, exact model/time-scale audit, licence notices and historical tests remain open.
+
+
+## Ephetron offline feasibility milestone — 30 December 2026
+
+- The two-year HKO comparison now covers 15 observations (3 exact-time 2025, all 12 2026 month-changing Jie terms); max absolute residual 28.53 seconds.
+- A Sun-only DE440s subset for 1900–2100 dates was generated: 8,920,064 bytes, SHA-256 355f26037306b570bce8d204cae24192eb3bbc35bd22426d2589e274ec8891ad.
+- Explicit-path Ephetron loading passed with the downloader monkeypatched to raise. A PyInstaller 6.22.3 one-file Windows executable bundled with the kernel ran successfully, emitting OFFLINE_EPHEMERON_OK.
+- Artifact #18252677205, 37,900,580 bytes, expires 2027-01-29. This is a research prototype, not integration into MyLuck.
+- PR #33 remains draft until the normal Windows desktop build workflow on the current source commit completes successfully. Production use still requires licence notices, pinned kernel provenance, historical/time-scale tests and full app installer acceptance.
