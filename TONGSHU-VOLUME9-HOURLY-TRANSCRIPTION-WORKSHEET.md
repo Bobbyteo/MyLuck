@@ -248,3 +248,14 @@ The NLC OCR candidate's six-column T01 table still does not account for the visi
 ### Frame-37 gutter linkage wording correction — 28 December 2026
 
 The 司命／勾陳 candidate columns and the 日支 key lane are all present in the same NDL image, frame R0000037, on opposite leaves of the same photographed spread. The linkage is therefore **same-frame, cross-leaf/cross-gutter**, not cross-frame. The row-key association remains provisional until the horizontal row baselines/rules are checked across the binding shadow. The latest 286-card evidence package has been regenerated with this wording and status; SHA-256: bdc233bcc15fe5ffc6fcc1394bbfb1df00648614ad8f6e304b0c606749348ade. This supersedes the earlier ZIP hashes noted in the prior update. No cell values have been transcribed or approved.
+
+
+## Source locator correction — 30 December 2026
+
+The previous worksheet's header incorrectly treated NDL PID 2574123 as the direct Volume 9 witness. The Commons scan catalogue identifies PID 2574123 as numbered part [5] (111 pages), while PID 2574127 is the dedicated numbered part [9] (105 pages; 10,014 × 9,093 pixels). CiNii identifies printed Volume 9 as 立成.
+
+New direct Volume 9 scan candidate: NDL PID 2574127, DOI 10.11501/2574127, Commons file NDL2574127 欽定協紀辨方書36卷.(9).pdf.
+
+The image rows and crop names in the earlier worksheet (R0000035–R0000039, 3000 × 2813) were produced from the older PID 2574123 exploratory image set. They are retained only as provisional comparative notes and are not asserted to be page/frame identifiers for PID 2574127. Before any cell transcription, create a new image register from the dedicated scan and map PDF page, IIIF canvas/frame ID, printed folio and crop coordinates independently. The earlier table-heading/crop observations must be rechecked against the dedicated Volume 9 scan.
+
+This correction changes source identification only. It does not approve any historical selector value or change the app's Option A selector-date convention.
