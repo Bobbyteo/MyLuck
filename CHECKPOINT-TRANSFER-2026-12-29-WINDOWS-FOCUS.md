@@ -317,3 +317,13 @@ Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its
 - Explicit-path Ephetron loading passed with the downloader monkeypatched to raise. A PyInstaller 6.22.3 one-file Windows executable bundled with the kernel ran successfully, emitting OFFLINE_EPHEMERON_OK.
 - Artifact #18252677205, 37,900,580 bytes, expires 2027-01-29. This is a research prototype, not integration into MyLuck.
 - PR #33 remains draft until the normal Windows desktop build workflow on the current source commit completes successfully. Production use still requires licence notices, pinned kernel provenance, historical/time-scale tests and full app installer acceptance.
+
+
+## WebView2 persistence defect and PR #35 fix — 30 December 2026
+
+- Source inspection found the desktop shell did not override pywebview's default private_mode=True. pywebview documents that private mode clears localStorage and other web storage when the app closes; this invalidated the prior assumption that browser localStorage recovery copies survive relaunch.
+- PR #35 now sets private_mode=False and an explicit app-specific persistent storage_path at data_dir/webview, and updates desktop runtime regression tests.
+- The SQLite database remains at data_dir/my-luck-forecast.sqlite3. The WebView2 profile is a separate subdirectory, not the installer folder or shared pywebview default.
+- The migration patch applied successfully in Windows run #52780772356. Full tests/packaging/install smoke are still in progress.
+- Embedded WebView2 and system-browser fallback use different browser profiles. Their legacy localStorage copies are not interchangeable; manual acceptance must test both modes separately.
+- PR #35 is the active clean-base SQLite UI migration PR. The older PR #31 was closed without merge after main advanced.
