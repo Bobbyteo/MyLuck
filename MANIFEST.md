@@ -121,4 +121,4 @@ Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its
 - [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
 
 - [PR #32 — HKO 2026 daily Day Pillar fixtures (merged)](https://github.com/Bobbyteo/MyLuck/pull/32)
-- [PR #33 — Ephetron solar-term research spike (draft; research comparison passed, full build pending)](https://github.com/Bobbyteo/MyLuck/pull/33)
+- [PR #33 — Ephetron solar-term research spike (draft; 15 Jie comparisons and offline PyInstaller prototype passed; main build pending)](https://github.com/Bobbyteo/MyLuck/pull/33)
