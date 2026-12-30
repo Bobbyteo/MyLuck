@@ -403,3 +403,11 @@ Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its
 - Ephetron v0.2.0 is documented as an Apache-2.0 candidate for independent solar-term cross-checking. No production dependency or provider change is approved; offline kernel bundling and Windows packaging remain to be evaluated.
 - Tong Shu primary-source correction: dedicated NDL Volume 9 scan PID 2574127 is now identified; old exploratory frame/crop references from PID 2574123 remain a separate fascicle [5] witness and must be remapped, not relabelled.
 - The active storage UI migration remains PR #31; its previously verified CI pass is not a substitute for real Windows WebView2 migration acceptance.
+
+
+## 30 December 2026 — latest parallel CI and research milestones
+
+- PR #32 merged to main as 732fe6cce0a6947b5195ace4cf32132541ecf809. It adds 12 HKO 2026 daily Gan-Zhi observations (one per month). Its Windows CI passed 320 application tests/284 subtests and 26 repository tests/18 subtests, plus executable, installer and install/launch/uninstall smoke. Total independent HKO day-pillar observations in the matrix are now 90; this is still sampled coverage, not full-year certification.
+- PR #33 is the isolated Ephetron research spike. First Windows run installed Ephetron 0.2.0 successfully but the script failed because the runner lacked IANA tzdata. The script now uses fixed UTC+8 for HKO; the corrected research workflow and the separate full Windows workflow are in progress.
+- PR #31 remains the active storage UI migration draft; its earlier complete Windows CI pass is verified, but real Windows WebView2 migration acceptance remains open.
+- Dedicated NDL Volume 9 scan PID 2574127 is identified; page/frame mapping still needs visual collation. Earlier PID 2574123 exploratory crops must not be relabelled.
