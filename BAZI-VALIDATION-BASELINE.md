@@ -312,3 +312,28 @@ https://github.com/Bobbyteo/MyLuck/pull/32
 | 2026-12-01 | 己酉 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf |
 
 The expected values were read from the printed HKO cells, not generated from MyLuck's 2000-01-07 = 甲子 anchor. Tests use local noon to avoid crossing the fixed 23:00 Zi-hour effective-day boundary. PR #32 has been squash-merged to main as 732fe6cce0a6947b5195ace4cf32132541ecf809 after its full Windows workflow passed. The 12 observations are now part of the merged test baseline. This remains a sample, not full-year daily coverage or independent second-reader sign-off.
+
+
+## Additional HKO 2027 Day Pillar observations — 30 December 2026
+
+PR #36 adds three more independent HKO 2027 daily 干支 observations transcribed from the HKO Almanac 2027:
+- 1 September 2027: 癸未 (PDF page 16).
+- 1 October 2027: 癸丑 (PDF page 18).
+- 1 December 2027: 甲寅 (PDF page 20).
+
+The earlier 2027 sample already contained 1–15 March (15 consecutive observations); the 2027 sample is now 18 observations spread across four months. PR #36 was merged to main as a679c8a842a3a32db4dc9003f99b595380f94a20 after Windows CI passed 320 application tests/284 subtests and 27 repository tests/21 subtests. A post-merge main Windows run is in progress.
+
+The consolidated HKO daily Day Pillar inventory is now **93 independent published observations across six calendar years**:
+- 2022: 15 (17–31 December).
+- 2023: 15 (1–15 December).
+- 2024: 20.
+- 2025: 13.
+- 2026: 12 (one first-of-month date per month).
+- 2027: 18 (1–15 March, plus 1 September, 1 October and 1 December).
+
+This is still sampled/partial-year validation, not continuous full-year certification. All samples are evaluated at local noon to isolate the civil-date Day Pillar from the fixed 23:00 Zi-hour boundary.
+
+HKO sources:
+- September 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=16
+- October 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=18
+- December 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=20
