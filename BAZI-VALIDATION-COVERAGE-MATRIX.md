@@ -43,3 +43,10 @@ The recent 30-minute manual-review guard is a conservative mitigation for the ob
 ## Release gate
 
 The current evidence supports continued diagnostic testing, not a blanket accuracy claim. Do not enable personalised category scoring or treat estimated solar-term boundaries as authoritative until the provider, time-zone handling, Zi-hour edge cases and independent fixtures meet the agreed acceptance standard.
+
+
+## 30 December 2026 — independent ephemeris candidate
+
+See BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md. Ephetron v0.2.0 is a promising Apache-2.0 candidate based on JPL DE440s with explicit time scales and documented independent-code validation. Its Python path downloads a 32 MB kernel on first use; offline Windows operation requires a pinned and bundled kernel or a verified alternative. This is a candidate only, not an approved production dependency.
+
+HKO's 2026 Gregorian-Lunar conversion table gives lunar dates and solar-term dates but does not expose daily Gan-Zhi labels in the retrieved table. The 2026 daily day-pillar fixture gap therefore remains open. Do not synthesize expected labels from MyLuck's own 2000-01-07 = 甲子 anchor and call them independent fixtures.
