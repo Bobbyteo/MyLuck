@@ -7,11 +7,11 @@ from __future__ import annotations
 
 import math
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
 
 import ephetron
 
-HKT = ZoneInfo("Asia/Hong_Kong")
+# HKO calendar event times are published in fixed Hong Kong Time (UTC+8).
+HKT = timezone(timedelta(hours=8), name="HKT")
 HKO_2026_JIE = (
     (285.0, datetime(2026, 1, 5, 16, 23, tzinfo=HKT), "小寒"),
     (315.0, datetime(2026, 2, 4, 4, 2, tzinfo=HKT), "立春"),
