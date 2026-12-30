@@ -411,3 +411,12 @@ Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its
 - PR #33 is the isolated Ephetron research spike. First Windows run installed Ephetron 0.2.0 successfully but the script failed because the runner lacked IANA tzdata. The script now uses fixed UTC+8 for HKO; the corrected research workflow and the separate full Windows workflow are in progress.
 - PR #31 remains the active storage UI migration draft; its earlier complete Windows CI pass is verified, but real Windows WebView2 migration acceptance remains open.
 - Dedicated NDL Volume 9 scan PID 2574127 is identified; page/frame mapping still needs visual collation. Earlier PID 2574123 exploratory crops must not be relabelled.
+
+
+## Ephetron comparison result — 30 December 2026
+
+- PR #33's corrected Windows research run #52777842344 passed all 12 2026 Jie crossings against HKO minute-resolution HKT times. Ephetron 0.2.0 / DE440s maximum absolute residual: 28.53 seconds (大雪).
+- Exact UTC results and signed residuals are recorded in research/ephetron_hko_2026_results.csv on PR #33.
+- Initial issues were isolated and fixed: missing IANA timezone database on Windows (use fixed UTC+8 HKT) and Windows console encoding (force UTF-8). The Windows CPython 3.11 wheel installed successfully.
+- The separate main Windows build workflow triggered by PR #33 is still running. Keep PR #33 draft until it passes and the research code is reviewed.
+- This is promising cross-check evidence, not production adoption. Offline kernel bundling, exact model/time-scale audit, licence notices and historical tests remain open.
