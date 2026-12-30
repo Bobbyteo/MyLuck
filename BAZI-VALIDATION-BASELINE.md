@@ -352,3 +352,15 @@ The test checks six local times:
 - 01:00 on 24 December → 壬申.
 
 This independently confirms the fixed effective BaZi date rolls at 23:00 and that 23:00–23:59 plus 00:00–00:59 are one continuous Zi-hour period using the same effective day. PR #37 Windows CI passed 320 application tests/284 subtests and 28 repository tests/27 subtests. The post-merge main Windows build is pending.
+
+
+## Full-year 2026 day-sequence consistency check — 30 December 2026
+
+PR #39 merged to main as e4fe28aa7ea1e4e38abed2a91ff061f2124811cc. It adds 365 day-pillar assertions for every Gregorian date in 2026. Expected values are generated from the traditional 60-day sexagenary cycle, anchored independently by the 12 HKO first-of-month labels already transcribed and merged in PR #32. The test does not call MyLuck's own day-pillar function to generate expected values.
+
+Evidence distinction:
+- Independent external HKO daily labels: 95 observations across six years (2022–2027), with 14 unique 2026 dates including the 23/24 December Zi-hour boundary pair.
+- Derived deterministic 2026 sequence assertions: 365 dates checked from the 12 HKO monthly anchors and the sexagenary cycle.
+- This is not 365 independent HKO transcriptions and does not replace a second-reader review of the HKO monthly pages.
+
+PR #39 Windows CI passed 320 application tests/284 subtests and 29 repository tests/392 subtests, plus executable/installer and install/launch/uninstall smoke.
