@@ -6,6 +6,7 @@ The Python package downloads and SHA-256 verifies DE440s on first use.
 from __future__ import annotations
 
 import math
+import sys
 from datetime import datetime, timedelta, timezone
 
 import ephetron
@@ -33,6 +34,8 @@ def signed_angle_error(longitude_degrees: float, target_degrees: float) -> float
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     eph = ephetron.Ephemeris()
     scales = eph.time_scales
 
