@@ -6,7 +6,7 @@ name: Ephetron solar-term research spike
       - 'research/ephetron_solar_terms_probe.py'
       - 'research/ephetron_offline_kernel_probe.py'
       - 'research/ephetron_offline_smoke.py'
-      - 'research/ephetron_hko_2025_2026_results.csv'
+      - 'research/ephetron_hko_2023_2026_results.csv'
       - '.github/workflows/ephetron-research.yml'
   push:
     paths:
@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  compare-hko-2025-2026:
+  compare-hko-2023-2026:
     runs-on: windows-latest
     timeout-minutes: 35
     steps:
@@ -31,7 +31,7 @@ jobs:
       - name: Install research candidate
         shell: pwsh
         run: python -m pip install --upgrade pip ephetron==0.2.0
-      - name: Compare Ephetron against HKO 2025–2026 Jie timestamps
+      - name: Compare Ephetron against HKO 2023–2026 Jie timestamps
         shell: pwsh
         run: python research/ephetron_solar_terms_probe.py
       - name: Prepare compact offline solar kernel
