@@ -369,3 +369,12 @@ The persistent WebView2 profile patch is therefore verified on main by both the 
 - PR #36 Windows CI passed 320 application tests/284 subtests and 27 repository tests/21 subtests, plus EXE/installer and install/launch/uninstall smoke.
 - HKO daily Day Pillar reference inventory is now 93 observations across six years: 2022 15, 2023 15, 2024 20, 2025 13, 2026 12, 2027 18. Still sampled, not full-year certification.
 - Post-merge main Windows run #52782346513 is in progress.
+
+
+## Fixed Zi-hour convention independently cross-checked — 30 December 2026
+
+- PR #37 merged to main as ff321cb56bb722b541e336f83f4ce11a272a0dbc.
+- HKO 2026 December daily labels 23 December 辛未 and 24 December 壬申 are now used to test 22:59, 23:00, 23:59, 00:00, 00:59 and 01:00.
+- The test confirms the day changes at 23:00; 23:00–23:59 and 00:00–00:59 share the same effective BaZi day, and 01:00 remains on that effective date.
+- PR #37 Windows CI passed 320 application tests/284 subtests and 28 repository tests/27 subtests, plus installer smoke. Post-merge main run #52783280683 is in progress.
+- HKO day-pillar sample count is now 95 across 2022–2027; 2026 has 14 observations. Still sampled, not full-year certification.
