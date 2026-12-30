@@ -15,6 +15,36 @@ import ephetron
 
 # HKO calendar event times are published in fixed Hong Kong Time (UTC+8).
 HKT = timezone(timedelta(hours=8), name="HKT")
+HKO_2023_JIE = (
+    (285.0, datetime(2023, 1, 5, 23, 5, tzinfo=HKT), "小寒"),
+    (315.0, datetime(2023, 2, 4, 10, 43, tzinfo=HKT), "立春"),
+    (345.0, datetime(2023, 3, 6, 4, 36, tzinfo=HKT), "驚蟄"),
+    (15.0, datetime(2023, 4, 5, 9, 13, tzinfo=HKT), "清明"),
+    (45.0, datetime(2023, 5, 6, 2, 19, tzinfo=HKT), "立夏"),
+    (75.0, datetime(2023, 6, 6, 6, 18, tzinfo=HKT), "芒種"),
+    (105.0, datetime(2023, 7, 7, 16, 31, tzinfo=HKT), "小暑"),
+    (135.0, datetime(2023, 8, 8, 2, 23, tzinfo=HKT), "立秋"),
+    (165.0, datetime(2023, 9, 8, 5, 27, tzinfo=HKT), "白露"),
+    (195.0, datetime(2023, 10, 8, 21, 16, tzinfo=HKT), "寒露"),
+    (225.0, datetime(2023, 11, 8, 0, 36, tzinfo=HKT), "立冬"),
+    (255.0, datetime(2023, 12, 7, 17, 33, tzinfo=HKT), "大雪"),
+)
+
+HKO_2024_JIE = (
+    (285.0, datetime(2024, 1, 6, 4, 49, tzinfo=HKT), "小寒"),
+    (315.0, datetime(2024, 2, 4, 16, 27, tzinfo=HKT), "立春"),
+    (345.0, datetime(2024, 3, 5, 10, 23, tzinfo=HKT), "驚蟄"),
+    (15.0, datetime(2024, 4, 4, 15, 2, tzinfo=HKT), "清明"),
+    (45.0, datetime(2024, 5, 5, 8, 10, tzinfo=HKT), "立夏"),
+    (75.0, datetime(2024, 6, 5, 12, 10, tzinfo=HKT), "芒種"),
+    (105.0, datetime(2024, 7, 6, 22, 20, tzinfo=HKT), "小暑"),
+    (135.0, datetime(2024, 8, 7, 8, 9, tzinfo=HKT), "立秋"),
+    (165.0, datetime(2024, 9, 7, 11, 11, tzinfo=HKT), "白露"),
+    (195.0, datetime(2024, 10, 8, 3, 0, tzinfo=HKT), "寒露"),
+    (225.0, datetime(2024, 11, 7, 6, 20, tzinfo=HKT), "立冬"),
+    (255.0, datetime(2024, 12, 6, 23, 17, tzinfo=HKT), "大雪"),
+)
+
 HKO_2025_JIE = (
     (315.0, datetime(2025, 2, 3, 22, 10, tzinfo=HKT), "立春"),
     (15.0, datetime(2025, 4, 4, 20, 49, tzinfo=HKT), "清明"),
@@ -62,7 +92,7 @@ def main() -> None:
 
     residuals = []
     result_rows = []
-    for target, expected_hkt, name in (*HKO_2025_JIE, *HKO_2026_JIE):
+    for target, expected_hkt, name in (*HKO_2023_JIE, *HKO_2024_JIE, *HKO_2025_JIE, *HKO_2026_JIE):
         center = expected_hkt.astimezone(timezone.utc)
         lo, hi = center - timedelta(days=2), center + timedelta(days=2)
         flo = signed_angle_error(longitude_at(lo), target)
@@ -92,7 +122,7 @@ def main() -> None:
         )
 
     worst_seconds, worst_name = max(residuals)
-    result_path = Path(__file__).with_name("ephetron_hko_2025_2026_results.csv")
+    result_path = Path(__file__).with_name("ephetron_hko_2023_2026_results.csv")
     with result_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(("jie", "longitude_degrees", "ephetron_utc", "hko_published_hkt", "residual_seconds"))
