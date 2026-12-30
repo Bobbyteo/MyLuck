@@ -270,3 +270,73 @@ if count != 1:
     raise SystemExit("Could not safely version the service-worker cache key.")
 sw_path.write_text(sw,encoding="utf-8")
 
+desktop_path=root/"desktop_entry.py"
+desktop=desktop_path.read_text(encoding="utf-8")
+desktop=replace_once(
+    desktop,
+    "def open_embedded_window(url: str) -> bool:",
+    "def open_embedded_window(url: str, storage_path: Path) -> bool:",
+    "make embedded WebView2 storage location explicit",
+)
+desktop=replace_once(
+    desktop,
+    "        webview.start(gui=\\"edgechromium\\", debug=False)",
+    "        storage_path = Path(storage_path).resolve()\\n        storage_path.mkdir(parents=True, exist_ok=True)\\n        webview.start(gui=\\"edgechromium\\", debug=False, private_mode=False, storage_path=str(storage_path))",
+    "persist isolated WebView2 local storage across application sessions",
+)
+desktop=replace_once(
+    desktop,
+    "        embedded = open_embedded_window(url)",
+    "        embedded = open_embedded_window(url, data_dir / \\"webview\\")",
+    "use app-specific persistent WebView2 profile directory",
+)
+desktop_path.write_text(desktop,encoding="utf-8")
+
+runtime_test_path=root/"tests"/"test_desktop_runtime.py"
+runtime_tests=runtime_test_path.read_text(encoding="utf-8")
+old_test = '''    def test_embedded_window_uses_webview_and_edgechromium(self):
+        from unittest.mock import Mock, patch
+        from desktop_entry import open_embedded_window
+
+        fake = Mock()
+        with patch('desktop_entry.importlib.import_module', return_value=fake):
+            self.assertTrue(open_embedded_window('http://127.0.0.1:8766/index.html'))
+        fake.create_window.assert_called_once_with(
+            'My Luck Forecast', 'http://127.0.0.1:8766/index.html',
+            width=1180, height=820, min_size=(760, 600), text_select=True,
+        )
+        fake.start.assert_called_once_with(gui='edgechromium', debug=False)
+'''
+new_test = '''    def test_embedded_window_uses_persistent_app_specific_webview_profile(self):
+        from unittest.mock import Mock, patch
+        from desktop_entry import open_embedded_window
+
+        fake = Mock()
+        with tempfile.TemporaryDirectory() as temp:
+            storage_path = Path(temp) / "webview-profile"
+            with patch('desktop_entry.importlib.import_module', return_value=fake):
+                self.assertTrue(open_embedded_window('http://127.0.0.1:8766/index.html', storage_path))
+            fake.create_window.assert_called_once_with(
+                'My Luck Forecast', 'http://127.0.0.1:8766/index.html',
+                width=1180, height=820, min_size=(760, 600), text_select=True,
+            )
+            fake.start.assert_called_once_with(
+                gui='edgechromium', debug=False, private_mode=False,
+                storage_path=str(storage_path.resolve()),
+            )
+            self.assertTrue(storage_path.is_dir())
+'''
+if old_test not in runtime_tests:
+    raise Error("Embedded WebView test block not found in patch test file")
+runtime_tests=runtime_tests.replace(old_test,new_test)
+runtime_tests=runtime_tests.replace(
+    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))",
+    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', Path(tempfile.gettempdir()) / 'mlf-webview-test'))"
+)
+runtime_tests=runtime_tests.replace(
+    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html'))",
+    "self.assertFalse(open_embedded_window('http://127.0.0.1:8766/index.html', Path(tempfile.gettempdir()) / 'mlf-webview-test'))"
+)
+runtime_test_path.write_text(runtime_tests,encoding="utf-8")
+
+
