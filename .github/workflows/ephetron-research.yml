@@ -31,6 +31,21 @@ jobs:
       - name: Compare Ephetron against HKO 2025–2026 Jie timestamps
         shell: pwsh
         run: python research/ephetron_solar_terms_probe.py
+      - name: Prepare compact offline solar kernel
+        shell: pwsh
+        run: python research/ephetron_offline_kernel_probe.py
+      - name: Install PyInstaller
+        shell: pwsh
+        run: python -m pip install pyinstaller
+      - name: Build frozen offline Ephetron smoke executable
+        shell: pwsh
+        run: pyinstaller --clean --noconfirm --onefile --collect-all ephetron --add-data "research/de440s-sun-1900-2100.bsp;." --name EphetronOfflineSmoke research/ephetron_offline_smoke.py
+      - name: Run frozen offline Ephetron smoke executable
+        shell: pwsh
+        run: |
+          $output = & dist/EphetronOfflineSmoke.exe
+          if ($LASTEXITCODE -ne 0) { throw "Offline Ephetron executable failed with exit code $LASTEXITCODE" }
+          if ($output -notmatch "OFFLINE_EPHEMERON_OK") { throw "Offline Ephetron success marker missing." }
       - name: Upload Ephetron comparison results
         uses: actions/upload-artifact@v4
         with:
