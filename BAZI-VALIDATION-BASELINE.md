@@ -337,3 +337,18 @@ HKO sources:
 - September 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=16
 - October 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=18
 - December 2027: https://www.hko.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf#page=20
+
+
+## HKO 2026 Zi-hour boundary reference — 30 December 2026
+
+PR #37 was merged to main as ff321cb56bb722b541e336f83f4ce11a272a0dbc. It adds an independent boundary test using HKO's December 2026 calendar:
+- 2026-12-23 is 辛未.
+- 2026-12-24 is 壬申.
+
+The test checks six local times:
+- 22:59 on 23 December → 辛未.
+- 23:00 and 23:59 on 23 December → 壬申.
+- 00:00 and 00:59 on 24 December → 壬申.
+- 01:00 on 24 December → 壬申.
+
+This independently confirms the fixed effective BaZi date rolls at 23:00 and that 23:00–23:59 plus 00:00–00:59 are one continuous Zi-hour period using the same effective day. PR #37 Windows CI passed 320 application tests/284 subtests and 28 repository tests/27 subtests. The post-merge main Windows build is pending.
