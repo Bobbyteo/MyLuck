@@ -311,4 +311,4 @@ https://github.com/Bobbyteo/MyLuck/pull/32
 | 2026-11-01 | 己卯 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal11.pdf |
 | 2026-12-01 | 己酉 | https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf |
 
-The expected values were read from the printed HKO cells, not generated from MyLuck's 2000-01-07 = 甲子 anchor. Tests use local noon to avoid crossing the fixed 23:00 Zi-hour effective-day boundary. The 12 fixtures are pending PR #32 Windows CI and review; they are not yet part of the merged baseline. This remains a sample, not full-year daily coverage or independent second-reader sign-off.
+The expected values were read from the printed HKO cells, not generated from MyLuck's 2000-01-07 = 甲子 anchor. Tests use local noon to avoid crossing the fixed 23:00 Zi-hour effective-day boundary. PR #32 has been squash-merged to main as 732fe6cce0a6947b5195ace4cf32132541ecf809 after its full Windows workflow passed. The 12 observations are now part of the merged test baseline. This remains a sample, not full-year daily coverage or independent second-reader sign-off.
