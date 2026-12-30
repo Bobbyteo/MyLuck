@@ -62,3 +62,21 @@ Every future cell record should include:
 - Complete cell-by-cell transcription and independent second-reader verification.
 - Resolve whether the historical source's selector basis is civil date, BaZi effective date or another stated key. Do not infer from the app's Option A convention.
 - Complete rights review and deterministic selector fixtures.
+
+
+## 30 December 2026 — dedicated Volume 9 scan identified
+
+A more direct high-resolution scan has now been identified in the same NDL 1741 edition:
+
+- NDL digital part PID 2574127, explicitly named 欽定協紀辨方書36卷.(9).pdf by the Commons mirror; 105 PDF pages; 10,014 × 9,093 pixels; DOI 10.11501/2574127.
+- The adjacent dedicated scans are PID 2574128 for printed Volume 10 and PID 2574129 for printed Volume 11. These align with the separate Volume 10/11 scan references already recorded in the Volume 11 audit.
+- Commons category metadata lists PIDs 2574119–2574133 as the numbered parts of the same NDL work. CiNii independently identifies Volume 9 as 立成, Volume 10 as 宜忌 and Volume 11 as 用事.
+
+This improves source selection but does not yet prove the PDF page number for every internal table or its printed folio. Use NDL PID 2574127 as the direct Volume 9 scan candidate for the next visual collation. The older PID 2574123 is fascicle [5] (111 pages), not the dedicated Volume 9 scan. Earlier exploratory frames 35–39 and crops from PID 2574123 must not be silently relabelled as frames/pages from PID 2574127. Re-open the dedicated scan, create a new page/frame register and independently verify the table headings and columns before transcribing any cells.
+
+Sources:
+- NDL scan catalogue mirror: https://commons.wikimedia.org/wiki/Category:%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8
+- CiNii volume structure: https://ci.nii.ac.jp/ncid/BA81953529
+- NDL master record: https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664
+
+No selector cell values are approved; no production hourly recommendations are enabled.
