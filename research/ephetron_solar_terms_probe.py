@@ -6,6 +6,7 @@ The Python package downloads and SHA-256 verifies DE440s on first use.
 from __future__ import annotations
 
 import csv
+import importlib.util
 import math
 import sys
 from pathlib import Path
@@ -74,6 +75,14 @@ def signed_angle_error(longitude_degrees: float, target_degrees: float) -> float
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    production_path = Path("my-luck-forecast-v0.8.2/engine/solar_terms.py")
+    if not production_path.is_file():
+        raise SystemExit(f"Production solar-term provider missing: {production_path}")
+    spec = importlib.util.spec_from_file_location("production_solar_terms", production_path)
+    production = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(production)
+
     eph = ephetron.Ephemeris()
     scales = eph.time_scales
 
@@ -88,7 +97,7 @@ def main() -> None:
     print("Ephetron model:", eph.describe())
     print("Target is apparent geocentric solar longitude in true ecliptic/equinox of date.")
     print("HKO times are minute-resolution Hong Kong local times.")
-    print("Jie        Ephetron UTC                  HKO HKT                       residual_s")
+    print("Jie        Ephetron residual_s   Production Meeus residual_s")
 
     residuals = []
     result_rows = []
@@ -115,20 +124,27 @@ def main() -> None:
         result_utc = lo + (hi - lo) / 2
         residual = (result_utc - center).total_seconds()
         residuals.append((abs(residual), name))
-        result_rows.append((name, target, result_utc.isoformat(), expected_hkt.isoformat(), round(residual, 2)))
+        production_utc = production.solar_term_instant(expected_hkt.year, target)
+        production_residual = (production_utc - center).total_seconds()
+        result_rows.append((
+            name, target, result_utc.isoformat(), expected_hkt.isoformat(),
+            round(residual, 2), production_utc.isoformat(), round(production_residual, 2),
+        ))
         print(
-            f"{name:<4} {result_utc.isoformat():<29} "
-            f"{expected_hkt.isoformat():<29} {residual:>+10.2f}"
+            f"{name:<4} Ephetron={residual:>+8.2f}s "
+            f"Production={production_residual:>+9.2f}s"
         )
 
     worst_seconds, worst_name = max(residuals)
     result_path = Path(__file__).with_name("ephetron_hko_2023_2026_results.csv")
     with result_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(("jie", "longitude_degrees", "ephetron_utc", "hko_published_hkt", "residual_seconds"))
+        writer.writerow(("jie", "longitude_degrees", "ephetron_utc", "hko_published_hkt", "ephetron_residual_seconds", "production_meeus_utc", "production_residual_seconds"))
         writer.writerows(result_rows)
     print(f"Wrote comparison table: {result_path}")
-    print(f"Maximum absolute HKO residual: {worst_seconds:.2f}s ({worst_name})")
+    production_max, production_worst = max((abs(row[6]), row[0]) for row in result_rows)
+    print(f"Maximum absolute Ephetron/HKO residual: {worst_seconds:.2f}s ({worst_name})")
+    print(f"Maximum absolute production Meeus/HKO residual: {production_max:.2f}s ({production_worst})")
     if worst_seconds > 120:
         raise SystemExit("Ephetron/HKO discrepancy exceeds the 120-second research threshold.")
 
