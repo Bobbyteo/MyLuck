@@ -19,7 +19,7 @@ Checkpoint purpose: portable continuation across ChatGPT conversations.
 - [Historical checkpoint / detailed research log](CHECKPOINT-TRANSFER-2026-12-24.md)
 - [PR #5 — research-only Tong Shu prototype (merged to research branch)](https://github.com/Bobbyteo/MyLuck/pull/5)
 - [PR #28 — local SQLite migration API foundation (merged)](https://github.com/Bobbyteo/MyLuck/pull/28)
-- [PR #31 — SQLite UI migration (draft; Windows CI pending)](https://github.com/Bobbyteo/MyLuck/pull/31)
+- [PR #31 — SQLite UI migration (closed; superseded by PR #35)](https://github.com/Bobbyteo/MyLuck/pull/31)
 - [Repository Actions](https://github.com/Bobbyteo/MyLuck/actions)
 
 ## Current release scope
@@ -114,11 +114,30 @@ Checkpoint branch HEAD at the time of this update: `2bb53019178ef12ff8e55f278861
 
 Completion reporting: no overall percentage or ETA is defensible until the above evidence and manual acceptance gates are closed. Build/installer pipeline and SQLite backend API are verified; Windows product release is not yet accepted. iOS remains on hold until Windows Phase 1 is usable.
 
-Active PR: https://github.com/Bobbyteo/MyLuck/pull/31
-Main: 732fe6cce0a6947b5195ace4cf32132541ecf809
+Active PR: https://github.com/Bobbyteo/MyLuck/pull/35
+Main: bd5f5603931bf7399f76605db65a409ad5f7d02c
 Checkpoint branch: checkpoint/handoff-2026-12-29 (updated separately; verify its latest commit after this write).
 
 - [BaZi ephemeris candidate evaluation](BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md)
 
 - [PR #32 — HKO 2026 daily Day Pillar fixtures (merged)](https://github.com/Bobbyteo/MyLuck/pull/32)
-- [PR #33 — Ephetron solar-term research spike (draft; 15 Jie comparisons and offline PyInstaller prototype passed; main build pending)](https://github.com/Bobbyteo/MyLuck/pull/33)
+- [PR #33 — Ephetron solar-term research spike (closed; superseded by PR #34)](https://github.com/Bobbyteo/MyLuck/pull/33)
+
+
+## 30 December 2026 — WebView2 private-mode persistence defect found and patched in PR #35
+
+Review of the actual packaged desktop source found that open_embedded_window called webview.start(gui="edgechromium", debug=False) without overriding pywebview's default private_mode=True. pywebview documents that private mode deletes cookies, localStorage and other web storage when the application closes. It also documents that persistent storage requires private_mode=False and supports an explicit storage_path; the Windows default is a shared %APPDATA%\pywebview directory.
+
+This undermines the prior promise that the original browser localStorage copy remains available as a recovery copy after app exit. It also means older embedded-window localStorage may not survive a prior session. The SQLite data itself is stored separately under the stable MLF_DATA_DIR / ~/.my-luck-forecast folder.
+
+PR #35 now patches the embedded window to:
+- call webview.start(gui="edgechromium", debug=False, private_mode=False, storage_path=str(data_dir / "webview"));
+- create that app-specific profile directory before starting WebView2;
+- keep SQLite in the sibling application data directory, separate from the installer folder;
+- add a desktop runtime regression test asserting private_mode=False and the explicit stable path.
+
+The patch applied successfully in Windows CI run #52780772356. The full test suite and packaging stages are still running. This fix is not yet merged.
+
+Important migration caveat: the system-browser fallback and the embedded WebView2 use different browser profiles. A migration can only see the localStorage belonging to the renderer/profile currently opened. Test embedded and fallback modes separately; do not claim that browser-profile data automatically moves between them. After migration, SQLite is authoritative and the old browser copy is retained only as a recovery source.
+
+Sources: pywebview architecture docs say private mode is on by default and localStorage is deleted at app close; pywebview API docs specify private_mode and storage_path. See https://github.com/r0x0r/pywebview/blob/master/docs/guide/architecture.md and https://pywebview.flowrl.com/api/.
