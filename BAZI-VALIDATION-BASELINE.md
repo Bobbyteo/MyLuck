@@ -276,3 +276,14 @@ Do not bundle or redistribute Swiss Ephemeris until the project owner has made a
 ## Current validation caution
 
 The HKO sources strengthen the external reference basis for Gan-Zhi structure, shichen mapping and solar-term timestamps. They do not expand the existing 78 daily Day Pillar observations, do not independently certify the production solar-term provider across historical years, and do not replace the pending second-ephemeris comparison or timezone/birthplace validation.
+
+
+## 30 December 2026 — second ephemeris candidate identified
+
+Ephetron (Apache-2.0; current docs built from v0.2.0) is recorded in BAZI-EPHEMERIS-CANDIDATE-EVALUATION.md as a candidate independent implementation for solar-term cross-checks. It uses JPL DE440s by default, supports apparent geocentric solar positions in the true ecliptic/equinox of date, explicit time scales and documents validation against JPL Horizons plus an independent jplephem/pyerfa computation.
+
+It is not approved or integrated. The Python package requires Python 3.11+, its default DE440s kernel is approximately 32 MB and downloads on first use, and MyLuck must remain usable offline. A pinned, checksum-verified bundled kernel, exact time-scale conventions, Windows/PyInstaller compatibility, reproducible HKO residual comparisons and licence notices must be validated first.
+
+The 2026 HKO Gregorian-Lunar conversion table retrieved for this review lists lunar dates and solar-term dates, not daily Gan-Zhi labels. It therefore does not close the missing 2026 daily day-pillar fixture gap. The HKO 2026 Almanac contains a traditional calendar and solar-term information, but a daily Gan-Zhi table suitable for independent transcription has not yet been identified.
+
+No production provider change is authorised. The Meeus-style production provider remains provisional; current Zi-hour convention and near-boundary guard remain unchanged.
