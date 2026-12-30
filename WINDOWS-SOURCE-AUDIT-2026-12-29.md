@@ -175,3 +175,15 @@ The main unresolved product blockers remain: SQLite UI integration/read-back ver
 - PR #30 is now the active draft UI migration PR. It applies the SQLite UI adapter and tests for data mapping/read-back. The first run exposed test harness issues (existing backup test helper scope and cross-realm array comparison); those have been corrected. Frontend syntax and migration mapping tests pass; the full Windows run is still pending.
 - The UI change leaves legacy browser storage intact, asks before choosing between conflicting stores, and uses read-only recovery if migration cannot be verified. Do not merge until the latest full PR run passes.
 - After merge, clean Windows upgrade tests using existing WebView2 data, conflict recovery and backup/restore remain required.
+
+
+## Superseding status correction — 30 December 2026
+
+Earlier sections in this source-audit report describe PR #28 as pending and PR #30 as active. Those statements are historical and superseded:
+
+- PR #28 was merged to main as a8026817ed223540e44cf3541ee52db47ce05eb0; its backend-only SQLite migration API milestone is complete.
+- PR #30 was closed without merge because of branch-base/add-add conflicts.
+- PR #31 is the active draft UI migration PR: https://github.com/Bobbyteo/MyLuck/pull/31. Its latest head 06f62494a0067ef8faa22ca6390bebe72e96b8ca has a successful Windows workflow run #52349137254. The workflow passed 320 application tests/284 subtests, 25 repository tests/6 subtests, frontend syntax, Python compilation, executable/installer build and install/launch/uninstall smoke.
+- PR #31 is still not merged. Real Windows WebView2 migration, repeated launch, backup/restore and uninstall/data-retention acceptance remain outstanding. The P0 split-brain persistence defect is addressed in the PR branch but is not considered closed until review, merge and manual acceptance.
+
+All other source-audit observations remain subject to their original evidence and release gates.
